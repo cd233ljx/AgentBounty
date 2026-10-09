@@ -56,3 +56,38 @@
 安装说明核对过 [Foundry 官方发布](https://github.com/foundry-rs/foundry/releases/tag/v1.8.5) 与 [Kubo 官方 Docker 文档](https://docs.ipfs.tech/install/run-ipfs-inside-docker/)。工具精确版本、依赖提交和镜像 digest 将写入根目录 `versions.json`，应用 / 合约安装结果由独立证据文件记录。
 
 统一 `make bootstrap` 与 `make typecheck lint test build` 全部实际运行 exit 0；最终 doctor / Relay dry-run 通过，基础设施停启后原 CID 内容可取回。服务在交接前已停止，数据保留。汇总为 `evidence/m0-20261009-environment/environment-summary.json`。
+
+## 2026-10-09 原始 SPEC 全文对照复核
+
+核对对象：`docs/spec-bundle/AgentBounty_SPEC_v1.0.md` 全部 1337 行，以及当前任务状态、构建证据和相对 Souq 固定提交的代码差异。原文 SHA256 为 `8d2723d872e27806de93e960e1859c6607aa81a95f4e7a89b431e8aa50c00408`；与 `docs/SPEC.md` 逐字节相同，原始包校验项全部通过。
+
+### 方向和顺序
+
+| 原规格要求 | 核对结果 |
+|---|---|
+| §2.3 / §7.1：Souq Fork + course-local，保留四模块与核心合约 | Git 历史、固定源码和四模块保留；核心合约及测试源码未改。符合当前环境准备范围 |
+| §1.2 / §5.2：受控 Python 函数修复，至少两个模板 | 上次建议的去重/区间合并与规格一致；实际模板和 Agent 尚未实现 |
+| §12：独立确定性验收，容器外比较输入输出 | 属于 P0 必做；不能降为相信 Provider 的 pytest 日志，尚未实现 |
+| §22：先 M1 链上闭环，后 M2/M3/M4 | 上次阶段顺序与原文一致；应先补齐本节记录的 M0 收尾 |
+| §16 / §21：复用 Souq 页面，中文工作台、真实日志/diff/报告/余额与异常演示 | 属于完整交付目标；上次建议没有新增前端重写或假业务要求，现有 7 文件修改只解决构建兼容 |
+| §4.2：报价、ERC-8004、加密、Sepolia、第二前端为 P1 | 仍为 P0 完成后的可选增强；用户要求更好的演示效果不自动改变本规格范围 |
+
+### 已确认的表述和交接缺口
+
+1. **M0 状态写得过满。** §15.1 明确要求 M0 建立 HTTP/MCP 接口“已有 / 修改 / 新增”映射；当前差异表只有模块级说明，没有逐接口映射。本次将 T-002 改为 IN_PROGRESS。AC-01 虽有本机新仓库依赖恢复及真实构建日志，验收表仍为 NOT_RUN，需按 §19.2 定义明确归档。规格没有要求先完成空白 VM 或跨平台验收，不增加该前置条件。
+2. **M2 概括过简。** 完整要求包括统一部署清单与编译 ABI、数据 Schema、Kubo StorageAdapter、内容与 CID 承诺校验、RPC 日志索引与重建、Relay 适配、浏览器钱包、MCP 与独立恢复材料。不能把“接通网页”当作全部完成条件。
+3. **Privy 临时构建兼容不是本地钱包实现。** §6.3 最终要求使用 injected wallet；当前仍保留上游 Privy/Sepolia 配置，仅在无 app ID 时允许构建。这符合 M0 可构建性调查，但尚未满足 FR-02 或本地业务适配。
+4. **基础设施检查不是应用验收。** doctor 的 PASS 只覆盖工具/依赖；Kubo 往返日志中的 SHA256 只核对合成检查文件，不代表 §9.2 规定的 `contentHash=keccak256(原始字节)` / `cidCommitment=keccak256(UTF8(cid))` 已实现；Python 容器探针不代表 §12 的独立验收器或 §17 的完整执行约束已交付。
+
+### 后续必须保留的 P0 要求
+
+| 原文 | 必须覆盖的实现与验证 |
+|---|---|
+| §7—8 | 唯一部署清单、自动生成 ABI、BOUNTY 6 位精度、独立 Treasury、业务开始前 owner 为零、真实六态与原始到期边界 |
+| §9—10 | 三种内容标识分离、Task/Delivery/Verification/Run/Settlement/Recovery 数据契约、工件副本和恢复校验 |
+| §11—12 | 白名单工具循环、最多三轮、两个模板 live 记录、显式 scripted 模式、冻结 policy、容器外可信判定、基础设施故障不自动 reject |
+| §13—15 | 三角色与 Treasury 隔离、受限交易器、主网阻断、pending 恢复、nonce/通知去重、RPC 事实投影、必需 MCP 工具与直接 CLI |
+| §16—17 | 三栏任务工作台、链上/链下状态分开、钱包/RPC/工件/模型异常、只显示真实数据、不可信内容处理和受控执行环境 |
+| §19—20 / §24—27 | 40 项 AC 真实证据、scripted 连续 10 次、恢复与平台退出、作用域重置、证据核验/导出、来源贡献和演示材料 |
+
+本次仅复核和修正文档，未启动 M1 交易、模型或候选代码执行，未改变原始规格、源代码、原始日志或验收通过数。
