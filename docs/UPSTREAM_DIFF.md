@@ -1,10 +1,10 @@
 # 上游基线与环境差异
 
-本轮范围：创建项目、恢复依赖、验证构建及测试、准备本地基础设施。M1 部署、钱包、Agent 与应用本地适配尚未实施。
+截至 M0 收尾的范围：创建项目、恢复依赖、验证构建及测试、准备本地基础设施、完成逐接口差异映射与 AC-01 归档。M1 部署、钱包、Agent 与应用本地适配尚未实施。
 
 - 来源：`https://github.com/s0nderlabs/souq.git`
 - 固定提交：`6bf174a1fc45564ddc39551cb9225dd8abba0b81`
-- 本地分支：`setup/course-local`；远端命名为 `upstream`。
+- 环境基线分支：`setup/course-local`；M0 收尾分支：`codex/m0-closure`；上游远端命名为 `upstream`。
 - 原始 SPEC 包：`docs/spec-bundle/`，SHA256SUMS 已逐项通过。
 - 指定源码 blob：`evidence/m0-20261009-environment/baseline-checks.json` 已通过。
 - 原始 README / AGENTS 保存在 `docs/upstream/`；Apache-2.0 LICENSE 保留。
@@ -45,7 +45,7 @@
 
 安全扫描为 frontend 70（critical 1 / high 27）、plugin 21（critical 1 / high 11）、relay 11（high 5）项告警。原始报告已保留，尚未完成可达性验证或升级；npm audit 的 exit 1 是取得有告警的报告。后续安全升级独立记录，不篡改此轮基线。
 
-本次只完成环境准备，不执行 SPEC 的 M1—M4。40 个完整 AC 状态保持 NOT_RUN，本轮局部构建与基础设施证据单列，避免把环境检查当作完整产品验收。
+首次环境准备时 40 个 AC 均保持 NOT_RUN。本次 M0 收尾依据 SPEC §19.2 将已有真实构建证据正式归档为 AC-01 PASS，其余 39 项保持 NOT_RUN；基础设施探针仍单列，不计为后续业务验收。
 
 ## 工具及基础设施
 
@@ -53,11 +53,11 @@
 
 ## 来源及文档
 
-安装说明核对过 [Foundry 官方发布](https://github.com/foundry-rs/foundry/releases/tag/v1.8.5) 与 [Kubo 官方 Docker 文档](https://docs.ipfs.tech/install/run-ipfs-inside-docker/)。工具精确版本、依赖提交和镜像 digest 将写入根目录 `versions.json`，应用 / 合约安装结果由独立证据文件记录。
+安装说明核对过 [Foundry 官方发布](https://github.com/foundry-rs/foundry/releases/tag/v1.8.5) 与 [Kubo 官方 Docker 文档](https://docs.ipfs.tech/install/run-ipfs-inside-docker/)。工具精确版本、依赖提交和镜像 digest 已写入根目录 `versions.json`，应用 / 合约安装结果由独立证据文件记录。
 
 统一 `make bootstrap` 与 `make typecheck lint test build` 全部实际运行 exit 0；最终 doctor / Relay dry-run 通过，基础设施停启后原 CID 内容可取回。服务在交接前已停止，数据保留。汇总为 `evidence/m0-20261009-environment/environment-summary.json`。
 
-## 2026-10-09 原始 SPEC 全文对照复核
+## 2026-10-09 原始 SPEC 全文对照复核（收尾前历史记录）
 
 核对对象：`docs/spec-bundle/AgentBounty_SPEC_v1.0.md` 全部 1337 行，以及当前任务状态、构建证据和相对 Souq 固定提交的代码差异。原文 SHA256 为 `8d2723d872e27806de93e960e1859c6607aa81a95f4e7a89b431e8aa50c00408`；与 `docs/SPEC.md` 逐字节相同，原始包校验项全部通过。
 
@@ -91,3 +91,13 @@
 | §19—20 / §24—27 | 40 项 AC 真实证据、scripted 连续 10 次、恢复与平台退出、作用域重置、证据核验/导出、来源贡献和演示材料 |
 
 本次仅复核和修正文档，未启动 M1 交易、模型或候选代码执行，未改变原始规格、源代码、原始日志或验收通过数。
+
+## 2026-10-09 M0 收尾（当前状态）
+
+SPEC §15.1 的逐接口映射已补齐：[INTERFACE_MAP.md](INTERFACE_MAP.md) 与 `evidence/m0-20261009-closure/` 内的 HTTP/MCP 结构化源码盘点。HTTP 14 个目标中 7 个路径已有但需修改、7 个新增；上游 22 个 MCP 工具中 13 个必需工具全部已有，保留原名适配。直接 CLI 尚不存在，明确归 T-007/T-023。接口现状、认证和外部依赖、计划改动与后续任务均单列；业务适配仍未实施。
+
+AC-01 按原规格归档为 PASS，保留首次依赖安装、Privy 构建及 lint 的真实失败记录。原始构建源码归档提交为 `b3d7bee9c431281c6d334bca1373a66e8fb426a8`；本次核对核心合约、测试、锁文件与日志哈希，未改变其已验证内容。AC-02—AC-40 仍为 NOT_RUN。空白 VM/跨平台复现尚未运行，但不是规格列出的 AC-01 前置门槛。
+
+停止入口遵守当前 AGENTS.md：新增 `make stop`，`make down` 兼容别名执行项目 Compose stop，保留容器、网络和数据。首次环境准备中的 Compose down、持久化重启日志及 `environment-summary.json` 保持原样，属于历史快照；当前验收与停止行为以 [M0_CLOSEOUT.md](M0_CLOSEOUT.md) 和新收尾证据为准。
+
+本次只修改文档、验收记录与停止入口，没有部署或修改核心合约、协议、角色、资金语义，没有运行作者钱包/API/部署脚本。T-001—T-004 均 DONE，M0 闸门通过，后续从 T-005 开始。

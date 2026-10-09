@@ -2,9 +2,9 @@
 
 基于 Souq 的 AI Agent 任务交易课设项目。上游固定为 `6bf174a1fc45564ddc39551cb9225dd8abba0b81`，保留 Git 历史和 Apache-2.0 许可证。原说明在 [docs/upstream/README.md](docs/upstream/README.md)，完整需求在 [docs/SPEC.md](docs/SPEC.md)，任务在 [docs/TASKS.md](docs/TASKS.md)。
 
-**当前阶段：项目与本地开发环境准备。** 已恢复源码和依赖，完成合约及应用构建验证，准备 Anvil/Kubo/Python 基础设施。尚未实现 M1 的本地合约部署、角色钱包、业务交易，或后续 Agent / Evaluator。构建兼容修改不等于本地应用业务已经可用。
+**当前阶段：M0 已完成，下一阶段为 M1。** 已固定上游、恢复依赖、完成合约及应用构建验证，并补齐接口差异映射和验收归档。尚未实现 M1 的本地合约部署、角色钱包、业务交易，或后续 Agent / Evaluator。
 
-2026-10-09 全文复核：M0 环境构建证据已具备，正式收尾仍需补齐 SPEC §15.1 的 HTTP/MCP 接口“已有 / 修改 / 新增”映射，并将 AC-01 对应命令和证据归档到验收表。具体核对结果见 [docs/UPSTREAM_DIFF.md](docs/UPSTREAM_DIFF.md)。
+2026-10-09 收尾：[接口差异映射](docs/INTERFACE_MAP.md)已覆盖 14 个目标 HTTP 接口、22 个上游 MCP 工具及直接 CLI 计划；[验收表](docs/ACCEPTANCE_STATUS.json)中 AC-01 为 PASS，其余 39 项保持 NOT_RUN。命令、历史失败、证据哈希和范围说明见 [M0 收尾报告](docs/M0_CLOSEOUT.md)。
 
 ## 开始开发
 
@@ -31,7 +31,7 @@ cd /home/cd233/CODE/AgentBounty
 make up PROFILE=course-local-scripted
 make check-services
 make status
-make down
+make stop
 ```
 
 `make up` 当前只启动 Anvil 和 Kubo，并等待它们健康；不启动 Web、Relay、模型、Agent 或 Evaluator。验证结束后默认停止服务，后续按需运行 `make up`。
@@ -79,7 +79,9 @@ npm ci 禁用生命周期脚本，已检查所需原生依赖；不运行上游�
 
 ## 停止与回滚
 
-先 `make down`，它仅停止并移除本项目容器和网络，保留链状态、Kubo volume、依赖及证据。没有创建 systemd、公开域名或开机服务。源码改动可通过本项目 Git 分支和差异回退；不要覆盖 `docs/spec-bundle` 原始包或删除验证证据。不执行 Docker 全局 prune、`down -v` 或跨项目数据清理。
+使用 `make stop` 停止本项目容器，保留容器、网络、链状态、Kubo volume、依赖及证据。规格入口 `make down` 是 `make stop` 的兼容别名，也只执行 Compose stop；遵守当前项目 AGENTS.md 的停止约束。首次环境准备日志中的 Compose down 是历史记录，原样保留。
+
+没有创建 systemd、公开域名或开机服务。源码改动可通过本项目 Git 分支和差异回退；不要覆盖 `docs/spec-bundle` 原始包或删除验证证据。不执行 Docker 全局 prune、删除数据卷或跨项目数据清理。
 
 ## Git 开发与里程碑
 
@@ -89,4 +91,5 @@ npm ci 禁用生命周期脚本，已检查所需原生依赖；不运行上游�
 - M0 环境基线标签：`m0-environment`，对应提交 `b3d7bee`。
 - 阶段通过真实验收后合入 `main`、推送项目仓库并打里程碑标签，代码、文档与脱敏证据同步更新。
 - 私钥、实际 `.env`、本地链数据、模型凭据、node_modules、工具下载目录和容器卷不入库。
-- 当前已完成 M0 的环境、构建与上游测试部分；先完成上述规格收尾，再按 M1 → M2 → M3 → M4 推进，不按截止时间裁剪主线。以两个真实模型任务、独立验收、真实结算/退款及稳定课堂演示为目标。
+- M0 收尾在 `codex/m0-closure` 分支实施，完成后归档为 `m0-complete`；`m0-environment` 仍保留首次环境准备历史。
+- M0 的 T-001—T-004 均已 DONE；后续按 M1 → M2 → M3 → M4 推进。下一任务 T-005 为自己的 Anvil token / Escrow 部署，不启动作者部署或钱包脚本。

@@ -1,0 +1,10 @@
+PASS Original evidence SHA256
+PASS Upstream history, blobs and core sources
+PASS Original SPEC bundle
+PASS Version/dependency pins
+PASS Build/test logs and preserved failures
+PASS HTTP/MCP mapping
+PASS AC-01 archive and 39 NOT_RUN cases
+PASS Current command records and stop boundary
+PASS Git whitespace check
+M0 closure verification: PASS

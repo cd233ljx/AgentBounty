@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "agentbounty.m0-closure-check.v1",
+  "measuredAtUtc": "2026-10-09T14:52:48.290361+00:00",
+  "status": "FAIL",
+  "scope": "M0 static inventory and preserved evidence verification only",
+  "checks": [
+    {
+      "check": "Original evidence SHA256",
+      "status": "PASS",
+      "detail": {
+        "verifiedFiles": 100
+      }
+    },
+    {
+      "check": "Upstream history, blobs and core sources",
+      "status": "PASS",
+      "detail": {
+        "upstreamCommit": "6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+        "selectedBlobs": 9
+      }
+    },
+    {
+      "check": "Original SPEC bundle",
+      "status": "PASS",
+      "detail": "ACCEPTANCE_STATUS.json: OK\nAgentBounty_SPEC_v1.0.md: OK\nSTART_HERE.md: OK\nTASKS.md: OK\nUPSTREAM_BASELINE.json: OK"
+    },
+    {
+      "check": "Version/dependency pins",
+      "status": "PASS",
+      "detail": "Pinned hashes and actual dependency commits match"
+    },
+    {
+      "check": "Build/test logs and preserved failures",
+      "status": "FAIL",
+      "detail": "plugin-build command metadata"
+    },
+    {
+      "check": "HTTP/MCP mapping",
+      "status": "FAIL",
+      "detail": "setup_wallet registration line"
+    },
+    {
+      "check": "AC-01 archive and 39 NOT_RUN cases",
+      "status": "PASS",
+      "detail": {
+        "pass": 1,
+        "fail": 0,
+        "notRun": 39
+      }
+    },
+    {
+      "check": "Current command records and stop boundary",
+      "status": "PASS",
+      "detail": "Doctor and stop logs match; project services stopped; no M1 deployment"
+    },
+    {
+      "check": "Git whitespace check",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "pass": 7,
+    "fail": 2
+  }
+}

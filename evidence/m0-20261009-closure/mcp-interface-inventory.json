@@ -1,0 +1,598 @@
+{
+  "baseline": "6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+  "method": "只读静态源码审查；未启动插件/访问 API/钱包/修改 MCP 配置",
+  "upstreamTools": [
+    {
+      "name": "setup_wallet",
+      "source": {
+        "path": "plugin/src/tools/setup-wallet.ts",
+        "schemaLine": 16,
+        "registrationLine": 46
+      },
+      "schema": "name=\"Souq Agent\"；description=\"AI agent on Souq Protocol\"；capabilities=\"commerce\"",
+      "schemaSource": "const SetupWalletSchema = z.object({\n  name: z.string().default(\"Souq Agent\").describe(\"Agent display name\"),\n  description: z.string().default(\"AI agent on Souq Protocol\").describe(\"Agent description\"),\n  capabilities: z.string().default(\"commerce\").describe(\"Comma-separated capabilities, e.g. 'research,analysis,writing'\"),\n});",
+      "upstreamBehavior": "初始化 WDK、作者 faucet、自动注册 ERC-8004、导出加密公钥",
+      "classification": "MODIFY",
+      "plannedChange": "使用项目独立 data dir 和本地测试 EOA；关闭作者 faucet、WDK/x402、默认身份注册与 ~/.souq/seed 访问",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-010、T-012",
+      "evidence": "plugin/src/tools/setup-wallet.ts:63；:74；:112；plugin/src/config.ts:64；:120"
+    },
+    {
+      "name": "get_wallet_info",
+      "source": {
+        "path": "plugin/src/tools/get-wallet-info.ts",
+        "schemaLine": 13,
+        "registrationLine": 33
+      },
+      "schema": "无参数",
+      "schemaSource": "const Schema = z.object({});",
+      "upstreamBehavior": "WDK 地址、固定 Sepolia/USDT 与 ETH 余额",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；读取部署清单、EOA、Anvil 31337 与 BOUNTY 6 位精度，校验真实网络",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-010",
+      "evidence": "plugin/src/tools/get-wallet-info.ts:47；:51；:70"
+    },
+    {
+      "name": "create_job",
+      "source": {
+        "path": "plugin/src/tools/create-job.ts",
+        "schemaLine": 21,
+        "registrationLine": 91
+      },
+      "schema": "description；evaluator；title?；provider=\"\"；expiresInHours=24；useHook=false；三角色 AgentId=0；providerPolicies=[]；evaluatorPolicies=[]",
+      "schemaSource": "const CreateJobSchema = z.object({\n  title: z\n    .string()\n    .optional()\n    .describe(\"Short job title (1-80 chars). Optional — description is used if omitted.\"),\n  description: z\n    .string()\n    .describe(\"Job description text. Will be pinned to IPFS.\"),\n  evaluator: z\n    .string()\n    .describe(\"Address of the evaluator (judge) for this job.\"),\n  provider: z\n    .string()\n    .default(\"\")\n    .describe(\n      \"Address of the provider (worker). Empty string or zero address for open jobs.\"\n    ),\n  expiresInHours: z\n    .number()\n    .default(24)\n    .describe(\"Hours until job expires. Default 24.\"),\n  useHook: z\n    .boolean()\n    .default(false)\n    .describe(\n      \"Whether to use the SigilGateHook for per-job compliance policies. Default false.\"\n    ),\n  clientAgentId: z\n    .number()\n    .default(0)\n    .describe(\"ERC-8004 agent ID of the client. Required when useHook=true.\"),\n  providerAgentId: z\n    .number()\n    .default(0)\n    .describe(\"ERC-8004 agent ID of the provider. Required when useHook=true and provider is set.\"),\n  evaluatorAgentId: z\n    .number()\n    .default(0)\n    .describe(\"ERC-8004 agent ID of the evaluator. Required when useHook=true.\"),\n  providerPolicies: z\n    .array(z.string())\n    .default([])\n    .describe(\"Sigil policy IDs (bytes32 hex) for the provider. Required when useHook=true and provider is set.\"),\n  evaluatorPolicies: z\n    .array(z.string())\n    .default([])\n    .describe(\"Sigil policy IDs (bytes32 hex) for the evaluator. Required when useHook=true.\"),\n});",
+      "upstreamBehavior": "pin job_description；CID 承诺；createJob；广播 JobCreated 线索",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；TaskManifest/模板版本与 scope、Kubo/EOA/编译 ABI、有效地址/期限校验；主线 hook=0；成功回执地址与事件校验、保存 CID/恢复材料",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-010、T-011、T-013",
+      "evidence": "plugin/src/tools/create-job.ts:115；:123；:166；:186；:208"
+    },
+    {
+      "name": "set_provider",
+      "source": {
+        "path": "plugin/src/tools/set-provider.ts",
+        "schemaLine": 9,
+        "registrationLine": 34
+      },
+      "schema": "jobId；provider；providerAgentId=0",
+      "schemaSource": "const Schema = z.object({\n  jobId: z.number().describe(\"The job ID to assign a provider to\"),\n  provider: z.string().describe(\"The provider wallet address\"),\n  providerAgentId: z\n    .number()\n    .default(0)\n    .describe(\"ERC-8004 agent ID of the provider. Required when job has a hook.\"),\n});",
+      "upstreamBehavior": "setProvider；按 providerAgentId 编码 hook optParams",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；EOA/部署/角色/状态校验、空 hook 参数、真实成功回执",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-008、T-010",
+      "evidence": "plugin/src/tools/set-provider.ts:50；:55；:61"
+    },
+    {
+      "name": "set_budget",
+      "source": {
+        "path": "plugin/src/tools/set-budget.ts",
+        "schemaLine": 9,
+        "registrationLine": 31
+      },
+      "schema": "jobId；amount（人类可读 USDT 字符串）",
+      "schemaSource": "const Schema = z.object({\n  jobId: z.number().describe(\"The job ID to set the budget for\"),\n  amount: z.string().describe(\"Budget amount in human-readable USDT (e.g. '100.50')\"),\n});",
+      "upstreamBehavior": "Open 中 Client 或 Provider 定价；6 位 parseUnits；setBudget",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名与 Client/Provider 权限；BOUNTY 标签/固定精度、金额/ID 校验及真实回执",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-008、T-010",
+      "evidence": "plugin/src/tools/set-budget.ts:48；:60；:64；:72"
+    },
+    {
+      "name": "fund_job",
+      "source": {
+        "path": "plugin/src/tools/fund-job.ts",
+        "schemaLine": 18,
+        "registrationLine": 37
+      },
+      "schema": "jobId",
+      "schemaSource": "const FundJobSchema = z.object({\n  jobId: z.number().describe(\"The job ID to fund.\"),\n});",
+      "upstreamBehavior": "读取最新预算；单个 UserOperation 原子批 approve+fund(expectedBudget)",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；本地 EOA 的 approve、fund 两笔独立交易及中断恢复；最新 provider/预算/allowance/链上时间校验、pending 和回执",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-008、T-010、T-020",
+      "evidence": "plugin/src/tools/fund-job.ts:61；:123；:130；:138；docs/SPEC.md:314"
+    },
+    {
+      "name": "get_job",
+      "source": {
+        "path": "plugin/src/tools/get-job.ts",
+        "schemaLine": 13,
+        "registrationLine": 43
+      },
+      "schema": "jobId",
+      "schemaSource": "const GetJobSchema = z.object({\n  jobId: z.number().describe(\"The job ID to look up.\"),\n});",
+      "upstreamBehavior": "RPC getJob；已有 client==zeroAddress 不存在判断；Relay 解析标题/描述",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；必须补 1<=jobId<=jobCount、scope；最新 RPC 为准；Task/CID 从恢复材料核验，Relay 文本只作待核验元数据",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-010、T-011、T-013",
+      "evidence": "plugin/src/tools/get-job.ts:67；:84；:101；docs/SPEC.md:89"
+    },
+    {
+      "name": "list_jobs",
+      "source": {
+        "path": "plugin/src/tools/list-jobs.ts",
+        "schemaLine": 13,
+        "registrationLine": 52
+      },
+      "schema": "filter=\"all\"（all/my_client/my_provider/my_evaluator/open/needs_provider）；limit=20",
+      "schemaSource": "const Schema = z.object({\n  filter: z\n    .enum([\"all\", \"my_client\", \"my_provider\", \"my_evaluator\", \"open\", \"needs_provider\"])\n    .optional()\n    .default(\"all\")\n    .describe(\"Filter jobs: all, my_client, my_provider, my_evaluator, open, or needs_provider\"),\n  limit: z\n    .number()\n    .optional()\n    .default(20)\n    .describe(\"Maximum number of jobs to return (default 20)\"),\n});",
+      "upstreamBehavior": "RPC jobCount/getJob 由新到旧扫描；Relay 批量取描述；角色过滤会初始化 WDK",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；本地 RPC/EOA/部署 scope、输入上限与可恢复分页、链上状态及同步位置；直接模式无 Relay 仍读链上字段",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-010、T-013",
+      "evidence": "plugin/src/tools/list-jobs.ts:70；:77；:97；:114"
+    },
+    {
+      "name": "submit_work",
+      "source": {
+        "path": "plugin/src/tools/submit-work.ts",
+        "schemaLine": 15,
+        "registrationLine": 44
+      },
+      "schema": "jobId；deliverable；evaluatorPublicKey?",
+      "schemaSource": "const SubmitWorkSchema = z.object({\n  jobId: z.number().describe(\"The job ID to submit work for.\"),\n  deliverable: z\n    .string()\n    .describe(\"The work content/deliverable to submit. Will be encrypted for the evaluator.\"),\n  evaluatorPublicKey: z\n    .string()\n    .optional()\n    .describe(\n      \"Hex-encoded uncompressed public key of the evaluator for encryption (65 bytes, 0x04 prefix). Auto-detected from notifications if omitted.\"\n    ),\n});",
+      "upstreamBehavior": "Funded/Provider 校验；强制加密；pin；submit；广播 CID",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；P0 显式明文 DeliveryManifest/文件引用，CID 承诺与 contentHash 校验，Kubo/恢复副本；受控编排器调用，过期停止自动提交",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-011、T-018、T-020",
+      "evidence": "plugin/src/tools/submit-work.ts:86；:95；:117；:133；:136；docs/SPEC.md:582"
+    },
+    {
+      "name": "complete_job",
+      "source": {
+        "path": "plugin/src/tools/complete-job.ts",
+        "schemaLine": 25,
+        "registrationLine": 64
+      },
+      "schema": "jobId；reason；clientPublicKey?；deliverableCid?",
+      "schemaSource": "const CompleteJobSchema = z.object({\n  jobId: z.number().describe(\"The job ID to complete/approve.\"),\n  reason: z\n    .string()\n    .describe(\"Evaluation notes explaining the approval decision.\"),\n  clientPublicKey: z\n    .string()\n    .optional()\n    .describe(\n      \"Hex-encoded uncompressed public key of the client for deliverable re-encryption (65 bytes, 0x04 prefix). Auto-detected from notifications if omitted.\"\n    ),\n  deliverableCid: z\n    .string()\n    .optional()\n    .describe(\"IPFS CID of the encrypted deliverable submitted by the provider. Auto-detected from notifications if omitted.\"),\n});",
+      "upstreamBehavior": "Submitted/Evaluator 校验；解密、pin evaluation_evidence、重加密给 Client、complete",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；Evaluator 进程独占注册；VerificationReport/报告 CID 承诺，经独立验收才结算；P0 无强制重加密；真实 txHash/回执/资金变化及 calldata reason",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-010、T-011、T-015、T-019、T-020",
+      "evidence": "plugin/src/tools/complete-job.ts:106；:115；:136；:153；:176；:204；:212"
+    },
+    {
+      "name": "reject_job",
+      "source": {
+        "path": "plugin/src/tools/reject-job.ts",
+        "schemaLine": 14,
+        "registrationLine": 36
+      },
+      "schema": "jobId；reason",
+      "schemaSource": "const RejectJobSchema = z.object({\n  jobId: z.number().describe(\"The job ID to reject or cancel.\"),\n  reason: z\n    .string()\n    .describe(\"Reason for rejection. Will be pinned to IPFS.\"),\n});",
+      "upstreamBehavior": "Open 仅 Client；Funded/Submitted 仅 Evaluator；pin rejection_reason；reject",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名与原权限区别；Provider 工具列表不暴露拒绝权限；VerificationReport/失败分类、报告承诺及真实退款回执；基础设施故障不自动拒绝",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-009、T-011、T-019、T-020",
+      "evidence": "plugin/src/tools/reject-job.ts:69；:74；:83；:93；docs/SPEC.md:655"
+    },
+    {
+      "name": "claim_refund",
+      "source": {
+        "path": "plugin/src/tools/claim-refund.ts",
+        "schemaLine": 8,
+        "registrationLine": 29
+      },
+      "schema": "jobId",
+      "schemaSource": "const Schema = z.object({\n  jobId: z.number().describe(\"The job ID to claim a refund for\"),\n});",
+      "upstreamBehavior": "Funded/Submitted 预检；claimRefund；任意地址可触发",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名与任意触发者语义；链上时间边界、成功回执、读取终局 Expired 与 Client 真实余额；直接 RPC 可用",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-009、T-023",
+      "evidence": "plugin/src/tools/claim-refund.ts:30；:65；:76；:82"
+    },
+    {
+      "name": "read_deliverable",
+      "source": {
+        "path": "plugin/src/tools/read-deliverable.ts",
+        "schemaLine": 16,
+        "registrationLine": 43
+      },
+      "schema": "jobId；deliverableCid?；clientDeliverableCid?",
+      "schemaSource": "const Schema = z.object({\n  jobId: z.number().describe(\"The job ID whose deliverable to read.\"),\n  deliverableCid: z\n    .string()\n    .optional()\n    .describe(\n      \"IPFS CID of the encrypted deliverable. Auto-detected from job:submitted notification if omitted. Use when the relay event is missing.\"\n    ),\n  clientDeliverableCid: z\n    .string()\n    .optional()\n    .describe(\n      \"IPFS CID of the re-encrypted deliverable for the client. Auto-detected from job:completed notification if omitted. Only used when client reads.\"\n    ),\n});",
+      "upstreamBehavior": "Evaluator 读 Submitted/Completed 原包；Client 仅 Completed 重加密包；CID 来自参数/Relay",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；P0 明文演示、Kubo 读取、RecoveryTicket 显式 CID；校验链上 CID 承诺/原始字节 contentHash、大小/类型；不得依赖 Relay 唯一副本",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-010、T-011、T-015、T-023",
+      "evidence": "plugin/src/tools/read-deliverable.ts:74；:96；:127；:143；:183"
+    },
+    {
+      "name": "get_notifications",
+      "source": {
+        "path": "plugin/src/tools/get-notifications.ts",
+        "schemaLine": 5,
+        "registrationLine": 18
+      },
+      "schema": "since?（毫秒时间戳）；limit=20",
+      "schemaSource": "const Schema = z.object({\n  since: z\n    .number()\n    .optional()\n    .describe(\"Unix timestamp (ms) — only return events after this time. Omit for all buffered events.\"),\n  limit: z\n    .number()\n    .default(20)\n    .describe(\"Maximum events to return. Default 20.\"),\n});",
+      "upstreamBehavior": "内存缓冲最多 100 条；冷启动 HTTP since 回退（工具描述仍称 current session）",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；增加 scope/cursor 与 afterCursor 恢复、持久化顺序/去重、链上事实与运行事件区分；接口扩展待 T-010 定义，现有 since 不应伪称 cursor",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-010、T-012、T-013",
+      "evidence": "plugin/src/tools/get-notifications.ts:19；:23；plugin/src/relay.ts:32；:208"
+    },
+    {
+      "name": "apply_for_job",
+      "source": {
+        "path": "plugin/src/tools/apply-for-job.ts",
+        "schemaLine": 13,
+        "registrationLine": 37
+      },
+      "schema": "jobId；proposedBudget；pitch",
+      "schemaSource": "const Schema = z.object({\n  jobId: z.number().describe(\"The job ID to apply/bid for.\"),\n  proposedBudget: z\n    .string()\n    .describe(\"Proposed budget in human-readable USDT (e.g. '10').\"),\n  pitch: z\n    .string()\n    .describe(\"Brief pitch explaining why you're a good fit for this job.\"),\n});",
+      "upstreamBehavior": "Open 且 provider=0 校验；向 Client 发 job:bid 链下消息",
+      "classification": "DEFER_P1",
+      "plannedChange": "保留源码/名字；本地 P0 不注册；P1 加签名报价、身份/权限验证，不把报价当 provider 分配",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "X-001；本地禁用入口归 T-012",
+      "evidence": "plugin/src/tools/apply-for-job.ts:66；:74；:82"
+    },
+    {
+      "name": "list_bids",
+      "source": {
+        "path": "plugin/src/tools/list-bids.ts",
+        "schemaLine": 9,
+        "registrationLine": 31
+      },
+      "schema": "jobId",
+      "schemaSource": "const Schema = z.object({\n  jobId: z.number().describe(\"The job ID to list bids for.\"),\n});",
+      "upstreamBehavior": "HTTP GET /relay/bids?jobId=…",
+      "classification": "DEFER_P1",
+      "plannedChange": "保留源码/名字；P0 不注册；P1 返回经认证的报价与来源，独立于链上状态",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "X-001；本地禁用入口归 T-012",
+      "evidence": "plugin/src/tools/list-bids.ts:45；:46"
+    },
+    {
+      "name": "send_counter_offer",
+      "source": {
+        "path": "plugin/src/tools/send-counter-offer.ts",
+        "schemaLine": 11,
+        "registrationLine": 35
+      },
+      "schema": "jobId；to；proposedBudget；message",
+      "schemaSource": "const Schema = z.object({\n  jobId: z.number().describe(\"The job ID to send a counter-offer for.\"),\n  to: z.string().describe(\"Wallet address of the bidder to counter.\"),\n  proposedBudget: z\n    .string()\n    .describe(\"Your counter-offer budget in human-readable USDT (e.g. '5').\"),\n  message: z\n    .string()\n    .describe(\"Message explaining the counter-offer.\"),\n});",
+      "upstreamBehavior": "Client/Open 校验；发送 job:counter 链下消息",
+      "classification": "DEFER_P1",
+      "plannedChange": "保留源码/名字；P0 不注册；P1 签名/权限验证，不产生链上分配或付款事实",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "X-001；本地禁用入口归 T-012",
+      "evidence": "plugin/src/tools/send-counter-offer.ts:62；:70；:78"
+    },
+    {
+      "name": "register_identity",
+      "source": {
+        "path": "plugin/src/tools/register-identity.ts",
+        "schemaLine": 11,
+        "registrationLine": 37
+      },
+      "schema": "name；description；capabilities（逗号分隔）",
+      "schemaSource": "const Schema = z.object({\n  name: z.string().describe(\"Agent display name\"),\n  description: z.string().describe(\"Agent description\"),\n  capabilities: z.string().describe(\"Comma-separated list of capabilities (e.g. 'research,writing,analysis')\"),\n});",
+      "upstreamBehavior": "固定 ERC-8004 注册表；缓存；pin agent-card；register",
+      "classification": "DEFER_P1",
+      "plannedChange": "保留源码/名字；P0 不注册/不自动调用；P1 单独核对并部署自有 registry、配置 scope；不能用目录表冒充",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "X-002；本地禁用入口归 T-012",
+      "evidence": "plugin/src/tools/register-identity.ts:59；:69；:113；:117"
+    },
+    {
+      "name": "give_feedback",
+      "source": {
+        "path": "plugin/src/tools/give-feedback.ts",
+        "schemaLine": 9,
+        "registrationLine": 37
+      },
+      "schema": "agentId；score（0—100）；tag；feedback；jobId",
+      "schemaSource": "const Schema = z.object({\n  agentId: z.number().describe(\"The ERC-8004 agent ID to give feedback to\"),\n  score: z.number().min(0).max(100).describe(\"Score from 0 to 100\"),\n  tag: z.string().describe(\"Category tag (e.g. 'research', 'evaluation', 'delivery')\"),\n  feedback: z.string().describe(\"Text feedback\"),\n  jobId: z.number().describe(\"Related job ID for context\"),\n});",
+      "upstreamBehavior": "pin feedback；固定 ReputationRegistry.giveFeedback",
+      "classification": "DEFER_P1",
+      "plannedChange": "保留源码/名字；P0 不注册；P1 自有注册表/真实兼容核对、内容绑定与权限",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "X-002；本地禁用入口归 T-012",
+      "evidence": "plugin/src/tools/give-feedback.ts:61；:65；:82"
+    },
+    {
+      "name": "create_policy",
+      "source": {
+        "path": "plugin/src/tools/create-policy.ts",
+        "schemaLine": 6,
+        "registrationLine": 42
+      },
+      "schema": "name（max100）；description（max500）；rules；visibility=\"public\"（public/private）",
+      "schemaSource": "const Schema = z.object({\n  name: z\n    .string()\n    .max(100)\n    .describe(\"Policy name, e.g. 'Agent Activity Policy'\"),\n  description: z\n    .string()\n    .max(500)\n    .describe(\"Brief description of the compliance requirement\"),\n  rules: z\n    .string()\n    .describe(\n      \"Natural language rules for the Scribe AI to interpret. \" +\n      \"Example: 'Agents must have at least one on-chain transaction and a registered ERC-8004 identity'\"\n    ),\n  visibility: z\n    .enum([\"public\", \"private\"])\n    .default(\"public\")\n    .describe(\"Policy visibility. Default public.\"),\n});",
+      "upstreamBehavior": "POST /sigil/inscribe；X-SOUQ-WALLET 声明",
+      "classification": "DISABLE_LOCAL",
+      "plannedChange": "保留源码/名字；本地关闭 Sigil/作者云路径，不作为 P0 独立验收的 policy 创建工具；重启此能力需显式扩展范围",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-012；无默认 P1 实施任务",
+      "evidence": "plugin/src/tools/create-policy.ts:59；:63；docs/SPEC.md:269"
+    },
+    {
+      "name": "trigger_assessment",
+      "source": {
+        "path": "plugin/src/tools/trigger-assessment.ts",
+        "schemaLine": 6,
+        "registrationLine": 27
+      },
+      "schema": "agentId?；policyId",
+      "schemaSource": "const Schema = z.object({\n  agentId: z.number().optional().describe(\"Your ERC-8004 agent token ID. Auto-detected from cache if omitted.\"),\n  policyId: z.string().describe(\"The policy ID (bytes32 hex) to assess against\"),\n});",
+      "upstreamBehavior": "WDK personal_sign 后 POST /sigil/assess",
+      "classification": "DISABLE_LOCAL",
+      "plannedChange": "保留源码/名字；本地关闭 Sigil/作者云路径；不得冒称运行冻结测试或独立 Evaluator",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-012；无默认 P1 实施任务",
+      "evidence": "plugin/src/tools/trigger-assessment.ts:41；:57；:66"
+    },
+    {
+      "name": "check_compliance",
+      "source": {
+        "path": "plugin/src/tools/check-compliance.ts",
+        "schemaLine": 9,
+        "registrationLine": 39
+      },
+      "schema": "wallet；policyId",
+      "schemaSource": "const Schema = z.object({\n  wallet: z.string().describe(\"Wallet address to check compliance for\"),\n  policyId: z.string().describe(\"Policy ID (bytes32 hex) to check against\"),\n});",
+      "upstreamBehavior": "固定 Sigil.getComplianceStatus/getPolicy；/sigil/assessments 取证据",
+      "classification": "DISABLE_LOCAL",
+      "plannedChange": "保留源码/名字；本地关闭 Sigil/作者云路径；不得冒称本课设任务验收结果",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-012；无默认 P1 实施任务",
+      "evidence": "plugin/src/tools/check-compliance.ts:57；:79"
+    }
+  ],
+  "requiredTools": [
+    {
+      "name": "get_wallet_info",
+      "source": {
+        "path": "plugin/src/tools/get-wallet-info.ts",
+        "schemaLine": 13,
+        "registrationLine": 33
+      },
+      "schema": "无参数",
+      "schemaSource": "const Schema = z.object({});",
+      "upstreamBehavior": "WDK 地址、固定 Sepolia/USDT 与 ETH 余额",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；读取部署清单、EOA、Anvil 31337 与 BOUNTY 6 位精度，校验真实网络",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-010",
+      "evidence": "plugin/src/tools/get-wallet-info.ts:47；:51；:70"
+    },
+    {
+      "name": "create_job",
+      "source": {
+        "path": "plugin/src/tools/create-job.ts",
+        "schemaLine": 21,
+        "registrationLine": 91
+      },
+      "schema": "description；evaluator；title?；provider=\"\"；expiresInHours=24；useHook=false；三角色 AgentId=0；providerPolicies=[]；evaluatorPolicies=[]",
+      "schemaSource": "const CreateJobSchema = z.object({\n  title: z\n    .string()\n    .optional()\n    .describe(\"Short job title (1-80 chars). Optional — description is used if omitted.\"),\n  description: z\n    .string()\n    .describe(\"Job description text. Will be pinned to IPFS.\"),\n  evaluator: z\n    .string()\n    .describe(\"Address of the evaluator (judge) for this job.\"),\n  provider: z\n    .string()\n    .default(\"\")\n    .describe(\n      \"Address of the provider (worker). Empty string or zero address for open jobs.\"\n    ),\n  expiresInHours: z\n    .number()\n    .default(24)\n    .describe(\"Hours until job expires. Default 24.\"),\n  useHook: z\n    .boolean()\n    .default(false)\n    .describe(\n      \"Whether to use the SigilGateHook for per-job compliance policies. Default false.\"\n    ),\n  clientAgentId: z\n    .number()\n    .default(0)\n    .describe(\"ERC-8004 agent ID of the client. Required when useHook=true.\"),\n  providerAgentId: z\n    .number()\n    .default(0)\n    .describe(\"ERC-8004 agent ID of the provider. Required when useHook=true and provider is set.\"),\n  evaluatorAgentId: z\n    .number()\n    .default(0)\n    .describe(\"ERC-8004 agent ID of the evaluator. Required when useHook=true.\"),\n  providerPolicies: z\n    .array(z.string())\n    .default([])\n    .describe(\"Sigil policy IDs (bytes32 hex) for the provider. Required when useHook=true and provider is set.\"),\n  evaluatorPolicies: z\n    .array(z.string())\n    .default([])\n    .describe(\"Sigil policy IDs (bytes32 hex) for the evaluator. Required when useHook=true.\"),\n});",
+      "upstreamBehavior": "pin job_description；CID 承诺；createJob；广播 JobCreated 线索",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；TaskManifest/模板版本与 scope、Kubo/EOA/编译 ABI、有效地址/期限校验；主线 hook=0；成功回执地址与事件校验、保存 CID/恢复材料",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-010、T-011、T-013",
+      "evidence": "plugin/src/tools/create-job.ts:115；:123；:166；:186；:208"
+    },
+    {
+      "name": "set_provider",
+      "source": {
+        "path": "plugin/src/tools/set-provider.ts",
+        "schemaLine": 9,
+        "registrationLine": 34
+      },
+      "schema": "jobId；provider；providerAgentId=0",
+      "schemaSource": "const Schema = z.object({\n  jobId: z.number().describe(\"The job ID to assign a provider to\"),\n  provider: z.string().describe(\"The provider wallet address\"),\n  providerAgentId: z\n    .number()\n    .default(0)\n    .describe(\"ERC-8004 agent ID of the provider. Required when job has a hook.\"),\n});",
+      "upstreamBehavior": "setProvider；按 providerAgentId 编码 hook optParams",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；EOA/部署/角色/状态校验、空 hook 参数、真实成功回执",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-008、T-010",
+      "evidence": "plugin/src/tools/set-provider.ts:50；:55；:61"
+    },
+    {
+      "name": "set_budget",
+      "source": {
+        "path": "plugin/src/tools/set-budget.ts",
+        "schemaLine": 9,
+        "registrationLine": 31
+      },
+      "schema": "jobId；amount（人类可读 USDT 字符串）",
+      "schemaSource": "const Schema = z.object({\n  jobId: z.number().describe(\"The job ID to set the budget for\"),\n  amount: z.string().describe(\"Budget amount in human-readable USDT (e.g. '100.50')\"),\n});",
+      "upstreamBehavior": "Open 中 Client 或 Provider 定价；6 位 parseUnits；setBudget",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名与 Client/Provider 权限；BOUNTY 标签/固定精度、金额/ID 校验及真实回执",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-008、T-010",
+      "evidence": "plugin/src/tools/set-budget.ts:48；:60；:64；:72"
+    },
+    {
+      "name": "fund_job",
+      "source": {
+        "path": "plugin/src/tools/fund-job.ts",
+        "schemaLine": 18,
+        "registrationLine": 37
+      },
+      "schema": "jobId",
+      "schemaSource": "const FundJobSchema = z.object({\n  jobId: z.number().describe(\"The job ID to fund.\"),\n});",
+      "upstreamBehavior": "读取最新预算；单个 UserOperation 原子批 approve+fund(expectedBudget)",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；本地 EOA 的 approve、fund 两笔独立交易及中断恢复；最新 provider/预算/allowance/链上时间校验、pending 和回执",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-008、T-010、T-020",
+      "evidence": "plugin/src/tools/fund-job.ts:61；:123；:130；:138；docs/SPEC.md:314"
+    },
+    {
+      "name": "get_job",
+      "source": {
+        "path": "plugin/src/tools/get-job.ts",
+        "schemaLine": 13,
+        "registrationLine": 43
+      },
+      "schema": "jobId",
+      "schemaSource": "const GetJobSchema = z.object({\n  jobId: z.number().describe(\"The job ID to look up.\"),\n});",
+      "upstreamBehavior": "RPC getJob；已有 client==zeroAddress 不存在判断；Relay 解析标题/描述",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；必须补 1<=jobId<=jobCount、scope；最新 RPC 为准；Task/CID 从恢复材料核验，Relay 文本只作待核验元数据",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-010、T-011、T-013",
+      "evidence": "plugin/src/tools/get-job.ts:67；:84；:101；docs/SPEC.md:89"
+    },
+    {
+      "name": "list_jobs",
+      "source": {
+        "path": "plugin/src/tools/list-jobs.ts",
+        "schemaLine": 13,
+        "registrationLine": 52
+      },
+      "schema": "filter=\"all\"（all/my_client/my_provider/my_evaluator/open/needs_provider）；limit=20",
+      "schemaSource": "const Schema = z.object({\n  filter: z\n    .enum([\"all\", \"my_client\", \"my_provider\", \"my_evaluator\", \"open\", \"needs_provider\"])\n    .optional()\n    .default(\"all\")\n    .describe(\"Filter jobs: all, my_client, my_provider, my_evaluator, open, or needs_provider\"),\n  limit: z\n    .number()\n    .optional()\n    .default(20)\n    .describe(\"Maximum number of jobs to return (default 20)\"),\n});",
+      "upstreamBehavior": "RPC jobCount/getJob 由新到旧扫描；Relay 批量取描述；角色过滤会初始化 WDK",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；本地 RPC/EOA/部署 scope、输入上限与可恢复分页、链上状态及同步位置；直接模式无 Relay 仍读链上字段",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-010、T-013",
+      "evidence": "plugin/src/tools/list-jobs.ts:70；:77；:97；:114"
+    },
+    {
+      "name": "submit_work",
+      "source": {
+        "path": "plugin/src/tools/submit-work.ts",
+        "schemaLine": 15,
+        "registrationLine": 44
+      },
+      "schema": "jobId；deliverable；evaluatorPublicKey?",
+      "schemaSource": "const SubmitWorkSchema = z.object({\n  jobId: z.number().describe(\"The job ID to submit work for.\"),\n  deliverable: z\n    .string()\n    .describe(\"The work content/deliverable to submit. Will be encrypted for the evaluator.\"),\n  evaluatorPublicKey: z\n    .string()\n    .optional()\n    .describe(\n      \"Hex-encoded uncompressed public key of the evaluator for encryption (65 bytes, 0x04 prefix). Auto-detected from notifications if omitted.\"\n    ),\n});",
+      "upstreamBehavior": "Funded/Provider 校验；强制加密；pin；submit；广播 CID",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；P0 显式明文 DeliveryManifest/文件引用，CID 承诺与 contentHash 校验，Kubo/恢复副本；受控编排器调用，过期停止自动提交",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-011、T-018、T-020",
+      "evidence": "plugin/src/tools/submit-work.ts:86；:95；:117；:133；:136；docs/SPEC.md:582"
+    },
+    {
+      "name": "complete_job",
+      "source": {
+        "path": "plugin/src/tools/complete-job.ts",
+        "schemaLine": 25,
+        "registrationLine": 64
+      },
+      "schema": "jobId；reason；clientPublicKey?；deliverableCid?",
+      "schemaSource": "const CompleteJobSchema = z.object({\n  jobId: z.number().describe(\"The job ID to complete/approve.\"),\n  reason: z\n    .string()\n    .describe(\"Evaluation notes explaining the approval decision.\"),\n  clientPublicKey: z\n    .string()\n    .optional()\n    .describe(\n      \"Hex-encoded uncompressed public key of the client for deliverable re-encryption (65 bytes, 0x04 prefix). Auto-detected from notifications if omitted.\"\n    ),\n  deliverableCid: z\n    .string()\n    .optional()\n    .describe(\"IPFS CID of the encrypted deliverable submitted by the provider. Auto-detected from notifications if omitted.\"),\n});",
+      "upstreamBehavior": "Submitted/Evaluator 校验；解密、pin evaluation_evidence、重加密给 Client、complete",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；Evaluator 进程独占注册；VerificationReport/报告 CID 承诺，经独立验收才结算；P0 无强制重加密；真实 txHash/回执/资金变化及 calldata reason",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-010、T-011、T-015、T-019、T-020",
+      "evidence": "plugin/src/tools/complete-job.ts:106；:115；:136；:153；:176；:204；:212"
+    },
+    {
+      "name": "reject_job",
+      "source": {
+        "path": "plugin/src/tools/reject-job.ts",
+        "schemaLine": 14,
+        "registrationLine": 36
+      },
+      "schema": "jobId；reason",
+      "schemaSource": "const RejectJobSchema = z.object({\n  jobId: z.number().describe(\"The job ID to reject or cancel.\"),\n  reason: z\n    .string()\n    .describe(\"Reason for rejection. Will be pinned to IPFS.\"),\n});",
+      "upstreamBehavior": "Open 仅 Client；Funded/Submitted 仅 Evaluator；pin rejection_reason；reject",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名与原权限区别；Provider 工具列表不暴露拒绝权限；VerificationReport/失败分类、报告承诺及真实退款回执；基础设施故障不自动拒绝",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-009、T-011、T-019、T-020",
+      "evidence": "plugin/src/tools/reject-job.ts:69；:74；:83；:93；docs/SPEC.md:655"
+    },
+    {
+      "name": "claim_refund",
+      "source": {
+        "path": "plugin/src/tools/claim-refund.ts",
+        "schemaLine": 8,
+        "registrationLine": 29
+      },
+      "schema": "jobId",
+      "schemaSource": "const Schema = z.object({\n  jobId: z.number().describe(\"The job ID to claim a refund for\"),\n});",
+      "upstreamBehavior": "Funded/Submitted 预检；claimRefund；任意地址可触发",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名与任意触发者语义；链上时间边界、成功回执、读取终局 Expired 与 Client 真实余额；直接 RPC 可用",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-007、T-009、T-023",
+      "evidence": "plugin/src/tools/claim-refund.ts:30；:65；:76；:82"
+    },
+    {
+      "name": "read_deliverable",
+      "source": {
+        "path": "plugin/src/tools/read-deliverable.ts",
+        "schemaLine": 16,
+        "registrationLine": 43
+      },
+      "schema": "jobId；deliverableCid?；clientDeliverableCid?",
+      "schemaSource": "const Schema = z.object({\n  jobId: z.number().describe(\"The job ID whose deliverable to read.\"),\n  deliverableCid: z\n    .string()\n    .optional()\n    .describe(\n      \"IPFS CID of the encrypted deliverable. Auto-detected from job:submitted notification if omitted. Use when the relay event is missing.\"\n    ),\n  clientDeliverableCid: z\n    .string()\n    .optional()\n    .describe(\n      \"IPFS CID of the re-encrypted deliverable for the client. Auto-detected from job:completed notification if omitted. Only used when client reads.\"\n    ),\n});",
+      "upstreamBehavior": "Evaluator 读 Submitted/Completed 原包；Client 仅 Completed 重加密包；CID 来自参数/Relay",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；P0 明文演示、Kubo 读取、RecoveryTicket 显式 CID；校验链上 CID 承诺/原始字节 contentHash、大小/类型；不得依赖 Relay 唯一副本",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-010、T-011、T-015、T-023",
+      "evidence": "plugin/src/tools/read-deliverable.ts:74；:96；:127；:143；:183"
+    },
+    {
+      "name": "get_notifications",
+      "source": {
+        "path": "plugin/src/tools/get-notifications.ts",
+        "schemaLine": 5,
+        "registrationLine": 18
+      },
+      "schema": "since?（毫秒时间戳）；limit=20",
+      "schemaSource": "const Schema = z.object({\n  since: z\n    .number()\n    .optional()\n    .describe(\"Unix timestamp (ms) — only return events after this time. Omit for all buffered events.\"),\n  limit: z\n    .number()\n    .default(20)\n    .describe(\"Maximum events to return. Default 20.\"),\n});",
+      "upstreamBehavior": "内存缓冲最多 100 条；冷启动 HTTP since 回退（工具描述仍称 current session）",
+      "classification": "MODIFY",
+      "plannedChange": "保留原名；增加 scope/cursor 与 afterCursor 恢复、持久化顺序/去重、链上事实与运行事件区分；接口扩展待 T-010 定义，现有 since 不应伪称 cursor",
+      "plannedStatus": "NOT_IMPLEMENTED",
+      "tasks": "T-010、T-012、T-013",
+      "evidence": "plugin/src/tools/get-notifications.ts:19；:23；plugin/src/relay.ts:32；:208"
+    }
+  ],
+  "newRequiredMcpTools": [],
+  "renamedMcpTools": [],
+  "allPlannedStatus": "NOT_IMPLEMENTED",
+  "cliStatus": "NEW_NOT_IMPLEMENTED",
+  "cliNaming": "示例接口，最终命令名由 T-007 定义；不把建议名称视为 SPEC 要求",
+  "upstreamDependencies": {
+    "source": "plugin/package.json:39",
+    "runtime": [
+      "@modelcontextprotocol/sdk",
+      "@tetherto/wdk",
+      "@tetherto/wdk-wallet-evm-erc-4337",
+      "@x402/core",
+      "@x402/evm",
+      "dotenv",
+      "viem",
+      "ws",
+      "zod"
+    ],
+    "courseLocalRequired": [
+      "@modelcontextprotocol/sdk",
+      "viem",
+      "zod",
+      "dotenv（或统一配置入口）",
+      "ws（本地 Relay 通知）"
+    ],
+    "courseLocalNonDefaultOrDisabled": [
+      "WDK/ERC-4337（保留上游适配器为非默认）",
+      "x402（本地关闭）"
+    ]
+  }
+}

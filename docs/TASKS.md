@@ -2,7 +2,7 @@
 
 版本：1.0.0 · 2026-10-08  
 需求权威：[完整 SPEC](SPEC.md)  
-初始状态：所有任务均为 `NOT_STARTED`。本文件不是完成报告。
+规格初始状态（2026-10-08）：所有任务均为 `NOT_STARTED`。当前状态见文末最新阶段交接。
 
 ## 执行规则
 
@@ -98,7 +98,7 @@ M4 闸门：有可以独立检查的结果和一套稳定的课堂演示，而�
 后续：一个明确的依赖任务或阻塞项
 ```
 
-## 2026-10-09 本次环境准备交接
+## 2026-10-09 首次环境准备交接（历史记录）
 
 用户授权范围：在 CODE 新建项目并准备环境。原始任务定义保留，后续产品实施不自动推进。
 
@@ -116,10 +116,34 @@ M4 闸门：有可以独立检查的结果和一套稳定的课堂演示，而�
 
 后续依赖任务：先完成 T-002 的接口差异映射，并将已有构建日志按 AC-01 定义归档到验收记录；再从 T-005 自己的 Anvil token / Escrow 部署开始，不直接启动作者部署/钱包脚本。
 
-### 2026-10-09 全文复核修正
+### 2026-10-09 全文复核修正（收尾前历史记录）
 
 原始规格 `docs/spec-bundle/AgentBounty_SPEC_v1.0.md` 共 1337 行，已通读并与当前实现、状态记录和推进建议对照。`docs/SPEC.md` 与原文逐字节相同；原始包各项 SHA256 校验仍通过。
 
 本次将 T-002 从 DONE 修正为 IN_PROGRESS，是补记规格收尾缺口，未撤销已运行的构建和 101 项上游合约测试结果。T-003 的 DONE 仅表示该行定义的上游构建/类型检查/已有测试已执行，不能解释为完整产品验收通过。当前 AC-01 在验收表中仍为 NOT_RUN，需要根据已存的真实命令与日志明确其证据范围，不能把空白 VM 或跨平台复现擅自增加为规格未要求的前置条件。
 
 M0 的构建与依赖基础已通过；完整 M0 收尾尚未完成。M1—M4 顺序来自 SPEC §22，保持不变。M2 必须覆盖统一部署清单/ABI、StorageAdapter、RPC Indexer、Relay、浏览器 injected wallet、MCP 和恢复材料，不能概括后遗漏成仅接通网页。
+
+## 2026-10-09 M0 收尾交接（当前状态）
+
+用户授权范围：完成 M0 收尾。需求依据为 SPEC §2、§15.1—15.4、§19.2 AC-01、§22、§26；本轮没有实施 M1—M4 的业务能力。
+
+| 任务 | 当前状态 | 实际交付与证据 |
+|---|---|---|
+| T-001 | DONE | 固定 Souq commit、保留历史及 LICENSE；9 个指定 blob 再核对一致，核心合约、原测试和 npm 锁文件未改 |
+| T-002 | DONE | `docs/INTERFACE_MAP.md` 补齐 14 个目标 HTTP 接口、22 个已有 MCP 工具（含全部 13 个必需工具）、直接 CLI 的已有/修改/新增映射；结构化清单归档 |
+| T-003 | DONE | 原始构建、类型检查、lint、101 项合约测试及失败日志完整保留；按 AC-01 原文正式归档 PASS，哈希复核通过 |
+| T-004 | DONE | 固定工具链、镜像和依赖复查 doctor PASS；停止入口改为项目 Compose stop，`make down` 保留为兼容别名 |
+| T-005—T-026 / X-001—X-005 | NOT_STARTED | 未开展本地合约部署、钱包、Agent、Evaluator 或后续产品适配 |
+
+改动文件：`Makefile`、`README.md`、`docs/TASKS.md`、`docs/UPSTREAM_DIFF.md`、`docs/ACCEPTANCE_STATUS.json`，新增 `docs/INTERFACE_MAP.md`、`docs/M0_CLOSEOUT.md` 与 `evidence/m0-20261009-closure/`。原 SPEC、原始包、历史日志和业务源码不改。
+
+真实构建命令及结果：此前 `make bootstrap`、`make typecheck lint test build` 均 exit 0；`make relay-bundle`、`make doctor` 通过。原始命令 metadata、退出码和日志在 `evidence/m0-20261009-environment/`，由本次 `SOURCE_SHA256SUMS` 绑定，未重复运行已通过的耗时构建。
+
+本次验证：`make doctor`、`make down`（实际为 Compose stop）、`./scripts/with-env.sh python evidence/m0-20261009-closure/verify-closure.py`。原始规格校验、版本/日志哈希、源码与注册清单、验收状态和停止入口一致性均 PASS，实际输出和退出码在 `evidence/m0-20261009-closure/`。
+
+验收状态：AC-01 **PASS**，AC-02—AC-40 **NOT_RUN**。M0 构建闸门已通过；HTTP/MCP 的本地修改和新增接口仅完成映射，尚未实施，不将静态盘点计为业务验收。
+
+限制：只验证此 Linux x86_64 开发机中的新仓库和依赖恢复，未做空白 VM/Windows 复现；字体网络依赖、4 个 lint warning、Privy hook warning 与已有依赖审计告警保留。完整运行限制和来源见 `docs/M0_CLOSEOUT.md`。
+
+后续依赖任务：T-005——仅在自己的 Anvil 31337 中部署 Mock BOUNTY 和 Escrow，再推进角色钱包及三角色链上闭环。

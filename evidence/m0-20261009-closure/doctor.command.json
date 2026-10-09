@@ -1,0 +1,13 @@
+{
+  "command": [
+    "make",
+    "doctor"
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty",
+  "startedAtUtc": "2026-10-09T14:39:26.565939+00:00",
+  "finishedAtUtc": "2026-10-09T14:39:28.119563+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m0-20261009-closure/doctor.log",
+  "logSha256": "73f39946e8877eae426b2a811632340fdb10302d1e632ff0906cba9839ac6799"
+}

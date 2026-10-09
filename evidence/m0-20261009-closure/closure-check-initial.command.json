@@ -1,0 +1,14 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "python",
+    "evidence/m0-20261009-closure/verify-closure.py"
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty",
+  "startedAtUtc": "2026-10-09T14:52:48.029059+00:00",
+  "finishedAtUtc": "2026-10-09T14:52:48.296930+00:00",
+  "exitCode": 1,
+  "status": "FAIL",
+  "log": "evidence/m0-20261009-closure/closure-check.log",
+  "logSha256": "4ee3dbde56134f25f6ec8bca0a595762faf78e27b4d4d24734e868dbb4e1d772"
+}

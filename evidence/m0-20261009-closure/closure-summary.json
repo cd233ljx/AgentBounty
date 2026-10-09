@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "agentbounty.m0-closeout.v1",
+  "closedOn": "2026-10-09",
+  "status": "PASS",
+  "scope": "M0 fixed upstream, build/dependency verification, interface mapping and AC-01 archival; no M1 implementation",
+  "upstreamCommit": "6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+  "sourceProjectCommit": "b3d7bee9c431281c6d334bca1373a66e8fb426a8",
+  "reviewBaseCommit": "6345efac9a4477d90724b29ec1e3bdc070728d61",
+  "tasks": {
+    "T-001": "DONE",
+    "T-002": "DONE",
+    "T-003": "DONE",
+    "T-004": "DONE"
+  },
+  "interfaceMapping": {
+    "httpTargets": 14,
+    "httpExistingNeedsModification": 7,
+    "httpNew": 7,
+    "upstreamMcpTools": 22,
+    "requiredMcpTools": 13,
+    "newRequiredMcpTools": 0,
+    "directCli": "NEW; NOT_IMPLEMENTED",
+    "runtimeAcceptance": "NOT_RUN",
+    "document": "docs/INTERFACE_MAP.md",
+    "inventories": [
+      "http-interface-inventory.json",
+      "mcp-interface-inventory.json"
+    ]
+  },
+  "acceptance": {
+    "pass": 1,
+    "fail": 0,
+    "notRun": 39,
+    "passed": [
+      "AC-01"
+    ],
+    "sourceRun": "m0-20261009-environment",
+    "archive": "acceptance-results.json"
+  },
+  "buildTests": {
+    "sourceEvidence": "evidence/m0-20261009-environment/",
+    "contractTestsPassed": 101,
+    "failed": 0,
+    "skipped": 0,
+    "rerunDuringClosure": false,
+    "reason": "Preserved successful logs and command metadata verified against source/lock/log hashes; no business sources changed"
+  },
+  "closureChecks": {
+    "status": "PASS",
+    "summary": {
+      "pass": 9,
+      "fail": 0
+    },
+    "result": "closure-check-results.json",
+    "commands": [
+      "doctor.command.json",
+      "stop.command.json",
+      "closure-check.command.json"
+    ]
+  },
+  "supersedes": {
+    "historicalSnapshot": "evidence/m0-20261009-environment/environment-summary.json",
+    "updatedFields": [
+      "AC-01 acceptance status (NOT_RUN -> PASS)",
+      "current stop command (Compose stop; make down is a compatible alias)"
+    ],
+    "originalSnapshotModified": false
+  },
+  "serviceStateAtHandoff": "stopped; no project services running; containers/networks/data retained by current stop command",
+  "notRun": [
+    "Own contract deployment",
+    "Role wallet setup",
+    "Local HTTP/MCP runtime acceptance",
+    "Product end-to-end transactions",
+    "Live Agent",
+    "Independent Evaluator",
+    "Clean VM or Windows reproduction"
+  ],
+  "knownLimitations": [
+    "Only this Linux x86_64 host/new repository and locked dependency restoration verified",
+    "Google font build network dependency",
+    "4 frontend lint warnings and missing-Privy provider warnings",
+    "Existing dependency audit advisories retained; no reachability assessment or upgrades"
+  ],
+  "safety": "No core contract/protocol/role/fund semantics changes; no author API/wallet/deploy calls; no credential/global tool/proxy/firewall/public ingress changes; no data volume or backup deletion",
+  "nextTask": "T-005: own Mock BOUNTY/Escrow deployment on Anvil 31337",
+  "report": "docs/M0_CLOSEOUT.md"
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "agentbounty.m0-closure-check.v1",
+  "measuredAtUtc": "2026-10-09T14:54:31.784283+00:00",
+  "status": "PASS",
+  "scope": "M0 static inventory and preserved evidence verification only",
+  "checks": [
+    {
+      "check": "Original evidence SHA256",
+      "status": "PASS",
+      "detail": {
+        "verifiedFiles": 100
+      }
+    },
+    {
+      "check": "Upstream history, blobs and core sources",
+      "status": "PASS",
+      "detail": {
+        "upstreamCommit": "6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+        "selectedBlobs": 9
+      }
+    },
+    {
+      "check": "Original SPEC bundle",
+      "status": "PASS",
+      "detail": "ACCEPTANCE_STATUS.json: OK\nAgentBounty_SPEC_v1.0.md: OK\nSTART_HERE.md: OK\nTASKS.md: OK\nUPSTREAM_BASELINE.json: OK"
+    },
+    {
+      "check": "Version/dependency pins",
+      "status": "PASS",
+      "detail": "Pinned hashes and actual dependency commits match"
+    },
+    {
+      "check": "Build/test logs and preserved failures",
+      "status": "PASS",
+      "detail": {
+        "contractTests": 101,
+        "applicationChecks": 5,
+        "preservedFailures": 5
+      }
+    },
+    {
+      "check": "HTTP/MCP mapping",
+      "status": "PASS",
+      "detail": {
+        "httpTargets": 14,
+        "relayRoutes": 18,
+        "frontendHandlers": 1,
+        "upstreamMcpTools": 22,
+        "requiredMcpTools": 13
+      }
+    },
+    {
+      "check": "AC-01 archive and 39 NOT_RUN cases",
+      "status": "PASS",
+      "detail": {
+        "pass": 1,
+        "fail": 0,
+        "notRun": 39
+      }
+    },
+    {
+      "check": "Current command records and stop boundary",
+      "status": "PASS",
+      "detail": "Doctor and stop logs match; project services stopped; no M1 deployment"
+    },
+    {
+      "check": "Git whitespace check",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "pass": 9,
+    "fail": 0
+  }
+}
