@@ -6,7 +6,7 @@
 
 ## 开始开发
 
-项目位置：`~/CODE/AgentBounty`；开发分支：`setup/course-local`。
+项目位置：`~/CODE/AgentBounty`；主分支：`main`；M0 环境分支保留为 `setup/course-local`。
 
 ```bash
 cd ~/CODE/AgentBounty
@@ -78,3 +78,13 @@ npm ci 禁用生命周期脚本，已检查所需原生依赖；不运行上游�
 ## 停止与回滚
 
 先 `make down`，它仅停止并移除本项目容器和网络，保留链状态、Kubo volume、依赖及证据。没有创建 systemd、公开域名或开机服务。源码改动可通过本项目 Git 分支和差异回退；不要覆盖 `docs/spec-bundle` 原始包或删除验证证据。不执行 Docker 全局 prune、`down -v` 或跨项目数据清理。
+
+## Git 开发与里程碑
+
+- 私有项目仓库：`https://github.com/cd233ljx/AgentBounty`，对应 `origin`。
+- 原始 Souq 远端保持 `upstream`；不向原作者仓库推送。
+- `main` 保存已验证阶段；后续各阶段使用独立功能分支，按部署、CLI、界面、Agent、验收分组提交。
+- M0 环境基线标签：`m0-environment`，对应提交 `b3d7bee`。
+- 阶段通过真实验收后合入 `main`、推送项目仓库并打里程碑标签，代码、文档与脱敏证据同步更新。
+- 私钥、实际 `.env`、本地链数据、模型凭据、node_modules、工具下载目录和容器卷不入库。
+- 当前完成 M0；后续按 SPEC 的 M1 → M2 → M3 → M4 推进，不按截止时间裁剪主线。以两个真实模型任务、独立验收、真实结算/退款及稳定课堂演示为目标。
