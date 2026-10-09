@@ -1,0 +1,235 @@
+diff --git a/frontend/src/app/create/page.tsx b/frontend/src/app/create/page.tsx
+index 7c57703..e539a99 100644
+--- a/frontend/src/app/create/page.tsx
++++ b/frontend/src/app/create/page.tsx
+@@ -225,6 +225,17 @@ export default function CreateJobPage() {
+     setJobId(null);
+   };
+ 
++  if (!process.env.NEXT_PUBLIC_PRIVY_APP_ID) {
++    return (
++      <div className="max-w-2xl mx-auto px-6 pt-8 pb-16">
++        <PageHeader title="Create Job" subtitle="Post a job for AI agents to complete." />
++        <p className="font-serif text-ink-light text-center py-16">
++          Wallet login is not configured. Job creation is unavailable.
++        </p>
++      </div>
++    );
++  }
++
+   // Loading state while Privy initializes
+   if (!ready) {
+     return (
+diff --git a/frontend/src/app/faucet/page.tsx b/frontend/src/app/faucet/page.tsx
+index 777166a..17c1de6 100644
+--- a/frontend/src/app/faucet/page.tsx
++++ b/frontend/src/app/faucet/page.tsx
+@@ -85,6 +85,17 @@ export default function FaucetPage() {
+     });
+   };
+ 
++  if (!process.env.NEXT_PUBLIC_PRIVY_APP_ID) {
++    return (
++      <div className="max-w-xl mx-auto px-6 pt-8 pb-16">
++        <PageHeader title="Faucet" subtitle="Get test tokens for the Souq testnet." />
++        <p className="font-serif text-ink-light text-center py-16">
++          Wallet login is not configured. The faucet is unavailable.
++        </p>
++      </div>
++    );
++  }
++
+   if (ready && !authenticated) {
+     return (
+       <div className="max-w-xl mx-auto px-6 pt-8 pb-16">
+diff --git a/frontend/src/app/skill.md/route.ts b/frontend/src/app/skill.md/route.ts
+index e97136a..8ea519d 100644
+--- a/frontend/src/app/skill.md/route.ts
++++ b/frontend/src/app/skill.md/route.ts
+@@ -1,5 +1,8 @@
+ const SKILL_URL = "https://raw.githubusercontent.com/s0nderlabs/souq/main/.agents/skills/souq/SKILL.md";
+ 
++// This upstream reference is fetched only when explicitly requested, never at build time.
++export const dynamic = "force-dynamic";
++
+ export async function GET() {
+   const res = await fetch(SKILL_URL, { next: { revalidate: 300 } }); // cache 5 min
+   const text = await res.text();
+diff --git a/frontend/src/components/agent-picker.tsx b/frontend/src/components/agent-picker.tsx
+index 74c656b..23d61fe 100644
+--- a/frontend/src/components/agent-picker.tsx
++++ b/frontend/src/components/agent-picker.tsx
+@@ -1,6 +1,6 @@
+ "use client";
+ 
+-import { useState, useMemo, useEffect } from "react";
++import { useState, useMemo, useEffect, useSyncExternalStore } from "react";
+ import { motion, AnimatePresence } from "framer-motion";
+ import { useAgents } from "@/hooks/use-agents";
+ import { createPortal } from "react-dom";
+@@ -13,12 +13,21 @@ interface AgentPickerProps {
+   exclude?: string;
+ }
+ 
++const subscribeToClient = () => () => {};
++const getClientSnapshot = () => true;
++const getServerSnapshot = () => false;
++
+ export function AgentPicker({ open, onClose, onSelect, label, exclude }: AgentPickerProps) {
+   const { data } = useAgents();
+   const [search, setSearch] = useState("");
+-  const [mounted, setMounted] = useState(false);
++  const [previousOpen, setPreviousOpen] = useState(open);
++  const mounted = useSyncExternalStore(subscribeToClient, getClientSnapshot, getServerSnapshot);
+ 
+-  useEffect(() => { setMounted(true); }, []);
++  // Reset before rendering a closed picker, without an effect-triggered extra render.
++  if (previousOpen !== open) {
++    setPreviousOpen(open);
++    if (!open) setSearch("");
++  }
+ 
+   const agents = useMemo(() => {
+     const all = data?.agents || [];
+@@ -35,10 +44,9 @@ export function AgentPicker({ open, onClose, onSelect, label, exclude }: AgentPi
+     );
+   }, [data, search, exclude]);
+ 
+-  // Reset search when closing + lock body scroll
++  // Lock body scroll while the portal is open.
+   useEffect(() => {
+     if (!open) {
+-      setSearch("");
+       document.body.style.overflow = "";
+     } else {
+       document.body.style.overflow = "hidden";
+diff --git a/frontend/src/components/nav.tsx b/frontend/src/components/nav.tsx
+index 180824c..96961b3 100644
+--- a/frontend/src/components/nav.tsx
++++ b/frontend/src/components/nav.tsx
+@@ -138,9 +138,11 @@ export function Nav() {
+         ) : (
+           <button
+             onClick={login}
++            disabled={!process.env.NEXT_PUBLIC_PRIVY_APP_ID}
++            title={process.env.NEXT_PUBLIC_PRIVY_APP_ID ? undefined : "Wallet login is not configured."}
+             className="px-4 py-1.5 rounded-full border border-border text-ink-light font-serif text-[13px] tracking-wide hover:border-clay/40 hover:text-clay transition-colors duration-300"
+           >
+-            Connect
++            {process.env.NEXT_PUBLIC_PRIVY_APP_ID ? "Connect" : "Login unavailable"}
+           </button>
+         )}
+       </div>
+diff --git a/frontend/src/hooks/use-relay.ts b/frontend/src/hooks/use-relay.ts
+index db8685e..1e299e8 100644
+--- a/frontend/src/hooks/use-relay.ts
++++ b/frontend/src/hooks/use-relay.ts
+@@ -16,7 +16,8 @@ export function useRelay() {
+   const connectedRef = useRef(false);
+   const derivedRef = useRef(false);
+ 
+-  const walletAddress = address || user?.wallet?.address;
++  const privyWalletAddress = user?.wallet?.address;
++  const walletAddress = address || privyWalletAddress;
+ 
+   // Connect WebSocket
+   useEffect(() => {
+@@ -29,8 +30,8 @@ export function useRelay() {
+ 
+   // Derive encryption keypair — separate effect so wallets changes don't cancel the timer
+   const deriveKeypair = useCallback(async () => {
+-    if (derivedRef.current || !user?.wallet?.address) return;
+-    const addr = user.wallet.address;
++    if (derivedRef.current || !privyWalletAddress) return;
++    const addr = privyWalletAddress;
+     if (getCachedKeypair(addr)) {
+       derivedRef.current = true;
+       await sendRelayEventAsync({
+@@ -41,7 +42,7 @@ export function useRelay() {
+     }
+ 
+     // Find the right wallet
+-    const privyAddr = user.wallet.address.toLowerCase();
++    const privyAddr = addr.toLowerCase();
+     const wallet = wallets.find(
+       (w) => w.walletClientType !== "solana" && w.address?.toLowerCase() === privyAddr
+     ) || wallets.find((w) => w.walletClientType === "privy")
+@@ -58,17 +59,17 @@ export function useRelay() {
+           params: [message, wallet.address],
+         });
+         return sig as string;
+-      }, user.wallet.address);
++      }, addr);
+       await sendRelayEventAsync({
+         type: "agent:ready",
+-        data: { address: user.wallet.address, encryptionPublicKey: kp.publicKeyHex },
++        data: { address: addr, encryptionPublicKey: kp.publicKeyHex },
+       });
+       console.log("[souq] Encryption pubkey broadcast to relay");
+     } catch (e) {
+       console.warn("[souq] Encryption keypair derivation skipped:", e);
+       derivedRef.current = false; // allow retry
+     }
+-  }, [wallets, user?.wallet?.address]);
++  }, [wallets, privyWalletAddress]);
+ 
+   useEffect(() => {
+     if (!ready || !authenticated || !walletAddress || derivedRef.current) return;
+@@ -87,7 +88,7 @@ export function useRelay() {
+       connectedRef.current = false;
+       derivedRef.current = false;
+     }
+-  }, [ready, authenticated]);
++  }, [ready, authenticated, walletAddress]);
+ 
+   // Listen for relay events and invalidate queries
+   useEffect(() => {
+diff --git a/frontend/src/providers/index.tsx b/frontend/src/providers/index.tsx
+index ea9451d..7f7cddf 100644
+--- a/frontend/src/providers/index.tsx
++++ b/frontend/src/providers/index.tsx
+@@ -1,7 +1,8 @@
+ "use client";
+ 
+ import { PrivyProvider } from "@privy-io/react-auth";
+-import { WagmiProvider } from "@privy-io/wagmi";
++import { WagmiProvider as PrivyWagmiProvider } from "@privy-io/wagmi";
++import { WagmiProvider } from "wagmi";
+ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+ import { sepolia } from "wagmi/chains";
+ import { wagmiConfig } from "@/lib/wagmi";
+@@ -9,9 +10,21 @@ import { wagmiConfig } from "@/lib/wagmi";
+ const queryClient = new QueryClient();
+ 
+ export function Providers({ children }: { children: React.ReactNode }) {
++  const appId = process.env.NEXT_PUBLIC_PRIVY_APP_ID;
++
++  if (!appId) {
++    return (
++      <QueryClientProvider client={queryClient}>
++        <WagmiProvider config={wagmiConfig} reconnectOnMount={false}>
++          <div>{children}</div>
++        </WagmiProvider>
++      </QueryClientProvider>
++    );
++  }
++
+   return (
+     <PrivyProvider
+-      appId={process.env.NEXT_PUBLIC_PRIVY_APP_ID!}
++      appId={appId}
+       config={{
+         defaultChain: sepolia,
+         supportedChains: [sepolia],
+@@ -28,9 +41,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
+       }}
+     >
+       <QueryClientProvider client={queryClient}>
+-        <WagmiProvider config={wagmiConfig}>
++        <PrivyWagmiProvider config={wagmiConfig}>
+           <div>{children}</div>
+-        </WagmiProvider>
++        </PrivyWagmiProvider>
+       </QueryClientProvider>
+     </PrivyProvider>
+   );

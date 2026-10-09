@@ -1,0 +1,12 @@
+cd relay && ../scripts/with-env.sh ./node_modules/.bin/wrangler deploy --dry-run --config wrangler.local.toml --outdir ../.cache/relay-bundle
+
+ ⛅️ wrangler 4.73.0 (update available 4.149.0)
+──────────────────────────────────────────────
+Total Upload: 852.24 KiB / gzip: 169.74 KiB
+Your Worker has access to the following bindings:
+Binding                                             Resource                  
+env.RELAY (SouqRelay)                               Durable Object            
+env.BOOTSTRAP_KV (agentbounty-local-bootstrap)      KV Namespace              
+env.CHAIN_ID ("31337")                              Environment Variable      
+
+--dry-run: exiting now.

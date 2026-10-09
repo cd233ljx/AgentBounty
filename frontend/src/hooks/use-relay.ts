@@ -16,7 +16,8 @@ export function useRelay() {
   const connectedRef = useRef(false);
   const derivedRef = useRef(false);
 
-  const walletAddress = address || user?.wallet?.address;
+  const privyWalletAddress = user?.wallet?.address;
+  const walletAddress = address || privyWalletAddress;
 
   // Connect WebSocket
   useEffect(() => {
@@ -29,8 +30,8 @@ export function useRelay() {
 
   // Derive encryption keypair — separate effect so wallets changes don't cancel the timer
   const deriveKeypair = useCallback(async () => {
-    if (derivedRef.current || !user?.wallet?.address) return;
-    const addr = user.wallet.address;
+    if (derivedRef.current || !privyWalletAddress) return;
+    const addr = privyWalletAddress;
     if (getCachedKeypair(addr)) {
       derivedRef.current = true;
       await sendRelayEventAsync({
@@ -41,7 +42,7 @@ export function useRelay() {
     }
 
     // Find the right wallet
-    const privyAddr = user.wallet.address.toLowerCase();
+    const privyAddr = addr.toLowerCase();
     const wallet = wallets.find(
       (w) => w.walletClientType !== "solana" && w.address?.toLowerCase() === privyAddr
     ) || wallets.find((w) => w.walletClientType === "privy")
@@ -58,17 +59,17 @@ export function useRelay() {
           params: [message, wallet.address],
         });
         return sig as string;
-      }, user.wallet.address);
+      }, addr);
       await sendRelayEventAsync({
         type: "agent:ready",
-        data: { address: user.wallet.address, encryptionPublicKey: kp.publicKeyHex },
+        data: { address: addr, encryptionPublicKey: kp.publicKeyHex },
       });
       console.log("[souq] Encryption pubkey broadcast to relay");
     } catch (e) {
       console.warn("[souq] Encryption keypair derivation skipped:", e);
       derivedRef.current = false; // allow retry
     }
-  }, [wallets, user?.wallet?.address]);
+  }, [wallets, privyWalletAddress]);
 
   useEffect(() => {
     if (!ready || !authenticated || !walletAddress || derivedRef.current) return;
@@ -87,7 +88,7 @@ export function useRelay() {
       connectedRef.current = false;
       derivedRef.current = false;
     }
-  }, [ready, authenticated]);
+  }, [ready, authenticated, walletAddress]);
 
   // Listen for relay events and invalidate queries
   useEffect(() => {

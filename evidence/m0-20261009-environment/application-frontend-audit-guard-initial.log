@@ -1,0 +1,10 @@
+npm warn audit M0 build refused external host: registry.npmjs.org
+npm error audit endpoint returned an error
+{
+  "message": "M0 build refused external host: registry.npmjs.org",
+  "error": {
+    "summary": "",
+    "detail": ""
+  }
+}
+npm error A complete log of this run can be found in: /home/cd233/.npm/_logs/2026-10-09T13_11_58_611Z-debug-0.log

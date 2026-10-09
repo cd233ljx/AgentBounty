@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "M0 storage and state file persistence; no deployed contracts",
+  "kuboContentAfterComposeDownUp": {
+    "cid": "bafkreic5fhplvsor66t5ya5cylpa7eyun6kuyqx2ydyd7la3szl2gglnzq",
+    "matchesOriginalSha256": true
+  },
+  "anvilStateFileExists": true
+}

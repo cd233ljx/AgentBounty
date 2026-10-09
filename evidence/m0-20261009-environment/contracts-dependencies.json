@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "upstreamCommit": "6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+  "selection": "Upstream ignores contracts/lib and provides no .gitmodules, dependency lock, or dependency versions in checked-in history/README. These are independently selected compatible stable tags predating the frozen upstream commit, not claims about original author dependency versions.",
+  "dependencies": [
+    {
+      "name": "forge-std",
+      "source": "https://github.com/foundry-rs/forge-std.git",
+      "tag": "v1.9.7",
+      "commit": "77041d2ce690e692d6e03cc812b57d1ddaa4d505",
+      "commitTimestamp": "2025-04-28T10:04:28+02:00",
+      "path": "contracts/lib/forge-std",
+      "license": "MIT"
+    },
+    {
+      "name": "openzeppelin-contracts",
+      "source": "https://github.com/OpenZeppelin/openzeppelin-contracts.git",
+      "tag": "v5.3.0",
+      "commit": "e4f70216d759d8e6a64144a9e1f7bbeed78e7079",
+      "commitTimestamp": "2025-04-09T09:50:56-06:00",
+      "path": "contracts/lib/openzeppelin-contracts",
+      "license": "MIT"
+    }
+  ],
+  "restore": {
+    "method": "Clone repository to the specified path and checkout the exact commit; do not update to latest. Verify git rev-parse HEAD and a clean git status before building.",
+    "recursiveSubmodulesRequiredForProjectBuild": false,
+    "commands": [
+      "git clone --no-checkout https://github.com/foundry-rs/forge-std.git contracts/lib/forge-std && git -C contracts/lib/forge-std checkout --detach 77041d2ce690e692d6e03cc812b57d1ddaa4d505",
+      "git clone --no-checkout https://github.com/OpenZeppelin/openzeppelin-contracts.git contracts/lib/openzeppelin-contracts && git -C contracts/lib/openzeppelin-contracts checkout --detach e4f70216d759d8e6a64144a9e1f7bbeed78e7079"
+    ]
+  },
+  "compiler": {
+    "version": "0.8.28",
+    "longVersion": "0.8.28+commit.7893614a",
+    "path": ".tools/solc/0.8.28/solc",
+    "source": "https://raw.githubusercontent.com/ethereum/solc-bin/gh-pages/linux-amd64/solc-linux-amd64-v0.8.28+commit.7893614a",
+    "metadataSource": "https://raw.githubusercontent.com/ethereum/solc-bin/gh-pages/linux-amd64/list.json",
+    "sha256": "9a0fb7e0db2c0641dbae1c5cc645dc686820c83af516226abb1c0a2f76636f25"
+  },
+  "foundry": {
+    "version": "1.8.5",
+    "commit": "51a52c59cffd940f76eddd0b4bb1791aa4b5ac7f",
+    "path": ".tools/foundry/v1.8.5",
+    "source": "https://github.com/foundry-rs/foundry/releases/download/v1.8.5/foundry_v1.8.5_linux_amd64.tar.gz",
+    "sha256": "6c66ffcc55fa4249197721baa3098bc208014ea1d8aa04b2ed50ac6bccffb226",
+    "binarySha256": {
+      "forge": "06c477aee83d0996e57aa92b0841fdf06382cb172fd69bbb88920bb0054dfd7f",
+      "cast": "1eb1eecfdadaad8da2173ccf0c7c0be86fe237b0a267042a40d7ca12d0fa2af7",
+      "anvil": "00f97668e1ae0fcca118fd7d2d1b6d25c0496447a523ca6bc2dfd10958c99604",
+      "chisel": "92c1c7313fa9dce0e9c4b42ba85cc04fe2e02715ae6b22c9cff602542f09023d"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# 仅用于 M0 本地打包核验；M2 再移除上游云依赖并连接本地部署。
+name = "agentbounty-relay-local"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[dev]
+ip = "127.0.0.1"
+port = 8787
+local_protocol = "http"
+
+[vars]
+CHAIN_ID = "31337"
+
+[[kv_namespaces]]
+binding = "BOOTSTRAP_KV"
+id = "agentbounty-local-bootstrap"
+
+[durable_objects]
+bindings = [{ name = "RELAY", class_name = "SouqRelay" }]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SouqRelay"]

@@ -1,0 +1,22 @@
+
+> frontend@0.1.0 build
+> next build
+
+▲ Next.js 16.2.1 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 17.2s
+  Running TypeScript ...
+  Finished TypeScript in 6.5s ...
+  Collecting page data using 13 workers ...
+  Generating static pages using 13 workers (0/10) ...
+Error occurred prerendering page "/_not-found". Read more: https://nextjs.org/docs/messages/prerender-error
+Error: Cannot initialize the Privy provider with an invalid Privy app ID
+    at <unknown> (.next/server/chunks/ssr/[root-of-the-server]__13~0x._._.js:218:350409)
+    at a.s.connectOrCreateWallet (.next/server/chunks/ssr/[root-of-the-server]__13~0x._._.js:218:350487) {
+  privyErrorCode: undefined,
+  type: 'client_error',
+  digest: '472269714'
+}
+Export encountered an error on /_not-found/page: /_not-found, exiting the build.
+⨯ Next.js build worker exited with code: 1 and signal: null

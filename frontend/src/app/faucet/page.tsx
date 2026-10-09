@@ -85,6 +85,17 @@ export default function FaucetPage() {
     });
   };
 
+  if (!process.env.NEXT_PUBLIC_PRIVY_APP_ID) {
+    return (
+      <div className="max-w-xl mx-auto px-6 pt-8 pb-16">
+        <PageHeader title="Faucet" subtitle="Get test tokens for the Souq testnet." />
+        <p className="font-serif text-ink-light text-center py-16">
+          Wallet login is not configured. The faucet is unavailable.
+        </p>
+      </div>
+    );
+  }
+
   if (ready && !authenticated) {
     return (
       <div className="max-w-xl mx-auto px-6 pt-8 pb-16">

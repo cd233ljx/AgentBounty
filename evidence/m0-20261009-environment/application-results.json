@@ -1,0 +1,427 @@
+{
+  "measuredAtUtc": "2026-10-09T13:18:49.225858+00:00",
+  "scope": "M0 application dependencies/build verification only",
+  "checks": {
+    "plugin-build": {
+      "status": "PASS",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty/plugin",
+      "startedAtUtc": "2026-10-09T13:11:48.612384+00:00",
+      "envOverrides": {
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "WRANGLER_SEND_METRICS": "false",
+        "WRANGLER_LOG_PATH": "/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-wrangler-logs",
+        "XDG_CONFIG_HOME": "/home/cd233/CODE/AgentBounty/.runtime/application-config",
+        "NEXT_PUBLIC_RPC_URL": "http://127.0.0.1:8545",
+        "NEXT_PUBLIC_SOUQ_API_URL": "http://127.0.0.1:8787"
+      },
+      "finishedAtUtc": "2026-10-09T13:11:55.089595+00:00",
+      "exitCode": 0,
+      "log": "evidence/m0-20261009-environment/application-plugin-build.log"
+    },
+    "relay-typecheck": {
+      "status": "PASS",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty/relay",
+      "startedAtUtc": "2026-10-09T13:11:48.621783+00:00",
+      "envOverrides": {
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "WRANGLER_SEND_METRICS": "false",
+        "WRANGLER_LOG_PATH": "/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-wrangler-logs",
+        "XDG_CONFIG_HOME": "/home/cd233/CODE/AgentBounty/.runtime/application-config",
+        "NEXT_PUBLIC_RPC_URL": "http://127.0.0.1:8545",
+        "NEXT_PUBLIC_SOUQ_API_URL": "http://127.0.0.1:8787"
+      },
+      "finishedAtUtc": "2026-10-09T13:11:51.804779+00:00",
+      "exitCode": 0,
+      "log": "evidence/m0-20261009-environment/application-relay-typecheck.log"
+    },
+    "frontend-typecheck": {
+      "status": "PASS",
+      "command": [
+        "./node_modules/.bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty/frontend",
+      "startedAtUtc": "2026-10-09T13:11:48.617981+00:00",
+      "envOverrides": {
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "WRANGLER_SEND_METRICS": "false",
+        "WRANGLER_LOG_PATH": "/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-wrangler-logs",
+        "XDG_CONFIG_HOME": "/home/cd233/CODE/AgentBounty/.runtime/application-config",
+        "NEXT_PUBLIC_RPC_URL": "http://127.0.0.1:8545",
+        "NEXT_PUBLIC_SOUQ_API_URL": "http://127.0.0.1:8787"
+      },
+      "finishedAtUtc": "2026-10-09T13:11:55.670027+00:00",
+      "exitCode": 0,
+      "log": "evidence/m0-20261009-environment/application-frontend-typecheck.log"
+    },
+    "frontend-lint": {
+      "status": "FAIL",
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty/frontend",
+      "startedAtUtc": "2026-10-09T13:11:48.614006+00:00",
+      "envOverrides": {
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "WRANGLER_SEND_METRICS": "false",
+        "WRANGLER_LOG_PATH": "/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-wrangler-logs",
+        "XDG_CONFIG_HOME": "/home/cd233/CODE/AgentBounty/.runtime/application-config",
+        "NEXT_PUBLIC_RPC_URL": "http://127.0.0.1:8545",
+        "NEXT_PUBLIC_SOUQ_API_URL": "http://127.0.0.1:8787"
+      },
+      "finishedAtUtc": "2026-10-09T13:11:53.796216+00:00",
+      "exitCode": 1,
+      "log": "evidence/m0-20261009-environment/application-frontend-lint.log"
+    },
+    "frontend-build-initial": {
+      "status": "FAIL",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty/frontend",
+      "startedAtUtc": "2026-10-09T13:12:16.755311+00:00",
+      "envOverrides": {
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "WRANGLER_SEND_METRICS": "false",
+        "WRANGLER_LOG_PATH": "/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-wrangler-logs",
+        "XDG_CONFIG_HOME": "/home/cd233/CODE/AgentBounty/.runtime/application-config",
+        "NEXT_PUBLIC_RPC_URL": "http://127.0.0.1:8545",
+        "NEXT_PUBLIC_SOUQ_API_URL": "http://127.0.0.1:8787"
+      },
+      "finishedAtUtc": "2026-10-09T13:12:43.551007+00:00",
+      "exitCode": 1,
+      "log": "evidence/m0-20261009-environment/application-frontend-build-initial.log"
+    },
+    "frontend-typecheck-final": {
+      "status": "PASS",
+      "command": [
+        "./node_modules/.bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty/frontend",
+      "startedAtUtc": "2026-10-09T13:16:00.397993+00:00",
+      "envOverrides": {
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "WRANGLER_SEND_METRICS": "false",
+        "WRANGLER_LOG_PATH": "/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-wrangler-logs",
+        "XDG_CONFIG_HOME": "/home/cd233/CODE/AgentBounty/.runtime/application-config",
+        "NEXT_PUBLIC_RPC_URL": "http://127.0.0.1:8545",
+        "NEXT_PUBLIC_SOUQ_API_URL": "http://127.0.0.1:8787",
+        "NODE_OPTIONS": "--require=/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-network-guard.cjs"
+      },
+      "finishedAtUtc": "2026-10-09T13:16:05.893120+00:00",
+      "exitCode": 0,
+      "log": "evidence/m0-20261009-environment/application-frontend-typecheck-final.log"
+    },
+    "frontend-lint-final": {
+      "status": "PASS",
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty/frontend",
+      "startedAtUtc": "2026-10-09T13:16:00.398217+00:00",
+      "envOverrides": {
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "WRANGLER_SEND_METRICS": "false",
+        "WRANGLER_LOG_PATH": "/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-wrangler-logs",
+        "XDG_CONFIG_HOME": "/home/cd233/CODE/AgentBounty/.runtime/application-config",
+        "NEXT_PUBLIC_RPC_URL": "http://127.0.0.1:8545",
+        "NEXT_PUBLIC_SOUQ_API_URL": "http://127.0.0.1:8787",
+        "NODE_OPTIONS": "--require=/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-network-guard.cjs"
+      },
+      "finishedAtUtc": "2026-10-09T13:16:03.591883+00:00",
+      "exitCode": 0,
+      "log": "evidence/m0-20261009-environment/application-frontend-lint-final.log"
+    },
+    "frontend-build": {
+      "status": "PASS",
+      "command": [
+        "/home/cd233/CODE/AgentBounty/scripts/with-env.sh",
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty/frontend",
+      "startedAtUtc": "2026-10-09T13:16:17.914890+00:00",
+      "envOverrides": {
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "WRANGLER_SEND_METRICS": "false",
+        "WRANGLER_LOG_PATH": "/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-wrangler-logs",
+        "XDG_CONFIG_HOME": "/home/cd233/CODE/AgentBounty/.runtime/application-config"
+      },
+      "finishedAtUtc": "2026-10-09T13:16:37.433353+00:00",
+      "exitCode": 0,
+      "log": "evidence/m0-20261009-environment/application-frontend-build.log"
+    },
+    "wrangler-version": {
+      "status": "PASS",
+      "command": [
+        "./node_modules/.bin/wrangler",
+        "--version"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty/relay",
+      "startedAtUtc": "2026-10-09T13:11:48.624012+00:00",
+      "envOverrides": {
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "WRANGLER_SEND_METRICS": "false",
+        "WRANGLER_LOG_PATH": "/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-wrangler-logs",
+        "XDG_CONFIG_HOME": "/home/cd233/CODE/AgentBounty/.runtime/application-config",
+        "NEXT_PUBLIC_RPC_URL": "http://127.0.0.1:8545",
+        "NEXT_PUBLIC_SOUQ_API_URL": "http://127.0.0.1:8787"
+      },
+      "finishedAtUtc": "2026-10-09T13:11:49.480911+00:00",
+      "exitCode": 0,
+      "log": "evidence/m0-20261009-environment/application-wrangler-version.log"
+    },
+    "native-modules": {
+      "status": "PASS",
+      "command": [
+        "node",
+        "/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-native-check.cjs"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty/relay",
+      "startedAtUtc": "2026-10-09T13:16:19.259708+00:00",
+      "envOverrides": {
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "WRANGLER_SEND_METRICS": "false",
+        "WRANGLER_LOG_PATH": "/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-wrangler-logs",
+        "XDG_CONFIG_HOME": "/home/cd233/CODE/AgentBounty/.runtime/application-config",
+        "NEXT_PUBLIC_RPC_URL": "http://127.0.0.1:8545",
+        "NEXT_PUBLIC_SOUQ_API_URL": "http://127.0.0.1:8787"
+      },
+      "finishedAtUtc": "2026-10-09T13:16:19.741793+00:00",
+      "exitCode": 0,
+      "log": "evidence/m0-20261009-environment/application-native-modules.log"
+    },
+    "source-diff-check": {
+      "status": "PASS",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "frontend",
+        "plugin",
+        "relay"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty",
+      "startedAtUtc": "2026-10-09T13:18:49.188395+00:00",
+      "envOverrides": {
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "WRANGLER_SEND_METRICS": "false",
+        "WRANGLER_LOG_PATH": "/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-wrangler-logs",
+        "XDG_CONFIG_HOME": "/home/cd233/CODE/AgentBounty/.runtime/application-config",
+        "NEXT_PUBLIC_RPC_URL": "http://127.0.0.1:8545",
+        "NEXT_PUBLIC_SOUQ_API_URL": "http://127.0.0.1:8787"
+      },
+      "finishedAtUtc": "2026-10-09T13:18:49.196539+00:00",
+      "exitCode": 0,
+      "log": "evidence/m0-20261009-environment/application-source-diff-check.log"
+    },
+    "frontend-npm-ci-initial": {
+      "status": "FAIL",
+      "exitCode": 1,
+      "log": "evidence/m0-20261009-environment/application-frontend-npm-ci-initial.log",
+      "command": [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--proxy=http://127.0.0.1:7890",
+        "--https-proxy=http://127.0.0.1:7890"
+      ]
+    },
+    "frontend-npm-ci-final": {
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "evidence/m0-20261009-environment/application-frontend-npm-ci.log",
+      "command": [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--maxsockets=5",
+        "--fetch-timeout=30000",
+        "--fetch-retries=2",
+        "--proxy=http://127.0.0.1:7890",
+        "--https-proxy=http://127.0.0.1:7890"
+      ]
+    },
+    "frontend-audit": {
+      "status": "FINDINGS",
+      "exitCode": 1,
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 2,
+          "moderate": 40,
+          "high": 27,
+          "critical": 1,
+          "total": 70
+        },
+        "dependencies": {
+          "prod": 961,
+          "dev": 328,
+          "optional": 92,
+          "peer": 9,
+          "peerOptional": 0,
+          "total": 1335
+        }
+      },
+      "log": "evidence/m0-20261009-environment/application-frontend-audit.log"
+    },
+    "plugin-npm-ci-initial": {
+      "status": "FAIL",
+      "exitCode": 1,
+      "log": "evidence/m0-20261009-environment/application-plugin-npm-ci-initial.log",
+      "command": [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--proxy=http://127.0.0.1:7890",
+        "--https-proxy=http://127.0.0.1:7890"
+      ]
+    },
+    "plugin-npm-ci-final": {
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "evidence/m0-20261009-environment/application-plugin-npm-ci.log",
+      "command": [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--maxsockets=5",
+        "--fetch-timeout=30000",
+        "--fetch-retries=2",
+        "--proxy=http://127.0.0.1:7890",
+        "--https-proxy=http://127.0.0.1:7890"
+      ]
+    },
+    "plugin-audit": {
+      "status": "FINDINGS",
+      "exitCode": 1,
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 2,
+          "moderate": 7,
+          "high": 11,
+          "critical": 1,
+          "total": 21
+        },
+        "dependencies": {
+          "prod": 250,
+          "dev": 34,
+          "optional": 32,
+          "peer": 0,
+          "peerOptional": 0,
+          "total": 288
+        }
+      },
+      "log": "evidence/m0-20261009-environment/application-plugin-audit.log"
+    },
+    "relay-npm-ci-initial": {
+      "status": "FAIL",
+      "exitCode": 1,
+      "log": "evidence/m0-20261009-environment/application-relay-npm-ci-initial.log",
+      "command": [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--proxy=http://127.0.0.1:7890",
+        "--https-proxy=http://127.0.0.1:7890"
+      ]
+    },
+    "relay-npm-ci-final": {
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "evidence/m0-20261009-environment/application-relay-npm-ci.log",
+      "command": [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--maxsockets=5",
+        "--fetch-timeout=30000",
+        "--fetch-retries=2",
+        "--proxy=http://127.0.0.1:7890",
+        "--https-proxy=http://127.0.0.1:7890"
+      ]
+    },
+    "relay-audit": {
+      "status": "FINDINGS",
+      "exitCode": 1,
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 1,
+          "moderate": 5,
+          "high": 5,
+          "critical": 0,
+          "total": 11
+        },
+        "dependencies": {
+          "prod": 114,
+          "dev": 90,
+          "optional": 58,
+          "peer": 0,
+          "peerOptional": 0,
+          "total": 203
+        }
+      },
+      "log": "evidence/m0-20261009-environment/application-relay-audit.log"
+    }
+  },
+  "notRun": [
+    "plugin upstream E2E",
+    "frontend browser/wallet operations",
+    "author API or deployed cloud Worker",
+    "M1 chain integration",
+    "M2 local application flows"
+  ],
+  "changedSourceFiles": [
+    "frontend/src/providers/index.tsx",
+    "frontend/src/components/nav.tsx",
+    "frontend/src/app/create/page.tsx",
+    "frontend/src/app/faucet/page.tsx",
+    "frontend/src/app/skill.md/route.ts",
+    "frontend/src/components/agent-picker.tsx",
+    "frontend/src/hooks/use-relay.ts"
+  ],
+  "limitations": [
+    "Missing Privy app ID disables login, creation and faucet; optional-wallet hooks log warnings in prerendering",
+    "frontend lint has 4 upstream unused-variable warnings and zero errors",
+    "Google Font downloads remain a build-time network dependency",
+    "npm audit reports existing vulnerabilities; locks have not been upgraded",
+    "Author and Sepolia source defaults remain in upstream application; use project wrapper and do not start business services before local adapter work"
+  ]
+}

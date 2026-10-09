@@ -1,0 +1,18 @@
+{
+  "command": [
+    "node",
+    "/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-native-check.cjs"
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty/relay",
+  "startedAtUtc": "2026-10-09T13:16:19.259708+00:00",
+  "envOverrides": {
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "WRANGLER_SEND_METRICS": "false",
+    "WRANGLER_LOG_PATH": "/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-wrangler-logs",
+    "XDG_CONFIG_HOME": "/home/cd233/CODE/AgentBounty/.runtime/application-config",
+    "NEXT_PUBLIC_RPC_URL": "http://127.0.0.1:8545",
+    "NEXT_PUBLIC_SOUQ_API_URL": "http://127.0.0.1:8787"
+  },
+  "finishedAtUtc": "2026-10-09T13:16:19.741793+00:00",
+  "exitCode": 0
+}

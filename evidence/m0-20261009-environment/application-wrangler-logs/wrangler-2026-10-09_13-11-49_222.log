@@ -1,0 +1,16 @@
+
+--- 2026-10-09T13:11:49.419Z debug
+🪵  Writing logs to "/home/cd233/CODE/AgentBounty/evidence/m0-20261009-environment/application-wrangler-logs/wrangler-2026-10-09_13-11-49_222.log"
+---
+
+--- 2026-10-09T13:11:49.419Z debug
+.env file not found at "/home/cd233/CODE/AgentBounty/relay/.env". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-09T13:11:49.420Z debug
+.env file not found at "/home/cd233/CODE/AgentBounty/relay/.env.local". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-10-09T13:11:49.421Z log
+4.73.0
+---

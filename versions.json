@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "agentbounty.environment.v1",
+  "preparedOn": "2026-10-09",
+  "profile": "course-local-scripted",
+  "platform": "Linux x86_64; verified on this development host",
+  "upstream": {
+    "repository": "https://github.com/s0nderlabs/souq.git",
+    "commit": "6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+    "branch": "setup/course-local"
+  },
+  "toolchain": {
+    "node": "22.23.2",
+    "npm": "10.9.8",
+    "pythonUtilities": "3.11.15",
+    "pythonSandbox": "3.11.16",
+    "foundry": "1.8.5",
+    "solc": "0.8.28+commit.7893614a",
+    "evm": "cancun",
+    "kubo": "0.43.1",
+    "wrangler": "4.73.0",
+    "git": "git version 2.53.0",
+    "dockerEngine": "29.6.1",
+    "dockerCompose": "5.2.0",
+    "uv": "uv 0.12.1 (x86_64-unknown-linux-gnu)"
+  },
+  "nodeArchive": {
+    "url": "https://nodejs.org/dist/v22.23.2/node-v22.23.2-linux-x64.tar.xz",
+    "sha256": "d60acfe00a2932254bb0ad20e01b0d74397a0875595de719654b214f4b03f307",
+    "currentInstall": "project symlink to /home/cd233/.nvm/versions/node/v22.23.2; bootstrap downloads project-local archive if absent"
+  },
+  "images": {
+    "foundry": "ghcr.io/foundry-rs/foundry:v1.8.5@sha256:32c8ea9ef052a440cb1620175987a3f49eff8b068a0c6a3d09ebf7f5f9a0e043",
+    "kubo": "ipfs/kubo:v0.43.1@sha256:b293923d66e490e70ced64df42ea7a6cf7eac2740e3fb29101df18070fa7be48",
+    "pythonSandbox": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7"
+  },
+  "contractDependencies": [
+    {
+      "name": "forge-std",
+      "source": "https://github.com/foundry-rs/forge-std.git",
+      "tag": "v1.9.7",
+      "commit": "77041d2ce690e692d6e03cc812b57d1ddaa4d505",
+      "commitTimestamp": "2025-04-28T10:04:28+02:00",
+      "path": "contracts/lib/forge-std",
+      "license": "MIT"
+    },
+    {
+      "name": "openzeppelin-contracts",
+      "source": "https://github.com/OpenZeppelin/openzeppelin-contracts.git",
+      "tag": "v5.3.0",
+      "commit": "e4f70216d759d8e6a64144a9e1f7bbeed78e7079",
+      "commitTimestamp": "2025-04-09T09:50:56-06:00",
+      "path": "contracts/lib/openzeppelin-contracts",
+      "license": "MIT"
+    }
+  ],
+  "lockedFileSha256": {
+    "frontend/package-lock.json": "35714dda9c38f5324e8ba2d1a5a22e1fd7197be25d81bb53b6183d637452a2a9",
+    "plugin/package-lock.json": "1bcaac2d8f58eda0b59df3c6141c35e3b01df4c15ef6814ccae301189787e1e4",
+    "relay/package-lock.json": "07032f5a928c336e3a2fb4e40175d3bcdc6cae8c5001a398589fc05ede34555b",
+    "contracts-dependencies.json": "769e9c396cd54d4dc937b71728b43e1cd8d946d72c5810dc0dadda3f50063154",
+    "infra/images.json": "803bc5bb5e3229e3001aca6a3ff91c4dd588bd6b9e4deea4763ba0f4ef2e4290"
+  },
+  "ports": {
+    "anvil": "127.0.0.1:8545",
+    "kuboApi": "127.0.0.1:5001",
+    "kuboGateway": "127.0.0.1:18081",
+    "relayReserved": "127.0.0.1:8787",
+    "webReserved": "127.0.0.1:3000"
+  },
+  "evidenceDirectory": "evidence/m0-20261009-environment",
+  "limitations": [
+    "M0 environment only; no deployed contracts, role wallets or live model runs.",
+    "Python host utility venv and sandbox image have independently pinned patch versions.",
+    "No empty-host VM reproduction has been performed; fresh repository and npm ci were verified on this host."
+  ],
+  "applicationDependencies": "evidence/m0-20261009-environment/node-dependencies.json"
+}

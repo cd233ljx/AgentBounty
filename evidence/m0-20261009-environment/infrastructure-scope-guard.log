@@ -1,0 +1,8 @@
+./scripts/with-env.sh python scripts/check-services.py
+Traceback (most recent call last):
+  File "/home/cd233/CODE/AgentBounty/scripts/check-services.py", line 52, in <module>
+    main()
+  File "/home/cd233/CODE/AgentBounty/scripts/check-services.py", line 31, in main
+    raise RuntimeError("Project service is not healthy: " + service)
+RuntimeError: Project service is not healthy: anvil
+make: *** [Makefile:43: check-services] Error 1

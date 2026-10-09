@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "agentbounty.environment-result.v1",
+  "preparedOn": "2026-10-09",
+  "status": "PASS",
+  "scope": "Project creation and M0 development environment preparation only",
+  "upstreamCommit": "6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+  "checks": {
+    "bundleAndSelectedGitBlobs": {
+      "status": "PASS",
+      "evidence": "baseline-checks.json"
+    },
+    "bootstrap": {
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "bootstrap.log"
+    },
+    "makeTypecheckLintTestBuild": {
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "make-checks.log"
+    },
+    "upstreamContractTests": {
+      "status": "PASS",
+      "passed": 101,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "contracts-test.log"
+    },
+    "applicationChecks": {
+      "status": "PASS",
+      "evidence": "application-results.json"
+    },
+    "relayDryRunAndDoctor": {
+      "status": "PASS",
+      "evidence": "final-environment-check.log"
+    },
+    "realLocalChainAndStorageRoundTrip": {
+      "status": "PASS",
+      "evidence": "infrastructure-smoke-after-restart.log"
+    },
+    "storagePersistenceAfterDownUp": {
+      "status": "PASS",
+      "evidence": "infrastructure-persistence.json"
+    },
+    "storageWriteScopeGuard": {
+      "status": "PASS",
+      "evidence": "infrastructure-scope-guard.log"
+    },
+    "pythonSandbox": {
+      "status": "PASS",
+      "evidence": "python-sandbox-smoke.log"
+    }
+  },
+  "serviceStateAtHandoff": "stopped via project Compose down; data retained; make up starts infrastructure",
+  "knownLimitations": [
+    "Full acceptance cases AC-01—40 remain NOT_RUN.",
+    "M1 application contract deployment and wallets, M2 local app adaptation, M3 Agent/evaluator remain unimplemented.",
+    "Original npm locks retained with known dependency audit advisories.",
+    "4 frontend lint warnings and missing-Privy provider hook warnings retained.",
+    "Google fonts remain an online build dependency.",
+    "Verified on this Linux host; no clean VM or Windows reproduction."
+  ],
+  "safety": "No global tool, proxy, firewall, authentication or public ingress configuration changes; no upstream wallet or deployment scripts executed."
+}

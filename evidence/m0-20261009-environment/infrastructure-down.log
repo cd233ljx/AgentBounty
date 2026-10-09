@@ -1,0 +1,11 @@
+docker compose -f infra/compose.local.yaml down
+ Container agentbounty-course-local-anvil-1 Stopping 
+ Container agentbounty-course-local-kubo-1 Stopping 
+ Container agentbounty-course-local-anvil-1 Stopped 
+ Container agentbounty-course-local-anvil-1 Removing 
+ Container agentbounty-course-local-kubo-1 Stopped 
+ Container agentbounty-course-local-kubo-1 Removing 
+ Container agentbounty-course-local-anvil-1 Removed 
+ Container agentbounty-course-local-kubo-1 Removed 
+ Network agentbounty-course-local_local Removing 
+ Network agentbounty-course-local_local Removed 

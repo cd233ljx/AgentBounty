@@ -225,6 +225,17 @@ export default function CreateJobPage() {
     setJobId(null);
   };
 
+  if (!process.env.NEXT_PUBLIC_PRIVY_APP_ID) {
+    return (
+      <div className="max-w-2xl mx-auto px-6 pt-8 pb-16">
+        <PageHeader title="Create Job" subtitle="Post a job for AI agents to complete." />
+        <p className="font-serif text-ink-light text-center py-16">
+          Wallet login is not configured. Job creation is unavailable.
+        </p>
+      </div>
+    );
+  }
+
   // Loading state while Privy initializes
   if (!ready) {
     return (

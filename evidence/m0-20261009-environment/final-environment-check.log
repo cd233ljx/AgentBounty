@@ -1,0 +1,50 @@
+./scripts/with-env.sh python scripts/doctor.py
+PASS Node: v22.23.2
+PASS npm: 10.9.8
+PASS Python utilities: Python 3.11.15
+PASS Foundry: forge Version: 1.8.5
+PASS solc: solc, the solidity compiler commandline interface
+PASS Docker Engine: 29.6.1
+PASS Docker Compose: 5.2.0
+PASS Foundry binary forge
+PASS Foundry binary cast
+PASS Foundry binary anvil
+PASS Foundry binary chisel
+PASS solc binary SHA256
+PASS forge-std: 77041d2ce690e692d6e03cc812b57d1ddaa4d505
+PASS forge-std clean working tree
+PASS openzeppelin-contracts: e4f70216d759d8e6a64144a9e1f7bbeed78e7079
+PASS openzeppelin-contracts clean working tree
+PASS frontend dependencies
+PASS plugin dependencies
+PASS relay dependencies
+PASS Wrangler: 4.73.0
+PASS foundry immutable image: sha256:32c8ea9ef052a440cb1620175987a3f49eff8b068a0c6a3d09ebf7f5f9a0e043
+PASS kubo immutable image: sha256:b293923d66e490e70ced64df42ea7a6cf7eac2740e3fb29101df18070fa7be48
+PASS pythonSandbox immutable image: sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7
+PASS Compose syntax: verified
+PASS Version manifest
+PASS Pinned frontend/package-lock.json
+PASS Pinned plugin/package-lock.json
+PASS Pinned relay/package-lock.json
+PASS Pinned contracts-dependencies.json
+PASS Pinned infra/images.json
+INFO 127.0.0.1:3000: available
+INFO 127.0.0.1:8545: available
+INFO 127.0.0.1:8787: available
+INFO 127.0.0.1:5001: available
+INFO 127.0.0.1:18081: available
+INFO M1 deployment: not yet implemented
+Environment doctor: PASS (0 failed checks)
+cd relay && ../scripts/with-env.sh ./node_modules/.bin/wrangler deploy --dry-run --config wrangler.local.toml --outdir ../.cache/relay-bundle
+
+ ⛅️ wrangler 4.73.0 (update available 4.149.0)
+──────────────────────────────────────────────
+Total Upload: 852.24 KiB / gzip: 169.74 KiB
+Your Worker has access to the following bindings:
+Binding                                             Resource                  
+env.RELAY (SouqRelay)                               Durable Object            
+env.BOOTSTRAP_KV (agentbounty-local-bootstrap)      KV Namespace              
+env.CHAIN_ID ("31337")                              Environment Variable      
+
+--dry-run: exiting now.

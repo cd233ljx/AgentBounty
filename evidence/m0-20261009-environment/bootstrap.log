@@ -1,0 +1,75 @@
+python3 scripts/bootstrap.py
+Prepare project-local Node, Foundry, solc, contract libraries, npm dependencies and three pinned Docker images.
++ npm ci --ignore-scripts --no-audit --no-fund --maxsockets=5 --fetch-timeout=30000 --fetch-retries=2 --proxy=http://127.0.0.1:7890 --https-proxy=http://127.0.0.1:7890
+npm warn deprecated @paulmillr/qr@0.2.1: The package is now available as "qr": npm install qr
+npm warn deprecated @walletconnect/sign-client@2.21.1: Reliability and performance improvements. See: https://github.com/WalletConnect/walletconnect-monorepo/releases
+npm warn deprecated @walletconnect/sign-client@2.21.0: Reliability and performance improvements. See: https://github.com/WalletConnect/walletconnect-monorepo/releases
+npm warn deprecated @walletconnect/sign-client@2.21.0: Reliability and performance improvements. See: https://github.com/WalletConnect/walletconnect-monorepo/releases
+npm warn deprecated @walletconnect/sign-client@2.21.0: Reliability and performance improvements. See: https://github.com/WalletConnect/walletconnect-monorepo/releases
+npm warn deprecated @walletconnect/universal-provider@2.21.1: Reliability and performance improvements. See: https://github.com/WalletConnect/walletconnect-monorepo/releases
+npm warn deprecated @walletconnect/universal-provider@2.21.0: Reliability and performance improvements. See: https://github.com/WalletConnect/walletconnect-monorepo/releases
+npm warn deprecated @walletconnect/universal-provider@2.21.0: Reliability and performance improvements. See: https://github.com/WalletConnect/walletconnect-monorepo/releases
+npm warn deprecated @walletconnect/universal-provider@2.21.0: Reliability and performance improvements. See: https://github.com/WalletConnect/walletconnect-monorepo/releases
+npm warn deprecated @walletconnect/ethereum-provider@2.21.1: Reliability and performance improvements. See: https://github.com/WalletConnect/walletconnect-monorepo/releases
+
+added 1273 packages in 23s
++ npm ci --ignore-scripts --no-audit --no-fund --maxsockets=5 --fetch-timeout=30000 --fetch-retries=2 --proxy=http://127.0.0.1:7890 --https-proxy=http://127.0.0.1:7890
+npm warn deprecated @gelatonetwork/relay-sdk@5.7.0: This package is deprecated. Use @gelatocloud/gasless instead.
+
+added 262 packages in 5s
++ npm ci --ignore-scripts --no-audit --no-fund --maxsockets=5 --fetch-timeout=30000 --fetch-retries=2 --proxy=http://127.0.0.1:7890 --https-proxy=http://127.0.0.1:7890
+
+added 151 packages in 5s
++ docker pull ghcr.io/foundry-rs/foundry:v1.8.5@sha256:32c8ea9ef052a440cb1620175987a3f49eff8b068a0c6a3d09ebf7f5f9a0e043
+ghcr.io/foundry-rs/foundry@sha256:32c8ea9ef052a440cb1620175987a3f49eff8b068a0c6a3d09ebf7f5f9a0e043: Pulling from foundry-rs/foundry
+Digest: sha256:32c8ea9ef052a440cb1620175987a3f49eff8b068a0c6a3d09ebf7f5f9a0e043
+Status: Image is up to date for ghcr.io/foundry-rs/foundry@sha256:32c8ea9ef052a440cb1620175987a3f49eff8b068a0c6a3d09ebf7f5f9a0e043
+ghcr.io/foundry-rs/foundry:v1.8.5@sha256:32c8ea9ef052a440cb1620175987a3f49eff8b068a0c6a3d09ebf7f5f9a0e043
++ docker pull ipfs/kubo:v0.43.1@sha256:b293923d66e490e70ced64df42ea7a6cf7eac2740e3fb29101df18070fa7be48
+docker.io/ipfs/kubo@sha256:b293923d66e490e70ced64df42ea7a6cf7eac2740e3fb29101df18070fa7be48: Pulling from ipfs/kubo
+Digest: sha256:b293923d66e490e70ced64df42ea7a6cf7eac2740e3fb29101df18070fa7be48
+Status: Image is up to date for ipfs/kubo@sha256:b293923d66e490e70ced64df42ea7a6cf7eac2740e3fb29101df18070fa7be48
+docker.io/ipfs/kubo:v0.43.1@sha256:b293923d66e490e70ced64df42ea7a6cf7eac2740e3fb29101df18070fa7be48
++ docker pull python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7
+docker.io/library/python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7: Pulling from library/python
+Digest: sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7
+Status: Image is up to date for python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7
+docker.io/library/python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7
++ /home/cd233/CODE/AgentBounty/scripts/with-env.sh python /home/cd233/CODE/AgentBounty/scripts/doctor.py
+PASS Node: v22.23.2
+PASS npm: 10.9.8
+PASS Python utilities: Python 3.11.15
+PASS Foundry: forge Version: 1.8.5
+PASS solc: solc, the solidity compiler commandline interface
+PASS Docker Engine: 29.6.1
+PASS Docker Compose: 5.2.0
+PASS Foundry binary forge
+PASS Foundry binary cast
+PASS Foundry binary anvil
+PASS Foundry binary chisel
+PASS solc binary SHA256
+PASS forge-std: 77041d2ce690e692d6e03cc812b57d1ddaa4d505
+PASS forge-std clean working tree
+PASS openzeppelin-contracts: e4f70216d759d8e6a64144a9e1f7bbeed78e7079
+PASS openzeppelin-contracts clean working tree
+PASS frontend dependencies
+PASS plugin dependencies
+PASS relay dependencies
+PASS Wrangler: 4.73.0
+PASS foundry immutable image: sha256:32c8ea9ef052a440cb1620175987a3f49eff8b068a0c6a3d09ebf7f5f9a0e043
+PASS kubo immutable image: sha256:b293923d66e490e70ced64df42ea7a6cf7eac2740e3fb29101df18070fa7be48
+PASS pythonSandbox immutable image: sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7
+PASS Compose syntax: verified
+PASS Version manifest
+PASS Pinned frontend/package-lock.json
+PASS Pinned plugin/package-lock.json
+PASS Pinned relay/package-lock.json
+PASS Pinned contracts-dependencies.json
+PASS Pinned infra/images.json
+INFO 127.0.0.1:3000: available
+INFO 127.0.0.1:8545: listening; may belong to project services
+INFO 127.0.0.1:8787: available
+INFO 127.0.0.1:5001: listening; may belong to project services
+INFO 127.0.0.1:18081: listening; may belong to project services
+INFO M1 deployment: not yet implemented
+Environment doctor: PASS (0 failed checks)

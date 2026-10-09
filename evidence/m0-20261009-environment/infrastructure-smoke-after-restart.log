@@ -1,0 +1,10 @@
+./scripts/with-env.sh python scripts/check-services.py
+{
+  "status": "PASS",
+  "scope": "M0 infrastructure only; no deployed application contracts",
+  "chainId": 31337,
+  "kuboCid": "bafkreic5fhplvsor66t5ya5cylpa7eyun6kuyqx2ydyd7la3szl2gglnzq",
+  "payloadSha256": "5d29debac9d1f7a7dc03a2c2de0f93146f954c42fac0f03fac1b9657a3196dcc",
+  "roundTripBytes": 48,
+  "gatewayPort": 18081
+}

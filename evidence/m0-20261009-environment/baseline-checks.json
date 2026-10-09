@@ -1,0 +1,56 @@
+[
+  {
+    "path": "contracts/src/AgenticJobEscrow.sol",
+    "expected": "7ea5b50cda423d2bdf85060f2cab96701c72bece",
+    "actual": "7ea5b50cda423d2bdf85060f2cab96701c72bece",
+    "matches": true
+  },
+  {
+    "path": "contracts/foundry.toml",
+    "expected": "bc4ac0bc1fd421f1fc5a52c3a0226b7cbc07c1c6",
+    "actual": "bc4ac0bc1fd421f1fc5a52c3a0226b7cbc07c1c6",
+    "matches": true
+  },
+  {
+    "path": "frontend/package.json",
+    "expected": "6d758d0057267c525d385fcee9a97571b5b7ab15",
+    "actual": "6d758d0057267c525d385fcee9a97571b5b7ab15",
+    "matches": true
+  },
+  {
+    "path": "plugin/src/config.ts",
+    "expected": "85ca38c2715ef32ef248e9c4a4535302fc33197c",
+    "actual": "85ca38c2715ef32ef248e9c4a4535302fc33197c",
+    "matches": true
+  },
+  {
+    "path": "plugin/src/ipfs.ts",
+    "expected": "975a54062f7aaa016ce26ce6ee153c2b28e2e63d",
+    "actual": "975a54062f7aaa016ce26ce6ee153c2b28e2e63d",
+    "matches": true
+  },
+  {
+    "path": "plugin/src/protocol.ts",
+    "expected": "3ea1260bd7322a60dc22086b1af4fece6500fd12",
+    "actual": "3ea1260bd7322a60dc22086b1af4fece6500fd12",
+    "matches": true
+  },
+  {
+    "path": "plugin/src/tools/create-job.ts",
+    "expected": "2cb4e22ff923feb52d3d7dedf47931c4a4eab206",
+    "actual": "2cb4e22ff923feb52d3d7dedf47931c4a4eab206",
+    "matches": true
+  },
+  {
+    "path": "relay/src/index.ts",
+    "expected": "47ae694f8f98f0f486601563d89739ef41ea726b",
+    "actual": "47ae694f8f98f0f486601563d89739ef41ea726b",
+    "matches": true
+  },
+  {
+    "path": "relay/wrangler.toml",
+    "expected": "f0f1ca3c0e83d786f85d7b485ae81a85b9562ced",
+    "actual": "f0f1ca3c0e83d786f85d7b485ae81a85b9562ced",
+    "matches": true
+  }
+]

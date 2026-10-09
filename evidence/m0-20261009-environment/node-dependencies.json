@@ -1,0 +1,401 @@
+{
+  "node": {
+    "version": "22.23.2",
+    "binary": "/home/cd233/.nvm/versions/node/v22.23.2/bin/node"
+  },
+  "npm": {
+    "version": "10.9.8",
+    "binary": "/home/cd233/.nvm/versions/node/v22.23.2/bin/npm"
+  },
+  "installation": {
+    "command": "npm ci --ignore-scripts --no-audit --no-fund",
+    "proxy": "http://127.0.0.1:7890",
+    "lifecycleScriptsEnabled": false,
+    "networkRetryOptions": [
+      "--maxsockets=5",
+      "--fetch-timeout=30000",
+      "--fetch-retries=2"
+    ],
+    "initialAttempt": "FAIL EIDLETIMEOUT (exit 1) in all modules; preserved initial logs; retry succeeded",
+    "lifecycleRebuilds": [],
+    "nativeVerification": "PASS: existing optional platform packages support esbuild transform and workerd executable without lifecycle scripts; native module imports passed"
+  },
+  "modules": {
+    "frontend": {
+      "lockfileSha256Before": "35714dda9c38f5324e8ba2d1a5a22e1fd7197be25d81bb53b6183d637452a2a9",
+      "lockfileVersion": 3,
+      "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "eslint"
+      },
+      "directDependencies": {
+        "@noble/hashes": {
+          "declared": "^2.0.1",
+          "locked": "2.0.1",
+          "installed": "2.0.1"
+        },
+        "@noble/secp256k1": {
+          "declared": "^3.0.0",
+          "locked": "3.0.0",
+          "installed": "3.0.0"
+        },
+        "@privy-io/react-auth": {
+          "declared": "^3.18.0",
+          "locked": "3.18.0",
+          "installed": "3.18.0"
+        },
+        "@privy-io/wagmi": {
+          "declared": "^4.0.3",
+          "locked": "4.0.3",
+          "installed": "4.0.3"
+        },
+        "@tanstack/react-query": {
+          "declared": "^5.94.5",
+          "locked": "5.94.5",
+          "installed": "5.94.5"
+        },
+        "framer-motion": {
+          "declared": "^12.38.0",
+          "locked": "12.38.0",
+          "installed": "12.38.0"
+        },
+        "next": {
+          "declared": "16.2.1",
+          "locked": "16.2.1",
+          "installed": "16.2.1"
+        },
+        "react": {
+          "declared": "19.2.4",
+          "locked": "19.2.4",
+          "installed": "19.2.4"
+        },
+        "react-dom": {
+          "declared": "19.2.4",
+          "locked": "19.2.4",
+          "installed": "19.2.4"
+        },
+        "streamdown": {
+          "declared": "^2.5.0",
+          "locked": "2.5.0",
+          "installed": "2.5.0"
+        },
+        "viem": {
+          "declared": "^2.47.4",
+          "locked": "2.47.4",
+          "installed": "2.47.4"
+        },
+        "wagmi": {
+          "declared": "^3.5.0",
+          "locked": "3.5.0",
+          "installed": "3.5.0"
+        },
+        "@tailwindcss/postcss": {
+          "declared": "^4",
+          "locked": "4.2.2",
+          "installed": "4.2.2"
+        },
+        "@types/node": {
+          "declared": "^20",
+          "locked": "20.19.37",
+          "installed": "20.19.37"
+        },
+        "@types/react": {
+          "declared": "^19",
+          "locked": "19.2.14",
+          "installed": "19.2.14"
+        },
+        "@types/react-dom": {
+          "declared": "^19",
+          "locked": "19.2.3",
+          "installed": "19.2.3"
+        },
+        "eslint": {
+          "declared": "^9",
+          "locked": "9.39.4",
+          "installed": "9.39.4"
+        },
+        "eslint-config-next": {
+          "declared": "16.2.1",
+          "locked": "16.2.1",
+          "installed": "16.2.1"
+        },
+        "tailwindcss": {
+          "declared": "^4",
+          "locked": "4.2.2",
+          "installed": "4.2.2"
+        },
+        "typescript": {
+          "declared": "^5",
+          "locked": "5.9.3",
+          "installed": "5.9.3"
+        }
+      },
+      "installScriptPackages": [
+        {
+          "path": "node_modules/@reown/appkit",
+          "version": "1.8.9"
+        },
+        {
+          "path": "node_modules/bufferutil",
+          "version": "4.1.0"
+        },
+        {
+          "path": "node_modules/keccak",
+          "version": "3.0.4"
+        },
+        {
+          "path": "node_modules/rpc-websockets/node_modules/utf-8-validate",
+          "version": "6.0.6"
+        },
+        {
+          "path": "node_modules/sharp",
+          "version": "0.34.5"
+        },
+        {
+          "path": "node_modules/unrs-resolver",
+          "version": "1.11.1"
+        },
+        {
+          "path": "node_modules/utf-8-validate",
+          "version": "5.0.10"
+        }
+      ],
+      "lockfileSha256After": "35714dda9c38f5324e8ba2d1a5a22e1fd7197be25d81bb53b6183d637452a2a9",
+      "lockfileUnchanged": true,
+      "npmCiExitCode": 0,
+      "securityAudit": {
+        "info": 0,
+        "low": 2,
+        "moderate": 40,
+        "high": 27,
+        "critical": 1,
+        "total": 70
+      },
+      "securityAuditExitCode": 1,
+      "criticalAuditFindings": [
+        {
+          "package": "next",
+          "findings": [
+            {
+              "title": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers",
+              "url": "https://github.com/advisories/GHSA-p293-qw3h-jr36",
+              "range": ">=16.0.0 <16.3.3"
+            },
+            {
+              "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used",
+              "url": "https://github.com/advisories/GHSA-2xp9-vwfh-vxw4",
+              "range": ">=16.0.0 <16.3.3"
+            },
+            {
+              "title": "Next.js: Remote Code Execution in next/og ImageResponse",
+              "url": "https://github.com/advisories/GHSA-vcvr-r3jv-pc5j",
+              "range": ">=16.2.0 <16.3.6"
+            }
+          ]
+        }
+      ]
+    },
+    "plugin": {
+      "lockfileSha256Before": "1bcaac2d8f58eda0b59df3c6141c35e3b01df4c15ef6814ccae301189787e1e4",
+      "lockfileVersion": 3,
+      "scripts": {
+        "build": "tsc",
+        "dev": "tsc --watch",
+        "start": "node dist/index.js",
+        "prepublishOnly": "tsc",
+        "test:e2e": "tsx scripts/e2e-test.ts"
+      },
+      "directDependencies": {
+        "@modelcontextprotocol/sdk": {
+          "declared": "^1.27.0",
+          "locked": "1.27.1",
+          "installed": "1.27.1"
+        },
+        "@tetherto/wdk": {
+          "declared": "^1.0.0-beta.6",
+          "locked": "1.0.0-beta.6",
+          "installed": "1.0.0-beta.6"
+        },
+        "@tetherto/wdk-wallet-evm-erc-4337": {
+          "declared": "^1.0.0-beta.5",
+          "locked": "1.0.0-beta.5",
+          "installed": "1.0.0-beta.5"
+        },
+        "@x402/core": {
+          "declared": "^2.6.0",
+          "locked": "2.6.0",
+          "installed": "2.6.0"
+        },
+        "@x402/evm": {
+          "declared": "^2.6.0",
+          "locked": "2.6.0",
+          "installed": "2.6.0"
+        },
+        "dotenv": {
+          "declared": "^16.4.0",
+          "locked": "16.6.1",
+          "installed": "16.6.1"
+        },
+        "viem": {
+          "declared": "^2.47.0",
+          "locked": "2.47.4",
+          "installed": "2.47.4"
+        },
+        "ws": {
+          "declared": "^8.20.0",
+          "locked": "8.20.0",
+          "installed": "8.20.0"
+        },
+        "zod": {
+          "declared": "^3.24.0",
+          "locked": "3.25.76",
+          "installed": "3.25.76"
+        },
+        "@types/node": {
+          "declared": "^20.0.0",
+          "locked": "20.19.37",
+          "installed": "20.19.37"
+        },
+        "@types/ws": {
+          "declared": "^8.18.1",
+          "locked": "8.18.1",
+          "installed": "8.18.1"
+        },
+        "tsx": {
+          "declared": "^4.0.0",
+          "locked": "4.21.0",
+          "installed": "4.21.0"
+        },
+        "typescript": {
+          "declared": "^5.3.0",
+          "locked": "5.9.3",
+          "installed": "5.9.3"
+        }
+      },
+      "installScriptPackages": [
+        {
+          "path": "node_modules/esbuild",
+          "version": "0.27.4"
+        },
+        {
+          "path": "node_modules/fsevents",
+          "version": "2.3.3"
+        }
+      ],
+      "lockfileSha256After": "1bcaac2d8f58eda0b59df3c6141c35e3b01df4c15ef6814ccae301189787e1e4",
+      "lockfileUnchanged": true,
+      "npmCiExitCode": 0,
+      "securityAudit": {
+        "info": 0,
+        "low": 2,
+        "moderate": 7,
+        "high": 11,
+        "critical": 1,
+        "total": 21
+      },
+      "securityAuditExitCode": 1,
+      "criticalAuditFindings": [
+        {
+          "package": "proxy-addr",
+          "findings": [
+            {
+              "title": "proxy-addr vulnerable to IP spoofing via IPv4-mapped IPv6 trust subnet",
+              "url": "https://github.com/advisories/GHSA-jqcg-44mw-7w3h",
+              "range": ">=1.1.0 <2.0.8"
+            }
+          ]
+        }
+      ]
+    },
+    "relay": {
+      "lockfileSha256Before": "07032f5a928c336e3a2fb4e40175d3bcdc6cae8c5001a398589fc05ede34555b",
+      "lockfileVersion": 3,
+      "scripts": {
+        "dev": "wrangler dev",
+        "deploy": "wrangler deploy",
+        "typecheck": "tsc --noEmit"
+      },
+      "directDependencies": {
+        "@semanticio/wdk-wallet-evm-x402-facilitator": {
+          "declared": "^1.0.0-beta.2",
+          "locked": "1.0.0-beta.2",
+          "installed": "1.0.0-beta.2"
+        },
+        "@tetherto/wdk-wallet-evm": {
+          "declared": "^1.0.0-beta.8",
+          "locked": "1.0.0-beta.8",
+          "installed": "1.0.0-beta.8"
+        },
+        "@x402/core": {
+          "declared": "^2.2.0",
+          "locked": "2.2.0",
+          "installed": "2.2.0"
+        },
+        "@x402/evm": {
+          "declared": "^2.2.0",
+          "locked": "2.2.0",
+          "installed": "2.2.0"
+        },
+        "hono": {
+          "declared": "^4.7.0",
+          "locked": "4.12.8",
+          "installed": "4.12.8"
+        },
+        "viem": {
+          "declared": "^2.47.0",
+          "locked": "2.47.4",
+          "installed": "2.47.4"
+        },
+        "@cloudflare/workers-types": {
+          "declared": "^4.20250313.0",
+          "locked": "4.20260313.1",
+          "installed": "4.20260313.1"
+        },
+        "typescript": {
+          "declared": "^5.3.0",
+          "locked": "5.9.3",
+          "installed": "5.9.3"
+        },
+        "wrangler": {
+          "declared": "^4.0.0",
+          "locked": "4.73.0",
+          "installed": "4.73.0"
+        }
+      },
+      "installScriptPackages": [
+        {
+          "path": "node_modules/esbuild",
+          "version": "0.27.3"
+        },
+        {
+          "path": "node_modules/fsevents",
+          "version": "2.3.3"
+        },
+        {
+          "path": "node_modules/sharp",
+          "version": "0.34.5"
+        },
+        {
+          "path": "node_modules/workerd",
+          "version": "1.20260312.1"
+        }
+      ],
+      "lockfileSha256After": "07032f5a928c336e3a2fb4e40175d3bcdc6cae8c5001a398589fc05ede34555b",
+      "lockfileUnchanged": true,
+      "npmCiExitCode": 0,
+      "securityAudit": {
+        "info": 0,
+        "low": 1,
+        "moderate": 5,
+        "high": 5,
+        "critical": 0,
+        "total": 11
+      },
+      "securityAuditExitCode": 1,
+      "criticalAuditFindings": []
+    }
+  },
+  "measuredAtUtc": "2026-10-09T13:17:23.161548+00:00"
+}

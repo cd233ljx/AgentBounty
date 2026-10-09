@@ -1,0 +1,67 @@
+{
+  "scope": "M0 contracts environment; no deployments or product acceptance implied",
+  "upstreamCommit": "6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+  "status": "PASS",
+  "sourceConfigurationUnchanged": true,
+  "compilerSettings": {
+    "solc": "0.8.28+commit.7893614a",
+    "evmVersion": "cancun",
+    "viaIR": true,
+    "optimizer": true,
+    "optimizerRuns": 200
+  },
+  "build": {
+    "command": [
+      "/home/cd233/CODE/AgentBounty/.tools/foundry/v1.8.5/forge",
+      "build",
+      "--offline",
+      "--use",
+      "/home/cd233/CODE/AgentBounty/.tools/solc/0.8.28/solc"
+    ],
+    "cwd": "/home/cd233/CODE/AgentBounty/contracts",
+    "startedAt": "2026-10-09T13:07:04.581071+00:00",
+    "finishedAt": "2026-10-09T13:07:14.991042+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "evidence/m0-20261009-environment/contracts-build.log",
+    "logSha256": "ae988ea138027c58832bd3e21fd56f8143e5eef0f98f23706b555e7fa7ad4f2a"
+  },
+  "tests": {
+    "command": [
+      "/home/cd233/CODE/AgentBounty/.tools/foundry/v1.8.5/forge",
+      "test",
+      "--offline",
+      "--use",
+      "/home/cd233/CODE/AgentBounty/.tools/solc/0.8.28/solc",
+      "-vv"
+    ],
+    "cwd": "/home/cd233/CODE/AgentBounty/contracts",
+    "startedAt": "2026-10-09T13:07:31.222268+00:00",
+    "finishedAt": "2026-10-09T13:07:31.457906+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "evidence/m0-20261009-environment/contracts-test.log",
+    "logSha256": "8a77754039a318f9dd49b39d9fc8bc060e56470a9d704325e27572ec430a8b07"
+  },
+  "testSummary": "Ran 2 test suites in 39.59ms (59.25ms CPU time): 101 tests passed, 0 failed, 0 skipped (101 total tests)",
+  "buildWarningCounts": {
+    "block-timestamp": 6,
+    "calls-loop": 1,
+    "incorrect-strict-equality": 1,
+    "reentrancy-events": 8,
+    "reentrancy-no-eth": 3,
+    "require-revert-in-loop": 1,
+    "uninitialized-local": 1
+  },
+  "warningsNote": "Foundry lint warnings preserved in raw build log. Passing upstream tests is not an audit or complete SPEC acceptance.",
+  "networkBoundary": "forge build/test executed --offline with an explicit project-local compiler; dependency downloads used a single-command 127.0.0.1:7890 proxy; no deploy scripts executed",
+  "toolVersionsEvidence": "evidence/m0-20261009-environment/foundry-versions.json",
+  "dependencyManifest": "contracts-dependencies.json",
+  "sources": [
+    "https://github.com/foundry-rs/foundry/releases/tag/v1.8.5",
+    "https://github.com/foundry-rs/forge-std/releases/tag/v1.9.7",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/releases/tag/v5.3.0",
+    "https://raw.githubusercontent.com/ethereum/solc-bin/gh-pages/linux-amd64/list.json",
+    "https://github.com/foundry-rs/book/blob/master/src/pages/reference/forge/build.mdx"
+  ]
+}

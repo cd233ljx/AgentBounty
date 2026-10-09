@@ -1,0 +1,16 @@
+mkdir -p .local-data/anvil
+docker compose -f infra/compose.local.yaml up -d --wait --wait-timeout 60
+ Network agentbounty-course-local_local Creating 
+ Network agentbounty-course-local_local Created 
+ Container agentbounty-course-local-kubo-1 Creating 
+ Container agentbounty-course-local-anvil-1 Creating 
+ Container agentbounty-course-local-anvil-1 Created 
+ Container agentbounty-course-local-kubo-1 Created 
+ Container agentbounty-course-local-kubo-1 Starting 
+ Container agentbounty-course-local-anvil-1 Starting 
+ Container agentbounty-course-local-kubo-1 Started 
+ Container agentbounty-course-local-anvil-1 Started 
+ Container agentbounty-course-local-anvil-1 Waiting 
+ Container agentbounty-course-local-kubo-1 Waiting 
+ Container agentbounty-course-local-anvil-1 Healthy 
+ Container agentbounty-course-local-kubo-1 Healthy 

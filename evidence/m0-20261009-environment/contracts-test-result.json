@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/home/cd233/CODE/AgentBounty/.tools/foundry/v1.8.5/forge",
+    "test",
+    "--offline",
+    "--use",
+    "/home/cd233/CODE/AgentBounty/.tools/solc/0.8.28/solc",
+    "-vv"
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty/contracts",
+  "startedAt": "2026-10-09T13:07:31.222268+00:00",
+  "finishedAt": "2026-10-09T13:07:31.457906+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m0-20261009-environment/contracts-test.log",
+  "logSha256": "8a77754039a318f9dd49b39d9fc8bc060e56470a9d704325e27572ec430a8b07"
+}
