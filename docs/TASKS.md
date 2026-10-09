@@ -105,7 +105,7 @@ M4 闸门：有可以独立检查的结果和一套稳定的课堂演示，而�
 | 任务 | 状态 | 本轮结果与证据 |
 |---|---|---|
 | T-001 | DONE | 固定上游提交、9 个指定 blob 核对、保留 Git 历史和 LICENSE；baseline-checks.json |
-| T-002 | DONE | 四模块入口、原有锁文件、缺失合约依赖与配置差异已整理；UPSTREAM_DIFF.md / versions.json |
+| T-002 | IN_PROGRESS | 四模块构建入口、锁文件、工具链和配置差异已整理；全文复核发现 SPEC §15.1 要求的 HTTP/MCP“已有 / 修改 / 新增”接口映射尚未补齐 |
 | T-003 | DONE | 实际构建/类型检查、101 合约测试与前端 lint 通过；原始失败和最终日志均保留 |
 | T-004 | DONE | Node/npm/Foundry/solc/依赖commits/Python/Kubo/Wrangler 已固定；准备回环本地基础设施 |
 | T-005—T-026 / X-001—X-005 | NOT_STARTED | 未开展部署、钱包、业务适配或后续功能 |
@@ -114,4 +114,12 @@ M4 闸门：有可以独立检查的结果和一套稳定的课堂演示，而�
 
 本次使用新 Git 工作树和 npm ci；未开展空白 VM / Windows 复现，完整 AC-01 及其余产品 AC 保持 NOT_RUN。前端有 4 个 lint warning、Privy 无配置时的 hook warning、Google 字体网络依赖；依赖审计告警待后续处理。构建兼容 7 个前端文件，核心合约及测试源码未改。
 
-后续依赖任务：用户决定开展实现后，从 T-005 自己的 Anvil token / Escrow 部署开始，不直接启动作者部署/钱包脚本。
+后续依赖任务：先完成 T-002 的接口差异映射，并将已有构建日志按 AC-01 定义归档到验收记录；再从 T-005 自己的 Anvil token / Escrow 部署开始，不直接启动作者部署/钱包脚本。
+
+### 2026-10-09 全文复核修正
+
+原始规格 `docs/spec-bundle/AgentBounty_SPEC_v1.0.md` 共 1337 行，已通读并与当前实现、状态记录和推进建议对照。`docs/SPEC.md` 与原文逐字节相同；原始包各项 SHA256 校验仍通过。
+
+本次将 T-002 从 DONE 修正为 IN_PROGRESS，是补记规格收尾缺口，未撤销已运行的构建和 101 项上游合约测试结果。T-003 的 DONE 仅表示该行定义的上游构建/类型检查/已有测试已执行，不能解释为完整产品验收通过。当前 AC-01 在验收表中仍为 NOT_RUN，需要根据已存的真实命令与日志明确其证据范围，不能把空白 VM 或跨平台复现擅自增加为规格未要求的前置条件。
+
+M0 的构建与依赖基础已通过；完整 M0 收尾尚未完成。M1—M4 顺序来自 SPEC §22，保持不变。M2 必须覆盖统一部署清单/ABI、StorageAdapter、RPC Indexer、Relay、浏览器 injected wallet、MCP 和恢复材料，不能概括后遗漏成仅接通网页。
