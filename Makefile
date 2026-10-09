@@ -3,7 +3,7 @@ PROFILE ?= course-local-scripted
 ENV := ./scripts/with-env.sh
 COMPOSE := docker compose -f infra/compose.local.yaml
 
-.PHONY: doctor bootstrap build typecheck lint test up down status check-services relay-bundle
+.PHONY: doctor bootstrap build typecheck lint test up stop down status check-services relay-bundle
 
 doctor:
 	$(ENV) python scripts/doctor.py
@@ -33,8 +33,11 @@ up:
 	mkdir -p .local-data/anvil
 	$(COMPOSE) up -d --wait --wait-timeout 60
 
-down:
-	$(COMPOSE) down
+stop:
+	$(COMPOSE) stop
+
+# Retain the SPEC command name while preserving containers, networks and data.
+down: stop
 
 status:
 	$(COMPOSE) ps
