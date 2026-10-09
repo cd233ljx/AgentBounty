@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "agentbounty.spec-baseline.v1",
+  "specVersion": "1.0.0",
+  "reviewDate": "2026-10-08",
+  "reviewType": "selected-source-static-review-and-official-documentation-check",
+  "repositories": [
+    {
+      "repository": "s0nderlabs/souq",
+      "role": "primary-product-reproduction-baseline",
+      "commit": "6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+      "commitDateObserved": "2026-04-22T04:13:46Z",
+      "url": "https://github.com/s0nderlabs/souq/tree/6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+      "rootLicenseObserved": "Apache-2.0",
+      "selectedFilesRead": [
+        {
+          "path": "contracts/src/AgenticJobEscrow.sol",
+          "gitBlobSha": "7ea5b50cda423d2bdf85060f2cab96701c72bece",
+          "url": "https://github.com/s0nderlabs/souq/blob/6bf174a1fc45564ddc39551cb9225dd8abba0b81/contracts/src/AgenticJobEscrow.sol",
+          "reviewExtent": "file-content"
+        },
+        {
+          "path": "contracts/foundry.toml",
+          "gitBlobSha": "bc4ac0bc1fd421f1fc5a52c3a0226b7cbc07c1c6",
+          "url": "https://github.com/s0nderlabs/souq/blob/6bf174a1fc45564ddc39551cb9225dd8abba0b81/contracts/foundry.toml",
+          "reviewExtent": "file-content"
+        },
+        {
+          "path": "frontend/package.json",
+          "gitBlobSha": "6d758d0057267c525d385fcee9a97571b5b7ab15",
+          "url": "https://github.com/s0nderlabs/souq/blob/6bf174a1fc45564ddc39551cb9225dd8abba0b81/frontend/package.json",
+          "reviewExtent": "file-content"
+        },
+        {
+          "path": "plugin/src/config.ts",
+          "gitBlobSha": "85ca38c2715ef32ef248e9c4a4535302fc33197c",
+          "url": "https://github.com/s0nderlabs/souq/blob/6bf174a1fc45564ddc39551cb9225dd8abba0b81/plugin/src/config.ts",
+          "reviewExtent": "file-content"
+        },
+        {
+          "path": "plugin/src/ipfs.ts",
+          "gitBlobSha": "975a54062f7aaa016ce26ce6ee153c2b28e2e63d",
+          "url": "https://github.com/s0nderlabs/souq/blob/6bf174a1fc45564ddc39551cb9225dd8abba0b81/plugin/src/ipfs.ts",
+          "reviewExtent": "file-content"
+        },
+        {
+          "path": "plugin/src/protocol.ts",
+          "gitBlobSha": "3ea1260bd7322a60dc22086b1af4fece6500fd12",
+          "url": "https://github.com/s0nderlabs/souq/blob/6bf174a1fc45564ddc39551cb9225dd8abba0b81/plugin/src/protocol.ts",
+          "reviewExtent": "file-content"
+        },
+        {
+          "path": "plugin/src/tools/create-job.ts",
+          "gitBlobSha": "2cb4e22ff923feb52d3d7dedf47931c4a4eab206",
+          "url": "https://github.com/s0nderlabs/souq/blob/6bf174a1fc45564ddc39551cb9225dd8abba0b81/plugin/src/tools/create-job.ts",
+          "reviewExtent": "selected-line-range"
+        },
+        {
+          "path": "relay/src/index.ts",
+          "gitBlobSha": "47ae694f8f98f0f486601563d89739ef41ea726b",
+          "url": "https://github.com/s0nderlabs/souq/blob/6bf174a1fc45564ddc39551cb9225dd8abba0b81/relay/src/index.ts",
+          "reviewExtent": "file-content"
+        },
+        {
+          "path": "relay/wrangler.toml",
+          "gitBlobSha": "f0f1ca3c0e83d786f85d7b485ae81a85b9562ced",
+          "url": "https://github.com/s0nderlabs/souq/blob/6bf174a1fc45564ddc39551cb9225dd8abba0b81/relay/wrangler.toml",
+          "reviewExtent": "file-content"
+        }
+      ]
+    },
+    {
+      "repository": "erc-8183/base-contracts",
+      "role": "comparison-reference-only",
+      "commit": "142e669c1fd318486a4628395b629f033654dd06",
+      "url": "https://github.com/erc-8183/base-contracts/tree/142e669c1fd318486a4628395b629f033654dd06",
+      "reviewExtent": "main-ref-resolved; no build or full-source audit performed"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "ERC-8183",
+      "url": "https://eips.ethereum.org/EIPS/eip-8183",
+      "statusObserved": "Draft",
+      "observedOn": "2026-10-08"
+    },
+    {
+      "id": "ERC-8004",
+      "url": "https://eips.ethereum.org/EIPS/eip-8004",
+      "statusObserved": "Draft",
+      "observedOn": "2026-10-08"
+    }
+  ],
+  "verification": {
+    "selectedSourceRead": true,
+    "officialDocumentationChecked": true,
+    "dependenciesInstalled": false,
+    "sourceBuilt": false,
+    "upstreamTestsExecuted": false,
+    "contractsDeployed": false,
+    "liveAgentExecuted": false,
+    "endToEndTested": false,
+    "securityAuditCompleted": false
+  },
+  "decisions": {
+    "defaultApproach": "Souq fork with course-local adapters; preserve core contract semantics",
+    "localBlockchain": "Anvil",
+    "defaultWallet": "EOA",
+    "storage": "self-hosted local Kubo",
+    "evaluator": "one designated address per job",
+    "agentModes": [
+      "live",
+      "explicitly-labelled-scripted"
+    ],
+    "coreContractChanges": "none by default; deployment freezes owner authority before use",
+    "erc8004": "optional extension, not a v1.0 requirement",
+    "productionAndRealFunds": "out of scope"
+  },
+  "notes": [
+    "Git blob SHAs identify upstream source objects, not locally generated file SHA-256 checksums.",
+    "This bundle contains specifications and result templates, not application code or completed runtime evidence.",
+    "Compatibility changes require explicit records; source availability does not prove buildability or security."
+  ]
+}

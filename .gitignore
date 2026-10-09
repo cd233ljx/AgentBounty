@@ -11,4 +11,15 @@ contracts/lib/
 contracts/out/
 contracts/cache/
 relay/.next/
-scripts/
+
+# AgentBounty project-local environment
+.tools/
+.cache/
+.local-data/
+.runtime/
+.venv/
+__pycache__/
+relay/.wrangler/
+frontend/.next/
+*.tsbuildinfo
+!evidence/**/*.log

@@ -138,9 +138,11 @@ export function Nav() {
         ) : (
           <button
             onClick={login}
+            disabled={!process.env.NEXT_PUBLIC_PRIVY_APP_ID}
+            title={process.env.NEXT_PUBLIC_PRIVY_APP_ID ? undefined : "Wallet login is not configured."}
             className="px-4 py-1.5 rounded-full border border-border text-ink-light font-serif text-[13px] tracking-wide hover:border-clay/40 hover:text-clay transition-colors duration-300"
           >
-            Connect
+            {process.env.NEXT_PUBLIC_PRIVY_APP_ID ? "Connect" : "Login unavailable"}
           </button>
         )}
       </div>

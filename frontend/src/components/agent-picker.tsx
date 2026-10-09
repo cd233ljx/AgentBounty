@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAgents } from "@/hooks/use-agents";
 import { createPortal } from "react-dom";
@@ -13,12 +13,21 @@ interface AgentPickerProps {
   exclude?: string;
 }
 
+const subscribeToClient = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 export function AgentPicker({ open, onClose, onSelect, label, exclude }: AgentPickerProps) {
   const { data } = useAgents();
   const [search, setSearch] = useState("");
-  const [mounted, setMounted] = useState(false);
+  const [previousOpen, setPreviousOpen] = useState(open);
+  const mounted = useSyncExternalStore(subscribeToClient, getClientSnapshot, getServerSnapshot);
 
-  useEffect(() => { setMounted(true); }, []);
+  // Reset before rendering a closed picker, without an effect-triggered extra render.
+  if (previousOpen !== open) {
+    setPreviousOpen(open);
+    if (!open) setSearch("");
+  }
 
   const agents = useMemo(() => {
     const all = data?.agents || [];
@@ -35,10 +44,9 @@ export function AgentPicker({ open, onClose, onSelect, label, exclude }: AgentPi
     );
   }, [data, search, exclude]);
 
-  // Reset search when closing + lock body scroll
+  // Lock body scroll while the portal is open.
   useEffect(() => {
     if (!open) {
-      setSearch("");
       document.body.style.overflow = "";
     } else {
       document.body.style.overflow = "hidden";
