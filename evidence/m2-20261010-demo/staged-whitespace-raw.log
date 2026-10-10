@@ -1,0 +1,109 @@
+evidence/m2-20261010-demo/api-before-headers.txt:1: trailing whitespace.
++HTTP/1.1 200 OK
+evidence/m2-20261010-demo/api-before-headers.txt:2: trailing whitespace.
++Transfer-Encoding: chunked
+evidence/m2-20261010-demo/api-before-headers.txt:3: trailing whitespace.
++Cache-Control: no-store, max-age=0
+evidence/m2-20261010-demo/api-before-headers.txt:4: trailing whitespace.
++Connection: keep-alive
+evidence/m2-20261010-demo/api-before-headers.txt:5: trailing whitespace.
++Content-Type: application/json
+evidence/m2-20261010-demo/api-before-headers.txt:6: trailing whitespace.
++Date: Sat, 10 Oct 2026 13:24:10 GMT
+evidence/m2-20261010-demo/api-before-headers.txt:7: trailing whitespace.
++Keep-Alive: timeout=4
+evidence/m2-20261010-demo/api-before-headers.txt:8: trailing whitespace.
++Proxy-Connection: keep-alive
+evidence/m2-20261010-demo/api-before-headers.txt:9: trailing whitespace.
++Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+evidence/m2-20261010-demo/api-before-headers.txt:10: trailing whitespace.
++X-Content-Type-Options: nosniff
+evidence/m2-20261010-demo/api-before-headers.txt:11: trailing whitespace.
++
+evidence/m2-20261010-demo/api-before-headers.txt:11: new blank line at EOF.
+evidence/m2-20261010-demo/api-final-headers.txt:1: trailing whitespace.
++HTTP/1.1 200 OK
+evidence/m2-20261010-demo/api-final-headers.txt:2: trailing whitespace.
++vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+evidence/m2-20261010-demo/api-final-headers.txt:3: trailing whitespace.
++cache-control: no-store, max-age=0
+evidence/m2-20261010-demo/api-final-headers.txt:4: trailing whitespace.
++content-type: application/json
+evidence/m2-20261010-demo/api-final-headers.txt:5: trailing whitespace.
++x-content-type-options: nosniff
+evidence/m2-20261010-demo/api-final-headers.txt:6: trailing whitespace.
++Date: Sat, 10 Oct 2026 13:31:44 GMT
+evidence/m2-20261010-demo/api-final-headers.txt:7: trailing whitespace.
++Connection: keep-alive
+evidence/m2-20261010-demo/api-final-headers.txt:8: trailing whitespace.
++Keep-Alive: timeout=5
+evidence/m2-20261010-demo/api-final-headers.txt:9: trailing whitespace.
++Transfer-Encoding: chunked
+evidence/m2-20261010-demo/api-final-headers.txt:10: trailing whitespace.
++
+evidence/m2-20261010-demo/api-final-headers.txt:10: new blank line at EOF.
+evidence/m2-20261010-demo/final-stop.log:2: trailing whitespace.
++ Container agentbounty-course-local-kubo-1 Stopping 
+evidence/m2-20261010-demo/final-stop.log:3: trailing whitespace.
++ Container agentbounty-course-local-anvil-1 Stopping 
+evidence/m2-20261010-demo/final-stop.log:4: trailing whitespace.
++ Container agentbounty-course-local-kubo-1 Stopped 
+evidence/m2-20261010-demo/final-stop.log:5: trailing whitespace.
++ Container agentbounty-course-local-anvil-1 Stopped 
+evidence/m2-20261010-demo/frontend-build.log:25: trailing whitespace.
++  Generating static pages using 15 workers (2/9) 
+evidence/m2-20261010-demo/frontend-build.log:26: trailing whitespace.
++  Generating static pages using 15 workers (4/9) 
+evidence/m2-20261010-demo/frontend-build.log:27: trailing whitespace.
++  Generating static pages using 15 workers (6/9) 
+evidence/m2-20261010-demo/frontend-build.log:50: new blank line at EOF.
+evidence/m2-20261010-demo/frontend-lint.log:15: new blank line at EOF.
+evidence/m2-20261010-demo/local-response-headers.txt:1: trailing whitespace.
++HTTP/1.1 200 OK
+evidence/m2-20261010-demo/local-response-headers.txt:2: trailing whitespace.
++Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+evidence/m2-20261010-demo/local-response-headers.txt:3: trailing whitespace.
++link: </_next/static/media/68d403cf9f2c68c5-s.p.00d1o87t2t-bn.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/7ebf22b5a21034f8-s.p.10_7676vm7pyy.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/IoskeleyMono_Medium-s.p.0.wkm3ju4o_x0.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/IoskeleyMono_Regular-s.p.0vw0-ybntf9t7.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/IoskeleyMono_SemiBold-s.p.0f0wpna_2l19d.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/e41d5df559864f9e-s.p.0gq7fw9.sy_5..woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2"
+evidence/m2-20261010-demo/local-response-headers.txt:4: trailing whitespace.
++Cache-Control: no-cache, must-revalidate
+evidence/m2-20261010-demo/local-response-headers.txt:5: trailing whitespace.
++X-Powered-By: Next.js
+evidence/m2-20261010-demo/local-response-headers.txt:6: trailing whitespace.
++Content-Type: text/html; charset=utf-8
+evidence/m2-20261010-demo/local-response-headers.txt:7: trailing whitespace.
++Date: Sat, 10 Oct 2026 13:31:59 GMT
+evidence/m2-20261010-demo/local-response-headers.txt:8: trailing whitespace.
++Connection: keep-alive
+evidence/m2-20261010-demo/local-response-headers.txt:9: trailing whitespace.
++Keep-Alive: timeout=5
+evidence/m2-20261010-demo/local-response-headers.txt:10: trailing whitespace.
++Transfer-Encoding: chunked
+evidence/m2-20261010-demo/local-response-headers.txt:11: trailing whitespace.
++
+evidence/m2-20261010-demo/local-response-headers.txt:11: new blank line at EOF.
+evidence/m2-20261010-demo/plugin-build-final.log:4: new blank line at EOF.
+evidence/m2-20261010-demo/root-response-headers.txt:1: trailing whitespace.
++HTTP/1.1 307 Temporary Redirect
+evidence/m2-20261010-demo/root-response-headers.txt:2: trailing whitespace.
++Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+evidence/m2-20261010-demo/root-response-headers.txt:3: trailing whitespace.
++link: </_next/static/media/68d403cf9f2c68c5-s.p.00d1o87t2t-bn.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/7ebf22b5a21034f8-s.p.10_7676vm7pyy.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/IoskeleyMono_Medium-s.p.0.wkm3ju4o_x0.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/IoskeleyMono_Regular-s.p.0vw0-ybntf9t7.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/IoskeleyMono_SemiBold-s.p.0f0wpna_2l19d.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/e41d5df559864f9e-s.p.0gq7fw9.sy_5..woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2"
+evidence/m2-20261010-demo/root-response-headers.txt:4: trailing whitespace.
++location: /local
+evidence/m2-20261010-demo/root-response-headers.txt:5: trailing whitespace.
++Cache-Control: no-cache, must-revalidate
+evidence/m2-20261010-demo/root-response-headers.txt:6: trailing whitespace.
++X-Powered-By: Next.js
+evidence/m2-20261010-demo/root-response-headers.txt:7: trailing whitespace.
++Content-Type: text/html; charset=utf-8
+evidence/m2-20261010-demo/root-response-headers.txt:8: trailing whitespace.
++Date: Sat, 10 Oct 2026 13:31:59 GMT
+evidence/m2-20261010-demo/root-response-headers.txt:9: trailing whitespace.
++Connection: keep-alive
+evidence/m2-20261010-demo/root-response-headers.txt:10: trailing whitespace.
++Keep-Alive: timeout=5
+evidence/m2-20261010-demo/root-response-headers.txt:11: trailing whitespace.
++Transfer-Encoding: chunked
+evidence/m2-20261010-demo/root-response-headers.txt:12: trailing whitespace.
++
+evidence/m2-20261010-demo/root-response-headers.txt:12: new blank line at EOF.

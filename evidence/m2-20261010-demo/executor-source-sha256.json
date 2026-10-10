@@ -1,0 +1,18 @@
+{
+  "fixtures/python-function-repair/dedupe-stable-v1/README.md": "73889b0690a96016bb86e167053f91b02f71777036ac81b27a944710c1862da6",
+  "fixtures/python-function-repair/dedupe-stable-v1/policy.json": "7e80385912775b2f683a8569e1a40f572273628b9d2ad62b02f1ac6a298328e0",
+  "fixtures/python-function-repair/dedupe-stable-v1/private-cases.json": "bdebb17728a262bafadc8f468551a53a3d56d5104f14b5703edb9c2a27e28969",
+  "fixtures/python-function-repair/dedupe-stable-v1/public-cases.json": "80a374ecdcc59d20e180d880de8b03df30c770f686c43e3fafdf53db6da770e1",
+  "fixtures/python-function-repair/dedupe-stable-v1/reference.py": "7a968bb51d860d50b884b08f3af68a2a5d373cadbffff012d9dc0d4dda7ae131",
+  "fixtures/python-function-repair/dedupe-stable-v1/src/solution.py": "e1c710dce0b303a85090cbca8c7b8e279eb3f65b69fa15d0da26613046e3268a",
+  "fixtures/python-function-repair/merge-intervals-v1/README.md": "d2112e8a282eb8c7dab7885e152901c7b9497c496285055ac23e0b33b09ba55b",
+  "fixtures/python-function-repair/merge-intervals-v1/policy.json": "2a216d58b70b240a7157056a368d6539227515daef92edc1c0c15b49ff83f8de",
+  "fixtures/python-function-repair/merge-intervals-v1/private-cases.json": "52799189e04d133e8eedd2325cf7531179326646958ff2dd3c2a4df05657b9de",
+  "fixtures/python-function-repair/merge-intervals-v1/public-cases.json": "804857bfa72a5dfb164c9cdbbfb8fe9ebcd5750e401c0cae01a86569d65d8684",
+  "fixtures/python-function-repair/merge-intervals-v1/reference.py": "7d05b8cb372349096caacfc9860cc5fca558f8b89dc7c70f65b0e7be3ebad54c",
+  "fixtures/python-function-repair/merge-intervals-v1/src/solution.py": "8e25d90653582c81c141022bc9e58275fcab0ddf0e958a3b54156e1f8d475399",
+  "services/executor/README.md": "6c44dc195e91947bb4e2e05c654f3b34f3fd432577300a603cb0cf33125fcd9e",
+  "services/executor/runner.py": "527048e44f3c18ea6a22fced319609520de14ab17feca1345e501d4a20798e73",
+  "services/executor/tests/test_runner.py": "0ce6611e92e06011bcc2a8b815c81ea0b0c0f925db559b69dc587f919ecdb49c",
+  "services/executor/wrapper.py": "0a29ce2d93fe44516beb9b963301e0859be443dfa8828d6cb1c0afff639bc8b0"
+}

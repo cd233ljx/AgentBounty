@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "agentbounty.recovery.v1",
+  "runId": "c7e3fef0-4835-4b21-a188-056ed0a7d5fa",
+  "scope": {
+    "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+    "chainId": 31337,
+    "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+    "jobId": "5"
+  },
+  "mode": "scripted",
+  "modelCalls": 0,
+  "deploymentManifestHash": "3fbedcb4da640d1e282ab442e61ceea0cc105fafe3582954be7b6722f18f1b06",
+  "roles": {
+    "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "treasury": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "deployer": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+  },
+  "stage": "Completed",
+  "artifacts": [
+    {
+      "cid": "bafkreieoexmqmu2yfsa4cqicfpe6latv7svq3xyoswfdwvavnypy2r2tte",
+      "contentHash": "0xc86cb07584b857abdd32777b1a160c796761dae94bddb41eec877835ff2fb3c2",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 298,
+      "mediaType": "text/x-python",
+      "logicalPath": "src/solution.py",
+      "kind": "input",
+      "cidCommitment": "0xc557c8c888bc51676c8d9f1e0095c70464be3b9dc7b2fc0427a03ec80a42434e"
+    },
+    {
+      "cid": "bafkreieajbl37jzklx5rmte43o73r7u6xtkxkdsadqgk4animvu5mxmgqq",
+      "contentHash": "0xeacdbfadbef40c07992d9bf1a8f37680dfa9ef19d8cbf558e6709ec5e3f94947",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 421,
+      "mediaType": "application/json",
+      "logicalPath": "tests/public-cases.json",
+      "kind": "public-cases",
+      "cidCommitment": "0x30712e53073caab97b399de8a517ff67e00541a0a9b3728b20c360f4ab3ee0cd"
+    },
+    {
+      "cid": "bafkreibngthsa32s4frt27ozabnfa5pdiqqw6ol3nq3ai7w2p2qxkqh36m",
+      "contentHash": "0x2d39424222db24d4607279a2a2415dd41420db7615c501fccc142ad6d5b0c190",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 2888,
+      "mediaType": "application/json",
+      "logicalPath": "manifests/task.json",
+      "kind": "task",
+      "cidCommitment": "0xa20c4c65952f291f418453e41d3a65553f492744d41269d90944aeda0c962151"
+    },
+    {
+      "cid": "bafkreid5aw4mwnzdjeewzkwpzgdazrp4uvmproe5y7dq6znq467d5owvjq",
+      "contentHash": "0x3f2803e80d46fcf7c10254a2e0ef379e01bd3061eb8974dc1564a62486024b90",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 320,
+      "mediaType": "text/x-python",
+      "logicalPath": "src/solution.py",
+      "kind": "candidate",
+      "cidCommitment": "0x1f8e11545dd0cd059b140307f50311e85d94e81980f0623e1748f6f613a2d32c"
+    },
+    {
+      "cid": "bafkreic6fmhl24cz4pgpqdc4jljlc5cqwza2zcu747w73mtsbj5g7t55yi",
+      "contentHash": "0xe5135eab810939da44dc283f2820a90bac0d3dab8a7e5d25d4d0702768a0acce",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 1099,
+      "mediaType": "application/json",
+      "logicalPath": "manifests/delivery.json",
+      "kind": "delivery",
+      "cidCommitment": "0x076d6f9a7be1dceb8b52a1c918ee122880604ea22ba7939c3d7f95cc6fbe6c65"
+    },
+    {
+      "cid": "bafkreibqcdocd7tnd4mwzh2lmmf4hsm5mvo3pawqgvjtpffqdaehgt5nfq",
+      "contentHash": "0xe4d64ce261e6141913e11c456b5ccf2fe1d848a737f3fee43953fe5e0b945d0b",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 2747,
+      "mediaType": "application/json",
+      "logicalPath": "reports/verification.json",
+      "kind": "report",
+      "cidCommitment": "0x44b4213f7f0c24b570c590ab40417b848ec9df2f348f76b19772a7220fe13ff1"
+    }
+  ],
+  "transactions": [
+    "0x2d859a550d682294cf725d3b4b38e96e8a1bd04c4de8b92c249ef1d1952de15d",
+    "0xf7ca14e295f0fcec7ca59f0a15d9aa880e7dfa2d527fab33f1bf23d0270d3b00",
+    "0x7713e918824bf297f7294d031136e5001c3ff04669606dccfa4a376468217ab6",
+    "0x316fab9bb5caa6b9ebd4c8d6c21aee18163e6b39efd1b138ff3d7999eeb00548",
+    "0x323fd59b042bb8e39725a7d32664fa17547a40abecbf22171b554281cc66a45c",
+    "0xfa26e7a577f099fb833778b3cdcb047d6f920ba336a2da6b93e4d3c10743f0c0"
+  ],
+  "settlement": {
+    "reportCid": "bafkreibqcdocd7tnd4mwzh2lmmf4hsm5mvo3pawqgvjtpffqdaehgt5nfq",
+    "reason": "0x44b4213f7f0c24b570c590ab40417b848ec9df2f348f76b19772a7220fe13ff1",
+    "decodedReason": "0x44b4213f7f0c24b570c590ab40417b848ec9df2f348f76b19772a7220fe13ff1",
+    "transactionHash": "0xfa26e7a577f099fb833778b3cdcb047d6f920ba336a2da6b93e4d3c10743f0c0",
+    "verified": true
+  },
+  "archive": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/artifacts",
+  "retrieval": "本项目 Kubo POST /api/v0/cat?arg=<cid>；本地原始副本仍须复核 CID、keccak256 内容和链上承诺。"
+}

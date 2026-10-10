@@ -1,0 +1,39 @@
+{
+  "verifiedAt": "2026-10-10T13:22:19.547197Z",
+  "command": "RUN_EXECUTOR_DOCKER_TESTS=1 ./scripts/with-env.sh python -m unittest discover -s services/executor/tests -v",
+  "exitCode": 0,
+  "tests": 11,
+  "durationSeconds": 20.427,
+  "log": "executor-tests-final-2.log",
+  "dockerAttemptsInSuite": 40,
+  "cliKnownWrong": {
+    "exitCode": 0,
+    "verdict": "fail",
+    "summary": {
+      "failed": 2,
+      "infrastructureErrors": 0,
+      "passed": 2,
+      "timedOut": 0,
+      "total": 4
+    },
+    "stdout": "executor-cli-known-wrong-public.json"
+  },
+  "cliInfrastructure": {
+    "exitCode": 2,
+    "verdict": "infrastructure_error",
+    "command": [
+      "./scripts/with-env.sh",
+      "python",
+      "services/executor/runner.py",
+      "--template",
+      "not-allowed",
+      "--candidate",
+      "/home/cd233/CODE/AgentBounty/fixtures/python-function-repair/dedupe-stable-v1/reference.py",
+      "--suite",
+      "private"
+    ],
+    "stdout": "executor-cli-infrastructure-error.json"
+  },
+  "limits": "Resource fields inspected from actual Docker containers; no RAM/pids stress experiment was performed.",
+  "testOverrides": "Only Docker startup failure and absent image tests override entrypoint/image in test harness; all other candidate executions use production fixed parameters."
+}

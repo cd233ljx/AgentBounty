@@ -1,0 +1,12 @@
+{
+  "command": [
+    "make",
+    "test-scripted"
+  ],
+  "startedAt": "2026-10-10T13:22:29.738716+00:00",
+  "finishedAt": "2026-10-10T13:22:46.693877+00:00",
+  "durationSeconds": 16.955,
+  "exitCode": 2,
+  "result": "FAIL",
+  "log": "scripted-e2e.log"
+}

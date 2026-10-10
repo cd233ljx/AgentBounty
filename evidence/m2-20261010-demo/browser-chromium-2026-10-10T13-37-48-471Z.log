@@ -1,0 +1,9 @@
+[1010/213748.525430:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:126] Should skip nVidia device named: nvidia-drm
+
+DevTools listening on ws://127.0.0.1:36771/devtools/browser/69c03880-661f-4434-863e-11cd16ff61d0
+[1010/213749.056772:INFO:CONSOLE:2432] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213749.131090:INFO:CONSOLE:2432] "[HMR] connected", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213749.287220:INFO:CONSOLE:2432] "[Fast Refresh] rebuilding", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213749.399129:INFO:CONSOLE:2432] "[Fast Refresh] done in 212ms", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213750.734527:INFO:CONSOLE:2432] "[Fast Refresh] rebuilding", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213750.847755:INFO:CONSOLE:2432] "[Fast Refresh] done in 214ms", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)

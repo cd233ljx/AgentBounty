@@ -1,0 +1,10 @@
+{
+  "mode": "chain-demo",
+  "modelCalls": 0,
+  "startedAt": "2026-10-10T13:27:20.394Z",
+  "receipts": [],
+  "clientBalance": "10000000000",
+  "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+  "status": "PASS",
+  "finishedAt": "2026-10-10T13:27:20.838Z"
+}

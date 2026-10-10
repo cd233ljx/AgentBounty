@@ -148,7 +148,7 @@ M0 的构建与依赖基础已通过；完整 M0 收尾尚未完成。M1—M4 �
 
 后续依赖任务：T-005——仅在自己的 Anvil 31337 中部署 Mock BOUNTY 和 Escrow，再推进角色钱包及三角色链上闭环。
 
-## 2026-10-10 M1 演示交接（当前状态）
+## 2026-10-10 M1 演示交接（历史状态）
 
 用户本轮要求“推进”，并明确“就是个演示系统，不用做得太完整”。范围记录在 `docs/adr/0001-course-local-demo.md`；本轮交付最小真实链上演示，完整 P0 与生产化能力不作为本轮完成条件。
 
@@ -165,3 +165,35 @@ M0 的构建与依赖基础已通过；完整 M0 收尾尚未完成。M1—M4 �
 实际运行：`make local-build`、`make test-e2e`（包括部署、初始化、5 组钱包检查与三种资金分支）、固定工具链的完整 Foundry 套件（120 项 PASS，原 101 + 新 19）。原核心合约、原测试与锁文件保持上游 / M0 一致。证据在 `evidence/m1-20261010-chain/`；命令、退出码、部署、余额与限制见 `docs/M1_DEMO.md`。
 
 边界：合成任务 / 交付 / 报告、没有模型或 Python 验收执行、工件本地保存而非上传 IPFS；没有完整 pending 恢复与多进程 nonce 锁。Web 与默认上游 MCP 仍未适配，不能作为本轮本地产品入口。下一步只按演示需要接入中文页面和最小受控任务 / Agent，不展开完整平台工程。
+
+## 2026-10-10 scripted 中文工作台交接（最新状态）
+
+延续用户的演示范围，依据 [ADR-0002](adr/0002-scripted-python-demo.md) 接入两个受控 Python 模板、Kubo 工件、独立容器验收与中文只读工作台。用户确认模型暂缓，后续接本机 agy；本轮所有运行均为 `mode=scripted`、`modelCalls=0`。以上 M1 交接保留为该轮历史，不将当前演示子集计为完整 M2、M3 或 P0 完成。
+
+| 任务 | 当前状态 | 已交付范围与剩余工作 |
+|---|---|---|
+| T-001—T-009 | DONE | M0 / M1 的部署、三角色 CLI、资金与权限证据保留；核心合约、原测试和依赖锁文件未改 |
+| T-010 | IN_PROGRESS | 演示使用部署清单、编译 ABI 和可校验 Task / Delivery / Verification / Run 数据；完整跨模块统一契约仍未完成 |
+| T-011 | IN_PROGRESS | 小于 256 KiB 的工件真实上传、取回、CID / 内容 hash 校验，保存原始副本与恢复票据；完整恢复流程未验收 |
+| T-014—T-015 | IN_PROGRESS | `/local` 展示真实链上状态、余额、代码差异、报告与 calldata 绑定；Web 只读，浏览器钱包写入流程未实现 |
+| T-016 | DONE | 两个冻结模板均具备错误 / 正确实现、公开与私有案例、policy、版本与内容哈希，并实际执行验证 |
+| T-017 | DONE | 新容器、无网络、非 root、只读文件、无宿主密钥或 Docker socket；超时和输出上限实际测试。RAM / pids 配置经容器实查，压力测试仍为 NOT_RUN |
+| T-018—T-019 | IN_PROGRESS | scripted Provider 与独立 Evaluator 进程可真实执行容器测试、判定及结算；live 模型和完整 Agent 工具循环未做 |
+| T-020—T-021 | IN_PROGRESS | 三场景提交 / 报告 / 结算与中文轨迹、日志、差异和恢复票据已接通；pending 恢复及完整运行管理未做 |
+| T-012—T-013、T-022—T-026 / X-001—X-005 | NOT_STARTED | Relay / RPC Indexer、完整验收与恢复、连续十次稳定性及 P1 尚未开展 |
+
+三次真实运行分别为 job 4 稳定去重成功、job 5 区间合并成功、job 6 已知错误交付拒绝；每次包含 6 笔已确认交易和 6 个工件引用，共 18 笔交易、18 个引用（重复内容可共用 CID）。两个成功任务各以 100 BOUNTY 分账 90 / 5 / 5；失败任务的独立验收为 2 / 6 通过、4 / 6 失败，真实 reject 将 100 BOUNTY 全额退 Client。恢复票据按环境与 job 保存，所有工件都经 Kubo 取回核验。
+
+实际证据位于 `evidence/m2-20261010-demo/`：
+
+| 实际验证 | 结果与证据 |
+|---|---|
+| 固定工具链 plugin 编译、前端类型 / lint / build | PASS；`plugin-build-final.json` / `.log`、`frontend-checks.json`、`frontend-build.json` / `.log`，保留原 4 个 lint warning |
+| `make test-scripted` | 最终 exit 0，Storage 9 项 PASS / 0 skip，三场景与独立证据复核 PASS；`scripted-e2e-final.json` / `.log`、`runs/*/evidence.json` |
+| 实际容器执行器复跑 | 11 项 PASS / 0 skip；`executor-entry-final.json` / `.log`，包括网络 / 挂载 / 配置实查、stdout 伪造、超时、输出上限与基础设施错误分类 |
+| 浏览器和只读 API | 19 项 PASS，1366×768 与 1920×1080 真实场景截图；`browser-checks.json` 与 `screenshots/`，钱包拒绝 / 错网络 / 恶意文本 / HTTP 故障负向项明确标为客户端测试 fixture |
+| 基线 / 已知开发密钥扫描及停止 | `delivery-check-2026-10-10T13-31-43-201Z.json` 记录基线一致及指定扫描无匹配；`make stop` exit 0，`final-stop.json` / `.log`，保留链与 Kubo 数据卷 |
+
+历史失败和验证范围保留：首次 `scripted-e2e.log` 在 Storage fixture 缺失新增余额区块字段时失败，尚未进入新 Python / 链上场景；修正后 `scripted-e2e-final.log` 中的 Python 测试当时仍有 6 项 Docker skip。随后 Makefile 显式设置 `RUN_EXECUTOR_DOCKER_TESTS=1`，按 `executor-entry-final.json` 中实际命令单独复跑，11 项全部 PASS / 0 skip，没有改写前述日志。首次 TypeScript、执行器与浏览器失败日志也均保留；`frontend-checks.json` 中尚未运行的历史 build / browser 行，由后续独立文件记录实际结果。
+
+限制：执行日志复核绑定的是本地可信驱动器记录、候选字节及冻结规则，不是 CPU 执行的密码学证明；JSON 二次哈希比较覆盖当前两个整数数组模板。上游静态路由的 Privy 构建 warning、Google 字体构建网络依赖与既有依赖告警仍在。无 live 模型、pending 恢复、RPC Indexer、Relay / MCP 本地适配或连续十次稳定性；未运行的完整验收项继续保持 NOT_RUN。下一步按演示需要接本机 agy，保留 scripted 备用路径。

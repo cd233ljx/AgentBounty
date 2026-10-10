@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "agentbounty.executor-report.v1",
+  "verifierVersion": "agentbounty.executor.v1",
+  "templateId": "merge-intervals-v1",
+  "suite": "public",
+  "verdict": "pass",
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "timedOut": 0,
+    "infrastructureErrors": 0
+  },
+  "cases": [
+    {
+      "caseId": "empty",
+      "result": "pass",
+      "expectedOutputHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "observedOutputHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "observedOutput": [],
+      "durationMs": 391,
+      "exitCode": 0,
+      "stdoutBytes": 3,
+      "stderrBytes": 0
+    },
+    {
+      "caseId": "overlap",
+      "result": "pass",
+      "expectedOutputHash": "sha256:947649fd508302bf629d49365d65e335457c742409f936dc8da28becd9e65f5d",
+      "observedOutputHash": "sha256:947649fd508302bf629d49365d65e335457c742409f936dc8da28becd9e65f5d",
+      "observedOutput": [
+        [
+          1,
+          6
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "durationMs": 406,
+      "exitCode": 0,
+      "stdoutBytes": 15,
+      "stderrBytes": 0
+    },
+    {
+      "caseId": "touching",
+      "result": "pass",
+      "expectedOutputHash": "sha256:cbf07d0c3c6836054d98001977f9037d4b90b55e4ba4eae9b61dc3ac9e69c93b",
+      "observedOutputHash": "sha256:cbf07d0c3c6836054d98001977f9037d4b90b55e4ba4eae9b61dc3ac9e69c93b",
+      "observedOutput": [
+        [
+          1,
+          4
+        ]
+      ],
+      "durationMs": 413,
+      "exitCode": 0,
+      "stdoutBytes": 8,
+      "stderrBytes": 0
+    },
+    {
+      "caseId": "unsorted",
+      "result": "pass",
+      "expectedOutputHash": "sha256:947649fd508302bf629d49365d65e335457c742409f936dc8da28becd9e65f5d",
+      "observedOutputHash": "sha256:947649fd508302bf629d49365d65e335457c742409f936dc8da28becd9e65f5d",
+      "observedOutput": [
+        [
+          1,
+          6
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "durationMs": 396,
+      "exitCode": 0,
+      "stdoutBytes": 15,
+      "stderrBytes": 0
+    }
+  ],
+  "imageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "policyHash": "sha256:2a216d58b70b240a7157056a368d6539227515daef92edc1c0c15b49ff83f8de",
+  "candidateHash": "sha256:7d05b8cb372349096caacfc9860cc5fca558f8b89dc7c70f65b0e7be3ebad54c",
+  "hashAlgorithm": "sha256",
+  "startedAt": "2026-10-10T13:30:47.480Z",
+  "finishedAt": "2026-10-10T13:30:49.159Z",
+  "sandbox": {
+    "network": "none",
+    "user": "65534:65534",
+    "readOnlyRoot": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "nanoCpus": 1000000000,
+    "memoryBytes": 536870912,
+    "memorySwapBytes": 536870912,
+    "pids": 64,
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=33554432,mode=1777"
+    },
+    "ulimits": [
+      {
+        "Name": "fsize",
+        "Hard": 1048576,
+        "Soft": 1048576
+      },
+      {
+        "Name": "nofile",
+        "Hard": 128,
+        "Soft": 128
+      }
+    ],
+    "privileged": false,
+    "environmentNames": [
+      "GPG_KEY",
+      "LANG",
+      "PATH",
+      "PYTHON_SHA256",
+      "PYTHON_VERSION"
+    ],
+    "mounts": [
+      {
+        "destination": "/candidate/solution.py",
+        "readOnly": true,
+        "type": "bind"
+      }
+    ]
+  }
+}

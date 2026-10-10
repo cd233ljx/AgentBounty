@@ -1,0 +1,557 @@
+{
+  "schemaVersion": "agentbounty.browser-checks.v1",
+  "startedAt": "2026-10-10T13:37:48.472Z",
+  "browserBinary": "/home/cd233/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell",
+  "scope": "Actual local browser, real HTTP dashboard and RPC-backed records; explicitly marked client-only negative fixtures",
+  "checks": [
+    {
+      "name": "local homepage redirect",
+      "status": "PASS",
+      "detail": "Root routes to /local without cloud login",
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "real dashboard HTTP and deployment",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "chainId": 31337,
+        "blockNumber": "44",
+        "jobCount": "6",
+        "cacheControl": "no-store, max-age=0"
+      },
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "no-store API header",
+      "status": "PASS",
+      "detail": "no-store, max-age=0",
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "scripted success and reject evidence available",
+      "status": "PASS",
+      "detail": [
+        {
+          "jobId": "6",
+          "status": "Rejected",
+          "runId": "a6ce4f5b-f3df-49dd-b402-f25ace103f2e",
+          "verified": true
+        },
+        {
+          "jobId": "5",
+          "status": "Completed",
+          "runId": "c7e3fef0-4835-4b21-a188-056ed0a7d5fa",
+          "verified": true
+        },
+        {
+          "jobId": "4",
+          "status": "Completed",
+          "runId": "6782f362-a64d-4cf6-9a35-4fe17a2eaa76",
+          "verified": true
+        },
+        {
+          "jobId": "3",
+          "status": "Expired",
+          "runId": null,
+          "verified": null
+        },
+        {
+          "jobId": "2",
+          "status": "Rejected",
+          "runId": null,
+          "verified": null
+        },
+        {
+          "jobId": "1",
+          "status": "Completed",
+          "runId": null,
+          "verified": null
+        }
+      ],
+      "source": "real browser and live local API"
+    }
+  ],
+  "screenshots": [],
+  "console": [
+    {
+      "type": "info",
+      "args": [
+        "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+        "font-weight:bold"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[HMR] connected"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[Fast Refresh] rebuilding"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[Fast Refresh] done in 212ms"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[Fast Refresh] rebuilding"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[Fast Refresh] done in 214ms"
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "requestId": "C0B2156BE71CDA92C86E99C6896BBD63",
+      "url": "http://127.0.0.1:3000/",
+      "method": "GET",
+      "type": "Document"
+    },
+    {
+      "requestId": "C0B2156BE71CDA92C86E99C6896BBD63",
+      "url": "http://127.0.0.1:3000/local",
+      "method": "GET",
+      "type": "Document"
+    },
+    {
+      "requestId": "730822.2",
+      "url": "http://127.0.0.1:3000/_next/static/media/68d403cf9f2c68c5-s.p.00d1o87t2t-bn.woff2",
+      "method": "GET",
+      "type": "Font"
+    },
+    {
+      "requestId": "730822.3",
+      "url": "http://127.0.0.1:3000/_next/static/media/7ebf22b5a21034f8-s.p.10_7676vm7pyy.woff2",
+      "method": "GET",
+      "type": "Font"
+    },
+    {
+      "requestId": "730822.4",
+      "url": "http://127.0.0.1:3000/_next/static/media/IoskeleyMono_Medium-s.p.0.wkm3ju4o_x0.woff2",
+      "method": "GET",
+      "type": "Font"
+    },
+    {
+      "requestId": "730822.5",
+      "url": "http://127.0.0.1:3000/_next/static/media/IoskeleyMono_Regular-s.p.0vw0-ybntf9t7.woff2",
+      "method": "GET",
+      "type": "Font"
+    },
+    {
+      "requestId": "730822.6",
+      "url": "http://127.0.0.1:3000/_next/static/media/IoskeleyMono_SemiBold-s.p.0f0wpna_2l19d.woff2",
+      "method": "GET",
+      "type": "Font"
+    },
+    {
+      "requestId": "730822.7",
+      "url": "http://127.0.0.1:3000/_next/static/media/e41d5df559864f9e-s.p.0gq7fw9.sy_5..woff2",
+      "method": "GET",
+      "type": "Font"
+    },
+    {
+      "requestId": "730822.8",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/%5Broot-of-the-server%5D__0uhtt2w._.css",
+      "method": "GET",
+      "type": "Stylesheet"
+    },
+    {
+      "requestId": "730822.9",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/src_app_local_local_0_xoacy.css",
+      "method": "GET",
+      "type": "Stylesheet"
+    },
+    {
+      "requestId": "730822.10",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_07qj82n._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.11",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_0553esy.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.12",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.13",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_0p3wegg._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.14",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_0rpq4pf._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.15",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_client_0fhqo1d._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.16",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.17",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/0dh8_%40swc_helpers_cjs_024rtl4._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.18",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/_0rqeker._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.19",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-_0ucdpd0._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.20",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/src_components_upstream-shell_tsx_0v2ctj_._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.21",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_0gmgal3._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.22",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/src_components_app-shell_tsx_0gywgix._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.23",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/src_app_layout_tsx_0uvgne6._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.24",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/src_0qrlxpo._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.25",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/src_app_local_page_tsx_0w5gebs._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.26",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_client_components_builtin_global-error_0w5gebs.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.73",
+      "url": "data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E",
+      "method": "GET",
+      "type": "Image"
+    },
+    {
+      "requestId": "730822.74",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0yjw1oe._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.75",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0zk0rv4._.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.87",
+      "url": "http://127.0.0.1:3000/api/local-demo",
+      "method": "GET",
+      "type": "Fetch"
+    }
+  ],
+  "responses": [
+    {
+      "requestId": "C0B2156BE71CDA92C86E99C6896BBD63",
+      "url": "http://127.0.0.1:3000/local",
+      "status": 200,
+      "mimeType": "text/html",
+      "type": "Document"
+    },
+    {
+      "requestId": "730822.2",
+      "url": "http://127.0.0.1:3000/_next/static/media/68d403cf9f2c68c5-s.p.00d1o87t2t-bn.woff2",
+      "status": 200,
+      "mimeType": "font/woff2",
+      "type": "Font"
+    },
+    {
+      "requestId": "730822.9",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/src_app_local_local_0_xoacy.css",
+      "status": 200,
+      "mimeType": "text/css",
+      "type": "Stylesheet"
+    },
+    {
+      "requestId": "730822.8",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/%5Broot-of-the-server%5D__0uhtt2w._.css",
+      "status": 200,
+      "mimeType": "text/css",
+      "type": "Stylesheet"
+    },
+    {
+      "requestId": "730822.73",
+      "url": "data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E",
+      "status": 200,
+      "mimeType": "image/svg+xml",
+      "type": "Image"
+    },
+    {
+      "requestId": "730822.3",
+      "url": "http://127.0.0.1:3000/_next/static/media/7ebf22b5a21034f8-s.p.10_7676vm7pyy.woff2",
+      "status": 200,
+      "mimeType": "font/woff2",
+      "type": "Font"
+    },
+    {
+      "requestId": "730822.7",
+      "url": "http://127.0.0.1:3000/_next/static/media/e41d5df559864f9e-s.p.0gq7fw9.sy_5..woff2",
+      "status": 200,
+      "mimeType": "font/woff2",
+      "type": "Font"
+    },
+    {
+      "requestId": "730822.10",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_07qj82n._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.14",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_0rpq4pf._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.13",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_0p3wegg._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.5",
+      "url": "http://127.0.0.1:3000/_next/static/media/IoskeleyMono_Regular-s.p.0vw0-ybntf9t7.woff2",
+      "status": 200,
+      "mimeType": "font/woff2",
+      "type": "Font"
+    },
+    {
+      "requestId": "730822.16",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.18",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/_0rqeker._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.17",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/0dh8_%40swc_helpers_cjs_024rtl4._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.6",
+      "url": "http://127.0.0.1:3000/_next/static/media/IoskeleyMono_SemiBold-s.p.0f0wpna_2l19d.woff2",
+      "status": 200,
+      "mimeType": "font/woff2",
+      "type": "Font"
+    },
+    {
+      "requestId": "730822.19",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-_0ucdpd0._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.11",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_0553esy.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.4",
+      "url": "http://127.0.0.1:3000/_next/static/media/IoskeleyMono_Medium-s.p.0.wkm3ju4o_x0.woff2",
+      "status": 200,
+      "mimeType": "font/woff2",
+      "type": "Font"
+    },
+    {
+      "requestId": "730822.20",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/src_components_upstream-shell_tsx_0v2ctj_._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.15",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_client_0fhqo1d._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.22",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/src_components_app-shell_tsx_0gywgix._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.23",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/src_app_layout_tsx_0uvgne6._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.24",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/src_0qrlxpo._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.12",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_058-ah~._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.25",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/src_app_local_page_tsx_0w5gebs._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.26",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_client_components_builtin_global-error_0w5gebs.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.21",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_0gmgal3._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.75",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0zk0rv4._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.74",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0yjw1oe._.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "730822.87",
+      "url": "http://127.0.0.1:3000/api/local-demo",
+      "status": 200,
+      "mimeType": "application/json",
+      "type": "Fetch"
+    }
+  ],
+  "failures": [],
+  "chainJobs": [
+    {
+      "jobId": "6",
+      "status": "Rejected",
+      "runId": "a6ce4f5b-f3df-49dd-b402-f25ace103f2e",
+      "verified": true
+    },
+    {
+      "jobId": "5",
+      "status": "Completed",
+      "runId": "c7e3fef0-4835-4b21-a188-056ed0a7d5fa",
+      "verified": true
+    },
+    {
+      "jobId": "4",
+      "status": "Completed",
+      "runId": "6782f362-a64d-4cf6-9a35-4fe17a2eaa76",
+      "verified": true
+    },
+    {
+      "jobId": "3",
+      "status": "Expired",
+      "runId": null,
+      "verified": null
+    },
+    {
+      "jobId": "2",
+      "status": "Rejected",
+      "runId": null,
+      "verified": null
+    },
+    {
+      "jobId": "1",
+      "status": "Completed",
+      "runId": null,
+      "verified": null
+    }
+  ],
+  "status": "FAIL",
+  "error": "Timed out: job selection",
+  "finishedAt": "2026-10-10T13:38:11.990Z"
+}

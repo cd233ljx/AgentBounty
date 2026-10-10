@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "agentbounty.dashboard.v1",
+  "fetchedAt": "2026-10-10T13:24:10.053Z",
+  "deployment": {
+    "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+    "chainId": 31337,
+    "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+    "tokenAddress": "0xbdEd0D2bf404bdcBa897a74E6657f1f12e5C6fb6",
+    "ownerAddress": "0x0000000000000000000000000000000000000000",
+    "treasuryAddress": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "platformFeeBP": 500,
+    "evaluatorFeeBP": 500
+  },
+  "chain": {
+    "blockNumber": "26",
+    "timestamp": "1791555855",
+    "jobCount": "3"
+  },
+  "roles": {
+    "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "treasury": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "deployer": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+  },
+  "balances": {
+    "client": "10000000000",
+    "provider": "90000000",
+    "evaluator": "5000000",
+    "treasury": "5000000",
+    "escrow": "0"
+  },
+  "jobs": [
+    {
+      "jobId": "3",
+      "status": "Expired",
+      "budgetBaseUnits": "100000000",
+      "expiredAt": "1791555268",
+      "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "description": "0x5fe5cefd8c734143782f2ce1bbff786a6df2a22e5fa9735b6d43fdcfebf19a49",
+      "deliverable": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "run": null
+    },
+    {
+      "jobId": "2",
+      "status": "Rejected",
+      "budgetBaseUnits": "100000000",
+      "expiredAt": "1791555229",
+      "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "description": "0x7fbfef4936ac5e378802ee31d464324cf5c0c4871367cacf85e5f9f08bae3123",
+      "deliverable": "0xa872eaa49124ad34033dd565b2c56427aab093c90240cb3e1ff62be1080b3613",
+      "run": null
+    },
+    {
+      "jobId": "1",
+      "status": "Completed",
+      "budgetBaseUnits": "100000000",
+      "expiredAt": "1791555192",
+      "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "description": "0xb0a6880e857aec61d3f1f502c7d0ce90199c6b334e0b4028accd906d791a8c91",
+      "deliverable": "0x612b6507d7dcc1ffb26450202d3c1a2e8a171b3ec6a8dfbd8274345c56adab31",
+      "run": null
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "python",
+    "evidence/m2-20261010-demo/verify-closeout.py"
+  ],
+  "startedAt": "2026-10-10T13:50:03.364284+00:00",
+  "finishedAt": "2026-10-10T13:50:03.433406+00:00",
+  "durationSeconds": 0.069,
+  "exitCode": 0,
+  "result": "PASS",
+  "log": "closeout-consistency.log"
+}

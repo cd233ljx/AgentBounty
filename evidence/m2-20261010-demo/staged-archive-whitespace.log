@@ -1,0 +1,14 @@
+evidence/m2-20261010-demo/final-stop.log:2: trailing whitespace.
++ Container agentbounty-course-local-kubo-1 Stopping 
+evidence/m2-20261010-demo/final-stop.log:3: trailing whitespace.
++ Container agentbounty-course-local-anvil-1 Stopping 
+evidence/m2-20261010-demo/final-stop.log:4: trailing whitespace.
++ Container agentbounty-course-local-kubo-1 Stopped 
+evidence/m2-20261010-demo/final-stop.log:5: trailing whitespace.
++ Container agentbounty-course-local-anvil-1 Stopped 
+evidence/m2-20261010-demo/frontend-build.log:25: trailing whitespace.
++  Generating static pages using 15 workers (2/9) 
+evidence/m2-20261010-demo/frontend-build.log:26: trailing whitespace.
++  Generating static pages using 15 workers (4/9) 
+evidence/m2-20261010-demo/frontend-build.log:27: trailing whitespace.
++  Generating static pages using 15 workers (6/9) 

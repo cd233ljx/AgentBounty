@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "agentbounty.final-integrity.v1",
+  "checkedAt": "2026-10-10T13:53:53.300574+00:00",
+  "result": "PASS",
+  "sourceEntries": 75,
+  "initialEvidenceEntries": 117,
+  "initialSnapshot": "EVIDENCE_SHA256SUMS-initial",
+  "independentReview": "closeout-review.json",
+  "sourceWhitespace": "staged-source-whitespace.json",
+  "rawOutputPreservation": "archive-preservation-check.json",
+  "finalScan": "delivery-scan-closeout.json",
+  "meaning": "Source and preserved initial evidence were rehashed; final evidence manifest is generated below and independently rehashed after this record. The checksum manifest itself is excluded to avoid self-reference."
+}

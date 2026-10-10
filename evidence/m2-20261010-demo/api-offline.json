@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "agentbounty.api-offline-check.v1",
+  "status": 503,
+  "headers": {
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "cache-control": "no-store, max-age=0",
+    "content-type": "application/json",
+    "x-content-type-options": "nosniff",
+    "Date": "Sat, 10 Oct 2026 13:40:31 GMT",
+    "Connection": "close",
+    "Transfer-Encoding": "chunked"
+  },
+  "body": {
+    "error": "本地数据暂时不可用。请确认 Anvil 已启动、本地部署有效，并已运行 make local-build；本页不会使用演示占位数据。"
+  },
+  "result": "PASS",
+  "source": "Actual Anvil/Kubo Compose stop, actual local HTTP request; no client fixture"
+}

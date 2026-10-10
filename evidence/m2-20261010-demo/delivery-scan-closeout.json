@@ -1,0 +1,13 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/check-demo-delivery.mjs"
+  ],
+  "startedAt": "2026-10-10T13:52:56.766511+00:00",
+  "finishedAt": "2026-10-10T13:52:57.365483+00:00",
+  "durationSeconds": 0.599,
+  "exitCode": 0,
+  "result": "PASS",
+  "log": "delivery-scan-closeout.log"
+}

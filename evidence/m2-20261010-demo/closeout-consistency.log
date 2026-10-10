@@ -1,0 +1,306 @@
+PASS: original specification bundle: ACCEPTANCE_STATUS.json
+PASS: original specification bundle: AgentBounty_SPEC_v1.0.md
+PASS: original specification bundle: START_HERE.md
+PASS: original specification bundle: TASKS.md
+PASS: original specification bundle: UPSTREAM_BASELINE.json
+PASS: SPEC remains byte-identical
+PASS: source SHA256: AGENTS.md
+PASS: source SHA256: Makefile
+PASS: source SHA256: README.md
+PASS: source SHA256: contracts-dependencies.json
+PASS: source SHA256: contracts/src/AgenticJobEscrow.sol
+PASS: source SHA256: contracts/src/MockBounty.sol
+PASS: source SHA256: contracts/src/SigilGateHook.sol
+PASS: source SHA256: contracts/test/AgenticJobEscrow.t.sol
+PASS: source SHA256: contracts/test/CourseLocal.t.sol
+PASS: source SHA256: contracts/test/SigilGateHook.t.sol
+PASS: source SHA256: deployments/course-local.json
+PASS: source SHA256: docs/ACCEPTANCE_STATUS.json
+PASS: source SHA256: docs/SCRIPTED_DEMO.md
+PASS: source SHA256: docs/SPEC.md
+PASS: source SHA256: docs/TASKS.md
+PASS: source SHA256: docs/UPSTREAM_DIFF.md
+PASS: source SHA256: docs/adr/0001-course-local-demo.md
+PASS: source SHA256: docs/adr/0002-scripted-python-demo.md
+PASS: source SHA256: evidence/m2-20261010-demo/verify-closeout.py
+PASS: source SHA256: fixtures/python-function-repair/dedupe-stable-v1/README.md
+PASS: source SHA256: fixtures/python-function-repair/dedupe-stable-v1/policy.json
+PASS: source SHA256: fixtures/python-function-repair/dedupe-stable-v1/private-cases.json
+PASS: source SHA256: fixtures/python-function-repair/dedupe-stable-v1/public-cases.json
+PASS: source SHA256: fixtures/python-function-repair/dedupe-stable-v1/reference.py
+PASS: source SHA256: fixtures/python-function-repair/dedupe-stable-v1/src/solution.py
+PASS: source SHA256: fixtures/python-function-repair/merge-intervals-v1/README.md
+PASS: source SHA256: fixtures/python-function-repair/merge-intervals-v1/policy.json
+PASS: source SHA256: fixtures/python-function-repair/merge-intervals-v1/private-cases.json
+PASS: source SHA256: fixtures/python-function-repair/merge-intervals-v1/public-cases.json
+PASS: source SHA256: fixtures/python-function-repair/merge-intervals-v1/reference.py
+PASS: source SHA256: fixtures/python-function-repair/merge-intervals-v1/src/solution.py
+PASS: source SHA256: frontend/AGENTS.md
+PASS: source SHA256: frontend/package-lock.json
+PASS: source SHA256: frontend/package.json
+PASS: source SHA256: frontend/src/app/api/local-demo/route.ts
+PASS: source SHA256: frontend/src/app/layout.tsx
+PASS: source SHA256: frontend/src/app/local/local.css
+PASS: source SHA256: frontend/src/app/local/page.tsx
+PASS: source SHA256: frontend/src/app/page.tsx
+PASS: source SHA256: frontend/src/components/app-shell.tsx
+PASS: source SHA256: frontend/src/components/local-workbench.tsx
+PASS: source SHA256: frontend/src/components/upstream-home-page.tsx
+PASS: source SHA256: frontend/src/components/upstream-shell.tsx
+PASS: source SHA256: frontend/src/lib/local-demo.ts
+PASS: source SHA256: infra/compose.local.yaml
+PASS: source SHA256: packages/shared/abi/AgenticJobEscrow.json
+PASS: source SHA256: packages/shared/abi/MockBounty.json
+PASS: source SHA256: plugin/package-lock.json
+PASS: source SHA256: plugin/package.json
+PASS: source SHA256: plugin/src/local/cli.ts
+PASS: source SHA256: plugin/src/local/dashboard.ts
+PASS: source SHA256: plugin/src/local/demo-schema.ts
+PASS: source SHA256: plugin/src/local/demo.ts
+PASS: source SHA256: plugin/src/local/deploy.ts
+PASS: source SHA256: plugin/src/local/evaluate.ts
+PASS: source SHA256: plugin/src/local/manifest.ts
+PASS: source SHA256: plugin/src/local/roles.ts
+PASS: source SHA256: plugin/src/local/scripted.ts
+PASS: source SHA256: plugin/src/local/storage.test.ts
+PASS: source SHA256: plugin/src/local/storage.ts
+PASS: source SHA256: plugin/src/local/verify-evidence.ts
+PASS: source SHA256: plugin/src/local/verify-scripted.ts
+PASS: source SHA256: plugin/src/local/wallet.test.ts
+PASS: source SHA256: plugin/src/local/wallet.ts
+PASS: source SHA256: relay/package-lock.json
+PASS: source SHA256: relay/package.json
+PASS: source SHA256: scripts/browser-demo-check.mjs
+PASS: source SHA256: scripts/check-demo-delivery.mjs
+PASS: source SHA256: scripts/record-demo-check.py
+PASS: source SHA256: scripts/with-env.sh
+PASS: source SHA256: services/executor/README.md
+PASS: source SHA256: services/executor/runner.py
+PASS: source SHA256: services/executor/tests/test_runner.py
+PASS: source SHA256: services/executor/wrapper.py
+PASS: source SHA256: versions.json
+PASS: all forty acceptance IDs retained
+PASS: acceptance counts agree
+PASS: AC-01 referenced evidence exists: versions.json
+PASS: AC-01 referenced evidence exists: contracts-dependencies.json
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/baseline-checks.json
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/node-dependencies.json
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/bootstrap.log
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/bootstrap.exit-code
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/contracts-build-result.json
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/contracts-build.log
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/contracts-test-result.json
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/contracts-test.log
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/application-results.json
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/application-plugin-build.command.json
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/application-relay-typecheck.command.json
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/application-frontend-typecheck-final.command.json
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/application-frontend-lint-final.command.json
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/application-frontend-build.command.json
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/make-checks.log
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/make-checks.exit-code
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/relay-bundle.log
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/final-environment-check.log
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/application-summary.md
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-environment/application-compatibility.patch
+PASS: AC-01 referenced evidence exists: evidence/m0-20261009-closure/SOURCE_SHA256SUMS
+PASS: AC-01 has actual result, command and evidence
+PASS: AC-02 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-02 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-02 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-02 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-02 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-02 has actual result, command and evidence
+PASS: AC-03 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-03 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-03 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-03 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-03 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-03 has actual result, command and evidence
+PASS: AC-04 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-04 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-04 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-04 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-04 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-04 has actual result, command and evidence
+PASS: AC-05 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-05 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-05 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-05 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-05 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-05 has actual result, command and evidence
+PASS: AC-06 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-06 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-06 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-06 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-06 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-06 has actual result, command and evidence
+PASS: AC-07 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-07 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-07 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-07 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-07 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-07 has actual result, command and evidence
+PASS: AC-08 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-08 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-08 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-08 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-08 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-08 has actual result, command and evidence
+PASS: AC-09 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-09 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-09 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-09 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-09 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-09 has actual result, command and evidence
+PASS: AC-10 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-10 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-10 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-10 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-10 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-10 has actual result, command and evidence
+PASS: AC-11 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-11 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-11 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-11 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-11 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-11 has actual result, command and evidence
+PASS: AC-12 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-12 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-12 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-12 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-12 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-12 has actual result, command and evidence
+PASS: AC-13 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-13 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-13 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-13 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-13 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-13 has actual result, command and evidence
+PASS: AC-14 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-14 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-14 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-14 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-14 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-14 has actual result, command and evidence
+PASS: AC-15 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-15 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-15 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-15 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-15 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-15 has actual result, command and evidence
+PASS: AC-16 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-16 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-16 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-16 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-16 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-16 has actual result, command and evidence
+PASS: AC-17 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-17 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-17 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-17 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-17 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-17 has actual result, command and evidence
+PASS: AC-18 referenced evidence exists: evidence/m2-20261010-demo/scripted-e2e-final.json
+PASS: AC-18 referenced evidence exists: evidence/m2-20261010-demo/scripted-e2e-final.log
+PASS: AC-18 referenced evidence exists: evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evidence.json
+PASS: AC-18 referenced evidence exists: evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json
+PASS: AC-18 referenced evidence exists: evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evidence.json
+PASS: AC-18 has actual result, command and evidence
+PASS: AC-20 referenced evidence exists: evidence/m2-20261010-demo/scripted-e2e-final.json
+PASS: AC-20 referenced evidence exists: evidence/m2-20261010-demo/scripted-e2e-final.log
+PASS: AC-20 referenced evidence exists: evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evidence.json
+PASS: AC-20 referenced evidence exists: evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json
+PASS: AC-20 referenced evidence exists: evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evidence.json
+PASS: AC-20 has actual result, command and evidence
+PASS: AC-22 referenced evidence exists: evidence/m2-20261010-demo/scripted-e2e-final.log
+PASS: AC-22 referenced evidence exists: evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evidence.json
+PASS: AC-22 referenced evidence exists: evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json
+PASS: AC-22 referenced evidence exists: evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evidence.json
+PASS: AC-23 referenced evidence exists: evidence/m2-20261010-demo/executor-entry-final.log
+PASS: AC-24 referenced evidence exists: evidence/m2-20261010-demo/executor-entry-final.json
+PASS: AC-24 referenced evidence exists: evidence/m2-20261010-demo/executor-entry-final.log
+PASS: AC-24 referenced evidence exists: evidence/m2-20261010-demo/executor-spoofed-success.json
+PASS: AC-24 referenced evidence exists: evidence/m2-20261010-demo/executor-incomplete-json.json
+PASS: AC-24 referenced evidence exists: evidence/m2-20261010-demo/executor-non-finite-json.json
+PASS: AC-24 has actual result, command and evidence
+PASS: AC-25 referenced evidence exists: evidence/m2-20261010-demo/executor-entry-final.json
+PASS: AC-25 referenced evidence exists: evidence/m2-20261010-demo/executor-entry-final.log
+PASS: AC-25 referenced evidence exists: evidence/m2-20261010-demo/executor-runtime-boundaries.json
+PASS: AC-25 referenced evidence exists: evidence/m2-20261010-demo/executor-timeout.json
+PASS: AC-25 referenced evidence exists: evidence/m2-20261010-demo/executor-stdout-cap.json
+PASS: AC-25 has actual result, command and evidence
+PASS: AC-26 referenced evidence exists: evidence/m2-20261010-demo/executor-runtime-boundaries.json
+PASS: AC-26 referenced evidence exists: evidence/m2-20261010-demo/delivery-check-2026-10-10T13-31-43-201Z.json
+PASS: AC-26 referenced evidence exists: evidence/m2-20261010-demo/delivery-check-2026-10-10T13-47-36-809Z.json
+PASS: AC-31 referenced evidence exists: evidence/m2-20261010-demo/scripted-e2e-final.json
+PASS: AC-31 referenced evidence exists: evidence/m2-20261010-demo/scripted-e2e-final.log
+PASS: AC-31 referenced evidence exists: evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json
+PASS: AC-31 referenced evidence exists: evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evaluator/execution.json
+PASS: AC-31 has actual result, command and evidence
+PASS: AC-33 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-33 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-33 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-33 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-33 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-33 has actual result, command and evidence
+PASS: AC-35 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-35 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-35 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-35 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-35 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-35 has actual result, command and evidence
+PASS: AC-36 referenced evidence exists: evidence/m2-20261010-demo/executor-missing-image.json
+PASS: AC-36 referenced evidence exists: evidence/m2-20261010-demo/executor-docker-start-failure.json
+PASS: AC-36 referenced evidence exists: evidence/m2-20261010-demo/executor-entry-final.log
+PASS: AC-38 referenced evidence exists: evidence/m2-20261010-demo/browser-checks.json
+PASS: AC-38 referenced evidence exists: evidence/m2-20261010-demo/browser-checks-2026-10-10T13-38-51-921Z.json
+PASS: AC-38 has actual result, command and evidence
+PASS: AC-39 referenced evidence exists: evidence/m2-20261010-demo/browser-checks.json
+PASS: AC-39 referenced evidence exists: evidence/m2-20261010-demo/api-offline.json
+PASS: AC-40 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.json
+PASS: AC-40 referenced evidence exists: evidence/m1-20261010-chain/contracts-full.log
+PASS: AC-40 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.json
+PASS: AC-40 referenced evidence exists: evidence/m1-20261010-chain/chain-e2e.log
+PASS: AC-40 referenced evidence exists: evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json
+PASS: AC-40 referenced evidence exists: evidence/m1-20261010-chain/invalid-job-reads.json
+PASS: AC-40 has actual result, command and evidence
+PASS: uncompleted acceptance retained: AC-21
+PASS: uncompleted acceptance retained: AC-22
+PASS: uncompleted acceptance retained: AC-23
+PASS: uncompleted acceptance retained: AC-26
+PASS: uncompleted acceptance retained: AC-27
+PASS: uncompleted acceptance retained: AC-28
+PASS: uncompleted acceptance retained: AC-29
+PASS: uncompleted acceptance retained: AC-30
+PASS: uncompleted acceptance retained: AC-32
+PASS: uncompleted acceptance retained: AC-34
+PASS: uncompleted acceptance retained: AC-36
+PASS: uncompleted acceptance retained: AC-37
+PASS: uncompleted acceptance retained: AC-39
+PASS: three actual scripted runs, model calls zero
+PASS: run/transaction/artifact-reference totals
+PASS: eighteen distinct transaction hashes
+PASS: confirmed run bindings: 6782f362-a64d-4cf6-9a35-4fe17a2eaa76
+PASS: scoped recovery exists: 4
+PASS: actual archived balance changes: 4
+PASS: confirmed run bindings: a6ce4f5b-f3df-49dd-b402-f25ace103f2e
+PASS: scoped recovery exists: 6
+PASS: actual archived balance changes: 6
+PASS: confirmed run bindings: c7e3fef0-4835-4b21-a188-056ed0a7d5fa
+PASS: scoped recovery exists: 5
+PASS: actual archived balance changes: 5
+PASS: eleven executor tests, zero skips, actual final log
+PASS: nine storage passes and historical six skips preserved
+PASS: Make entry now enables Docker tests
+PASS: nineteen browser checks passed
+PASS: four historical browser failures preserved
+PASS: actual browser screenshot retained: screenshots/2026-10-10T13-38-51-921Z-success-diff-1366x768.png
+PASS: actual browser screenshot retained: screenshots/2026-10-10T13-38-51-921Z-success-diff-1920x1080.png
+PASS: actual browser screenshot retained: screenshots/2026-10-10T13-38-51-921Z-rejected-report-1366x768.png
+PASS: actual browser screenshot retained: screenshots/2026-10-10T13-38-51-921Z-rejected-report-1920x1080.png
+PASS: actual offline HTTP 503 retained
+PASS: seven frozen baseline files and scoped known-key scan passed
+PASS: stopped services and explicit incomplete product scope
+PASS: git diff whitespace check
+{"result": "PASS", "sourceFiles": 75, "acceptance": {"pass": 26, "fail": 0, "notRun": 14}, "runs": 3, "businessExecutionRepeated": false}

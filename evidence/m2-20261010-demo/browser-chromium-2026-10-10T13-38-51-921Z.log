@@ -1,0 +1,17 @@
+[1010/213851.963958:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:126] Should skip nVidia device named: nvidia-drm
+
+DevTools listening on ws://127.0.0.1:33767/devtools/browser/26e70031-6f9c-4bd4-957b-6e5b8e6b5688
+[1010/213852.496644:INFO:CONSOLE:2432] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213852.570458:INFO:CONSOLE:2432] "[HMR] connected", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213852.731614:INFO:CONSOLE:2432] "[Fast Refresh] rebuilding", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213852.817976:INFO:CONSOLE:2432] "[Fast Refresh] done in 185ms", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213854.132133:INFO:CONSOLE:2432] "[Fast Refresh] rebuilding", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213854.241591:INFO:CONSOLE:2432] "[Fast Refresh] done in 210ms", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213858.174442:INFO:CONSOLE:2432] "[Fast Refresh] rebuilding", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213858.263191:INFO:CONSOLE:2432] "[Fast Refresh] done in 189ms", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213859.659366:INFO:CONSOLE:2432] "[Fast Refresh] rebuilding", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213859.754128:INFO:CONSOLE:2432] "[Fast Refresh] done in 195ms", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213901.166754:INFO:CONSOLE:2432] "[Fast Refresh] rebuilding", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213901.254460:INFO:CONSOLE:2432] "[Fast Refresh] done in 188ms", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213902.557602:INFO:CONSOLE:2432] "[Fast Refresh] rebuilding", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)
+[1010/213902.669421:INFO:CONSOLE:2432] "[Fast Refresh] done in 213ms", source: http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js (2432)

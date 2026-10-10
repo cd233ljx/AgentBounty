@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "agentbounty.closeout-review.v1",
+  "checkedAt": "2026-10-10T13:51:30Z",
+  "reviewer": "delegated-review-agent",
+  "result": "PASS",
+  "scope": "Read-only review of the four current handoff documents, recorded command evidence, run records and local SHA256 manifests; no business test was repeated.",
+  "documents": [
+    "docs/SCRIPTED_DEMO.md",
+    "docs/ACCEPTANCE_STATUS.json",
+    "docs/TASKS.md",
+    "docs/UPSTREAM_DIFF.md"
+  ],
+  "checks": [
+    {
+      "name": "acceptance IDs and status totals",
+      "status": "PASS",
+      "actual": {
+        "cases": 40,
+        "pass": 26,
+        "fail": 0,
+        "notRun": 14
+      },
+      "evidence": "docs/ACCEPTANCE_STATUS.json"
+    },
+    {
+      "name": "acceptance evidence and partial-evidence paths exist",
+      "status": "PASS",
+      "missing": [],
+      "evidence": "docs/ACCEPTANCE_STATUS.json"
+    },
+    {
+      "name": "documented Make targets, scripted modes and executable paths",
+      "status": "PASS",
+      "evidence": "Makefile",
+      "note": "Checked definitions and local files; commands were not rerun."
+    },
+    {
+      "name": "three scripted runs and unique transaction totals",
+      "status": "PASS",
+      "actual": {
+        "runs": 3,
+        "transactions": 18,
+        "artifactReferences": 18,
+        "mode": "scripted",
+        "modelCalls": 0
+      },
+      "evidence": "evidence/m2-20261010-demo/runs/"
+    },
+    {
+      "name": "success and failure behavior matches archived records",
+      "status": "PASS",
+      "actual": [
+        {
+          "jobId": "4",
+          "result": "Completed",
+          "privatePassed": 6,
+          "privateTotal": 6,
+          "balanceBlocks": [
+            "26",
+            "32"
+          ],
+          "payoutBounty": [
+            "90",
+            "5",
+            "5"
+          ]
+        },
+        {
+          "jobId": "5",
+          "result": "Completed",
+          "privatePassed": 6,
+          "privateTotal": 6,
+          "balanceBlocks": [
+            "32",
+            "38"
+          ],
+          "payoutBounty": [
+            "90",
+            "5",
+            "5"
+          ]
+        },
+        {
+          "jobId": "6",
+          "result": "Rejected",
+          "privatePassed": 2,
+          "privateTotal": 6,
+          "balanceBlocks": [
+            "38",
+            "44"
+          ],
+          "refundBounty": "100"
+        }
+      ],
+      "evidence": "evidence/m2-20261010-demo/final-summary.json"
+    },
+    {
+      "name": "per-environment recovery tickets exist",
+      "status": "PASS",
+      "actual": {
+        "jobIds": [
+          "4",
+          "5",
+          "6"
+        ],
+        "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3"
+      },
+      "evidence": "recovery/70f21e0b-5fec-42d0-bd3e-75cbf96a03b3/"
+    },
+    {
+      "name": "real final test counts and retained historical skips",
+      "status": "PASS",
+      "actual": {
+        "storagePass": 9,
+        "storageSkipped": 0,
+        "executorPass": 11,
+        "executorSkipped": 0,
+        "browserPass": 19,
+        "historicalDockerSkipped": 6
+      },
+      "evidence": [
+        "evidence/m2-20261010-demo/scripted-e2e-final.log",
+        "evidence/m2-20261010-demo/executor-entry-final.log",
+        "evidence/m2-20261010-demo/browser-checks.json"
+      ],
+      "note": "The integrated log retains six Docker skips. The later independent executor run passed eleven tests with no skip, and Makefile now enables RUN_EXECUTOR_DOCKER_TESTS=1."
+    },
+    {
+      "name": "four browser failures and prior compile/storage failures retained",
+      "status": "PASS",
+      "actual": {
+        "browserFailures": 4
+      },
+      "evidence": [
+        "evidence/m2-20261010-demo/browser-checks-2026-10-10T13-29-16-659Z.json",
+        "evidence/m2-20261010-demo/browser-checks-2026-10-10T13-30-59-219Z.json",
+        "evidence/m2-20261010-demo/browser-checks-2026-10-10T13-32-54-903Z.json",
+        "evidence/m2-20261010-demo/browser-checks-2026-10-10T13-37-48-471Z.json",
+        "evidence/m2-20261010-demo/frontend-typecheck-first.log",
+        "evidence/m2-20261010-demo/plugin-build.log",
+        "evidence/m2-20261010-demo/scripted-e2e.log"
+      ]
+    },
+    {
+      "name": "source manifest independently rehashed",
+      "status": "PASS",
+      "actual": {
+        "entries": 75,
+        "missing": 0,
+        "mismatches": 0
+      },
+      "evidence": "evidence/m2-20261010-demo/SOURCE_SHA256SUMS"
+    },
+    {
+      "name": "initial evidence manifest independently rehashed",
+      "status": "PASS",
+      "actual": {
+        "entries": 117,
+        "missing": 0,
+        "mismatches": 0
+      },
+      "evidence": "evidence/m2-20261010-demo/EVIDENCE_SHA256SUMS",
+      "note": "Snapshot before adding this review; the root agent will update the evidence manifest to include final review/check logs."
+    },
+    {
+      "name": "recorded offline response and non-destructive service stop",
+      "status": "PASS",
+      "evidence": [
+        "evidence/m2-20261010-demo/api-offline.json",
+        "evidence/m2-20261010-demo/final-stop.json",
+        "evidence/m2-20261010-demo/web-final-terminal.log"
+      ],
+      "note": "Recorded actual HTTP 503 after infrastructure stop; Web Ctrl+C and retained data are documented."
+    },
+    {
+      "name": "scope, incomplete tasks and warning disclosure",
+      "status": "PASS",
+      "note": "No claim of complete M2/M3/P0, live model execution, pending recovery, Relay/Indexer/MCP completion, ten-run stability or RAM/pids stress testing. Browser negative fixtures, known-key scan scope, four lint warnings, upstream Privy warnings and font-download dependence are disclosed."
+    },
+    {
+      "name": "documentation whitespace",
+      "status": "PASS",
+      "command": "git diff --check -- docs/SCRIPTED_DEMO.md docs/ACCEPTANCE_STATUS.json docs/TASKS.md docs/UPSTREAM_DIFF.md",
+      "exitCode": 0
+    }
+  ],
+  "notRunAcceptance": [
+    "AC-19",
+    "AC-21",
+    "AC-22",
+    "AC-23",
+    "AC-26",
+    "AC-27",
+    "AC-28",
+    "AC-29",
+    "AC-30",
+    "AC-32",
+    "AC-34",
+    "AC-36",
+    "AC-37",
+    "AC-39"
+  ],
+  "limitations": [
+    "This review checked existing local records and hashes; it did not rerun RPC/Kubo/container/browser business flows.",
+    "Execution evidence depends on the trusted local driver and host; no cryptographic proof of CPU execution is claimed.",
+    "RAM/pids limits were inspected, while RAM/pids stress testing remains NOT_RUN.",
+    "Each chain scenario was run once; ten-run stability remains NOT_RUN.",
+    "All model calls remain zero and actual agy/live integration is deferred."
+  ]
+}

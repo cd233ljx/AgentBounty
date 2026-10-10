@@ -2,9 +2,26 @@
 
 基于 Souq 的 AI Agent 任务交易课设项目。上游固定为 `6bf174a1fc45564ddc39551cb9225dd8abba0b81`，保留 Git 历史和 Apache-2.0 许可证。原说明在 [docs/upstream/README.md](docs/upstream/README.md)，完整需求在 [docs/SPEC.md](docs/SPEC.md)，任务在 [docs/TASKS.md](docs/TASKS.md)。
 
-**当前目标：可运行的课程演示系统。** 用户于 2026-10-10 明确收窄范围。本轮在 M0 基础上新增 M1 本地链上演示：自己的 BOUNTY / Escrow、三个独立角色 CLI、成功分账、拒绝退款和到期退款。结果和限制见 [M1 演示记录](docs/M1_DEMO.md)；界面、真实模型和独立验收器尚未接入。
+**当前目标：可运行的课程演示系统。** 在 M1 真实链上闭环之上，现已增加中文只读工作台、两个受控 Python 模板、Kubo 工件和独立容器验收。scripted 修复明确标注为演练，模型调用为 0；真实模型留待后续通过本机 agy 接入。结果、命令和限制见 [Python 演练交接](docs/SCRIPTED_DEMO.md)；原 [M1 链上记录](docs/M1_DEMO.md)保留。
 
-2026-10-09 的 [M0 收尾报告](docs/M0_CLOSEOUT.md)保留构建与依赖历史；[验收表](docs/ACCEPTANCE_STATUS.json)持续区分已验证项与 NOT_RUN。原完整 [SPEC](docs/SPEC.md)保持原样，本轮演示范围以 [ADR-0001](docs/adr/0001-course-local-demo.md) 和用户当前要求为准。
+2026-10-09 的 [M0 收尾报告](docs/M0_CLOSEOUT.md)保留构建与依赖历史；[验收表](docs/ACCEPTANCE_STATUS.json)持续区分已验证项与 NOT_RUN。原完整 [SPEC](docs/SPEC.md)保持原样，演示范围以 [ADR-0001](docs/adr/0001-course-local-demo.md)、[ADR-0002](docs/adr/0002-scripted-python-demo.md) 和用户当前要求为准。
+
+## 运行 Python 演练与中文页面
+
+```bash
+cd /home/cd233/CODE/AgentBounty
+make up
+make test-scripted
+make web
+```
+
+浏览器打开 [中文工作台](http://127.0.0.1:3000/local)。`test-scripted` 验证存储与执行器，实际运行去重、区间合并两个成功场景和一个错误交付退款场景，再独立复核 Kubo 原始内容、真实回执、calldata 和历史余额。预算仍为无价值的 100 BOUNTY，成功分账 90 / 5 / 5，验收失败全额退款。
+
+页面显示任务状态、代码 diff、公开测试、独立验收报告、交易与资金变化；点击“刷新链上证据”读取最新状态。交易通过不同角色的本地 CLI 进程签名，浏览器只读。页面不会请求上游云登录、作者 Relay 或作者钱包；其它上游页面尚未完成本地业务适配，不作为演示入口。
+
+单独演示：`make demo-success MODE=scripted TEMPLATE=dedupe-stable-v1`、`make demo-success MODE=scripted TEMPLATE=merge-intervals-v1`、`make demo-reject MODE=scripted`。复核已有结果使用 `make verify-scripted`，或加 `RUN=<输出的 run UUID>`。初次开发页面编译可能较慢；错误时显示中文提示并清除旧快照。
+
+每次演练新建 job，保留 `evidence/m2-20261010-demo/runs/<UUID>/` 原始工件与执行记录，以及 `recovery/<environmentId>/job-<id>.json`。没有自动 pending 恢复；交易确认未确定时停止，先按已知 hash 查询，不直接重试。结束时在 Web 终端按 Ctrl+C，再运行 `make stop`，保留链与 Kubo 数据。
 
 ## 运行链上演示
 
@@ -28,7 +45,7 @@ make stop
 ./scripts/with-env.sh node plugin/dist/local/verify-evidence.js /absolute/run/evidence.json
 ```
 
-这是合成数据的真实链上演示，**没有执行 AI 或独立 Python 验收器**。CID 根据保存的原始字节计算，报告 reason 用成功交易 calldata 核对；本轮工件保存在本地证据目录，没有上传 IPFS。`MODE=live` 尚未实现，会直接报错。
+`MODE=chain` 是 M1 合成数据的真实链上演示，**没有执行 AI 或独立 Python 验收器**，工件只保存在本地；上方 `MODE=scripted` 则实际执行 Python、独立验收与 Kubo 上传。两者都没有调用模型。`MODE=live` 尚未实现，会直接报错。
 
 ## 开始开发
 
@@ -65,13 +82,14 @@ make stop
 | Anvil，chain ID 31337 | `http://127.0.0.1:8545` | `.local-data/anvil/anvil.json` |
 | Kubo 管理 API | `http://127.0.0.1:5001` | `agentbounty-course-local_kubo-data` Docker volume |
 | Kubo gateway | `http://127.0.0.1:18081` | 同上；8080 已被其他服务占用 |
-| Web / Relay | 预留 `3000` / `8787` | M2 后再启动 |
+| 中文 Web | `http://127.0.0.1:3000/local` | `make web` 单独启动，只读 |
+| Relay | 预留 `8787` | 本轮演练不启动、不依赖 |
 
 Compose 名为 `agentbounty-course-local`，配置在 `infra/compose.local.yaml`，所有发布端口仅绑定 127.0.0.1。Kubo 以离线模式运行，不加入公共 IPFS 网络，不发布 P2P 端口。普通 Docker bridge 用于本机端口映射；本机 Docker 29 的 internal bridge 在实际验证中没有发布映射，首次失败日志已保留。Anvil 使用默认无价值开发账户，日志关闭账户信息输出。
 
 `make check-services` 先确认服务、健康状态和端口归属，再校验真实 chain ID，按固定 CIDv1 / sha2-256 / raw leaves / 256 KiB chunk 参数上传合成文件并取回比对。这是基础设施检查，不能代替合约、StorageAdapter 或业务验收。
 
-Python 候选执行镜像已固定摘要并实际检查 `--network none`、只读根目录、无 capabilities、限制 PID / 内存 / CPU 的运行；完整受控执行器属于 M3。
+Python 候选执行镜像已固定摘要。当前执行器逐案例新建受限容器，只挂载候选文件；期望结果留在容器外比较。实际验证了无网络、非 root、只读根目录、无 capabilities、时间与输出上限及资源配置；内存/PID 压力实验尚未运行。
 
 ## 工具链与复现
 
@@ -99,7 +117,7 @@ M0 合约 2 套、101 项上游测试通过，核心合约与原测试源码未�
 
 依赖扫描记录了上游锁文件中的现有漏洞告警：frontend 70（critical 1、high 27）、plugin 21（critical 1、high 11）、relay 11（high 5）。本轮为基线复现，没有批量升级依赖。后续发布需要另行处理；项目只允许本地/测试资产。
 
-验收表区分完整 AC 与本轮演示证据；未实际完成的业务验收不得标为通过。当前已实现部署、测试币、链上演示和直接 CLI；完整 Agent、恢复/重置/导出及 Web 入口尚未实现。
+验收表区分完整 AC 与演示证据；未实际完成的业务验收不得标为通过。当前已有部署、直接 CLI、中文工作台、受控 scripted 执行与独立验收；真实模型、完整 Relay/Indexer/MCP、pending 恢复和重置/导出仍未完成。
 
 ## 停止与回滚
 
@@ -116,4 +134,4 @@ M0 合约 2 套、101 项上游测试通过，核心合约与原测试源码未�
 - 阶段通过真实验收后合入 `main`、推送项目仓库并打里程碑标签，代码、文档与脱敏证据同步更新。
 - 私钥、实际 `.env`、本地链数据、模型凭据、node_modules、工具下载目录和容器卷不入库。
 - M0 收尾在 `codex/m0-closure` 分支实施，完成后归档为 `m0-complete`；`m0-environment` 仍保留首次环境准备历史。
-- M0 的 T-001—T-004 已 DONE；M1 演示范围见本轮交接。后续按演示需要接入中文界面、受控任务与最小真实模型，不把完整平台工程或 P1 增强作为演示前置条件。
+- M0 / M1 已完成，中文工作台和受控 scripted 演练见最新交接。后续按演示需要接本机 agy，不把完整平台工程或 P1 增强作为演示前置条件。

@@ -1,0 +1,12 @@
+HTTP/1.1 307 Temporary Redirect
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+link: </_next/static/media/68d403cf9f2c68c5-s.p.00d1o87t2t-bn.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/7ebf22b5a21034f8-s.p.10_7676vm7pyy.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/IoskeleyMono_Medium-s.p.0.wkm3ju4o_x0.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/IoskeleyMono_Regular-s.p.0vw0-ybntf9t7.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/IoskeleyMono_SemiBold-s.p.0f0wpna_2l19d.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/e41d5df559864f9e-s.p.0gq7fw9.sy_5..woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2"
+location: /local
+Cache-Control: no-cache, must-revalidate
+X-Powered-By: Next.js
+Content-Type: text/html; charset=utf-8
+Date: Sat, 10 Oct 2026 13:31:59 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+

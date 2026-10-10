@@ -2,10 +2,10 @@
   "schemaVersion": "agentbounty.acceptance-status.v1",
   "specVersion": "1.0.0",
   "generatedOn": "2026-10-10",
-  "purpose": "M0 preserved; M1 synthetic local-chain demonstration and contract regression only. Full AI/Web/evaluator/product requirements remain NOT_RUN.",
+  "purpose": "保留 M0/M1 历史证据；新增本地 scripted Python/Kubo/独立验收与只读中文工作台的实际验收。完整 live、恢复和平台能力按实际范围保留 NOT_RUN。",
   "projectCommit": "6989a2e6b61f12540eb4e8cd9feb82f3a36b9c75",
   "environment": {
-    "scope": "M1 local Anvil demonstration; synthetic artifacts, no AI or independent evaluator execution",
+    "scope": "course-local-scripted：Anvil 31337、Kubo 离线、两个固定 Python 模板、独立容器验收、只读中文 Web；modelCalls=0，后续本机 agy 接入。",
     "platform": "Linux x86_64 development host",
     "profile": "course-local-scripted",
     "chainId": 31337,
@@ -13,13 +13,14 @@
     "deploymentManifest": "deployments/course-local.json",
     "versionsManifest": "versions.json",
     "sourceProjectCommit": "6989a2e6b61f12540eb4e8cd9feb82f3a36b9c75",
-    "sourceHashes": "evidence/m1-20261010-chain/SOURCE_SHA256SUMS"
+    "sourceHashes": "evidence/m1-20261010-chain/SOURCE_SHA256SUMS",
+    "implementationSourceHashes": "evidence/m2-20261010-demo/SOURCE_SHA256SUMS"
   },
-  "runId": "m1-20261010-chain",
+  "runId": "m2-20261010-demo",
   "summary": {
-    "pass": 21,
+    "pass": 26,
     "fail": 0,
-    "notRun": 19
+    "notRun": 14
   },
   "cases": [
     {
@@ -424,12 +425,22 @@
       "id": "AC-18",
       "scenario": "工件篡改",
       "expectedEvidence": "CID 承诺或内容 hash 不匹配，停止执行 / 裁定",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "九项存储检查实际拒绝 CID 替换、原始字节/keccak256/长度篡改、越界路径、重定向与归档 symlink；三个链上场景真实上传 Kubo、取回原始字节，独立复核内容摘要、任务/交付/报告 CID 与承诺。",
+      "command": [
+        "make test-scripted"
+      ],
+      "runId": "m2-20261010-demo",
+      "evidencePaths": [
+        "evidence/m2-20261010-demo/scripted-e2e-final.json",
+        "evidence/m2-20261010-demo/scripted-e2e-final.log",
+        "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evidence.json",
+        "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json",
+        "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evidence.json"
+      ],
+      "limitations": [
+        "HTTP 故障/篡改由真实本地 mock 服务注入；正常工件往返使用实际 Kubo。当前仅支持小于 256 KiB 的单 raw-leaf 工件。"
+      ]
     },
     {
       "id": "AC-19",
@@ -447,24 +458,20 @@
       "scenario": "验收报告绑定",
       "expectedEvidence": "解码成功交易 calldata，reason 与报告 CID 承诺一致",
       "status": "PASS",
-      "actualResult": "确认成功 complete 真实 calldata 的 jobId/reason 与本地合成报告原始字节 CID 承诺一致；独立复核器再从 RPC 核对交易、成功回执与报告内容。",
+      "actualResult": "M1 合成报告证据保留；本轮两个成功和一个拒绝场景均绑定真实独立 Python 验收报告。复核器从 RPC 解码 complete/reject calldata、校验 evaluator/receipt/jobId/reason，并校验报告 CID 原始内容和历史分账。",
       "command": [
-        "./scripts/with-env.sh forge test --root contracts -vv",
-        "make test-e2e"
+        "make test-scripted"
       ],
-      "runId": "m1-20261010-chain",
+      "runId": "m2-20261010-demo",
       "evidencePaths": [
-        "evidence/m1-20261010-chain/contracts-full.json",
-        "evidence/m1-20261010-chain/contracts-full.log",
-        "evidence/m1-20261010-chain/chain-e2e.json",
-        "evidence/m1-20261010-chain/chain-e2e.log",
-        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json",
-        "evidence/m1-20261010-chain/verify-evidence-final.json",
-        "evidence/m1-20261010-chain/verify-evidence-final.log"
+        "evidence/m2-20261010-demo/scripted-e2e-final.json",
+        "evidence/m2-20261010-demo/scripted-e2e-final.log",
+        "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evidence.json",
+        "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json",
+        "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evidence.json"
       ],
       "limitations": [
-        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。",
-        "报告是明确标注的合成工件，CID 为实际保存字节的 CIDv1/raw/sha2-256，未上传 IPFS；不代表任务已通过独立代码验收。"
+        "scripted 预设修复、modelCalls=0；报告和执行记录依赖本地可信驱动，不是 CPU 执行的密码学证明。"
       ]
     },
     {
@@ -476,7 +483,10 @@
       "command": null,
       "runId": null,
       "evidencePaths": [],
-      "limitations": []
+      "limitations": [
+        "模型接入按用户要求延后，后续通过本机 agy 演示；当前 scripted 全部 modelCalls=0。"
+      ],
+      "partialEvidencePaths": []
     },
     {
       "id": "AC-22",
@@ -487,7 +497,15 @@
       "command": null,
       "runId": null,
       "evidencePaths": [],
-      "limitations": []
+      "limitations": [
+        "两个成功和一个失败场景各真实执行一次，尚未做连续十次稳定演示。"
+      ],
+      "partialEvidencePaths": [
+        "evidence/m2-20261010-demo/scripted-e2e-final.log",
+        "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evidence.json",
+        "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json",
+        "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evidence.json"
+      ]
     },
     {
       "id": "AC-23",
@@ -498,29 +516,54 @@
       "command": null,
       "runId": null,
       "evidencePaths": [],
-      "limitations": []
+      "limitations": [
+        "已验证路径/symlink 和冻结案例包篡改拒绝，但完整模型工具修改测试场景未执行。"
+      ],
+      "partialEvidencePaths": [
+        "evidence/m2-20261010-demo/executor-entry-final.log"
+      ]
     },
     {
       "id": "AC-24",
       "scenario": "stdout 伪造“测试成功”",
       "expectedEvidence": "可信驱动器仍依据实际输出失败判定",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "真实候选容器输出“all tests passed”、不完整 JSON 与 NaN 均被容器外可信比较器判为 fail；没有信任候选自报结果。",
+      "command": [
+        "RUN_EXECUTOR_DOCKER_TESTS=1 ./scripts/with-env.sh python -m unittest discover -s services/executor/tests -p test_*.py -v"
+      ],
+      "runId": "m2-20261010-demo",
+      "evidencePaths": [
+        "evidence/m2-20261010-demo/executor-entry-final.json",
+        "evidence/m2-20261010-demo/executor-entry-final.log",
+        "evidence/m2-20261010-demo/executor-spoofed-success.json",
+        "evidence/m2-20261010-demo/executor-incomplete-json.json",
+        "evidence/m2-20261010-demo/executor-non-finite-json.json"
+      ],
+      "limitations": [
+        "验证固定受控模板，普通 Docker 依赖宿主内核与可信管理员。"
+      ]
     },
     {
       "id": "AC-25",
       "scenario": "资源和网络约束",
       "expectedEvidence": "无网络、CPU / RAM / pids / 时限检查记录",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "实际 Docker 网络探测失败且 inspect 确认为 none；只读根、UID 65534、cap-drop ALL、no-new-privileges、默认 seccomp、1 CPU/512 MiB/64 pids/32 MiB tmpfs 配置实查。死循环由外部 watchdog 停止，stdout 超限被判失败，唯一候选文件只读挂载。",
+      "command": [
+        "RUN_EXECUTOR_DOCKER_TESTS=1 ./scripts/with-env.sh python -m unittest discover -s services/executor/tests -p test_*.py -v"
+      ],
+      "runId": "m2-20261010-demo",
+      "evidencePaths": [
+        "evidence/m2-20261010-demo/executor-entry-final.json",
+        "evidence/m2-20261010-demo/executor-entry-final.log",
+        "evidence/m2-20261010-demo/executor-runtime-boundaries.json",
+        "evidence/m2-20261010-demo/executor-timeout.json",
+        "evidence/m2-20261010-demo/executor-stdout-cap.json"
+      ],
+      "limitations": [
+        "CPU/RAM/pids 限值为实际 inspect 记录；RAM/PID 压力实验 NOT_RUN，不宣称做过压力验证。"
+      ]
     },
     {
       "id": "AC-26",
@@ -531,7 +574,14 @@
       "command": null,
       "runId": null,
       "evidencePaths": [],
-      "limitations": []
+      "limitations": [
+        "实际候选容器未继承宿主环境、仅挂候选文件；已有已知公开开发私钥/助记词扫描无命中。通用秘密检测和模型凭据泄漏场景未完成。"
+      ],
+      "partialEvidencePaths": [
+        "evidence/m2-20261010-demo/executor-runtime-boundaries.json",
+        "evidence/m2-20261010-demo/delivery-check-2026-10-10T13-31-43-201Z.json",
+        "evidence/m2-20261010-demo/delivery-check-2026-10-10T13-47-36-809Z.json"
+      ]
     },
     {
       "id": "AC-27",
@@ -581,12 +631,21 @@
       "id": "AC-31",
       "scenario": "已知错误交付",
       "expectedEvidence": "报告 fail，退款；不是网络故障冒充结果失败",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "job 6 提交已知错误去重实现；独立私有案例 2 pass/4 mismatch，报告 verdict=fail，Evaluator 实际 reject 并全退 100 BOUNTY。回执、报告 CID/calldata reason 和历史余额均独立复核，没有将网络或 Docker 故障当作业务失败。",
+      "command": [
+        "make test-scripted"
+      ],
+      "runId": "m2-20261010-demo",
+      "evidencePaths": [
+        "evidence/m2-20261010-demo/scripted-e2e-final.json",
+        "evidence/m2-20261010-demo/scripted-e2e-final.log",
+        "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json",
+        "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evaluator/execution.json"
+      ],
+      "limitations": [
+        "故障示例明确为 scripted 已知错误代码，无实际模型调用。"
+      ]
     },
     {
       "id": "AC-32",
@@ -664,7 +723,14 @@
       "command": null,
       "runId": null,
       "evidencePaths": [],
-      "limitations": []
+      "limitations": [
+        "执行器实际把缺镜像/容器启动失败分类为 infrastructure_error；流水线代码保留 Submitted。尚未执行已资助链上任务中的基础设施故障注入及恢复。"
+      ],
+      "partialEvidencePaths": [
+        "evidence/m2-20261010-demo/executor-missing-image.json",
+        "evidence/m2-20261010-demo/executor-docker-start-failure.json",
+        "evidence/m2-20261010-demo/executor-entry-final.log"
+      ]
     },
     {
       "id": "AC-37",
@@ -681,12 +747,19 @@
       "id": "AC-38",
       "scenario": "不可信内容展示",
       "expectedEvidence": "HTML / 脚本与危险链接不会作为活跃内容执行",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "实际本地浏览器的代码 HTML/脚本 fixture 只显示为纯文本，无 active script/img；未核验工件隐藏代码/报告/CID/结算内容。链接来自固定本地目标与经校验 CID，没有把候选内容转换为 HTML 或自由链接。",
+      "command": [
+        "./scripts/with-env.sh node scripts/browser-demo-check.mjs"
+      ],
+      "runId": "m2-20261010-demo",
+      "evidencePaths": [
+        "evidence/m2-20261010-demo/browser-checks.json",
+        "evidence/m2-20261010-demo/browser-checks-2026-10-10T13-38-51-921Z.json"
+      ],
+      "limitations": [
+        "范围限定 /local 中文只读入口；攻击字符串使用明确标注的客户端响应 fixture，未改持久化工件；其它上游页面未在本轮审计。"
+      ]
     },
     {
       "id": "AC-39",
@@ -697,7 +770,13 @@
       "command": null,
       "runId": null,
       "evidencePaths": [],
-      "limitations": []
+      "limitations": [
+        "只读浏览器验证了客户端钱包连接拒绝/错误网络提示和 503 清除旧快照；尚未实施浏览器签名交易和 pending 状态流程。"
+      ],
+      "partialEvidencePaths": [
+        "evidence/m2-20261010-demo/browser-checks.json",
+        "evidence/m2-20261010-demo/api-offline.json"
+      ]
     },
     {
       "id": "AC-40",
@@ -725,5 +804,7 @@
   ],
   "environmentPreparationEvidence": "evidence/m0-20261009-environment/",
   "m0ClosureEvidence": "evidence/m0-20261009-closure/",
-  "m1DemoEvidence": "evidence/m1-20261010-chain/"
+  "m1DemoEvidence": "evidence/m1-20261010-chain/",
+  "projectCommitMeaning": "projectCommit 为保留的 M1 部署来源提交；本轮实施源码由 implementationSourceHashes 绑定。",
+  "m2DemoEvidence": "evidence/m2-20261010-demo/"
 }

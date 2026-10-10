@@ -1,0 +1,899 @@
+{
+  "schemaVersion": "agentbounty.dashboard.v1",
+  "fetchedAt": "2026-10-10T13:30:02.901Z",
+  "deployment": {
+    "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+    "chainId": 31337,
+    "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+    "tokenAddress": "0xbdEd0D2bf404bdcBa897a74E6657f1f12e5C6fb6",
+    "ownerAddress": "0x0000000000000000000000000000000000000000",
+    "treasuryAddress": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "platformFeeBP": 500,
+    "evaluatorFeeBP": 500
+  },
+  "chain": {
+    "blockNumber": "44",
+    "timestamp": "1791556238",
+    "jobCount": "6"
+  },
+  "roles": {
+    "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "treasury": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "deployer": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+  },
+  "balances": {
+    "client": "9800000000",
+    "provider": "270000000",
+    "evaluator": "15000000",
+    "treasury": "15000000",
+    "escrow": "0"
+  },
+  "jobs": [
+    {
+      "jobId": "6",
+      "status": "Rejected",
+      "budgetBaseUnits": "100000000",
+      "expiredAt": "1791559803",
+      "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "description": "0xb575d7e9e658fd6b3e9a60969e4bc4b8910be5795fe97f3f1b1ae4485a5081d4",
+      "deliverable": "0x86a266d3c829209ed14183f8da43bc016bef3e4fc93145362ccd8908845ddb98",
+      "run": {
+        "schemaVersion": "agentbounty.scripted-run.v1",
+        "runId": "a6ce4f5b-f3df-49dd-b402-f25ace103f2e",
+        "scope": {
+          "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+          "chainId": 31337,
+          "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+          "jobId": "6"
+        },
+        "templateId": "dedupe-stable-v1",
+        "mode": "scripted",
+        "modelCalls": 0,
+        "scenario": "reject",
+        "title": "稳定去重：保留首次出现顺序",
+        "status": "PASS",
+        "stage": "Rejected",
+        "startedAt": "2026-10-10T13:28:34.450Z",
+        "finishedAt": "2026-10-10T13:29:09.823Z",
+        "logs": [
+          {
+            "at": "2026-10-10T13:28:34.451Z",
+            "phase": "Preparing",
+            "message": "脚本化演练；模型调用 0 次。链上交易与 Python 验收均实际执行。"
+          },
+          {
+            "at": "2026-10-10T13:28:54.524Z",
+            "phase": "Generating",
+            "message": "Client 已真实托管 100 BOUNTY；Provider 从 Kubo 校验取回初始代码与公开案例。"
+          },
+          {
+            "at": "2026-10-10T13:28:54.591Z",
+            "phase": "Testing",
+            "message": "故意保留已知错误实现，用于展示独立验收拒绝和退款。"
+          },
+          {
+            "at": "2026-10-10T13:28:56.351Z",
+            "phase": "Packaging",
+            "message": "交付使用公开演示数据；文件与 manifest 已实际上传并在 Kubo 取回核验。"
+          },
+          {
+            "at": "2026-10-10T13:29:01.542Z",
+            "phase": "Submitted",
+            "message": "Provider 已提交真实链上交付承诺；启动独立 Evaluator 进程。"
+          },
+          {
+            "at": "2026-10-10T13:29:02.278Z",
+            "phase": "Evaluating",
+            "message": "独立 Evaluator 从 RPC 确认 Submitted；从 Kubo 校验交付，在全新受限容器运行冻结验收案例。"
+          },
+          {
+            "at": "2026-10-10T13:29:09.823Z",
+            "phase": "Rejected",
+            "message": "验收实际失败，指定 Evaluator 拒绝，成功回执与余额确认 100 BOUNTY 全额退款。"
+          }
+        ],
+        "artifacts": [
+          {
+            "cid": "bafkreihby4inzyftaoufbeglzkghxdrht2z7mw3j7ik5bwrgmeyenyzgri",
+            "contentHash": "0x225eeaecab04753363b127320a6ef98bf4169fc224c64e354f4bc5bef103d664",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 142,
+            "mediaType": "text/x-python",
+            "logicalPath": "src/solution.py",
+            "kind": "input",
+            "cidCommitment": "0x9d9ad3d3f5a263ec7c60e17d21776d3e6d4820d65c2caa17e008f0d5d4ae8069"
+          },
+          {
+            "cid": "bafkreieaun2ozxgftuqodagyqdpiwa67gddxb5ugyq7d7l67kpnw3j3q4e",
+            "contentHash": "0xf5621c835c8c77699f7857d6e72324ee96ce3e5e923c9a6848fc10dd0a0f689b",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 414,
+            "mediaType": "application/json",
+            "logicalPath": "tests/public-cases.json",
+            "kind": "public-cases",
+            "cidCommitment": "0x7a13b5e1dfc1eba80a0d76de8f01d27c52efae6aac9a56f390f0fcce9f4ef53c"
+          },
+          {
+            "cid": "bafkreibjebou34mscsut6nahj5jj4jgontbwngmdvfvbvr7zxsmibb3zxy",
+            "contentHash": "0xc7b0ce6142ea929f696af4e82ab5ba19a612b72666e5dc5efbdd9209e1c0dea7",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 2878,
+            "mediaType": "application/json",
+            "logicalPath": "manifests/task.json",
+            "kind": "task",
+            "cidCommitment": "0xb575d7e9e658fd6b3e9a60969e4bc4b8910be5795fe97f3f1b1ae4485a5081d4"
+          },
+          {
+            "cid": "bafkreihby4inzyftaoufbeglzkghxdrht2z7mw3j7ik5bwrgmeyenyzgri",
+            "contentHash": "0x225eeaecab04753363b127320a6ef98bf4169fc224c64e354f4bc5bef103d664",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 142,
+            "mediaType": "text/x-python",
+            "logicalPath": "src/solution.py",
+            "kind": "candidate",
+            "cidCommitment": "0x9d9ad3d3f5a263ec7c60e17d21776d3e6d4820d65c2caa17e008f0d5d4ae8069"
+          },
+          {
+            "cid": "bafkreiguqsu2ugyr7yy3ehmym2wc7dg5rr5ev23ciiopqx4ape2uj42aa4",
+            "contentHash": "0x83fd74d5ff8f049b8d8fc8aff8bc551f5c7a1417c1fe6b5afde09d760437258f",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 1099,
+            "mediaType": "application/json",
+            "logicalPath": "manifests/delivery.json",
+            "kind": "delivery",
+            "cidCommitment": "0x86a266d3c829209ed14183f8da43bc016bef3e4fc93145362ccd8908845ddb98"
+          },
+          {
+            "cid": "bafkreibgn5xed636io67n6ezgvjpanb4jvb6l2wegvbw7tecm46og5nrqa",
+            "contentHash": "0x7e6737d0d3c9f0f477fbff64b010c4ceb734e8755a43a539e413f056668dc1d8",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 2768,
+            "mediaType": "application/json",
+            "logicalPath": "reports/verification.json",
+            "kind": "report",
+            "cidCommitment": "0x3e37bcda46345a03143d304f0a5a5bcf640e1ab7db4705409afb72f7a65e314c"
+          }
+        ],
+        "transactions": [
+          {
+            "role": "client",
+            "command": "create",
+            "hash": "0x8b24bf8f31f730bf1d231d5740c5dbd869b1e0aa1287fff8dc25564ab8ca05b4",
+            "blockNumber": "39",
+            "status": "success"
+          },
+          {
+            "role": "client",
+            "command": "set-budget",
+            "hash": "0x69b0961eaffdb4afc41b630c4ad9c8d87facf51dcd3249bc78647cb2301ac622",
+            "blockNumber": "40",
+            "status": "success"
+          },
+          {
+            "role": "client",
+            "command": "approve",
+            "hash": "0x66249317e722a5df16c3931847eb6b0b2cf1366e84d1ca1f16e85089dd4018df",
+            "blockNumber": "41",
+            "status": "success"
+          },
+          {
+            "role": "client",
+            "command": "fund",
+            "hash": "0x593c28869faac5395b4f73917d27a58340f07a31c54c817ca783770b7316f471",
+            "blockNumber": "42",
+            "status": "success"
+          },
+          {
+            "role": "provider",
+            "command": "submit",
+            "hash": "0x502d66b0bca760e3bc2f9ea69f44e8cfa2b015cf5e79a230ec63f281cc5bb347",
+            "blockNumber": "43",
+            "status": "success"
+          },
+          {
+            "role": "evaluator",
+            "command": "reject",
+            "hash": "0x1f99b95c625eb5f18bc938d07cd598d76a9490c5d035e0b04361f8d82a0096e5",
+            "blockNumber": "44",
+            "status": "success"
+          }
+        ],
+        "source": {
+          "initial": "def solve(value):\n    \"\"\"Repair me: remove duplicate integers while preserving their first-occurrence order.\"\"\"\n    return sorted(set(value))\n",
+          "candidate": "def solve(value):\n    \"\"\"Repair me: remove duplicate integers while preserving their first-occurrence order.\"\"\"\n    return sorted(set(value))\n"
+        },
+        "publicTests": {
+          "total": 4,
+          "passed": 2,
+          "failed": 2,
+          "timedOut": 0
+        },
+        "verification": {
+          "schemaVersion": "agentbounty.verification.v1",
+          "scope": {
+            "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+            "chainId": 31337,
+            "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+            "jobId": "6"
+          },
+          "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "taskManifestCid": "bafkreibjebou34mscsut6nahj5jj4jgontbwngmdvfvbvr7zxsmibb3zxy",
+          "deliveryManifestCid": "bafkreiguqsu2ugyr7yy3ehmym2wc7dg5rr5ev23ciiopqx4ape2uj42aa4",
+          "deliveryCommitment": "0x86a266d3c829209ed14183f8da43bc016bef3e4fc93145362ccd8908845ddb98",
+          "evaluationPolicyHash": "0xf475942f856e9d946e421a6134d7e17008cb5f2d00c888338209abe918741d44",
+          "runtimeImageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+          "verifierVersion": "container-json.v1",
+          "verdict": "fail",
+          "summary": {
+            "total": 6,
+            "passed": 2,
+            "failed": 4,
+            "timedOut": 0
+          },
+          "cases": [
+            {
+              "caseId": "single",
+              "result": "pass",
+              "durationMs": 370,
+              "observedOutputHash": "0xcbca847420dc8deefcc6a18eba50268b1b449aa5798fbdd95d0dd677df5150bc",
+              "expectedOutputHash": "0xcbca847420dc8deefcc6a18eba50268b1b449aa5798fbdd95d0dd677df5150bc"
+            },
+            {
+              "caseId": "all-identical",
+              "result": "pass",
+              "durationMs": 363,
+              "observedOutputHash": "0xb7a9673d35f1fedebe25eca488430925a01fdd8de38175f9016124d150a3b810",
+              "expectedOutputHash": "0xb7a9673d35f1fedebe25eca488430925a01fdd8de38175f9016124d150a3b810"
+            },
+            {
+              "caseId": "descending",
+              "result": "mismatch",
+              "durationMs": 386,
+              "observedOutputHash": "0xe942809ef774d18bc0096300517e641593d564b930e02fca8e577536e1f632df",
+              "expectedOutputHash": "0x523ab4fc400c38d5ecf87e97c7899b580433bf17d271574f26ced7f8e4f5b0a1"
+            },
+            {
+              "caseId": "interleaved",
+              "result": "mismatch",
+              "durationMs": 361,
+              "observedOutputHash": "0x502dfff55ba01574a19b25327f7744f554f78197c93e4f3e57663b307db7b042",
+              "expectedOutputHash": "0xcdb97150b582f5073c8a1abb1edddb604c48f8f0d479fb125a02850376472fd9"
+            },
+            {
+              "caseId": "large-integers",
+              "result": "mismatch",
+              "durationMs": 384,
+              "observedOutputHash": "0xacd7dc107d18537cc82a5e3770ecf02ee58653882232570faaa9a6631234a738",
+              "expectedOutputHash": "0x1da11d6c51cfef92376c198d7e5073c25aa737e7ef31910744bcdc09dcb8da01"
+            },
+            {
+              "caseId": "negative-first",
+              "result": "mismatch",
+              "durationMs": 344,
+              "observedOutputHash": "0x2f414140f43de32c3eacd99607419c06d5f33a00c4c939539b63f5f9584d32df",
+              "expectedOutputHash": "0x33ff1d142ce73c97342610684bc5b5469decc63116807b9ca42f679b270dc36b"
+            }
+          ],
+          "startedAt": "2026-10-10T13:29:02.413Z",
+          "finishedAt": "2026-10-10T13:29:04.702Z"
+        },
+        "balanceBefore": {
+          "client": "9800000000",
+          "provider": "270000000",
+          "evaluator": "15000000",
+          "treasury": "15000000",
+          "escrow": "0"
+        },
+        "balanceAfter": {
+          "client": "9800000000",
+          "provider": "270000000",
+          "evaluator": "15000000",
+          "treasury": "15000000",
+          "escrow": "0"
+        },
+        "balanceBeforeBlock": "38",
+        "balanceAfterBlock": "44",
+        "settlement": {
+          "reportCid": "bafkreibgn5xed636io67n6ezgvjpanb4jvb6l2wegvbw7tecm46og5nrqa",
+          "reason": "0x3e37bcda46345a03143d304f0a5a5bcf640e1ab7db4705409afb72f7a65e314c",
+          "decodedReason": "0x3e37bcda46345a03143d304f0a5a5bcf640e1ab7db4705409afb72f7a65e314c",
+          "transactionHash": "0x1f99b95c625eb5f18bc938d07cd598d76a9490c5d035e0b04361f8d82a0096e5",
+          "verified": true
+        },
+        "verified": true
+      }
+    },
+    {
+      "jobId": "5",
+      "status": "Completed",
+      "budgetBaseUnits": "100000000",
+      "expiredAt": "1791559767",
+      "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "description": "0xa20c4c65952f291f418453e41d3a65553f492744d41269d90944aeda0c962151",
+      "deliverable": "0x076d6f9a7be1dceb8b52a1c918ee122880604ea22ba7939c3d7f95cc6fbe6c65",
+      "run": {
+        "schemaVersion": "agentbounty.scripted-run.v1",
+        "runId": "c7e3fef0-4835-4b21-a188-056ed0a7d5fa",
+        "scope": {
+          "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+          "chainId": 31337,
+          "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+          "jobId": "5"
+        },
+        "templateId": "merge-intervals-v1",
+        "mode": "scripted",
+        "modelCalls": 0,
+        "scenario": "success",
+        "title": "合并整数区间：处理空输入与嵌套",
+        "status": "PASS",
+        "stage": "Completed",
+        "startedAt": "2026-10-10T13:27:58.706Z",
+        "finishedAt": "2026-10-10T13:28:34.235Z",
+        "logs": [
+          {
+            "at": "2026-10-10T13:27:58.706Z",
+            "phase": "Preparing",
+            "message": "脚本化演练；模型调用 0 次。链上交易与 Python 验收均实际执行。"
+          },
+          {
+            "at": "2026-10-10T13:28:18.764Z",
+            "phase": "Generating",
+            "message": "Client 已真实托管 100 BOUNTY；Provider 从 Kubo 校验取回初始代码与公开案例。"
+          },
+          {
+            "at": "2026-10-10T13:28:18.833Z",
+            "phase": "Testing",
+            "message": "预设修复已写入白名单文件，开始实际运行公开测试。"
+          },
+          {
+            "at": "2026-10-10T13:28:20.620Z",
+            "phase": "Packaging",
+            "message": "交付使用公开演示数据；文件与 manifest 已实际上传并在 Kubo 取回核验。"
+          },
+          {
+            "at": "2026-10-10T13:28:25.785Z",
+            "phase": "Submitted",
+            "message": "Provider 已提交真实链上交付承诺；启动独立 Evaluator 进程。"
+          },
+          {
+            "at": "2026-10-10T13:28:26.541Z",
+            "phase": "Evaluating",
+            "message": "独立 Evaluator 从 RPC 确认 Submitted；从 Kubo 校验交付，在全新受限容器运行冻结验收案例。"
+          },
+          {
+            "at": "2026-10-10T13:28:34.235Z",
+            "phase": "Completed",
+            "message": "验收通过，成功回执确认分账 90 / 5 / 5 BOUNTY，报告与交易输入一致。"
+          }
+        ],
+        "artifacts": [
+          {
+            "cid": "bafkreieoexmqmu2yfsa4cqicfpe6latv7svq3xyoswfdwvavnypy2r2tte",
+            "contentHash": "0xc86cb07584b857abdd32777b1a160c796761dae94bddb41eec877835ff2fb3c2",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 298,
+            "mediaType": "text/x-python",
+            "logicalPath": "src/solution.py",
+            "kind": "input",
+            "cidCommitment": "0xc557c8c888bc51676c8d9f1e0095c70464be3b9dc7b2fc0427a03ec80a42434e"
+          },
+          {
+            "cid": "bafkreieajbl37jzklx5rmte43o73r7u6xtkxkdsadqgk4animvu5mxmgqq",
+            "contentHash": "0xeacdbfadbef40c07992d9bf1a8f37680dfa9ef19d8cbf558e6709ec5e3f94947",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 421,
+            "mediaType": "application/json",
+            "logicalPath": "tests/public-cases.json",
+            "kind": "public-cases",
+            "cidCommitment": "0x30712e53073caab97b399de8a517ff67e00541a0a9b3728b20c360f4ab3ee0cd"
+          },
+          {
+            "cid": "bafkreibngthsa32s4frt27ozabnfa5pdiqqw6ol3nq3ai7w2p2qxkqh36m",
+            "contentHash": "0x2d39424222db24d4607279a2a2415dd41420db7615c501fccc142ad6d5b0c190",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 2888,
+            "mediaType": "application/json",
+            "logicalPath": "manifests/task.json",
+            "kind": "task",
+            "cidCommitment": "0xa20c4c65952f291f418453e41d3a65553f492744d41269d90944aeda0c962151"
+          },
+          {
+            "cid": "bafkreid5aw4mwnzdjeewzkwpzgdazrp4uvmproe5y7dq6znq467d5owvjq",
+            "contentHash": "0x3f2803e80d46fcf7c10254a2e0ef379e01bd3061eb8974dc1564a62486024b90",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 320,
+            "mediaType": "text/x-python",
+            "logicalPath": "src/solution.py",
+            "kind": "candidate",
+            "cidCommitment": "0x1f8e11545dd0cd059b140307f50311e85d94e81980f0623e1748f6f613a2d32c"
+          },
+          {
+            "cid": "bafkreic6fmhl24cz4pgpqdc4jljlc5cqwza2zcu747w73mtsbj5g7t55yi",
+            "contentHash": "0xe5135eab810939da44dc283f2820a90bac0d3dab8a7e5d25d4d0702768a0acce",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 1099,
+            "mediaType": "application/json",
+            "logicalPath": "manifests/delivery.json",
+            "kind": "delivery",
+            "cidCommitment": "0x076d6f9a7be1dceb8b52a1c918ee122880604ea22ba7939c3d7f95cc6fbe6c65"
+          },
+          {
+            "cid": "bafkreibqcdocd7tnd4mwzh2lmmf4hsm5mvo3pawqgvjtpffqdaehgt5nfq",
+            "contentHash": "0xe4d64ce261e6141913e11c456b5ccf2fe1d848a737f3fee43953fe5e0b945d0b",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 2747,
+            "mediaType": "application/json",
+            "logicalPath": "reports/verification.json",
+            "kind": "report",
+            "cidCommitment": "0x44b4213f7f0c24b570c590ab40417b848ec9df2f348f76b19772a7220fe13ff1"
+          }
+        ],
+        "transactions": [
+          {
+            "role": "client",
+            "command": "create",
+            "hash": "0x2d859a550d682294cf725d3b4b38e96e8a1bd04c4de8b92c249ef1d1952de15d",
+            "blockNumber": "33",
+            "status": "success"
+          },
+          {
+            "role": "client",
+            "command": "set-budget",
+            "hash": "0xf7ca14e295f0fcec7ca59f0a15d9aa880e7dfa2d527fab33f1bf23d0270d3b00",
+            "blockNumber": "34",
+            "status": "success"
+          },
+          {
+            "role": "client",
+            "command": "approve",
+            "hash": "0x7713e918824bf297f7294d031136e5001c3ff04669606dccfa4a376468217ab6",
+            "blockNumber": "35",
+            "status": "success"
+          },
+          {
+            "role": "client",
+            "command": "fund",
+            "hash": "0x316fab9bb5caa6b9ebd4c8d6c21aee18163e6b39efd1b138ff3d7999eeb00548",
+            "blockNumber": "36",
+            "status": "success"
+          },
+          {
+            "role": "provider",
+            "command": "submit",
+            "hash": "0x323fd59b042bb8e39725a7d32664fa17547a40abecbf22171b554281cc66a45c",
+            "blockNumber": "37",
+            "status": "success"
+          },
+          {
+            "role": "evaluator",
+            "command": "complete",
+            "hash": "0xfa26e7a577f099fb833778b3cdcb047d6f920ba336a2da6b93e4d3c10743f0c0",
+            "blockNumber": "38",
+            "status": "success"
+          }
+        ],
+        "source": {
+          "initial": "def solve(value):\n    \"\"\"Repair me: sort and merge overlapping or touching closed integer intervals.\"\"\"\n    result = []\n    for start, end in value:\n        if result and start < result[-1][1]:\n            result[-1][1] = end\n        else:\n            result.append([start, end])\n    return result\n",
+          "candidate": "def solve(value):\n    \"\"\"Merge overlapping/touching intervals; leave a positive gap unmerged.\"\"\"\n    result = []\n    for start, end in sorted(value):\n        if result and start <= result[-1][1]:\n            result[-1][1] = max(result[-1][1], end)\n        else:\n            result.append([start, end])\n    return result\n"
+        },
+        "publicTests": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "timedOut": 0
+        },
+        "verification": {
+          "schemaVersion": "agentbounty.verification.v1",
+          "scope": {
+            "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+            "chainId": 31337,
+            "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+            "jobId": "5"
+          },
+          "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "taskManifestCid": "bafkreibngthsa32s4frt27ozabnfa5pdiqqw6ol3nq3ai7w2p2qxkqh36m",
+          "deliveryManifestCid": "bafkreic6fmhl24cz4pgpqdc4jljlc5cqwza2zcu747w73mtsbj5g7t55yi",
+          "deliveryCommitment": "0x076d6f9a7be1dceb8b52a1c918ee122880604ea22ba7939c3d7f95cc6fbe6c65",
+          "evaluationPolicyHash": "0xb217218163963c1ea1f3556e345fe13f6392e8c9519935baec108410343a6962",
+          "runtimeImageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+          "verifierVersion": "container-json.v1",
+          "verdict": "pass",
+          "summary": {
+            "total": 6,
+            "passed": 6,
+            "failed": 0,
+            "timedOut": 0
+          },
+          "cases": [
+            {
+              "caseId": "nested",
+              "result": "pass",
+              "durationMs": 377,
+              "observedOutputHash": "0x134b029191281a0a85fd528b712da7be9dd1939e6152ec8c9bc9eead9bf12bc0",
+              "expectedOutputHash": "0x134b029191281a0a85fd528b712da7be9dd1939e6152ec8c9bc9eead9bf12bc0"
+            },
+            {
+              "caseId": "duplicates",
+              "result": "pass",
+              "durationMs": 365,
+              "observedOutputHash": "0xd02aba5c89f969edd6502c3f0ae01c0f8c1767d8aa56eba29645604b973dbfd2",
+              "expectedOutputHash": "0xd02aba5c89f969edd6502c3f0ae01c0f8c1767d8aa56eba29645604b973dbfd2"
+            },
+            {
+              "caseId": "negative-and-points",
+              "result": "pass",
+              "durationMs": 372,
+              "observedOutputHash": "0x09ec601b03de4a8c1cc56f122785411b0f5e8180f531c459df4e59d0fee42284",
+              "expectedOutputHash": "0x09ec601b03de4a8c1cc56f122785411b0f5e8180f531c459df4e59d0fee42284"
+            },
+            {
+              "caseId": "positive-gap",
+              "result": "pass",
+              "durationMs": 390,
+              "observedOutputHash": "0x504a637eb51f00baf9be61fb76817c35c2814a0688c2629e0a7cd0e64b18dce3",
+              "expectedOutputHash": "0x504a637eb51f00baf9be61fb76817c35c2814a0688c2629e0a7cd0e64b18dce3"
+            },
+            {
+              "caseId": "bridge",
+              "result": "pass",
+              "durationMs": 425,
+              "observedOutputHash": "0x21051093f4f034f59e612b43f82a014827eab63488b718b73d066645c38569be",
+              "expectedOutputHash": "0x21051093f4f034f59e612b43f82a014827eab63488b718b73d066645c38569be"
+            },
+            {
+              "caseId": "same-start",
+              "result": "pass",
+              "durationMs": 398,
+              "observedOutputHash": "0x5b2d4774e4dd0de2218ce05c238f707bc21b97fa5cf0135d6911c3905131e65a",
+              "expectedOutputHash": "0x5b2d4774e4dd0de2218ce05c238f707bc21b97fa5cf0135d6911c3905131e65a"
+            }
+          ],
+          "startedAt": "2026-10-10T13:28:26.686Z",
+          "finishedAt": "2026-10-10T13:28:29.104Z"
+        },
+        "balanceBefore": {
+          "client": "9900000000",
+          "provider": "180000000",
+          "evaluator": "10000000",
+          "treasury": "10000000",
+          "escrow": "0"
+        },
+        "balanceAfter": {
+          "client": "9800000000",
+          "provider": "270000000",
+          "evaluator": "15000000",
+          "treasury": "15000000",
+          "escrow": "0"
+        },
+        "balanceBeforeBlock": "32",
+        "balanceAfterBlock": "38",
+        "settlement": {
+          "reportCid": "bafkreibqcdocd7tnd4mwzh2lmmf4hsm5mvo3pawqgvjtpffqdaehgt5nfq",
+          "reason": "0x44b4213f7f0c24b570c590ab40417b848ec9df2f348f76b19772a7220fe13ff1",
+          "decodedReason": "0x44b4213f7f0c24b570c590ab40417b848ec9df2f348f76b19772a7220fe13ff1",
+          "transactionHash": "0xfa26e7a577f099fb833778b3cdcb047d6f920ba336a2da6b93e4d3c10743f0c0",
+          "verified": true
+        },
+        "verified": true
+      }
+    },
+    {
+      "jobId": "4",
+      "status": "Completed",
+      "budgetBaseUnits": "100000000",
+      "expiredAt": "1791559455",
+      "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "description": "0xba8829c9392486cbf4fad9e381c66d2a2bdbbe035a2ae2d2e1b34345d7bb1a79",
+      "deliverable": "0xed740f510b888036ee57fd6ead9e0fae021d4a8ba1120966b46fda6f0f41db2b",
+      "run": {
+        "schemaVersion": "agentbounty.scripted-run.v1",
+        "runId": "6782f362-a64d-4cf6-9a35-4fe17a2eaa76",
+        "scope": {
+          "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+          "chainId": 31337,
+          "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+          "jobId": "4"
+        },
+        "templateId": "dedupe-stable-v1",
+        "mode": "scripted",
+        "modelCalls": 0,
+        "scenario": "success",
+        "title": "稳定去重：保留首次出现顺序",
+        "status": "PASS",
+        "stage": "Completed",
+        "startedAt": "2026-10-10T13:27:22.331Z",
+        "finishedAt": "2026-10-10T13:27:58.460Z",
+        "logs": [
+          {
+            "at": "2026-10-10T13:27:22.332Z",
+            "phase": "Preparing",
+            "message": "脚本化演练；模型调用 0 次。链上交易与 Python 验收均实际执行。"
+          },
+          {
+            "at": "2026-10-10T13:27:42.505Z",
+            "phase": "Generating",
+            "message": "Client 已真实托管 100 BOUNTY；Provider 从 Kubo 校验取回初始代码与公开案例。"
+          },
+          {
+            "at": "2026-10-10T13:27:42.575Z",
+            "phase": "Testing",
+            "message": "预设修复已写入白名单文件，开始实际运行公开测试。"
+          },
+          {
+            "at": "2026-10-10T13:27:45.033Z",
+            "phase": "Packaging",
+            "message": "交付使用公开演示数据；文件与 manifest 已实际上传并在 Kubo 取回核验。"
+          },
+          {
+            "at": "2026-10-10T13:27:50.216Z",
+            "phase": "Submitted",
+            "message": "Provider 已提交真实链上交付承诺；启动独立 Evaluator 进程。"
+          },
+          {
+            "at": "2026-10-10T13:27:50.964Z",
+            "phase": "Evaluating",
+            "message": "独立 Evaluator 从 RPC 确认 Submitted；从 Kubo 校验交付，在全新受限容器运行冻结验收案例。"
+          },
+          {
+            "at": "2026-10-10T13:27:58.460Z",
+            "phase": "Completed",
+            "message": "验收通过，成功回执确认分账 90 / 5 / 5 BOUNTY，报告与交易输入一致。"
+          }
+        ],
+        "artifacts": [
+          {
+            "cid": "bafkreihby4inzyftaoufbeglzkghxdrht2z7mw3j7ik5bwrgmeyenyzgri",
+            "contentHash": "0x225eeaecab04753363b127320a6ef98bf4169fc224c64e354f4bc5bef103d664",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 142,
+            "mediaType": "text/x-python",
+            "logicalPath": "src/solution.py",
+            "kind": "input",
+            "cidCommitment": "0x9d9ad3d3f5a263ec7c60e17d21776d3e6d4820d65c2caa17e008f0d5d4ae8069"
+          },
+          {
+            "cid": "bafkreieaun2ozxgftuqodagyqdpiwa67gddxb5ugyq7d7l67kpnw3j3q4e",
+            "contentHash": "0xf5621c835c8c77699f7857d6e72324ee96ce3e5e923c9a6848fc10dd0a0f689b",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 414,
+            "mediaType": "application/json",
+            "logicalPath": "tests/public-cases.json",
+            "kind": "public-cases",
+            "cidCommitment": "0x7a13b5e1dfc1eba80a0d76de8f01d27c52efae6aac9a56f390f0fcce9f4ef53c"
+          },
+          {
+            "cid": "bafkreicfj74e5grdjqjtu2tlnlrkdhbws2wg63wj2lgkqw6pehegqeyuf4",
+            "contentHash": "0x11f36242b0be268e23e605e8e6771dfa1ffa9fa6dcffbdce53aed008a302f690",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 2878,
+            "mediaType": "application/json",
+            "logicalPath": "manifests/task.json",
+            "kind": "task",
+            "cidCommitment": "0xba8829c9392486cbf4fad9e381c66d2a2bdbbe035a2ae2d2e1b34345d7bb1a79"
+          },
+          {
+            "cid": "bafkreid2s2f3khmgbvilrbfqr45pncrklu3tzln777ybfwo4bvg5u6xbge",
+            "contentHash": "0x04123122500fe1f3c2b86bb072ba6adc845ee6dcea4a8f7e775dce5a6aec6d40",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 255,
+            "mediaType": "text/x-python",
+            "logicalPath": "src/solution.py",
+            "kind": "candidate",
+            "cidCommitment": "0x7c9fb6051b6fa99f40534df337fb3238fd8ea3c416f4a27341f110a8f04c4214"
+          },
+          {
+            "cid": "bafkreicuzuyjdjnjapydm4hqcalcywa3iimj4y5qgtqwtun3b4mdlwzj7i",
+            "contentHash": "0xace633409ed97c4c36fd2b356d41bb1b65abc249c263d264ceba7c063538614e",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 1099,
+            "mediaType": "application/json",
+            "logicalPath": "manifests/delivery.json",
+            "kind": "delivery",
+            "cidCommitment": "0xed740f510b888036ee57fd6ead9e0fae021d4a8ba1120966b46fda6f0f41db2b"
+          },
+          {
+            "cid": "bafkreie4ptchhqig5wd7xltvzbdaewnwspa3fnov6jwjtwifdnque7n3bm",
+            "contentHash": "0x53336dcc38f7aaceb55f454a1c56057d4d72962ac52f9ab164ecc550fc044309",
+            "hashAlgorithm": "keccak256",
+            "byteLength": 2752,
+            "mediaType": "application/json",
+            "logicalPath": "reports/verification.json",
+            "kind": "report",
+            "cidCommitment": "0x2f2497062d7a1627757ba6758397ec9b8742a4290d70d343f5de294a7479f68e"
+          }
+        ],
+        "transactions": [
+          {
+            "role": "client",
+            "command": "create",
+            "hash": "0x05ad8e9f0bbdbb35d1939ab4c57aeecbedf74fb44d5bc379ed6124fa00b39863",
+            "blockNumber": "27",
+            "status": "success"
+          },
+          {
+            "role": "client",
+            "command": "set-budget",
+            "hash": "0xe11cd209d270c45523546e497a866efae3c8e1f59207a860ce4c4a92ebdccec9",
+            "blockNumber": "28",
+            "status": "success"
+          },
+          {
+            "role": "client",
+            "command": "approve",
+            "hash": "0x4e6d96ee47007513ed0848b79da7dbf925c8d96a87dfcabd0b46a03098554e7a",
+            "blockNumber": "29",
+            "status": "success"
+          },
+          {
+            "role": "client",
+            "command": "fund",
+            "hash": "0x5f1b0958c69337c771c05b69cb388f0392f97179ff6f3e95aca31e6834b3cf8e",
+            "blockNumber": "30",
+            "status": "success"
+          },
+          {
+            "role": "provider",
+            "command": "submit",
+            "hash": "0x988f7b87eac453df5b232668f43b34abd15f04f6a2f6f645779364836bbd90e1",
+            "blockNumber": "31",
+            "status": "success"
+          },
+          {
+            "role": "evaluator",
+            "command": "complete",
+            "hash": "0xa93d0ceb1449a33257aa82f9601f60b9dfbef588b9512b5ca075e07b52dcdb25",
+            "blockNumber": "32",
+            "status": "success"
+          }
+        ],
+        "source": {
+          "initial": "def solve(value):\n    \"\"\"Repair me: remove duplicate integers while preserving their first-occurrence order.\"\"\"\n    return sorted(set(value))\n",
+          "candidate": "def solve(value):\n    \"\"\"Return unique integers in their original first-occurrence order.\"\"\"\n    seen = set()\n    result = []\n    for item in value:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result\n"
+        },
+        "publicTests": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "timedOut": 0
+        },
+        "verification": {
+          "schemaVersion": "agentbounty.verification.v1",
+          "scope": {
+            "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+            "chainId": 31337,
+            "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+            "jobId": "4"
+          },
+          "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "taskManifestCid": "bafkreicfj74e5grdjqjtu2tlnlrkdhbws2wg63wj2lgkqw6pehegqeyuf4",
+          "deliveryManifestCid": "bafkreicuzuyjdjnjapydm4hqcalcywa3iimj4y5qgtqwtun3b4mdlwzj7i",
+          "deliveryCommitment": "0xed740f510b888036ee57fd6ead9e0fae021d4a8ba1120966b46fda6f0f41db2b",
+          "evaluationPolicyHash": "0xf475942f856e9d946e421a6134d7e17008cb5f2d00c888338209abe918741d44",
+          "runtimeImageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+          "verifierVersion": "container-json.v1",
+          "verdict": "pass",
+          "summary": {
+            "total": 6,
+            "passed": 6,
+            "failed": 0,
+            "timedOut": 0
+          },
+          "cases": [
+            {
+              "caseId": "single",
+              "result": "pass",
+              "durationMs": 347,
+              "observedOutputHash": "0xcbca847420dc8deefcc6a18eba50268b1b449aa5798fbdd95d0dd677df5150bc",
+              "expectedOutputHash": "0xcbca847420dc8deefcc6a18eba50268b1b449aa5798fbdd95d0dd677df5150bc"
+            },
+            {
+              "caseId": "all-identical",
+              "result": "pass",
+              "durationMs": 392,
+              "observedOutputHash": "0xb7a9673d35f1fedebe25eca488430925a01fdd8de38175f9016124d150a3b810",
+              "expectedOutputHash": "0xb7a9673d35f1fedebe25eca488430925a01fdd8de38175f9016124d150a3b810"
+            },
+            {
+              "caseId": "descending",
+              "result": "pass",
+              "durationMs": 356,
+              "observedOutputHash": "0x523ab4fc400c38d5ecf87e97c7899b580433bf17d271574f26ced7f8e4f5b0a1",
+              "expectedOutputHash": "0x523ab4fc400c38d5ecf87e97c7899b580433bf17d271574f26ced7f8e4f5b0a1"
+            },
+            {
+              "caseId": "interleaved",
+              "result": "pass",
+              "durationMs": 374,
+              "observedOutputHash": "0xcdb97150b582f5073c8a1abb1edddb604c48f8f0d479fb125a02850376472fd9",
+              "expectedOutputHash": "0xcdb97150b582f5073c8a1abb1edddb604c48f8f0d479fb125a02850376472fd9"
+            },
+            {
+              "caseId": "large-integers",
+              "result": "pass",
+              "durationMs": 400,
+              "observedOutputHash": "0x1da11d6c51cfef92376c198d7e5073c25aa737e7ef31910744bcdc09dcb8da01",
+              "expectedOutputHash": "0x1da11d6c51cfef92376c198d7e5073c25aa737e7ef31910744bcdc09dcb8da01"
+            },
+            {
+              "caseId": "negative-first",
+              "result": "pass",
+              "durationMs": 374,
+              "observedOutputHash": "0x33ff1d142ce73c97342610684bc5b5469decc63116807b9ca42f679b270dc36b",
+              "expectedOutputHash": "0x33ff1d142ce73c97342610684bc5b5469decc63116807b9ca42f679b270dc36b"
+            }
+          ],
+          "startedAt": "2026-10-10T13:27:51.104Z",
+          "finishedAt": "2026-10-10T13:27:53.405Z"
+        },
+        "balanceBefore": {
+          "client": "10000000000",
+          "provider": "90000000",
+          "evaluator": "5000000",
+          "treasury": "5000000",
+          "escrow": "0"
+        },
+        "balanceAfter": {
+          "client": "9900000000",
+          "provider": "180000000",
+          "evaluator": "10000000",
+          "treasury": "10000000",
+          "escrow": "0"
+        },
+        "balanceBeforeBlock": "26",
+        "balanceAfterBlock": "32",
+        "settlement": {
+          "reportCid": "bafkreie4ptchhqig5wd7xltvzbdaewnwspa3fnov6jwjtwifdnque7n3bm",
+          "reason": "0x2f2497062d7a1627757ba6758397ec9b8742a4290d70d343f5de294a7479f68e",
+          "decodedReason": "0x2f2497062d7a1627757ba6758397ec9b8742a4290d70d343f5de294a7479f68e",
+          "transactionHash": "0xa93d0ceb1449a33257aa82f9601f60b9dfbef588b9512b5ca075e07b52dcdb25",
+          "verified": true
+        },
+        "verified": true
+      }
+    },
+    {
+      "jobId": "3",
+      "status": "Expired",
+      "budgetBaseUnits": "100000000",
+      "expiredAt": "1791555268",
+      "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "description": "0x5fe5cefd8c734143782f2ce1bbff786a6df2a22e5fa9735b6d43fdcfebf19a49",
+      "deliverable": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "run": null
+    },
+    {
+      "jobId": "2",
+      "status": "Rejected",
+      "budgetBaseUnits": "100000000",
+      "expiredAt": "1791555229",
+      "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "description": "0x7fbfef4936ac5e378802ee31d464324cf5c0c4871367cacf85e5f9f08bae3123",
+      "deliverable": "0xa872eaa49124ad34033dd565b2c56427aab093c90240cb3e1ff62be1080b3613",
+      "run": null
+    },
+    {
+      "jobId": "1",
+      "status": "Completed",
+      "budgetBaseUnits": "100000000",
+      "expiredAt": "1791555192",
+      "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "description": "0xb0a6880e857aec61d3f1f502c7d0ce90199c6b334e0b4028accd906d791a8c91",
+      "deliverable": "0x612b6507d7dcc1ffb26450202d3c1a2e8a171b3ec6a8dfbd8274345c56adab31",
+      "run": null
+    }
+  ]
+}

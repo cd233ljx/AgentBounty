@@ -1,0 +1,50 @@
+
+> frontend@0.1.0 build
+> next build
+
+▲ Next.js 16.2.1 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 12.8s
+  Running TypeScript ...
+  Finished TypeScript in 7.1s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/9) ...
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+  Generating static pages using 15 workers (2/9) 
+  Generating static pages using 15 workers (4/9) 
+  Generating static pages using 15 workers (6/9) 
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+✓ Generating static pages using 15 workers (9/9) in 683ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ○ /agents
+├ ƒ /agents/[address]
+├ ƒ /api/local-demo
+├ ○ /create
+├ ○ /faucet
+├ ○ /jobs
+├ ƒ /jobs/[id]
+├ ○ /local
+├ ○ /skill
+└ ƒ /skill.md
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

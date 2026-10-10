@@ -1,0 +1,14 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "startedAt": "2026-10-10T13:52:20.858849+00:00",
+  "finishedAt": "2026-10-10T13:52:20.878998+00:00",
+  "durationSeconds": 0.02,
+  "exitCode": 2,
+  "result": "FAIL",
+  "log": "staged-whitespace-raw.log"
+}

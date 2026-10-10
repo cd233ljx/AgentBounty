@@ -1,0 +1,8 @@
+src/app/api/local-demo/route.ts(27,7): error TS2769: No overload matches this call.
+  Overload 3 of 8, '(file: string, args: readonly string[] | null | undefined, options: ExecFileOptions | null | undefined): PromiseWithChild<{ stdout: string | NonSharedBuffer; stderr: string | NonSharedBuffer; }>', gave the following error.
+    Property 'NODE_ENV' is missing in type '{ APP_PROFILE: string; RPC_URL: string; }' but required in type 'ProcessEnv'.
+src/components/local-workbench.tsx(167,38): error TS2737: BigInt literals are not available when targeting lower than ES2020.
+src/components/local-workbench.tsx(167,70): error TS2737: BigInt literals are not available when targeting lower than ES2020.
+src/components/local-workbench.tsx(168,26): error TS2737: BigInt literals are not available when targeting lower than ES2020.
+src/lib/local-demo.ts(75,29): error TS2737: BigInt literals are not available when targeting lower than ES2020.
+src/lib/local-demo.ts(77,21): error TS2737: BigInt literals are not available when targeting lower than ES2020.

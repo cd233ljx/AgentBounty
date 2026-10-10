@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "agentbounty.scripted-closeout.v1",
+  "generatedAt": "2026-10-10T13:48:32.398919+00:00",
+  "branch": "codex/scripted-demo-workbench",
+  "implementationBaselineCommit": "6dd16d8d61b2b72b4354bd30a88ee23f12069afa",
+  "scope": "本机课程演示：只读中文工作台、两模板 scripted Python、Kubo、独立验收和真实测试资产结算",
+  "mode": "scripted",
+  "modelCalls": 0,
+  "nextModelIntegration": "用户要求后续接本机 agy，本轮未接入",
+  "fullM2M3P0Complete": false,
+  "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+  "chainId": 31337,
+  "checks": [
+    {
+      "name": "scripted-e2e-final",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "make",
+        "test-scripted"
+      ],
+      "metadata": "evidence/m2-20261010-demo/scripted-e2e-final.json",
+      "log": "evidence/m2-20261010-demo/scripted-e2e-final.log"
+    },
+    {
+      "name": "executor-entry-final",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "env",
+        "RUN_EXECUTOR_DOCKER_TESTS=1",
+        "./scripts/with-env.sh",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "services/executor/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "metadata": "evidence/m2-20261010-demo/executor-entry-final.json",
+      "log": "evidence/m2-20261010-demo/executor-entry-final.log"
+    },
+    {
+      "name": "frontend-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "./scripts/with-env.sh",
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "build"
+      ],
+      "metadata": "evidence/m2-20261010-demo/frontend-build.json",
+      "log": "evidence/m2-20261010-demo/frontend-build.log"
+    },
+    {
+      "name": "delivery-scan-final",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "scripts/check-demo-delivery.mjs"
+      ],
+      "metadata": "evidence/m2-20261010-demo/delivery-scan-final.json",
+      "log": "evidence/m2-20261010-demo/delivery-scan-final.log"
+    },
+    {
+      "name": "final-stop",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "make",
+        "stop"
+      ],
+      "metadata": "evidence/m2-20261010-demo/final-stop.json",
+      "log": "evidence/m2-20261010-demo/final-stop.log"
+    },
+    {
+      "name": "cd frontend && ../scripts/with-env.sh ./node_modules/.bin/tsc --noEmit",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "evidence/m2-20261010-demo/frontend-typecheck.log"
+    },
+    {
+      "name": "cd frontend && ../scripts/with-env.sh npm run lint",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "evidence/m2-20261010-demo/frontend-lint.log"
+    },
+    {
+      "name": "storage tests",
+      "status": "PASS",
+      "tests": 9,
+      "skipped": 0,
+      "log": "evidence/m2-20261010-demo/scripted-e2e-final.log"
+    },
+    {
+      "name": "executor final tests",
+      "status": "PASS",
+      "tests": 11,
+      "skipped": 0,
+      "log": "evidence/m2-20261010-demo/executor-entry-final.log"
+    },
+    {
+      "name": "browser",
+      "status": "PASS",
+      "checks": 19,
+      "clientFixturesExplicitlyLabeled": true,
+      "evidence": "evidence/m2-20261010-demo/browser-checks.json"
+    },
+    {
+      "name": "actual API while Anvil stopped",
+      "status": "PASS",
+      "httpStatus": 503,
+      "evidence": "evidence/m2-20261010-demo/api-offline.json"
+    }
+  ],
+  "runs": [
+    {
+      "runId": "6782f362-a64d-4cf6-9a35-4fe17a2eaa76",
+      "jobId": "4",
+      "templateId": "dedupe-stable-v1",
+      "scenario": "success",
+      "status": "PASS",
+      "verdict": "pass",
+      "publicTests": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "artifactReferences": 6,
+      "balanceBeforeBlock": "26",
+      "balanceAfterBlock": "32",
+      "balanceChangesBaseUnits": {
+        "client": "-100000000",
+        "provider": "90000000",
+        "evaluator": "5000000",
+        "treasury": "5000000",
+        "escrow": "0"
+      },
+      "settlementTransactionHash": "0xa93d0ceb1449a33257aa82f9601f60b9dfbef588b9512b5ca075e07b52dcdb25",
+      "evidencePath": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evidence.json"
+    },
+    {
+      "runId": "c7e3fef0-4835-4b21-a188-056ed0a7d5fa",
+      "jobId": "5",
+      "templateId": "merge-intervals-v1",
+      "scenario": "success",
+      "status": "PASS",
+      "verdict": "pass",
+      "publicTests": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "artifactReferences": 6,
+      "balanceBeforeBlock": "32",
+      "balanceAfterBlock": "38",
+      "balanceChangesBaseUnits": {
+        "client": "-100000000",
+        "provider": "90000000",
+        "evaluator": "5000000",
+        "treasury": "5000000",
+        "escrow": "0"
+      },
+      "settlementTransactionHash": "0xfa26e7a577f099fb833778b3cdcb047d6f920ba336a2da6b93e4d3c10743f0c0",
+      "evidencePath": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evidence.json"
+    },
+    {
+      "runId": "a6ce4f5b-f3df-49dd-b402-f25ace103f2e",
+      "jobId": "6",
+      "templateId": "dedupe-stable-v1",
+      "scenario": "reject",
+      "status": "PASS",
+      "verdict": "fail",
+      "publicTests": {
+        "total": 4,
+        "passed": 2,
+        "failed": 2,
+        "timedOut": 0
+      },
+      "privateTests": {
+        "total": 6,
+        "passed": 2,
+        "failed": 4,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "artifactReferences": 6,
+      "balanceBeforeBlock": "38",
+      "balanceAfterBlock": "44",
+      "balanceChangesBaseUnits": {
+        "client": "0",
+        "provider": "0",
+        "evaluator": "0",
+        "treasury": "0",
+        "escrow": "0"
+      },
+      "settlementTransactionHash": "0x1f99b95c625eb5f18bc938d07cd598d76a9490c5d035e0b04361f8d82a0096e5",
+      "evidencePath": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json"
+    }
+  ],
+  "totals": {
+    "runs": 3,
+    "transactions": 18,
+    "artifactReferences": 18
+  },
+  "acceptanceSummary": {
+    "pass": 26,
+    "fail": 0,
+    "notRun": 14
+  },
+  "retainedFailureEvidence": [
+    "evidence/m2-20261010-demo/browser-checks-2026-10-10T13-29-16-659Z.json",
+    "evidence/m2-20261010-demo/browser-checks-2026-10-10T13-30-59-219Z.json",
+    "evidence/m2-20261010-demo/browser-checks-2026-10-10T13-32-54-903Z.json",
+    "evidence/m2-20261010-demo/browser-checks-2026-10-10T13-37-48-471Z.json",
+    "evidence/m2-20261010-demo/frontend-typecheck-first.log",
+    "evidence/m2-20261010-demo/plugin-build.log",
+    "evidence/m2-20261010-demo/scripted-e2e.json"
+  ],
+  "historicalSkippedDockerTests": {
+    "log": "evidence/m2-20261010-demo/scripted-e2e-final.log",
+    "skipped": 6,
+    "resolution": "Makefile explicitly enables RUN_EXECUTOR_DOCKER_TESTS=1; independent executor-entry-final rerun passed 11 with zero skip. No repeated chain runs."
+  },
+  "services": [
+    {
+      "Service": "anvil",
+      "Name": "agentbounty-course-local-anvil-1",
+      "State": "exited",
+      "ExitCode": 0
+    },
+    {
+      "Service": "kubo",
+      "Name": "agentbounty-course-local-kubo-1",
+      "State": "exited",
+      "ExitCode": 0
+    }
+  ],
+  "web": "Stopped by Ctrl+C; final output preserved in web-final-terminal.log",
+  "dataRetained": true,
+  "sourceHashes": "evidence/m2-20261010-demo/SOURCE_SHA256SUMS",
+  "evidenceHashes": "evidence/m2-20261010-demo/EVIDENCE_SHA256SUMS",
+  "limitations": [
+    "无实际模型/工具循环；scripted 复制冻结 reference。",
+    "各链上场景执行一次；连续十次、NFR 时效统计 NOT_RUN。",
+    "RAM/pids 配置实际检查，压力实验 NOT_RUN。",
+    "无自动 pending 恢复、完整 Relay/Indexer/MCP 与浏览器签名交易。",
+    "浏览器部分负向检查是明确标记的客户端 fixture；实际停服务503另有真实HTTP证据。",
+    "执行日志依赖本地可信驱动，不能密码学证明CPU执行。",
+    "四个上游lint warning、Privy静态路由warning、字体下载和既有依赖告警保留。",
+    "密钥扫描只查公开开发私钥和助记词，非通用秘密检测。"
+  ]
+}

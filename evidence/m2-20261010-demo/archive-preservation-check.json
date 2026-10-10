@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-10-10T13:53:17.527924+00:00",
+  "result": "PASS",
+  "meaning": "Raw command and HTTP output preserved; strict whitespace check of staged source/docs passed.",
+  "rawWhitespaceCheck": "FAIL",
+  "rawCheckEvidence": "staged-whitespace-raw.json",
+  "affectedPaths": [
+    "evidence/m2-20261010-demo/api-before-headers.txt",
+    "evidence/m2-20261010-demo/api-final-headers.txt",
+    "evidence/m2-20261010-demo/final-stop.log",
+    "evidence/m2-20261010-demo/frontend-build.log",
+    "evidence/m2-20261010-demo/frontend-lint.log",
+    "evidence/m2-20261010-demo/local-response-headers.txt",
+    "evidence/m2-20261010-demo/plugin-build-final.log",
+    "evidence/m2-20261010-demo/root-response-headers.txt"
+  ],
+  "reason": "Raw captured HTTP CRLF and command terminal whitespace are evidence. They are preserved unchanged, including the failed whole-archive whitespace checks.",
+  "sourceCheck": "staged-source-whitespace.json",
+  "filesRewritten": false,
+  "globalGitConfigChanged": false
+}

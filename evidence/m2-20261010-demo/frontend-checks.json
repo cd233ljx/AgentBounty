@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "agentbounty.frontend-checks.v1",
+  "date": "2026-10-10",
+  "scope": "Chinese read-only /local workbench; no browser transactions or live model calls",
+  "checks": [
+    { "command": "cd frontend && ../scripts/with-env.sh ./node_modules/.bin/tsc --noEmit", "status": "PASS", "exitCode": 0, "log": "frontend-typecheck.log", "firstFailureLog": "frontend-typecheck-first.log" },
+    { "command": "cd frontend && ../scripts/with-env.sh npm run lint", "status": "PASS", "exitCode": 0, "log": "frontend-lint.log", "remainingWarnings": 4, "warningScope": "Pre-existing upstream jobs detail and websocket files" },
+    { "command": "git diff --check -- frontend", "status": "PASS", "exitCode": 0 },
+    { "command": "frontend production build", "status": "NOT_RUN", "note": "Root agent performs integrated build after dashboard and evaluator are ready" },
+    { "command": "browser screenshot and runtime checks", "status": "NOT_RUN", "note": "Root agent performs runtime checks after starting the complete local stack" }
+  ],
+  "manualReview": [
+    "Local route bypasses dynamically imported upstream Providers and Nav",
+    "Local homepage server redirect precedes upstream home rendering",
+    "Fixed executable and script, no request-derived subprocess arguments, 15-second timeout and 2-MB output limit",
+    "API error response excludes stderr, environment secrets and absolute filesystem paths",
+    "Fetch errors discard previous dashboard data",
+    "Unverified run hides code, report, artifacts and settlement evidence",
+    "All chain amounts use string base units and BigInt formatting at 6 decimals",
+    "Candidate and log content rendered as React text without HTML injection",
+    "Injected wallet only requests accounts and chain ID; never requests signing or transactions",
+    "Tab navigation supports arrow keys; controls have focus states and mobile layout"
+  ],
+  "limitations": [
+    "Read-only browser; all writes use local CLI",
+    "Schema DTO is frontend-local; backend validates the actual run artifacts",
+    "Inherited font download dependency and upstream lint warnings remain",
+    "No independent browser wallet behavior test has run"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "core.whitespace=trailing-space,space-before-tab,cr-at-eol,-blank-at-eof",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "startedAt": "2026-10-10T13:52:56.549268+00:00",
+  "finishedAt": "2026-10-10T13:52:56.566772+00:00",
+  "durationSeconds": 0.018,
+  "exitCode": 2,
+  "result": "FAIL",
+  "log": "staged-archive-whitespace.log"
+}

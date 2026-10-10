@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "agentbounty.browser-checks.v1",
+  "startedAt": "2026-10-10T13:29:16.660Z",
+  "scope": "Actual local browser, real HTTP dashboard and RPC-backed records; explicitly marked client-only negative fixtures",
+  "checks": [],
+  "screenshots": [],
+  "console": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:3000/",
+      "method": "GET",
+      "type": "Document"
+    }
+  ],
+  "failures": [],
+  "status": "FAIL",
+  "error": "CDP timed out: Page.navigate",
+  "finishedAt": "2026-10-10T13:29:36.978Z"
+}
