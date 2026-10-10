@@ -91,7 +91,7 @@ export async function runDemo(options: DemoOptions): Promise<string> {
       const after = await snapshot(nextId);
       steps.push({ kind: 'transaction', role, command, args, jobId: nextId, before, after, result, receipt, transaction });
     } else {
-      steps.push({ kind: 'anvil-dev-time', role, command, args, before, after: await snapshot(nextId), result });
+      steps.push({ kind: 'anvil-dev-time', role, command, args, jobId: nextId, before, after: await snapshot(nextId), result });
     }
     await persist();
     return result;

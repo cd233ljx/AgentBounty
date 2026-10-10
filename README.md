@@ -2,9 +2,33 @@
 
 基于 Souq 的 AI Agent 任务交易课设项目。上游固定为 `6bf174a1fc45564ddc39551cb9225dd8abba0b81`，保留 Git 历史和 Apache-2.0 许可证。原说明在 [docs/upstream/README.md](docs/upstream/README.md)，完整需求在 [docs/SPEC.md](docs/SPEC.md)，任务在 [docs/TASKS.md](docs/TASKS.md)。
 
-**当前阶段：M0 已完成，下一阶段为 M1。** 已固定上游、恢复依赖、完成合约及应用构建验证，并补齐接口差异映射和验收归档。尚未实现 M1 的本地合约部署、角色钱包、业务交易，或后续 Agent / Evaluator。
+**当前目标：可运行的课程演示系统。** 用户于 2026-10-10 明确收窄范围。本轮在 M0 基础上新增 M1 本地链上演示：自己的 BOUNTY / Escrow、三个独立角色 CLI、成功分账、拒绝退款和到期退款。结果和限制见 [M1 演示记录](docs/M1_DEMO.md)；界面、真实模型和独立验收器尚未接入。
 
-2026-10-09 收尾：[接口差异映射](docs/INTERFACE_MAP.md)已覆盖 14 个目标 HTTP 接口、22 个上游 MCP 工具及直接 CLI 计划；[验收表](docs/ACCEPTANCE_STATUS.json)中 AC-01 为 PASS，其余 39 项保持 NOT_RUN。命令、历史失败、证据哈希和范围说明见 [M0 收尾报告](docs/M0_CLOSEOUT.md)。
+2026-10-09 的 [M0 收尾报告](docs/M0_CLOSEOUT.md)保留构建与依赖历史；[验收表](docs/ACCEPTANCE_STATUS.json)持续区分已验证项与 NOT_RUN。原完整 [SPEC](docs/SPEC.md)保持原样，本轮演示范围以 [ADR-0001](docs/adr/0001-course-local-demo.md) 和用户当前要求为准。
+
+## 运行链上演示
+
+```bash
+cd ~/CODE/AgentBounty
+make up
+make test-e2e
+make stop
+```
+
+`test-e2e` 编译自己的测试币、从真实产物导出 ABI、首次部署并冻结本次新 Escrow 的 owner、初始化测试币，随后运行钱包负向检查和三种资金分支。已有部署通过核对后复用，重复演示创建新 job，不重置链、不删除数据。每次生成独立证据目录，保存真实交易回执、余额、状态、交易输入与本地合成报告。
+
+单独运行：`make demo-success MODE=chain`、`make demo-reject`、`make demo-expiry`；可用 `make deploy-local` 和 `make seed-demo` 分步准备。演示预算 100 BOUNTY，完成后 Provider / Evaluator / Treasury 分别收到 90 / 5 / 5；拒绝和到期全额退 Client。`demo-expiry` 只在明确的本地环境中推进 Anvil 时间。BOUNTY 为 6 位无价值测试币，账户使用公开 Anvil 开发账户，仅限 31337。
+
+```bash
+# 独立查询真实状态或余额；原上游 MCP 不作为本轮运行入口。
+./scripts/with-env.sh node plugin/dist/local/cli.js status
+./scripts/with-env.sh node plugin/dist/local/cli.js balances
+./scripts/with-env.sh node plugin/dist/local/cli.js job 1
+# 替换为演示输出的实际 evidence.json 路径；需要本地 Anvil 运行。
+./scripts/with-env.sh node plugin/dist/local/verify-evidence.js /absolute/run/evidence.json
+```
+
+这是合成数据的真实链上演示，**没有执行 AI 或独立 Python 验收器**。CID 根据保存的原始字节计算，报告 reason 用成功交易 calldata 核对；本轮工件保存在本地证据目录，没有上传 IPFS。`MODE=live` 尚未实现，会直接报错。
 
 ## 开始开发
 
@@ -71,11 +95,11 @@ npm ci 禁用生命周期脚本，已检查所需原生依赖；不运行上游�
 
 原始日志、失败尝试与实际结果保存在 [evidence/m0-20261009-environment](evidence/m0-20261009-environment)。构建/依赖差异及后续边界见 [docs/UPSTREAM_DIFF.md](docs/UPSTREAM_DIFF.md)。
 
-合约 2 套、101 项上游测试通过，核心合约与测试源码未修改。插件 build、Relay typecheck、前端 typecheck/build/lint 均通过，lint 保留 4 个上游 warning。环境 doctor、Relay dry-run、本地链/存储往返及 Python 容器运行通过。
+M0 合约 2 套、101 项上游测试通过，核心合约与原测试源码未修改。M1 新增 19 项课设回归，共 120 项通过。M0 插件 build、Relay typecheck、前端 typecheck/build/lint 均通过，lint 保留 4 个上游 warning；M1 修改范围的合约和插件重新构建，具体证据见 M1 演示记录。
 
 依赖扫描记录了上游锁文件中的现有漏洞告警：frontend 70（critical 1、high 27）、plugin 21（critical 1、high 11）、relay 11（high 5）。本轮为基线复现，没有批量升级依赖。后续发布需要另行处理；项目只允许本地/测试资产。
 
-验收表区分完整 AC 与本轮基础检查；未实际完成的业务验收不得标为通过。`deploy-local`、`seed-demo`、`demo-*`、`test-e2e`、恢复/重置/导出等入口尚未实现，不提供空成功脚本。
+验收表区分完整 AC 与本轮演示证据；未实际完成的业务验收不得标为通过。当前已实现部署、测试币、链上演示和直接 CLI；完整 Agent、恢复/重置/导出及 Web 入口尚未实现。
 
 ## 停止与回滚
 
@@ -92,4 +116,4 @@ npm ci 禁用生命周期脚本，已检查所需原生依赖；不运行上游�
 - 阶段通过真实验收后合入 `main`、推送项目仓库并打里程碑标签，代码、文档与脱敏证据同步更新。
 - 私钥、实际 `.env`、本地链数据、模型凭据、node_modules、工具下载目录和容器卷不入库。
 - M0 收尾在 `codex/m0-closure` 分支实施，完成后归档为 `m0-complete`；`m0-environment` 仍保留首次环境准备历史。
-- M0 的 T-001—T-004 均已 DONE；后续按 M1 → M2 → M3 → M4 推进。下一任务 T-005 为自己的 Anvil token / Escrow 部署，不启动作者部署或钱包脚本。
+- M0 的 T-001—T-004 已 DONE；M1 演示范围见本轮交接。后续按演示需要接入中文界面、受控任务与最小真实模型，不把完整平台工程或 P1 增强作为演示前置条件。

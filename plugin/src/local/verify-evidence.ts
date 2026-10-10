@@ -80,7 +80,22 @@ export async function verifyEvidence(evidencePath: string): Promise<void> {
     checkedSnapshots.add(identity);
   }
   let transactions = 0;
-  for (const step of evidence.steps) {
+  let previousJobId: string | undefined;
+  let legacyScopes = 0;
+  for (const [index, step] of evidence.steps.entries()) {
+    let jobId = step.jobId;
+    if (!jobId && step.kind === 'anvil-dev-time') {
+      // Earlier v1 generators omitted only this field. Require matching scopes on
+      // both sides and unchanged job data, then still verify it against the chain.
+      const next = evidence.steps.slice(index + 1).find(record => record.jobId !== undefined);
+      assert(previousJobId && next?.jobId === previousJobId && next.kind === 'transaction'
+        && next.command === 'claim-refund', 'Ambiguous legacy dev-time job scope');
+      assert(step.before?.job && step.after?.job && canonical(step.before.job) === canonical(step.after.job),
+        'Legacy dev-time must preserve its scoped job');
+      jobId = previousJobId;
+      legacyScopes++;
+    }
+    if (step.jobId) previousJobId = step.jobId;
     if (step.receipt) {
       const live = await wallet.publicClient.getTransactionReceipt({ hash: step.receipt.transactionHash });
       assert(live.status === 'success' && canonical(live) === canonical(step.receipt), 'Receipt differs from canonical chain');
@@ -110,10 +125,11 @@ export async function verifyEvidence(evidencePath: string): Promise<void> {
       assert(step.actualError === step.expectedError, 'Simulation did not record the expected contract error');
       // This checks recorded evidence; the historical eth_call itself is not a transaction receipt.
     }
-    for (const snapshot of [step.before, step.after, step.approved]) if (snapshot) await verifySnapshot(snapshot, step.jobId);
+    for (const snapshot of [step.before, step.after, step.approved]) if (snapshot) await verifySnapshot(snapshot, jobId);
   }
   assert(transactions > 0, 'Evidence contains no canonical transactions');
   console.log(`PASS: ${transactions} 笔真实交易、${checkedSnapshots.size} 个历史余额快照、${evidence.artifacts.length} 个本地合成工件已复核。`);
+  if (legacyScopes > 0) console.log(`旧版证据 ${legacyScopes} 个 dev-time 作用域由前后相同 jobId 推导，历史链上状态仍严格复核；原始文件未修改。`);
   console.log('合约 revert 为运行时记录的 RPC 模拟错误；本复核不把模拟当作链上失败交易。');
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

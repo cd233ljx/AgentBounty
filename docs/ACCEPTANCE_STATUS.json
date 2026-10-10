@@ -1,21 +1,25 @@
 {
   "schemaVersion": "agentbounty.acceptance-status.v1",
   "specVersion": "1.0.0",
-  "generatedOn": "2026-10-09",
-  "purpose": "Current SPEC acceptance tracking: AC-01 build/dependency evidence archived as PASS; AC-02—40 remain NOT_RUN.",
-  "projectCommit": "b3d7bee9c431281c6d334bca1373a66e8fb426a8",
+  "generatedOn": "2026-10-10",
+  "purpose": "M0 preserved; M1 synthetic local-chain demonstration and contract regression only. Full AI/Web/evaluator/product requirements remain NOT_RUN.",
+  "projectCommit": "6989a2e6b61f12540eb4e8cd9feb82f3a36b9c75",
   "environment": {
-    "scope": "M0 build host; no application deployment environment exists yet",
-    "platform": "Linux x86_64; existing development host, newly created repository and locked dependency restoration",
+    "scope": "M1 local Anvil demonstration; synthetic artifacts, no AI or independent evaluator execution",
+    "platform": "Linux x86_64 development host",
     "profile": "course-local-scripted",
+    "chainId": 31337,
+    "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+    "deploymentManifest": "deployments/course-local.json",
     "versionsManifest": "versions.json",
-    "sourceProjectCommit": "b3d7bee9c431281c6d334bca1373a66e8fb426a8"
+    "sourceProjectCommit": "6989a2e6b61f12540eb4e8cd9feb82f3a36b9c75",
+    "sourceHashes": "evidence/m1-20261010-chain/SOURCE_SHA256SUMS"
   },
-  "runId": "m0-20261009-environment",
+  "runId": "m1-20261010-chain",
   "summary": {
-    "pass": 1,
+    "pass": 21,
     "fail": 0,
-    "notRun": 39
+    "notRun": 19
   },
   "cases": [
     {
@@ -67,177 +71,354 @@
       "id": "AC-02",
       "scenario": "网络与部署检查",
       "expectedEvidence": "错 chain ID / bytecode / environmentId 阻止写操作",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "5 组部署后钱包检查：错误 chain ID（含回环假 RPC 实际返回 1）、代码 hash、environmentId、ABI、部署块和角色阻止签名。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。",
+        "chain 1 的 RPC 为测试创建的回环假服务器；没有访问主网。"
+      ]
     },
     {
       "id": "AC-03",
       "scenario": "无 provider 资助",
       "expectedEvidence": "合约返回 ProviderNotSet，预算未转入",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "Foundry 返回 ProviderNotSet；Anvil eth_call 复现同一错误并检查余额及 Open 状态不变。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     },
     {
       "id": "AC-04",
       "scenario": "approve 中断恢复",
       "expectedEvidence": "allowance 正确；不重复创建 job；恢复到 fund",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "approve CLI 退出后 allowance 恰为本次预算，job 仍 Open；下一独立 CLI fund 同一 job，没有重复创建。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     },
     {
       "id": "AC-05",
       "scenario": "预算被更改",
       "expectedEvidence": "expectedBudget 不匹配导致 revert，不能付错金额",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "Foundry 和 Anvil eth_call 在 Provider 改变预算后返回 BudgetMismatch，资金未转入。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     },
     {
       "id": "AC-06",
       "scenario": "完成并分账",
       "expectedEvidence": "状态 Completed；三方到账与预算、费率、舍入一致",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "Anvil job 1 Completed；100 BOUNTY 的实际净变动为 Provider 90、Evaluator 5、Treasury 5；合约该任务负债清零。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     },
     {
       "id": "AC-07",
       "scenario": "任务拒绝",
       "expectedEvidence": "evaluator 拒绝后预算全额退 Client",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "Anvil job 2 Submitted 后指定 evaluator reject，进入 Rejected，100 BOUNTY 全额回 Client，无分账。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     },
     {
       "id": "AC-08",
       "scenario": "重复结算 / 退款",
       "expectedEvidence": "交易拒绝，余额不再次变化",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "Foundry 对各终局重复 complete/reject/submit/refund 拒绝并检查余额不变；Anvil 重复 complete 的 eth_call 返回 InvalidStatus。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     },
     {
       "id": "AC-09",
       "scenario": "非 Provider 提交",
       "expectedEvidence": "NotProvider 或对应真实错误，状态保持",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "Foundry：非 Provider submit 返回 NotProvider，状态 Funded、deliverable 和余额不变。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     },
     {
       "id": "AC-10",
       "scenario": "非 Evaluator 完成",
       "expectedEvidence": "NotEvaluator 或对应真实错误，不付款",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "Foundry 与 Anvil eth_call：Client/非指定地址 complete 返回 NotEvaluator，不付款。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     },
     {
       "id": "AC-11",
       "scenario": "Client 资助后单方拒绝",
       "expectedEvidence": "被合约拒绝；不能以 UI 账号覆盖权限",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "Foundry：Client 对 Funded/Submitted 单方 reject 返回 NotEvaluator，余额不变。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     },
     {
       "id": "AC-12",
       "scenario": "Funded 未提交时 evaluator 拒绝",
       "expectedEvidence": "真实进入 Rejected 并退款",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "Foundry：指定 evaluator 对 Funded 未提交任务 reject，进入 Rejected，预算全额退 Client。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     },
     {
       "id": "AC-13",
       "scenario": "Open 取消",
       "expectedEvidence": "仅 Client 可拒绝；没有虚构退款金额",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "Foundry：Open 只允许 Client reject，进入 Rejected；各角色与合约 token 余额不变，无虚构退款。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     },
     {
       "id": "AC-14",
       "scenario": "到期退款",
       "expectedEvidence": "任意触发者可调用，收款始终是 Client",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "Anvil job 3 Funded 到期，由非任务角色 Treasury 触发 claimRefund；进入 Expired，资金仅退 Client。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     },
     {
       "id": "AC-15",
       "scenario": "截止时间相等",
       "expectedEvidence": "complete/reject 与 claimRefund 边界符合源码",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "Foundry：deadline-1 可 complete、不能退款；deadline 相等 complete/reject 返回 JobExpired，claimRefund 可退。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     },
     {
       "id": "AC-16",
       "scenario": "上游迟到 fund / submit",
       "expectedEvidence": "记录其实际允许条件，不错误声称合约已禁止",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "Foundry 绕过应用层：截止时 fund、截止后 submit 仍允许，随后可 claimRefund；本地 adapter 明确阻止迟到 fund/submit。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     },
     {
       "id": "AC-17",
       "scenario": "正式实例权限冻结",
       "expectedEvidence": "owner 为零；更改费用 / treasury 失败",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "正式 Anvil 新实例业务前 renounceOwnership 回执成功、owner 为零，部署核对 fee=500/500 和独立 Treasury；固定核心源码的 Foundry 回归确认原 owner 等各角色不能改费用/treasury。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     },
     {
       "id": "AC-18",
@@ -265,12 +446,26 @@
       "id": "AC-20",
       "scenario": "验收报告绑定",
       "expectedEvidence": "解码成功交易 calldata，reason 与报告 CID 承诺一致",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "确认成功 complete 真实 calldata 的 jobId/reason 与本地合成报告原始字节 CID 承诺一致；独立复核器再从 RPC 核对交易、成功回执与报告内容。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json",
+        "evidence/m1-20261010-chain/verify-evidence-final.json",
+        "evidence/m1-20261010-chain/verify-evidence-final.log"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。",
+        "报告是明确标注的合成工件，CID 为实际保存字节的 CIDv1/raw/sha2-256，未上传 IPFS；不代表任务已通过独立代码验收。"
+      ]
     },
     {
       "id": "AC-21",
@@ -408,12 +603,24 @@
       "id": "AC-33",
       "scenario": "主网与错误地址阻断",
       "expectedEvidence": "自动交易器拒绝不受支持网络和合约",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "部署后钱包负向测试拒绝主网清单、实际返回 chain 1 的回环 RPC、任意地址/value/token transfer/admin 方法，未广播资金操作。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。",
+        "chain 1 的 RPC 为测试创建的回环假服务器；没有访问主网。"
+      ]
     },
     {
       "id": "AC-34",
@@ -430,12 +637,23 @@
       "id": "AC-35",
       "scenario": "资金守恒与舍入",
       "expectedEvidence": "多金额 / 多任务属性测试；合约余额不少于活跃负债",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "Foundry 256 次多金额 fuzz 检查两笔手续费向下取整/Provider 收余数，另验证多角色多任务余额始终覆盖活跃负债；Anvil 三分支实际余额验证。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     },
     {
       "id": "AC-36",
@@ -485,14 +703,27 @@
       "id": "AC-40",
       "scenario": "非法 jobId 读取",
       "expectedEvidence": "0、超出 jobCount 返回不存在，不显示默认 Open",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "真实 CLI 对 0 与远超 jobCount 的 ID exit 1，不返回默认 Open；Foundry 保留上游 getJob 映射默认值事实。",
+      "command": [
+        "./scripts/with-env.sh forge test --root contracts -vv",
+        "make test-e2e"
+      ],
+      "runId": "m1-20261010-chain",
+      "evidencePaths": [
+        "evidence/m1-20261010-chain/contracts-full.json",
+        "evidence/m1-20261010-chain/contracts-full.log",
+        "evidence/m1-20261010-chain/chain-e2e.json",
+        "evidence/m1-20261010-chain/chain-e2e.log",
+        "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json",
+        "evidence/m1-20261010-chain/invalid-job-reads.json"
+      ],
+      "limitations": [
+        "仅本地演示 / 合约回归证据，没有真实模型、独立 Python 验收器或 Web；RPC 模拟 revert 不宣称广播失败交易。"
+      ]
     }
   ],
   "environmentPreparationEvidence": "evidence/m0-20261009-environment/",
-  "m0ClosureEvidence": "evidence/m0-20261009-closure/"
+  "m0ClosureEvidence": "evidence/m0-20261009-closure/",
+  "m1DemoEvidence": "evidence/m1-20261010-chain/"
 }
