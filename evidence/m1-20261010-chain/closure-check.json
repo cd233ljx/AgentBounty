@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "checks": {
+    "specUnchanged": true,
+    "contracts/src/AgenticJobEscrow.sol": true,
+    "contracts/src/SigilGateHook.sol": true,
+    "contracts/test/AgenticJobEscrow.t.sol": true,
+    "contracts/test/SigilGateHook.t.sol": true,
+    "frontend/package-lock.json": true,
+    "plugin/package-lock.json": true,
+    "relay/package-lock.json": true
+  },
+  "acceptanceSummary": {
+    "pass": 21,
+    "fail": 0,
+    "notRun": 19
+  },
+  "finalServices": "stopped; chain and Kubo data retained"
+}

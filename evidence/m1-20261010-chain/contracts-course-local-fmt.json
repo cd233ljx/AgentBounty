@@ -1,0 +1,16 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "forge",
+    "fmt",
+    "--check",
+    "contracts/test/CourseLocal.t.sol"
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty",
+  "startedAtUtc": "2026-10-10T12:54:20.083601+00:00",
+  "finishedAtUtc": "2026-10-10T12:54:20.114501+00:00",
+  "durationSeconds": 0.031,
+  "exitCode": 0,
+  "log": "evidence/m1-20261010-chain/contracts-course-local-fmt.log",
+  "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

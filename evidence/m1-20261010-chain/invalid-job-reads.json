@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/cli.js",
+        "job",
+        "0"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "{\"ok\":false,\"error\":\"Job ID must be a positive integer\"}\n"
+    },
+    {
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/cli.js",
+        "job",
+        "999999999999999999999999999999999999999"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "{\"ok\":false,\"error\":\"Job ID 999999999999999999999999999999999999999 does not exist\"}\n"
+    }
+  ]
+}

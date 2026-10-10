@@ -1,0 +1,4 @@
+plugin/src/local/deploy.ts(92,46): error TS2345: Argument of type 'string' is not assignable to parameter of type '`0x${string}`'.
+plugin/src/local/deploy.ts(93,52): error TS2345: Argument of type 'string' is not assignable to parameter of type '`0x${string}`'.
+plugin/src/local/deploy.ts(112,73): error TS2345: Argument of type 'string' is not assignable to parameter of type '`0x${string}`'.
+plugin/src/local/deploy.ts(113,80): error TS2345: Argument of type 'string' is not assignable to parameter of type '`0x${string}`'.

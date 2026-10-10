@@ -1,0 +1,5 @@
+docker compose -f infra/compose.local.yaml stop
+ Container agentbounty-course-local-kubo-1 Stopping 
+ Container agentbounty-course-local-anvil-1 Stopping 
+ Container agentbounty-course-local-anvil-1 Stopped 
+ Container agentbounty-course-local-kubo-1 Stopped 

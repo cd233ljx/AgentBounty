@@ -1,0 +1,12 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "plugin/dist/local/verify-evidence.js",
+    "/home/cd233/CODE/AgentBounty/evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json"
+  ],
+  "startedAt": "2026-10-10T13:02:52.844283+00:00",
+  "finishedAt": "2026-10-10T13:02:54.259004+00:00",
+  "exitCode": 1,
+  "logSha256": "19a583beacdc47ce220149603a8b557c9da14de1bbfcda8ba82160d0d3326c92"
+}

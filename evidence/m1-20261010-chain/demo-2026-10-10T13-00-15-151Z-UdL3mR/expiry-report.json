@@ -1,0 +1,9 @@
+{
+  "schema": "agentbounty-m1-synthetic-fixture-v1",
+  "scenario": "expiry",
+  "kind": "report",
+  "synthetic": true,
+  "aiExecuted": false,
+  "independentEvaluatorExecuted": false,
+  "note": "只用于演示合约状态和资金流；不声称运行模型或验收代码。"
+}

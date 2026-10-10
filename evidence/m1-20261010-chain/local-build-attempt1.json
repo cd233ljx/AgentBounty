@@ -1,0 +1,10 @@
+{
+  "command": [
+    "make",
+    "local-build"
+  ],
+  "startedAt": "2026-10-10T12:57:02.459409+00:00",
+  "finishedAt": "2026-10-10T12:57:09.107855+00:00",
+  "exitCode": 2,
+  "logSha256": "4e56b5cb70f1458058adec3ed14038c8456f20b1f85ecdba5b98799b1146d845"
+}

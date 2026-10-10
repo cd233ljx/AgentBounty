@@ -1,0 +1,11 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "plugin/dist/local/deploy.js"
+  ],
+  "startedAt": "2026-10-10T13:05:46.013354+00:00",
+  "finishedAt": "2026-10-10T13:05:46.880464+00:00",
+  "exitCode": 0,
+  "logSha256": "57243547d19073da28809b2a9abfb5b091c10e528b57af66a76d12f7cff33b1d"
+}

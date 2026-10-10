@@ -1,0 +1,186 @@
+cd contracts && ../scripts/with-env.sh forge build --offline
+No files changed, compilation skipped
+warning[reentrancy-no-eth]: external call can be reentered before `_status` is updated
+    ╭▸ src/AgenticJobEscrow.sol:157:13
+    │
+157 │ ┏             IACPHook(hook_).afterAction(
+158 │ ┃                 jobId,
+159 │ ┃                 this.createJob.selector,
+160 │ ┃                 abi.encode(msg.sender, provider_, evaluator_, optParams)
+161 │ ┃             );
+    │ ┗━━━━━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/AgenticJobEscrow.sol:132:13
+    │
+132 │         if (expiredAt_ <= block.timestamp) revert InvalidExpiry();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:153:9
+    │
+153 │         emit JobCreated(jobId, msg.sender, provider_, evaluator_, expiredAt_, hook_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-no-eth]: external call can be reentered before `_status` is updated
+    ╭▸ src/AgenticJobEscrow.sol:399:13
+    │
+399 │             IACPHook(hook).beforeAction(jobId, msg.sig, data);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `_status` is updated
+    ╭▸ src/AgenticJobEscrow.sol:405:13
+    │
+405 │             IACPHook(hook).afterAction(jobId, msg.sig, data);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:184:9
+    │
+184 │         emit ProviderSet(jobId, provider_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:207:9
+    │
+207 │         emit BudgetSet(jobId, amount_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:238:9
+    │
+238 │         emit JobFunded(jobId, budget);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/AgenticJobEscrow.sol:236:13
+    │
+236 │         if (token.balanceOf(address(this)) - balBefore != budget) revert FeeOnTransferNotSupported();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:262:9
+    │
+262 │         emit WorkSubmitted(jobId, deliverable_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[uninitialized-local]: local variable is read before being initialized
+    ╭▸ src/SigilGateHook.sol:192:25
+    │
+192 │         for (uint256 i; i < policies.length;) {
+    │                         ━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/AgenticJobEscrow.sol:275:13
+    │
+275 │         if (block.timestamp >= job.expiredAt) revert JobExpired();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ src/SigilGateHook.sol:193:18
+    │
+193 │             if (!sigil.isCompliant(wallet, policies[i])) {
+    │                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ src/SigilGateHook.sol:194:17
+    │
+194 │                 revert NotCompliant(wallet, policies[i]);
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:301:9
+    │
+301 │         emit JobCompleted(jobId, providerPayout, evaluatorFee, platformFee);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/AgenticJobEscrow.sol:317:17
+    │
+317 │             if (block.timestamp >= job.expiredAt) revert JobExpired();
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:336:9
+    │
+336 │         emit JobRejected(jobId, msg.sender, reason_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/AgenticJobEscrow.sol:346:13
+    │
+346 │         if (block.timestamp < job.expiredAt) revert NotExpired();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/USDT0Mock.sol:126:13
+    │
+126 │         if (block.timestamp <= validAfter) revert AuthorizationNotYetValid();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/USDT0Mock.sol:127:13
+    │
+127 │         if (block.timestamp >= validBefore) revert AuthorizationExpired();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/USDT0Mock.sol:150:9
+    │
+150 │         emit AuthorizationUsed(from, nonce);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+cd plugin && ../scripts/with-env.sh npm run build
+
+> @s0nderlabs/souq-mcp@1.3.1 build
+> tsc
+
+src/local/cli.ts(77,14): error TS2352: Conversion of type 'readonly unknown[] | undefined' to type '{ jobId: bigint; }' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Property 'jobId' is missing in type 'readonly unknown[]' but required in type '{ jobId: bigint; }'.
+src/local/deploy.ts(92,46): error TS2345: Argument of type 'string' is not assignable to parameter of type '`0x${string}`'.
+src/local/deploy.ts(93,52): error TS2345: Argument of type 'string' is not assignable to parameter of type '`0x${string}`'.
+src/local/deploy.ts(112,73): error TS2345: Argument of type 'string' is not assignable to parameter of type '`0x${string}`'.
+src/local/deploy.ts(113,80): error TS2345: Argument of type 'string' is not assignable to parameter of type '`0x${string}`'.
+make: *** [Makefile:56: local-build] Error 2

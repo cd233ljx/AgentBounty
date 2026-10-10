@@ -1,0 +1,10 @@
+{
+  "command": [
+    "make",
+    "test-e2e"
+  ],
+  "startedAt": "2026-10-10T12:59:56.440821+00:00",
+  "finishedAt": "2026-10-10T13:01:54.609707+00:00",
+  "exitCode": 0,
+  "logSha256": "ff3fc256a4eb20a45c0c10eb642a240fe788adf42fae1bcf3552b7292eb4c263"
+}

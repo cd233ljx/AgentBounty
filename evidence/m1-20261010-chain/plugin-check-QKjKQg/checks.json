@@ -1,0 +1,6 @@
+{
+  "typecheckExitCode": 2,
+  "buildExitCode": 2,
+  "typecheckCommand": "./scripts/with-env.sh plugin/node_modules/.bin/tsc --project plugin/tsconfig.json --noEmit",
+  "buildCommand": "./scripts/with-env.sh npm --prefix plugin run build"
+}

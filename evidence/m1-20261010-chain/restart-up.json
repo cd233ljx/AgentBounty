@@ -1,0 +1,10 @@
+{
+  "command": [
+    "make",
+    "up"
+  ],
+  "startedAt": "2026-10-10T13:05:37.894976+00:00",
+  "finishedAt": "2026-10-10T13:05:43.763740+00:00",
+  "exitCode": 0,
+  "logSha256": "13685fd4d10de37dd5ff8cc1653df77346336c90901fcc3d1185016d1da5f6b7"
+}

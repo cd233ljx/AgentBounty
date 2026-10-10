@@ -1,0 +1,144 @@
+{
+  "recordedAtUtc": "2026-10-10T12:55:03.997363+00:00",
+  "scope": "Demo-oriented Foundry regression against unchanged Souq contracts; not complete product acceptance.",
+  "status": "PASS",
+  "upstreamCommit": "6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+  "addedTest": "contracts/test/CourseLocal.t.sol",
+  "addedTestSha256": "ba34208de565553537597c738dff3b045dee676450ddd7e8344a2efc2166b723",
+  "newTestsPassed": 19,
+  "originalTestsPassed": 101,
+  "totalTestsPassed": 120,
+  "failed": 0,
+  "skipped": 0,
+  "newFuzzRuns": 256,
+  "sourceIntegrity": [
+    {
+      "path": "contracts/src/AgenticJobEscrow.sol",
+      "matchesUpstream": true,
+      "sha256": "8e2f405821273dd193455bbf765e94358ac1897319791af9a1db3d9c745d4e7e"
+    },
+    {
+      "path": "contracts/src/SigilGateHook.sol",
+      "matchesUpstream": true,
+      "sha256": "9d7337ef95a18c03a240309e214a22cb97771bbc4c7039d3ccddc3cc392810de"
+    },
+    {
+      "path": "contracts/test/AgenticJobEscrow.t.sol",
+      "matchesUpstream": true,
+      "sha256": "8efd095d95075d8f25c18af9ff792aa58d858f8ee3361b339e48cd8cb08d30b0"
+    },
+    {
+      "path": "contracts/test/SigilGateHook.t.sol",
+      "matchesUpstream": true,
+      "sha256": "1979064ca1321673871ce6561321d4e4ed851dfb0c83c62e37638b3341693ad0"
+    }
+  ],
+  "checks": {
+    "contracts-course-local-attempt1": {
+      "command": [
+        "./scripts/with-env.sh",
+        "forge",
+        "test",
+        "--root",
+        "contracts",
+        "--match-contract",
+        "CourseLocalTest",
+        "-vv"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty",
+      "startedAtUtc": "2026-10-10T12:53:34.677816+00:00",
+      "finishedAtUtc": "2026-10-10T12:53:43.344860+00:00",
+      "durationSeconds": 8.667,
+      "exitCode": 0,
+      "log": "evidence/m1-20261010-chain/contracts-course-local-attempt1.log",
+      "logSha256": "2da25106c3e328069d5907c921772b9bc05dcfd602f7ce1b337dae051d8243b6"
+    },
+    "contracts-full": {
+      "command": [
+        "./scripts/with-env.sh",
+        "forge",
+        "test",
+        "--root",
+        "contracts",
+        "-vv"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty",
+      "startedAtUtc": "2026-10-10T12:54:10.086166+00:00",
+      "finishedAtUtc": "2026-10-10T12:54:17.936550+00:00",
+      "durationSeconds": 7.85,
+      "exitCode": 0,
+      "log": "evidence/m1-20261010-chain/contracts-full.log",
+      "logSha256": "be67e2fe0f6d47cb8705496a99d83d99ab3c95dc8f73162a625191c9ef36042f"
+    },
+    "contracts-build": {
+      "command": [
+        "./scripts/with-env.sh",
+        "forge",
+        "build",
+        "--root",
+        "contracts"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty",
+      "startedAtUtc": "2026-10-10T12:54:17.937293+00:00",
+      "finishedAtUtc": "2026-10-10T12:54:20.082907+00:00",
+      "durationSeconds": 2.146,
+      "exitCode": 0,
+      "log": "evidence/m1-20261010-chain/contracts-build.log",
+      "logSha256": "4f64c75759479766bab811a1b134b859fe71fc9074138c2256abdff69bd69c9a"
+    },
+    "contracts-course-local-fmt": {
+      "command": [
+        "./scripts/with-env.sh",
+        "forge",
+        "fmt",
+        "--check",
+        "contracts/test/CourseLocal.t.sol"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty",
+      "startedAtUtc": "2026-10-10T12:54:20.083601+00:00",
+      "finishedAtUtc": "2026-10-10T12:54:20.114501+00:00",
+      "durationSeconds": 0.031,
+      "exitCode": 0,
+      "log": "evidence/m1-20261010-chain/contracts-course-local-fmt.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "contractBehaviorsCovered": [
+    "Six real escrow states and 100 BOUNTY payout of 90/5/5.",
+    "Ownership frozen before any job; all live roles blocked from fees, treasury, and ownership changes.",
+    "Missing provider and stale expectedBudget revert without taking tokens.",
+    "Unauthorized submit/complete/reject and terminal replay preserve actual balances.",
+    "Open cancellation has no invented token refund; evaluator rejects Funded and Submitted with full refund.",
+    "Deadline minus one second allows complete and blocks refund; exact deadline blocks complete/reject and allows anyone to refund only client.",
+    "Original escrow allows fund at deadline and submit after deadline; those jobs remain refundable.",
+    "Tiny budgets and 256 bounded fuzz inputs verify real balances, truncation of both fees, and remainder to provider.",
+    "Three jobs with multiple distinct clients/providers/evaluators and a direct token donation maintain balance >= active liability.",
+    "Unknown raw getJob reads return zero-default Open; write calls reject with JobNotFound."
+  ],
+  "relatedSpecAcceptanceIds": [
+    "AC-03",
+    "AC-05",
+    "AC-06",
+    "AC-07",
+    "AC-08",
+    "AC-09",
+    "AC-10",
+    "AC-11",
+    "AC-12",
+    "AC-13",
+    "AC-14",
+    "AC-15",
+    "AC-16",
+    "AC-17",
+    "AC-35",
+    "AC-40"
+  ],
+  "limitations": [
+    "Foundry uses its local EVM with vm.prank/vm.warp. These logs are not Anvil broadcast receipts.",
+    "AC-17 still requires evidence that the actual demo deployment owner was renounced before business transactions.",
+    "AC-40 is only an upstream behavior probe here; CLI/frontend must reject out-of-range job IDs.",
+    "No test in this file verifies the application deadline policy, wallet recovery, report storage/calldata decoding, or the full product acceptance matrix.",
+    "Existing forge build lint warnings remain in the unedited upstream contracts; build exit code is 0.",
+    "Test token uses the existing 6-decimal MockERC20; actual demo token deployment is verified separately."
+  ]
+}

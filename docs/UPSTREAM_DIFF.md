@@ -1,6 +1,6 @@
 # 上游基线与环境差异
 
-截至 M0 收尾的范围：创建项目、恢复依赖、验证构建及测试、准备本地基础设施、完成逐接口差异映射与 AC-01 归档。M1 部署、钱包、Agent 与应用本地适配尚未实施。
+当前范围：M0 收尾保留；2026-10-10 新增 M1 最小真实链上演示。用户已收窄为演示系统，本轮没有实施完整 P0、Web 本地适配、真实模型或独立验收器。详细结果见 `M1_DEMO.md`。
 
 - 来源：`https://github.com/s0nderlabs/souq.git`
 - 固定提交：`6bf174a1fc45564ddc39551cb9225dd8abba0b81`
@@ -92,7 +92,7 @@
 
 本次仅复核和修正文档，未启动 M1 交易、模型或候选代码执行，未改变原始规格、源代码、原始日志或验收通过数。
 
-## 2026-10-09 M0 收尾（当前状态）
+## 2026-10-09 M0 收尾（历史状态）
 
 SPEC §15.1 的逐接口映射已补齐：[INTERFACE_MAP.md](INTERFACE_MAP.md) 与 `evidence/m0-20261009-closure/` 内的 HTTP/MCP 结构化源码盘点。HTTP 14 个目标中 7 个路径已有但需修改、7 个新增；上游 22 个 MCP 工具中 13 个必需工具全部已有，保留原名适配。直接 CLI 尚不存在，明确归 T-007/T-023。接口现状、认证和外部依赖、计划改动与后续任务均单列；业务适配仍未实施。
 
@@ -101,3 +101,13 @@ AC-01 按原规格归档为 PASS，保留首次依赖安装、Privy 构建及 li
 停止入口遵守当前 AGENTS.md：新增 `make stop`，`make down` 兼容别名执行项目 Compose stop，保留容器、网络和数据。首次环境准备中的 Compose down、持久化重启日志及 `environment-summary.json` 保持原样，属于历史快照；当前验收与停止行为以 [M0_CLOSEOUT.md](M0_CLOSEOUT.md) 和新收尾证据为准。
 
 本次只修改文档、验收记录与停止入口，没有部署或修改核心合约、协议、角色、资金语义，没有运行作者钱包/API/部署脚本。T-001—T-004 均 DONE，M0 闸门通过，后续从 T-005 开始。
+
+## 2026-10-10 M1 链上演示（当前状态）
+
+先写 ADR-0001 记录用户的演示范围，保留 Souq 核心 Escrow、单 evaluator、六态、手续费舍入与 CID 承诺语义。仅新增 `contracts/src/MockBounty.sol`（6 位、公开 mint、无价值测试币）与 `contracts/test/CourseLocal.t.sol`。自己的部署使用第五个 Anvil 开发地址，四个业务地址不同，500/500 BP，在业务前核对并冻结本次新实例 owner。
+
+`plugin/src/local/` 新增 EOA、受限 CLI、部署与合成链上演示，不改默认上游 MCP / WDK。复用已锁定的 viem / zod，没有改依赖锁文件。部署清单 `deployments/course-local.json` 及 `packages/shared/abi/` 来自实际部署和编译产物；包含 genesis、部署块 hash、运行代码 hash 与 ABI hash，写前核对网络 / 代码 / 配置。approve 与 fund 分开；应用层阻止迟到 fund / submit，合约层原始允许行为在回归中保留。
+
+Anvil Compose 新增 `--preserve-historical-states`，用于重启后仍能复核历史余额；宿主端口仍只发布到 127.0.0.1，停止仍为 Compose stop，不删数据。新增真实 Makefile 部署、初始化、演示和链上端到端入口；不运行作者部署脚本、云 API 或钱包。
+
+完整 Foundry 120 项通过，钱包负向检查 5 组通过，Anvil 的成功、拒绝、到期演示全部通过。记录真实回执 / calldata / 状态 / 余额，越权等失败使用明确标识的 RPC 合约模拟，没有伪造失败交易回执。合成报告按原始字节计算 CIDv1/raw/sha2-256 并与 Kubo only-hash 比对；没有上传 / pin，没有真实模型或独立验收执行。首次 TypeScript 构建失败与证据复核失败保留，修复后的结果独立记录。完整 AC 状态和当前已知限制见验收表及 M1 交接。

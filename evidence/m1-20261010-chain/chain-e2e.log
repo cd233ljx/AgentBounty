@@ -1,0 +1,250 @@
+cd contracts && ../scripts/with-env.sh forge build --offline
+No files changed, compilation skipped
+warning[reentrancy-no-eth]: external call can be reentered before `_status` is updated
+    ╭▸ src/AgenticJobEscrow.sol:157:13
+    │
+157 │ ┏             IACPHook(hook_).afterAction(
+158 │ ┃                 jobId,
+159 │ ┃                 this.createJob.selector,
+160 │ ┃                 abi.encode(msg.sender, provider_, evaluator_, optParams)
+161 │ ┃             );
+    │ ┗━━━━━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/AgenticJobEscrow.sol:132:13
+    │
+132 │         if (expiredAt_ <= block.timestamp) revert InvalidExpiry();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:153:9
+    │
+153 │         emit JobCreated(jobId, msg.sender, provider_, evaluator_, expiredAt_, hook_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-no-eth]: external call can be reentered before `_status` is updated
+    ╭▸ src/AgenticJobEscrow.sol:399:13
+    │
+399 │             IACPHook(hook).beforeAction(jobId, msg.sig, data);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `_status` is updated
+    ╭▸ src/AgenticJobEscrow.sol:405:13
+    │
+405 │             IACPHook(hook).afterAction(jobId, msg.sig, data);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:184:9
+    │
+184 │         emit ProviderSet(jobId, provider_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:207:9
+    │
+207 │         emit BudgetSet(jobId, amount_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:238:9
+    │
+238 │         emit JobFunded(jobId, budget);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/AgenticJobEscrow.sol:236:13
+    │
+236 │         if (token.balanceOf(address(this)) - balBefore != budget) revert FeeOnTransferNotSupported();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:262:9
+    │
+262 │         emit WorkSubmitted(jobId, deliverable_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/AgenticJobEscrow.sol:275:13
+    │
+275 │         if (block.timestamp >= job.expiredAt) revert JobExpired();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:301:9
+    │
+301 │         emit JobCompleted(jobId, providerPayout, evaluatorFee, platformFee);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/AgenticJobEscrow.sol:317:17
+    │
+317 │             if (block.timestamp >= job.expiredAt) revert JobExpired();
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:336:9
+    │
+336 │         emit JobRejected(jobId, msg.sender, reason_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/AgenticJobEscrow.sol:346:13
+    │
+346 │         if (block.timestamp < job.expiredAt) revert NotExpired();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/USDT0Mock.sol:126:13
+    │
+126 │         if (block.timestamp <= validAfter) revert AuthorizationNotYetValid();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/USDT0Mock.sol:127:13
+    │
+127 │         if (block.timestamp >= validBefore) revert AuthorizationExpired();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/USDT0Mock.sol:150:9
+    │
+150 │         emit AuthorizationUsed(from, nonce);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[uninitialized-local]: local variable is read before being initialized
+    ╭▸ src/SigilGateHook.sol:192:25
+    │
+192 │         for (uint256 i; i < policies.length;) {
+    │                         ━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ src/SigilGateHook.sol:193:18
+    │
+193 │             if (!sigil.isCompliant(wallet, policies[i])) {
+    │                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ src/SigilGateHook.sol:194:17
+    │
+194 │                 revert NotCompliant(wallet, policies[i]);
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+cd plugin && ../scripts/with-env.sh npm run build
+
+> @s0nderlabs/souq-mcp@1.3.1 build
+> tsc
+
+./scripts/with-env.sh node plugin/dist/local/deploy.js
+{
+  "status": "PASS",
+  "tokenAddress": "0xbdEd0D2bf404bdcBa897a74E6657f1f12e5C6fb6",
+  "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+  "owner": "0x0000000000000000000000000000000000000000",
+  "manifest": "/home/cd233/CODE/AgentBounty/deployments/course-local.json",
+  "evidence": "/home/cd233/CODE/AgentBounty/evidence/m1-20261010-chain/deploy-2026-10-10T13-00-02.781Z-YIFBzx"
+}
+
+./scripts/with-env.sh node plugin/dist/local/deploy.js --seed
+{
+  "status": "PASS",
+  "action": "seed",
+  "token": "BOUNTY (valueless)",
+  "clientBalance": "10000000000",
+  "evidence": "/home/cd233/CODE/AgentBounty/evidence/m1-20261010-chain/seed-2026-10-10T13-00-07.631Z-VP2aVa"
+}
+
+./scripts/with-env.sh npm --prefix plugin run test:local
+
+> @s0nderlabs/souq-mcp@1.3.1 test:local
+> node --test dist/local/wallet.test.js
+
+TAP version 13
+# Subtest: deployment rejects mainnet, nonlocal endpoints, stale UUIDs and substituted roles
+ok 1 - deployment rejects mainnet, nonlocal endpoints, stale UUIDs and substituted roles
+  ---
+  duration_ms: 178.043573
+  type: 'test'
+  ...
+# Subtest: a loopback RPC reporting mainnet is rejected before signing
+ok 2 - a loopback RPC reporting mainnet is rejected before signing
+  ---
+  duration_ms: 150.003775
+  type: 'test'
+  ...
+# Subtest: mismatched runtime code and deployment block prevent local signing
+ok 3 - mismatched runtime code and deployment block prevent local signing
+  ---
+  duration_ms: 313.649991
+  type: 'test'
+  ...
+# Subtest: compiled ABI mismatches and changed manifests invalidate the wallet
+ok 4 - compiled ABI mismatches and changed manifests invalidate the wallet
+  ---
+  duration_ms: 254.778266
+  type: 'test'
+  ...
+# Subtest: the signer rejects arbitrary transfers, admin calls and inappropriate roles
+ok 5 - the signer rejects arbitrary transfers, admin calls and inappropriate roles
+  ---
+  duration_ms: 786.133971
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2082.491043
+./scripts/with-env.sh node plugin/dist/local/demo.js --scenario all
+AgentBounty 本地链上演示通过（合成数据，未执行 AI / 独立验收器）
+  success: job 1 → Completed
+  reject: job 2 → Rejected
+  expiry: job 3 → Expired
+  成功分账：Provider 90 / Evaluator 5 / Treasury 5 BOUNTY；拒绝与到期：全额退款。
+  真实回执、交易输入、余额与状态证据：/home/cd233/CODE/AgentBounty/evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json

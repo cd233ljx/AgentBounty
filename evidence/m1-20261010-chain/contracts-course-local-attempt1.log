@@ -1,0 +1,30 @@
+Compiling 62 files with Solc 0.8.28
+Solc 0.8.28 finished in 7.71s
+Compiler run successful!
+
+Ran 19 tests for test/CourseLocal.t.sol:CourseLocalTest
+[PASS] testFuzz_successConservesActualTokenBalancesAndRounding(uint96) (runs: 256, μ: 645154, ~: 648147)
+Logs:
+  Bound result 1
+
+[PASS] test_approveDoesNotFundAndMissingProviderCannotTakeBudget() (gas: 515147)
+[PASS] test_changedBudgetRejectsStaleFundingWithoutMovingTokens() (gas: 682900)
+[PASS] test_clientCannotUnilaterallyRejectAfterFundingOrSubmission() (gas: 732986)
+[PASS] test_evaluatorCanRejectFundedAndReturnFullBudget() (gas: 928866)
+[PASS] test_evaluatorCanRejectSubmittedAndReturnFullBudget() (gas: 989118)
+[PASS] test_exactDeadlineFundedRejectBlockedAndAnyoneRefundsClient() (gas: 1161801)
+[PASS] test_exactDeadlineSubmittedCannotCompleteOrRejectButCanRefund() (gas: 871332)
+[PASS] test_freezeBlocksFeeTreasuryAndOwnershipChanges() (gas: 673903)
+[PASS] test_frozenConfigurationMatchesCourseDemo() (gas: 73048)
+[PASS] test_multipleRolesJobsAndDirectDonationPreserveActiveLiability() (gas: 2079908)
+[PASS] test_nonProviderCannotSubmitAndNonEvaluatorCannotPay() (gas: 911590)
+[PASS] test_oneSecondBeforeDeadlineRefundBlockedAndCompleteAllowed() (gas: 832874)
+[PASS] test_onlyClientCanRejectOpenAndThereIsNoTokenRefund() (gas: 910631)
+[PASS] test_smallAmountsRoundBothFeesDownAndGiveRemainderToProvider() (gas: 2542167)
+[PASS] test_successShowsOpenFundedSubmittedCompletedAndThreeWaySplit() (gas: 1166625)
+[PASS] test_unknownJobReadReturnsDefaultOpenWhileWritesReject() (gas: 311863)
+[PASS] test_upstreamAllowsFundingAtDeadlineThenRefund() (gas: 606307)
+[PASS] test_upstreamAllowsSubmissionAfterDeadlineThenRefund() (gas: 681091)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 37.74ms (53.39ms CPU time)
+
+Ran 1 test suite in 38.79ms (37.74ms CPU time): 19 tests passed, 0 failed, 0 skipped (19 total tests)

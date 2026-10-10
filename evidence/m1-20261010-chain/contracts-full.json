@@ -1,0 +1,17 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "forge",
+    "test",
+    "--root",
+    "contracts",
+    "-vv"
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty",
+  "startedAtUtc": "2026-10-10T12:54:10.086166+00:00",
+  "finishedAtUtc": "2026-10-10T12:54:17.936550+00:00",
+  "durationSeconds": 7.85,
+  "exitCode": 0,
+  "log": "evidence/m1-20261010-chain/contracts-full.log",
+  "logSha256": "be67e2fe0f6d47cb8705496a99d83d99ab3c95dc8f73162a625191c9ef36042f"
+}
