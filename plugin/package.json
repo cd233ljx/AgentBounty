@@ -34,7 +34,9 @@
     "dev": "tsc --watch",
     "start": "node dist/index.js",
     "prepublishOnly": "tsc",
-    "test:e2e": "tsx scripts/e2e-test.ts"
+    "test:e2e": "tsx scripts/e2e-test.ts",
+    "local": "node dist/local/cli.js",
+    "test:local": "node --test dist/local/wallet.test.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.27.0",
