@@ -4,7 +4,7 @@ services:
   anvil:
     image: ghcr.io/foundry-rs/foundry:v1.8.5@sha256:32c8ea9ef052a440cb1620175987a3f49eff8b068a0c6a3d09ebf7f5f9a0e043
     entrypoint: ["anvil"]
-    command: ["--host", "0.0.0.0", "--port", "8545", "--chain-id", "31337", "--hardfork", "cancun", "--silent", "--state", "/state/anvil.json", "--state-interval", "5"]
+    command: ["--host", "0.0.0.0", "--port", "8545", "--chain-id", "31337", "--hardfork", "cancun", "--silent", "--state", "/state/anvil.json", "--state-interval", "5", "--preserve-historical-states"]
     ports:
       - "127.0.0.1:8545:8545"
     volumes:
