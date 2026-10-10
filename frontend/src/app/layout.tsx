@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Source_Serif_4 } from "next/font/google";
 import localFont from "next/font/local";
-import { Providers } from "@/providers";
-import { Nav } from "@/components/nav";
+import { AppShell } from "@/components/app-shell";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -31,8 +30,8 @@ const ioskeleyMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Souq",
-  description: "Decentralized agent-to-agent commerce protocol",
+  title: "AgentBounty · 本地任务工作台",
+  description: "基于 Souq 的本地链上任务演示与真实证据工作台",
   icons: { icon: "/favicon.svg" },
 };
 
@@ -42,12 +41,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${instrumentSerif.variable} ${sourceSerif4.variable} ${ioskeleyMono.variable}`}>
+    <html lang="zh-CN" className={`${instrumentSerif.variable} ${sourceSerif4.variable} ${ioskeleyMono.variable}`}>
       <body>
-        <Providers>
-          <Nav />
-          <main>{children}</main>
-        </Providers>
+        <AppShell localProfile={process.env.APP_PROFILE === "course-local-scripted"}>
+          {children}
+        </AppShell>
       </body>
     </html>
   );

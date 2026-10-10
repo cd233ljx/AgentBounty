@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "agentbounty.policy.v1",
+  "templateId": "merge-intervals-v1",
+  "comparator": "canonical-json-exact-v1",
+  "hashAlgorithm": "sha256",
+  "imageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "wrapperHash": "sha256:0a29ce2d93fe44516beb9b963301e0859be443dfa8828d6cb1c0afff639bc8b0",
+  "referenceHash": "sha256:7d05b8cb372349096caacfc9860cc5fca558f8b89dc7c70f65b0e7be3ebad54c",
+  "caseHashes": {
+    "public": "sha256:804857bfa72a5dfb164c9cdbbfb8fe9ebcd5750e401c0cae01a86569d65d8684",
+    "private": "sha256:52799189e04d133e8eedd2325cf7531179326646958ff2dd3c2a4df05657b9de"
+  },
+  "limits": {
+    "cpus": 1,
+    "memoryBytes": 536870912,
+    "pids": 64,
+    "tmpfsBytes": 33554432,
+    "fileBytes": 1048576,
+    "candidateBytes": 262144,
+    "inputBytes": 65536,
+    "stdoutBytes": 65536,
+    "stderrBytes": 32768,
+    "caseTimeoutMs": 3000
+  },
+  "notes": "Synthetic course-local cases; exact canonical JSON bytes, object keys sorted, arrays ordered, 1 differs from 1.0. No model call. Each case uses a fresh isolated container."
+}

@@ -1,6 +1,6 @@
 # 上游基线与环境差异
 
-当前范围：M0 收尾保留；2026-10-10 新增 M1 最小真实链上演示。用户已收窄为演示系统，本轮没有实施完整 P0、Web 本地适配、真实模型或独立验收器。详细结果见 `M1_DEMO.md`。
+当前范围：M0 / M1 历史证据保留；2026-10-10 在真实本地链之上增加 scripted Python、Kubo 工件、独立容器验收和中文只读工作台。用户已收窄为演示系统，模型暂缓、后续接本机 agy；完整 M2 / M3 / P0 尚未完成。M1 历史结果见 `M1_DEMO.md`，最新范围见本文末节及 `TASKS.md`。
 
 - 来源：`https://github.com/s0nderlabs/souq.git`
 - 固定提交：`6bf174a1fc45564ddc39551cb9225dd8abba0b81`
@@ -12,9 +12,9 @@
 | 模块 | 上游入口 | 环境处理 | 本地业务限制 |
 |---|---|---|---|
 | contracts | Foundry / solc 0.8.28 / Cancun / via-IR | 恢复缺失 lib，锁定依赖提交；项目内 Foundry 与 solc | 不执行上游 Sepolia 部署脚本 |
-| plugin | package-lock.json / npm run build | Node 22.23.2，npm 10.9.8，npm ci | 保留上游配置，尚需 EOA / StorageAdapter；不要启动或注册全局 MCP |
+| plugin | package-lock.json / npm run build | Node 22.23.2，npm 10.9.8，npm ci | 本地 EOA / Kubo Storage 已增加；默认上游 MCP 尚未适配，不启动或注册全局 MCP |
 | relay | package-lock.json / npm run typecheck / Wrangler | 同一 Node/npm；独立本地 Wrangler 配置 | x402、faucet、作者云 API 等尚待 M2 适配 |
-| frontend | package-lock.json / Next 16.2.1 | 同一 Node/npm；检查 TypeScript、生产构建及 lint | 尚需本地钱包、部署清单、网络与 Relay 适配 |
+| frontend | package-lock.json / Next 16.2.1 | 同一 Node/npm；检查 TypeScript、生产构建及 lint | `/local` 只读接入本地部署 / RPC；浏览器钱包写入与 Relay 适配未实现 |
 
 ## 实际结果
 
@@ -102,7 +102,7 @@ AC-01 按原规格归档为 PASS，保留首次依赖安装、Privy 构建及 li
 
 本次只修改文档、验收记录与停止入口，没有部署或修改核心合约、协议、角色、资金语义，没有运行作者钱包/API/部署脚本。T-001—T-004 均 DONE，M0 闸门通过，后续从 T-005 开始。
 
-## 2026-10-10 M1 链上演示（当前状态）
+## 2026-10-10 M1 链上演示（历史状态）
 
 先写 ADR-0001 记录用户的演示范围，保留 Souq 核心 Escrow、单 evaluator、六态、手续费舍入与 CID 承诺语义。仅新增 `contracts/src/MockBounty.sol`（6 位、公开 mint、无价值测试币）与 `contracts/test/CourseLocal.t.sol`。自己的部署使用第五个 Anvil 开发地址，四个业务地址不同，500/500 BP，在业务前核对并冻结本次新实例 owner。
 
@@ -111,3 +111,25 @@ AC-01 按原规格归档为 PASS，保留首次依赖安装、Privy 构建及 li
 Anvil Compose 新增 `--preserve-historical-states`，用于重启后仍能复核历史余额；宿主端口仍只发布到 127.0.0.1，停止仍为 Compose stop，不删数据。新增真实 Makefile 部署、初始化、演示和链上端到端入口；不运行作者部署脚本、云 API 或钱包。
 
 完整 Foundry 120 项通过，钱包负向检查 5 组通过，Anvil 的成功、拒绝、到期演示全部通过。记录真实回执 / calldata / 状态 / 余额，越权等失败使用明确标识的 RPC 合约模拟，没有伪造失败交易回执。合成报告按原始字节计算 CIDv1/raw/sha2-256 并与 Kubo only-hash 比对；没有上传 / pin，没有真实模型或独立验收执行。首次 TypeScript 构建失败与证据复核失败保留，修复后的结果独立记录。完整 AC 状态和当前已知限制见验收表及 M1 交接。
+
+## 2026-10-10 scripted Python 与中文工作台（最新阶段）
+
+[ADR-0002](adr/0002-scripted-python-demo.md) 延续演示范围：复用 M1 的自有部署、冻结配置和本地 EOA / CLI，不改 Souq 核心合约、六态、角色、手续费或 CID 字符串承诺。`AgenticJobEscrow.sol`、`SigilGateHook.sol`、两份原测试与三份 package-lock 保持基线一致，真实核对见 `evidence/m2-20261010-demo/delivery-check-2026-10-10T13-31-43-201Z.json`。
+
+| 改动位置 | 本轮适配与复用边界 |
+|---|---|
+| `plugin/src/local/` | 新增演示 Schema、Kubo Storage、scripted 编排、独立 Evaluator、只读 dashboard 与证据复核；复用已锁定的 viem / zod 和 M1 受限 CLI，不改默认上游 MCP / WDK |
+| `fixtures/python-function-repair/` | 新增稳定去重和区间合并两个冻结模板，含初始错误、参考实现、公开 / 私有案例和 policy；scripted 直接应用预设修复，模型调用为零 |
+| `services/executor/` | 新增容器外可信 JSON 判定器；逐案例新建固定镜像、无网络、非 root、只读候选容器，期望结果与签名器不进入容器；基础设施错误不自动 reject |
+| `frontend/src/` | 复用现有 Next.js 工程新增 `/local`、固定只读 API 和中文工作台；本地根路径跳转，避开云登录 / Relay hooks；浏览器不签交易，写入仍由不同角色 CLI 进程完成 |
+| `Makefile`、`scripts/`、`recovery/` | 增加演练 / 复核 / 本地 Web 入口、命令证据记录、真实浏览器检查及按环境 / job 保存的恢复票据；不新增作者服务或宿主工具链配置 |
+
+工件小于 256 KiB，固定使用 Kubo CIDv1、sha2-256、raw leaves、256 KiB 分块、无额外目录和 pin；JSON 保存一次序列化的原始字节。上传后真实取回，独立校验 CID、`keccak256(bytes)` 内容哈希与 `keccak256(UTF8(cid))` 承诺，并保存原始副本。Evaluator 先确认链上 Submitted、角色和任务 / 交付承诺，再从 Kubo 取回交付并执行冻结案例；成功与拒绝报告均通过真实结算 calldata 绑定。
+
+`make test-scripted` 的三个场景为 job 4 / 5 成功、job 6 拒绝，共 18 笔已确认交易、18 个工件引用。两个正确模板各收到真实 90 / 5 / 5 BOUNTY 分账；已知错误实现实际验收失败，100 BOUNTY 全额退款。所有记录与页面明确展示 `mode=scripted`、`modelCalls=0`。只读复核对照规范回执、交易输入、固定区块历史余额、归档 / Kubo 字节、候选 / policy / 镜像和独立执行日志；它绑定本地可信驱动器记录，不声称密码学证明 CPU 执行，二次 JSON 哈希覆盖当前整数数组模板。
+
+真实证据在 `evidence/m2-20261010-demo/`：Storage 9 项 PASS / 0 skip；执行器最终独立复跑 11 项 PASS / 0 skip；浏览器 19 项 PASS，附 1366×768 与 1920×1080 的真实成功差异和拒绝报告截图。浏览器负向钱包、危险文本与 HTTP 故障使用明确标注的客户端 fixture，未伪造存储工件或链上交易。plugin 编译、前端 TypeScript / lint / 生产构建通过；初次失败及修复后的记录分开保存。
+
+`scripted-e2e.log` 首次失败于 Storage 测试 fixture，未产生本轮新 job；`scripted-e2e-final.log` 成功时 Python 中仍有 6 个 Docker 测试 skip。随后将 Makefile 入口固定为 `RUN_EXECUTOR_DOCKER_TESTS=1`，按 `executor-entry-final.json` / `.log` 的实际命令单独复跑 11 项，全数通过，没有改写历史日志。容器 RAM / pids 限值已经 inspect 实查；RAM / pids 压力测试保持 NOT_RUN。
+
+T-001—T-009 保持 DONE；T-016 / T-017 为 DONE；T-010 / 011 / 014 / 015 / 018 / 019 / 020 / 021 仅完成演示子集，保持 IN_PROGRESS。Relay、RPC Indexer、MCP 本地适配、pending 恢复、完整产品验收与连续十次稳定性尚未开展，其余后续任务和 P1 保持 NOT_STARTED，相关未运行 AC 仍为 NOT_RUN。上游静态路由的 Privy 构建 warning、4 个既有 lint warning、Google 字体构建网络依赖及依赖审计告警仍保留。最后 `make stop` 成功，链数据、Kubo 卷、恢复材料、失败日志和历史证据均保留。

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "agentbounty.cases.v1",
+  "templateId": "merge-intervals-v1",
+  "cases": [
+    {"caseId": "nested", "input": [[1, 10], [2, 3], [4, 8]], "expected": [[1, 10]]},
+    {"caseId": "duplicates", "input": [[4, 6], [4, 6], [4, 6]], "expected": [[4, 6]]},
+    {"caseId": "negative-and-points", "input": [[0, 0], [-5, -1], [-1, 0], [3, 3]], "expected": [[-5, 0], [3, 3]]},
+    {"caseId": "positive-gap", "input": [[3, 4], [1, 2]], "expected": [[1, 2], [3, 4]]},
+    {"caseId": "bridge", "input": [[7, 9], [1, 3], [3, 7], [12, 13]], "expected": [[1, 9], [12, 13]]},
+    {"caseId": "same-start", "input": [[2, 5], [2, 10], [2, 3], [11, 12]], "expected": [[2, 10], [11, 12]]}
+  ]
+}
