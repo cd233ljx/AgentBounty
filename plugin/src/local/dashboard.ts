@@ -1,8 +1,6 @@
-import { readdir } from 'node:fs/promises';
 import { LocalWalletAdapter, type Job } from './wallet.js';
 import { loadDeployment } from './manifest.js';
-import { RUNS_ROOT } from './scripted.js';
-import { loadRun } from './evaluate.js';
+import { listRunIds, loadRun } from './evaluate.js';
 import { balancesAt, verifyScriptedRun } from './verify-scripted.js';
 import { jsonBytes, type DemoRun } from './demo-schema.js';
 
@@ -13,8 +11,7 @@ async function main() {
   const block = await wallet.publicClient.getBlock();
   const count = await wallet.publicClient.readContract({ address: manifest.escrowAddress, abi: abis.escrow, functionName: 'jobCount', blockNumber: block.number }) as bigint;
   const balance = await balancesAt(wallet, abis.token, block.number);
-  let entries: string[] = [];
-  try { entries = await readdir(RUNS_ROOT); } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
+  const entries = await listRunIds();
   const runs = new Map<string, DemoRun>();
   for (const entry of entries.slice(-100)) {
     try {

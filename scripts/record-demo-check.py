@@ -2,6 +2,7 @@
 """Capture real command output, exit status and duration without shell evaluation."""
 import datetime
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -11,7 +12,10 @@ import time
 root = Path(__file__).resolve().parents[1]
 if len(sys.argv) < 4 or sys.argv[2] != "--" or not re.fullmatch(r"[a-z0-9-]+", sys.argv[1]):
     raise SystemExit("Usage: record-demo-check.py LABEL -- COMMAND [ARGS...]")
-target = root / "evidence/m2-20261010-demo"
+evidence_root = (root / "evidence").resolve()
+target = (root / os.environ.get("AGENTBOUNTY_EVIDENCE_DIR", "evidence/m2-20261010-demo")).resolve()
+if target == evidence_root or not target.is_relative_to(evidence_root):
+    raise SystemExit("AGENTBOUNTY_EVIDENCE_DIR must point to a directory inside this project's evidence/")
 target.mkdir(parents=True, exist_ok=True)
 label = sys.argv[1]
 log = target / (label + ".log")

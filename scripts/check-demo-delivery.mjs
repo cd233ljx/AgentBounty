@@ -1,14 +1,30 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { readdir, readFile, writeFile, lstat } from 'node:fs/promises';
+import { readdir, readFile, writeFile, lstat, mkdir, realpath } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { resolve, join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { localAccount } from '../plugin/dist/local/roles.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const evidence = join(root, 'evidence/m2-20261010-demo');
+const evidenceRoot = await realpath(join(root, 'evidence'));
+const evidence = resolve(root, process.env.AGENTBOUNTY_EVIDENCE_DIR || 'evidence/m2-20261010-demo');
+const evidenceScope = relative(evidenceRoot, evidence);
+if (!evidenceScope || evidenceScope.startsWith('..') || evidenceScope.startsWith('/')) {
+  throw new Error('AGENTBOUNTY_EVIDENCE_DIR must stay inside this project\'s evidence/');
+}
+let existingParent = evidence;
+for (;;) {
+  try { await lstat(existingParent); break; }
+  catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    existingParent = dirname(existingParent);
+  }
+}
+if (await realpath(existingParent) !== existingParent) throw new Error('Evidence destination must not contain symlinks');
+await mkdir(evidence, { recursive: true });
+if (await realpath(evidence) !== evidence) throw new Error('Evidence destination must not contain symlinks');
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const baseline = '6bf174a1fc45564ddc39551cb9225dd8abba0b81';
 const unchanged = ['contracts/src/AgenticJobEscrow.sol', 'contracts/src/SigilGateHook.sol',
@@ -38,12 +54,13 @@ async function scan(path) {
     tail = text.slice(-128);
   }
 }
-const scanPaths = ['frontend/.next/static', 'evidence/m1-20261010-chain', 'evidence/m2-20261010-demo', 'recovery', 'deployments', 'packages/shared/abi'];
+const scanPaths = ['frontend/.next/static', 'evidence/m1-20261010-chain', 'evidence/m2-20261010-demo', 'evidence/m3-20261010-agy', 'recovery', 'deployments', 'packages/shared/abi'];
+if (process.env.AGENTBOUNTY_EVIDENCE_DIR === 'evidence/m4-20261011-prototype') scanPaths.push('evidence/m4-20261011-prototype');
 for (const path of scanPaths) await scan(join(root, path));
 const report = { schemaVersion: 'agentbounty.delivery-scan.v1', checkedAt: new Date().toISOString(),
   baselineChecks, secretScan: { paths: scanPaths, files, bytes, knownDevelopmentKeys: 5, mnemonicChecked: true, hits, result: hits.length === 0 ? 'PASS' : 'FAIL' },
   limitations: ['Only known public development private keys/mnemonic were scanned; this is not a general secret detector.',
-    'Available frontend static assets, M1 and current run evidence/recovery, deployment and ABI were checked; host credentials were never read.'] };
+    'Available frontend static assets, explicitly listed public evidence roots, recovery, deployment and ABI were checked; host credentials were never read.'] };
 await writeFile(join(evidence, `delivery-check-${new Date().toISOString().replace(/[:.]/g, '-')}.json`), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify({ ok: hits.length === 0, baselineFiles: baselineChecks.length, scannedFiles: files, hits: hits.length }));
 if (hits.length) process.exitCode = 1;

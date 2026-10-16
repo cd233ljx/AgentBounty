@@ -1,26 +1,26 @@
 {
   "schemaVersion": "agentbounty.acceptance-status.v1",
   "specVersion": "1.0.0",
-  "generatedOn": "2026-10-10",
-  "purpose": "保留 M0/M1 历史证据；新增本地 scripted Python/Kubo/独立验收与只读中文工作台的实际验收。完整 live、恢复和平台能力按实际范围保留 NOT_RUN。",
+  "generatedOn": "2026-10-11",
+  "purpose": "保留M0—M3各阶段证据；按完整本地原型范围补Relay、RPC索引、角色MCP、浏览器交易、恢复与真实统计。原规格未运行项继续保留NOT_RUN，失败样本及修复原件保留。",
   "projectCommit": "6989a2e6b61f12540eb4e8cd9feb82f3a36b9c75",
   "environment": {
-    "scope": "course-local-scripted：Anvil 31337、Kubo 离线、两个固定 Python 模板、独立容器验收、只读中文 Web；modelCalls=0，后续本机 agy 接入。",
+    "scope": "course-local完整原型：本地Anvil31337、Kubo、文件持久Relay/RPC索引、角色MCP、浏览器创建资助、scripted/live生成、独立容器验收及原交易恢复。",
     "platform": "Linux x86_64 development host",
-    "profile": "course-local-scripted",
+    "profile": "course-local-live",
     "chainId": 31337,
     "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
     "deploymentManifest": "deployments/course-local.json",
     "versionsManifest": "versions.json",
     "sourceProjectCommit": "6989a2e6b61f12540eb4e8cd9feb82f3a36b9c75",
     "sourceHashes": "evidence/m1-20261010-chain/SOURCE_SHA256SUMS",
-    "implementationSourceHashes": "evidence/m2-20261010-demo/SOURCE_SHA256SUMS"
+    "implementationSourceHashes": "evidence/m4-20261011-prototype/SOURCE_SHA256SUMS"
   },
-  "runId": "m2-20261010-demo",
+  "runId": "m4-20261011-prototype",
   "summary": {
-    "pass": 26,
+    "pass": 37,
     "fail": 0,
-    "notRun": 14
+    "notRun": 3
   },
   "cases": [
     {
@@ -446,12 +446,20 @@
       "id": "AC-19",
       "scenario": "伪造 Relay 完成事件",
       "expectedEvidence": "不改变链上真值，不显示虚假的已结算",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "未完成job36实发错任务真实hash和不存在hash的job:completed签名声明，分别拒409/503。RPC与真实API继续Funded、无settlement，原失败归档SHA不变；实际浏览器详情、运行和证据4项只读检查均通过，没有显示已结算或收益。",
+      "command": [
+        "./scripts/with-env.sh node scripts/prototype-relay-refund-check.mjs --execute --continue-run f85be01b-24b1-4f50-9cd9-81aba2880317"
+      ],
+      "runId": "m4-20261011-prototype",
+      "evidencePaths": [
+        "evidence/m4-20261011-prototype/relay-refund-2026-10-11T10-21-46-357Z/summary.json",
+        "evidence/m4-20261011-prototype/browser/2026-10-11T10-27-58-407Z/fault-browser-report.json",
+        "evidence/m4-20261011-prototype/commands/relay-refund-continue-original-102146001662.json"
+      ],
+      "limitations": [
+        "仅本地Relay与真实Anvil；未评价外部Relay。"
+      ]
     },
     {
       "id": "AC-20",
@@ -478,27 +486,45 @@
       "id": "AC-21",
       "scenario": "真实 Agent 成功",
       "expectedEvidence": "实际模型调用、补丁、公开测试、正式验收和链上结算",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": [
-        "模型接入按用户要求延后，后续通过本机 agy 演示；当前 scripted 全部 modelCalls=0。"
+      "status": "PASS",
+      "actualResult": "job 7 稳定去重和 job 8 区间合并均实际调用本机 agy CLI 生成候选，各一次 CLI 生成（不冒充内部 API 请求数），公开4/4、独立私有6/6通过，工件真实上传取回，六笔成功交易各结算100 BOUNTY为90/5/5。最终 make verify-live 对生成字节、可信测试记录、CID、真实回执、calldata及历史余额独立复核 PASS；页面实际浏览器核对 live 模式与真实代码差异。",
+      "command": [
+        "make test-live PROFILE=course-local-live",
+        "make verify-live",
+        "AGENTBOUNTY_EVIDENCE_DIR=evidence/m3-20261010-agy BROWSER_DEMO_MODE=live ./scripts/with-env.sh node scripts/browser-demo-check.mjs"
       ],
-      "partialEvidencePaths": []
+      "runId": "m3-20261010-agy",
+      "evidencePaths": [
+        "evidence/m3-20261010-agy/live-e2e-first.json",
+        "evidence/m3-20261010-agy/live-e2e-first.log",
+        "evidence/m3-20261010-agy/live-verify-final.json",
+        "evidence/m3-20261010-agy/live-verify-final.log",
+        "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/evidence.json",
+        "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/evidence.json",
+        "evidence/m3-20261010-agy/browser-checks-2026-10-10T14-24-11-924Z.json"
+      ],
+      "limitations": [
+        "首次 make test-live 整体 exit 2：两个实际运行均已结算，失败仅发生在末尾 verifier 尚未支持 --mode；修复后单独 make verify-live exit 0，没有重发模型或资金交易。",
+        "agy plan/sandbox 不等于禁用所有宿主工具；适配器监控并拒绝工具/未知事件，本轮实际流仅 user_input/agent_response，没有观察到工具步骤。候选代码由独立受限容器执行。",
+        "CLI 不报告供应商实际返回模型身份，reportedModel=null；页面标签是请求 gemini-3.8-flash-low。运行记录和签名依赖本地可信控制器，不是模型生成或 CPU 执行的密码学证明。"
+      ]
     },
     {
       "id": "AC-22",
       "scenario": "scripted 重复演示",
       "expectedEvidence": "标识明确；真实链上结果语义一致，不要求 txHash 相同",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
+      "status": "PASS",
+      "actualResult": "M4新增10次独立scripted任务，两模板各5次，全部真实公开执行、独立私验、提交与90/5/5结算通过；每次6笔唯一交易，明确模型调用0。",
+      "command": [
+        "./scripts/with-env.sh python scripts/prototype-repeat.py --mode scripted --per-template 5 --output evidence/m4-20261011-prototype/scripted-repetitions"
+      ],
+      "runId": "m4-20261011-prototype",
+      "evidencePaths": [
+        "evidence/m4-20261011-prototype/scripted-repetitions/summary.json",
+        "evidence/m4-20261011-prototype/commands/scripted-repetitions-094051936837.json"
+      ],
       "limitations": [
-        "两个成功和一个失败场景各真实执行一次，尚未做连续十次稳定演示。"
+        "10次是本机两个冻结模板的确定性重复，不代表所有任务稳定性。"
       ],
       "partialEvidencePaths": [
         "evidence/m2-20261010-demo/scripted-e2e-final.log",
@@ -549,7 +575,7 @@
       "scenario": "资源和网络约束",
       "expectedEvidence": "无网络、CPU / RAM / pids / 时限检查记录",
       "status": "PASS",
-      "actualResult": "实际 Docker 网络探测失败且 inspect 确认为 none；只读根、UID 65534、cap-drop ALL、no-new-privileges、默认 seccomp、1 CPU/512 MiB/64 pids/32 MiB tmpfs 配置实查。死循环由外部 watchdog 停止，stdout 超限被判失败，唯一候选文件只读挂载。",
+      "actualResult": "实际 Docker 网络探测失败且 inspect 确认为 none；只读根、UID 65534、cap-drop ALL、no-new-privileges、默认 seccomp、1 CPU/512 MiB/64 pids/32 MiB tmpfs 配置实查。死循环由外部 watchdog 停止，stdout 超限被判失败，唯一候选文件只读挂载。 M4真实压力实测3/3：内存OOM退出137、64进程约束EAGAIN、32MiB临时目录ENOSPC。",
       "command": [
         "RUN_EXECUTOR_DOCKER_TESTS=1 ./scripts/with-env.sh python -m unittest discover -s services/executor/tests -p test_*.py -v"
       ],
@@ -559,10 +585,11 @@
         "evidence/m2-20261010-demo/executor-entry-final.log",
         "evidence/m2-20261010-demo/executor-runtime-boundaries.json",
         "evidence/m2-20261010-demo/executor-timeout.json",
-        "evidence/m2-20261010-demo/executor-stdout-cap.json"
+        "evidence/m2-20261010-demo/executor-stdout-cap.json",
+        "evidence/m4-20261011-prototype/pressure/summary.json"
       ],
       "limitations": [
-        "CPU/RAM/pids 限值为实际 inspect 记录；RAM/PID 压力实验 NOT_RUN，不宣称做过压力验证。"
+        "普通Docker与既定资源限额的本机实测，不据此宣称抵抗宿主内核漏洞或所有资源攻击。"
       ]
     },
     {
@@ -580,52 +607,83 @@
       "partialEvidencePaths": [
         "evidence/m2-20261010-demo/executor-runtime-boundaries.json",
         "evidence/m2-20261010-demo/delivery-check-2026-10-10T13-31-43-201Z.json",
-        "evidence/m2-20261010-demo/delivery-check-2026-10-10T13-47-36-809Z.json"
+        "evidence/m2-20261010-demo/delivery-check-2026-10-10T13-47-36-809Z.json",
+        "evidence/m4-20261011-prototype/commands/modules-controls-final-102911116921.log"
       ]
     },
     {
       "id": "AC-27",
       "scenario": "发送交易后崩溃",
       "expectedEvidence": "重启先恢复 pending，无二次资助 / 二次结算",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "实际在create、set-budget、approve、fund、submit、complete广播后SIGKILL独立Worker组；六个原run逐一恢复，确认原hash/nonce、每任务6唯一交易及90/5/5，无二次资助或结算。",
+      "command": [
+        "./scripts/with-env.sh node scripts/prototype-recovery-check.mjs --output evidence/m4-20261011-prototype/recovery-final"
+      ],
+      "runId": "m4-20261011-prototype",
+      "evidencePaths": [
+        "evidence/m4-20261011-prototype/recovery-final/recovery-summary.json",
+        "evidence/m4-20261011-prototype/commands/recovery-six-092134539918.json"
+      ],
+      "limitations": [
+        "Anvil自动出块；广播检查点可早于本地回执保存，不宣称覆盖公开网络长期pending。"
+      ]
     },
     {
       "id": "AC-28",
       "scenario": "重复事件 / 通知",
       "expectedEvidence": "幂等，不重复启动同一提交的验收",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "job54的原submit通知同签名重放返回同seq271，另requestId仍指向同提交。期间没有启动独立验收，nonce/余额不变；随后仅对原run恢复一次，Evaluating记录1次、Evaluator nonce增加1、Reject全额退款。",
+      "command": [
+        "./scripts/with-env.sh node scripts/prototype-relay-refund-check.mjs --execute --continue-run f85be01b-24b1-4f50-9cd9-81aba2880317"
+      ],
+      "runId": "m4-20261011-prototype",
+      "evidencePaths": [
+        "evidence/m4-20261011-prototype/relay-refund-2026-10-11T10-21-46-357Z/summary.json",
+        "evidence/m4-20261011-prototype/fund-attribution/summary.json",
+        "evidence/m4-20261011-prototype/http-controls-final/summary.json",
+        "evidence/m4-20261011-prototype/commands/relay-refund-continue-original-102146001662.json"
+      ],
+      "limitations": [
+        "Relay通知用于记录与查询，独立验收由受控Worker调度；不概括为外部消息系统的投递语义。"
+      ]
     },
     {
       "id": "AC-29",
       "scenario": "索引重建",
       "expectedEvidence": "清缓存后从部署区块重扫，状态与 RPC 一致",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "真实本地索引重复扫描、重启、隔离测试缓存重建均与RPC一致；另在本项目测试snapshot/revert中丢弃孤立任务并从部署块重放，不删除已有业务数据。",
+      "command": [
+        "./scripts/with-env.sh node scripts/prototype-indexer-check.mjs"
+      ],
+      "runId": "m4-20261011-prototype",
+      "evidencePaths": [
+        "evidence/m4-20261011-prototype/indexer/summary.json",
+        "evidence/m4-20261011-prototype/commands/indexer-091955184560.json"
+      ],
+      "limitations": [
+        "重建删除的是该检查专用投影缓存，未清空主链或数据卷。"
+      ]
     },
     {
       "id": "AC-30",
       "scenario": "Web / Relay 退出",
       "expectedEvidence": "满足已知依赖条件下，通过独立 CLI 完成已有任务或退款",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "真实停止经/proc确认的本项目Web和Relay监听，验证3000/8787不可达；保留Anvil/Kubo和角色签名器，通过独立CLI恢复同job51已提交任务。最终Completed、90/5/5、原submit hash及6唯一交易均复核通过。",
+      "command": [
+        "./scripts/with-env.sh node scripts/prototype-platform-exit.mjs --relay-pid 1197518 --web-pid 1197329"
+      ],
+      "runId": "m4-20261011-prototype",
+      "evidencePaths": [
+        "evidence/m4-20261011-prototype/platform-exit/2026-10-11T10-08-17-128Z/summary.json",
+        "evidence/m4-20261011-prototype/commands/platform-exit-100816772045.json"
+      ],
+      "limitations": [
+        "保留本地RPC、Kubo、角色钱包、可信执行器、原运行及交易日志；不声称退出全部基础设施仍可计算。"
+      ]
     },
     {
       "id": "AC-31",
@@ -651,12 +709,19 @@
       "id": "AC-32",
       "scenario": "取消 Agent 运行",
       "expectedEvidence": "停止计算但不伪造链上取消 / 退款",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "真实生成窗口请求取消，Worker退出，job55保持Funded，托管100且未提交/退款。两个并发resume请求仅一个受理、另一个拒绝，原run完成6唯一交易；终局再次resume/cancel不重启。",
+      "command": [
+        "./scripts/with-env.sh node scripts/prototype-runtime-control-check.mjs"
+      ],
+      "runId": "m4-20261011-prototype",
+      "evidencePaths": [
+        "evidence/m4-20261011-prototype/runtime-control-concurrent-final/control-summary.json",
+        "evidence/m4-20261011-prototype/commands/runtime-control-concurrent-102635200820.json"
+      ],
+      "limitations": [
+        "取消属于链下计算控制，不能撤销已经广播的链上交易。"
+      ]
     },
     {
       "id": "AC-33",
@@ -718,13 +783,19 @@
       "id": "AC-36",
       "scenario": "基础设施错误",
       "expectedEvidence": "不自动判定业务失败、不随意 reject",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
+      "status": "PASS",
+      "actualResult": "job50在真实Submitted后停止本项目Kubo，原run恢复返回失败；Submitted、角色nonce和余额全部保持，不自动reject。Kubo恢复后沿同submit hash完成唯一结算；私验环境错误缓存保留与同候选重验另有模块回归。",
+      "command": [
+        "./scripts/with-env.sh node scripts/prototype-storage-recovery-check.mjs"
+      ],
+      "runId": "m4-20261011-prototype",
+      "evidencePaths": [
+        "evidence/m4-20261011-prototype/storage-recovery-final/summary.json",
+        "evidence/m4-20261011-prototype/commands/modules-controls-final-102911116921.log",
+        "evidence/m4-20261011-prototype/commands/storage-recovery-100717775604.json"
+      ],
       "limitations": [
-        "执行器实际把缺镜像/容器启动失败分类为 infrastructure_error；流水线代码保留 Submitted。尚未执行已资助链上任务中的基础设施故障注入及恢复。"
+        "实际注入的是内容存储不可用；执行器旧基础设施错误重验由可信格式测试覆盖，未停止宿主Docker。"
       ],
       "partialEvidencePaths": [
         "evidence/m2-20261010-demo/executor-missing-image.json",
@@ -736,12 +807,20 @@
       "id": "AC-37",
       "scenario": "验收者离线与恢复",
       "expectedEvidence": "保留 Submitted；恢复继续，或到期退款",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
-      "limitations": []
+      "status": "PASS",
+      "actualResult": "job51在提交后尚未启动独立Evaluator时实际终止Worker并关闭平台，Submitted保持；独立CLI重新启动同任务Evaluator并完成结算。存储不可用期间job50也保持Submitted，恢复服务后继续原验收。",
+      "command": [
+        "./scripts/with-env.sh node scripts/prototype-platform-exit.mjs --relay-pid 1197518 --web-pid 1197329"
+      ],
+      "runId": "m4-20261011-prototype",
+      "evidencePaths": [
+        "evidence/m4-20261011-prototype/platform-exit/2026-10-11T10-08-17-128Z/summary.json",
+        "evidence/m4-20261011-prototype/storage-recovery-final/summary.json",
+        "evidence/m4-20261011-prototype/commands/platform-exit-100816772045.json"
+      ],
+      "limitations": [
+        "验证显式恢复分支，不延长等待至该任务到期；到期退款另有合约及历史真实链上证据。"
+      ]
     },
     {
       "id": "AC-38",
@@ -765,13 +844,19 @@
       "id": "AC-39",
       "scenario": "交易未确定 / 钱包拒签",
       "expectedEvidence": "明确显示状态；不凭 hash 就显示成功",
-      "status": "NOT_RUN",
-      "actualResult": null,
-      "command": null,
-      "runId": null,
-      "evidencePaths": [],
+      "status": "PASS",
+      "actualResult": "浏览器EIP-1193夹具实际创建job19并确认四笔Client交易；拒签及响应hash/回执查询故障保留前序步骤，按原Client/nonce和calldata恢复原预算交易，无重复创建或资助。原任务独立验收及6唯一交易最终核对通过。",
+      "command": [
+        "./scripts/with-env.sh node scripts/prototype-browser-check.mjs"
+      ],
+      "runId": "m4-20261011-prototype",
+      "evidencePaths": [
+        "evidence/m4-20261011-prototype/browser/2026-10-11T09-39-30-439Z/browser-report.json",
+        "evidence/m4-20261011-prototype/browser/2026-10-11T09-39-30-439Z/creation-journals.json",
+        "evidence/m4-20261011-prototype/commands/ui-wallet-recover-job19-093930087854.json"
+      ],
       "limitations": [
-        "只读浏览器验证了客户端钱包连接拒绝/错误网络提示和 503 清除旧快照；尚未实施浏览器签名交易和 pending 状态流程。"
+        "Node侧公开开发账户签名夹具，私钥不进入页面；未验证真实钱包扩展兼容性或公开网络长期pending。"
       ],
       "partialEvidencePaths": [
         "evidence/m2-20261010-demo/browser-checks.json",
@@ -805,6 +890,43 @@
   "environmentPreparationEvidence": "evidence/m0-20261009-environment/",
   "m0ClosureEvidence": "evidence/m0-20261009-closure/",
   "m1DemoEvidence": "evidence/m1-20261010-chain/",
-  "projectCommitMeaning": "projectCommit 为保留的 M1 部署来源提交；本轮实施源码由 implementationSourceHashes 绑定。",
-  "m2DemoEvidence": "evidence/m2-20261010-demo/"
+  "projectCommitMeaning": "projectCommit保留M1部署来源；当前工作区新增实现另由M4 SOURCE_SHA256SUMS及论文PROTOTYPE_SOURCES_20261011.json绑定，未声称已经包含于旧提交。",
+  "m2DemoEvidence": "evidence/m2-20261010-demo/",
+  "m3LiveEvidence": "evidence/m3-20261010-agy/",
+  "generatedAtUtc": "2026-10-11T10:32:00.166708+00:00",
+  "m4PrototypeEvidence": {
+    "root": "evidence/m4-20261011-prototype/",
+    "guide": "docs/PROTOTYPE.md",
+    "adr": "docs/adr/0004-complete-local-prototype.md",
+    "scriptedRepetitions": {
+      "planned": 10,
+      "passed": 10
+    },
+    "liveRepetitions": {
+      "planned": 20,
+      "passed": 19,
+      "failed": 1,
+      "failureJobId": "36",
+      "failureRetained": true
+    },
+    "originalSpecNotRun": [
+      "AC-23",
+      "AC-26",
+      "AC-34"
+    ],
+    "note": "NOT_RUN涉及完整模型工具越界场景、通用秘密泄漏检查和实际跨部署环境重置；其相关部分覆盖单列，不把原型完成概括为全部原规格P0通过。",
+    "finalSummary": "evidence/m4-20261011-prototype/final-summary.json",
+    "httpPerformance": {
+      "requests": 800,
+      "successful": 800,
+      "p95TargetGroupsPassed": 7,
+      "targetGroups": 8,
+      "runConcurrency5P95Ms": 1078.089740127325,
+      "source": "evidence/m4-20261011-prototype/performance-final/summary.json"
+    },
+    "safeStop": [
+      "evidence/m4-20261011-prototype/application-stop.json",
+      "evidence/m4-20261011-prototype/commands/final-stop-103406321855.json"
+    ]
+  }
 }

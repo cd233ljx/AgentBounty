@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile, lstat } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, lstat, readdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decodeFunctionData, keccak256, toHex } from 'viem';
@@ -6,19 +6,40 @@ import { PROJECT_ROOT, loadDeployment } from './manifest.js';
 import { LocalWalletAdapter } from './wallet.js';
 import { KuboStorage, verifyArtifact } from './storage.js';
 import { taskSchema, deliverySchema, reportSchema, runSchema, jsonBytes, type StoredArtifact } from './demo-schema.js';
-import { RUNS_ROOT, fixtureDir, executeCandidate, persistRun, runCli, recordTransaction, jsonValue } from './scripted.js';
+import { RUNS_ROOT, LIVE_RUNS_ROOT, RUN_ROOTS, fixtureDir, executeCandidate, persistRun, runCli, recordTransaction } from './scripted.js';
 
-export function runDirectory(runId: string): string {
+export function runDirectory(runId: string, root = RUNS_ROOT): string {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(runId)) throw new Error('Invalid controlled run ID');
-  return join(RUNS_ROOT, runId);
+  if (!RUN_ROOTS.includes(root)) throw new Error('Unknown controlled run root');
+  return join(root, runId);
 }
 export async function loadRun(runId: string) {
-  const dir = runDirectory(runId);
-  for (const path of [RUNS_ROOT, dir, join(dir, 'evidence.json')]) {
-    const stat = await lstat(path);
-    if (stat.isSymbolicLink() || (path.endsWith('evidence.json') && (!stat.isFile() || stat.size > 2 * 1024 * 1024))) throw new Error('Unsafe run record');
+  const matches = [];
+  for (const root of RUN_ROOTS) {
+    const dir = runDirectory(runId, root);
+    try {
+      for (const path of [root, dir, join(dir, 'evidence.json')]) {
+        const stat = await lstat(path);
+        if (stat.isSymbolicLink() || (path.endsWith('evidence.json') ? !stat.isFile() || stat.size > 2 * 1024 * 1024 : !stat.isDirectory())) throw new Error('Unsafe run record');
+      }
+      const run = runSchema.parse(JSON.parse(await readFile(join(dir, 'evidence.json'), 'utf8')));
+      if (run.runId !== runId || (root === RUNS_ROOT && run.mode !== 'scripted') ||
+          (root === LIVE_RUNS_ROOT && run.mode !== 'live')) throw new Error('Run identity or mode differs from its controlled root');
+      matches.push({ dir, run });
+    } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
   }
-  return { dir, run: runSchema.parse(JSON.parse(await readFile(join(dir, 'evidence.json'), 'utf8'))) };
+  if (matches.length !== 1) throw new Error(matches.length ? 'Run ID occurs in multiple controlled roots' : 'Run record does not exist');
+  return matches[0];
+}
+export async function listRunIds(): Promise<string[]> {
+  const entries = await Promise.all(RUN_ROOTS.map(async root => {
+    try {
+      const stat = await lstat(root);
+      if (stat.isSymbolicLink() || !stat.isDirectory()) throw new Error('Unsafe run root');
+      return (await readdir(root)).filter(entry => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(entry));
+    } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return []; throw error; }
+  }));
+  return [...new Set(entries.flat())].sort();
 }
 export const outputHash = (value: unknown) => keccak256(toHex(JSON.stringify(value)));
 export async function evaluateRun(runId: string) {
@@ -39,7 +60,8 @@ export async function evaluateRun(runId: string) {
   const delivery = deliverySchema.parse(JSON.parse((await storage.get(deliveryRef)).toString('utf8')));
   if (task.templateId !== run.templateId || task.client.toLowerCase() !== job.client.toLowerCase() ||
       task.evaluator.toLowerCase() !== job.evaluator.toLowerCase() || delivery.provider.toLowerCase() !== job.provider.toLowerCase() ||
-      delivery.taskManifestCid !== taskRef.cid || delivery.runId !== runId || JSON.stringify(delivery.scope) !== JSON.stringify(run.scope)) throw new Error('Task/delivery identities or scope mismatch');
+      delivery.taskManifestCid !== taskRef.cid || delivery.runId !== runId || JSON.stringify(delivery.scope) !== JSON.stringify(run.scope) ||
+      delivery.mode !== run.mode || delivery.agentMetadata.modelCalls !== run.modelCalls) throw new Error('Task/delivery identities, mode or scope mismatch');
   const fixture = fixtureDir(task.templateId);
   const policy = await readFile(join(fixture, 'policy.json'));
   const privateBytes = await readFile(join(fixture, 'private-cases.json'));
@@ -60,6 +82,12 @@ export async function evaluateRun(runId: string) {
   if (delivered.logicalPath !== 'src/solution.py') throw new Error('Delivery path is outside the allowed solution file');
   const candidateRef: StoredArtifact = { ...delivered, kind: 'candidate', cidCommitment: keccak256(toHex(delivered.cid)) };
   const candidate = await storage.get(candidateRef); verifyArtifact(candidate, candidateRef);
+  if (run.mode === 'live') {
+    if (!run.model || delivery.agentMetadata.modelLabel !== run.model.label ||
+        delivery.agentMetadata.attempts !== run.model.attempts.length) throw new Error('Delivery live model/attempt metadata mismatch');
+    const { verifyLiveEvidence } = await import('./verify-scripted.js');
+    await verifyLiveEvidence(dir, run, policy, versions.images.pythonSandbox, candidate);
+  }
   const evaluatorDir = join(dir, 'evaluator');
   await mkdir(evaluatorDir, { recursive: true });
   const candidatePath = join(evaluatorDir, 'solution.py');
@@ -89,7 +117,7 @@ export async function evaluateRun(runId: string) {
     run.status = 'FAIL'; run.failure = '验收基础设施错误；未自动拒绝，链上任务保留 Submitted。'; run.finishedAt = new Date().toISOString();
     await persistRun(dir, run); throw new Error(run.failure);
   }
-  if ((run.scenario === 'success') !== (report.verdict === 'pass')) throw new Error('Actual verdict differs from the declared demo scenario; no automatic settlement');
+  if (run.mode === 'scripted' && (run.scenario === 'success') !== (report.verdict === 'pass')) throw new Error('Actual verdict differs from the declared demo scenario; no automatic settlement');
   // Re-read all scope/expiry checks inside the independent evaluator CLI immediately before signing.
   const command = report.verdict === 'pass' ? 'complete' : 'reject';
   const settlement = await runCli('evaluator', command, [run.scope.jobId, reportArtifact.cidCommitment], manifest.environmentId);

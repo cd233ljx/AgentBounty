@@ -1,6 +1,6 @@
 import {
   createPublicClient, createWalletClient, decodeFunctionData, encodeFunctionData, http,
-  keccak256, zeroAddress, type Address, type Hash, type Hex, type TransactionReceipt,
+  keccak256, parseTransaction, recoverTransactionAddress, zeroAddress, type Address, type Hash, type Hex, type TransactionReceipt, type TransactionSerialized,
 } from 'viem';
 import { anvil } from 'viem/chains';
 import { readFile } from 'node:fs/promises';
@@ -15,6 +15,9 @@ export interface TxSubmission {
   transactionHash: Hash; environmentId: string; chainId: 31337; from: Address; to: Address;
 }
 export interface ValidatedContractCall { to: Address; data: Hex; value?: bigint; jobId?: bigint }
+export interface PreparedLocalTransaction extends TxSubmission {
+  serializedTransaction: Hex; nonce: number; call: ValidatedContractCall;
+}
 export interface WalletAdapter {
   getAddress(): Promise<Address>;
   sendContractCall(call: ValidatedContractCall): Promise<TxSubmission>;
@@ -196,6 +199,52 @@ export class LocalWalletAdapter implements WalletAdapter {
       const transactionHash = await this.#walletClient.sendTransaction({ to: call.to, data: call.data, value: 0n });
       return { transactionHash, environmentId: this.manifest.environmentId, chainId: 31337, from: this.#account.address, to: call.to };
     } finally { this.#sending = false; }
+  }
+
+  // The prototype persists this signed hash BEFORE broadcasting. Existing callers
+  // continue using sendContractCall; signatures remain local and role-scoped.
+  async prepareSignedCall(call: ValidatedContractCall): Promise<PreparedLocalTransaction> {
+    await this.assertDeployment();
+    await this.#validateCall(call);
+    await this.publicClient.call({ account: this.#account.address, to: call.to, data: call.data, value: 0n });
+    const request = await this.#walletClient.prepareTransactionRequest({
+      account: this.#account, chain: anvil, to: call.to, data: call.data, value: 0n, type: 'eip1559',
+    });
+    const serializedTransaction = await this.#walletClient.signTransaction(request);
+    return { serializedTransaction, transactionHash: keccak256(serializedTransaction), nonce: request.nonce,
+      environmentId: this.manifest.environmentId, chainId: 31337, from: this.#account.address, to: call.to, call };
+  }
+
+  async assertPreparedIdentity(prepared: PreparedLocalTransaction): Promise<void> {
+    await this.assertDeployment();
+    if (prepared.environmentId !== this.manifest.environmentId || prepared.chainId !== 31337 ||
+        !sameAddress(prepared.from, this.#account.address) || !sameAddress(prepared.to, prepared.call.to) ||
+        keccak256(prepared.serializedTransaction) !== prepared.transactionHash) throw new Error('Prepared transaction identity mismatch');
+    const decoded = parseTransaction(prepared.serializedTransaction);
+    const signer = await recoverTransactionAddress({ serializedTransaction: prepared.serializedTransaction as TransactionSerialized });
+    if (!sameAddress(signer, this.#account.address) || !decoded.to || !sameAddress(decoded.to, prepared.to) ||
+        decoded.data !== prepared.call.data || decoded.nonce !== prepared.nonce || decoded.chainId !== 31337 ||
+        (decoded.value ?? 0n) !== 0n) throw new Error('Prepared transaction bytes differ from the allowed call');
+  }
+
+  async verifyPreparedTransaction(prepared: PreparedLocalTransaction): Promise<void> {
+    // Recovery checks identity without validating a pre-transition job state:
+    // a confirmed fund/submit/complete has already changed that state.
+    await this.assertPreparedIdentity(prepared);
+    const original = await this.publicClient.getTransaction({ hash: prepared.transactionHash });
+    if (original.hash !== prepared.transactionHash || !sameAddress(original.from, prepared.from) || !original.to ||
+        !sameAddress(original.to, prepared.to) || original.input !== prepared.call.data || original.nonce !== prepared.nonce ||
+        original.chainId !== 31337 || original.value !== 0n) throw new Error('Original RPC transaction differs from the persisted signed intent');
+  }
+
+  async broadcastPreparedCall(prepared: PreparedLocalTransaction): Promise<Hash> {
+    await this.assertPreparedIdentity(prepared);
+    await this.#validateCall(prepared.call);
+    const nonce = await this.publicClient.getTransactionCount({ address: this.#account.address, blockTag: 'pending' });
+    if (nonce !== prepared.nonce) throw new Error('Prepared transaction nonce changed; inspect the original hash before continuing');
+    const hash = await this.#walletClient.sendRawTransaction({ serializedTransaction: prepared.serializedTransaction });
+    if (hash !== prepared.transactionHash) throw new Error('Broadcast returned a different signed transaction hash');
+    return hash;
   }
 
   async waitForReceipt(submission: TxSubmission | Hash): Promise<TransactionReceipt> {

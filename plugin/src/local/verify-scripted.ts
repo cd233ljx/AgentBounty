@@ -1,16 +1,17 @@
 import { constants } from 'node:fs';
-import { readFile, readdir, lstat, open } from 'node:fs/promises';
+import { readFile, lstat, open } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { decodeFunctionData, decodeEventLog, keccak256, type Abi, type Hash } from 'viem';
+import { decodeFunctionData, decodeEventLog, keccak256, zeroAddress, type Abi, type Hash, type Hex } from 'viem';
 import { z } from 'zod';
 import { loadDeployment, PROJECT_ROOT } from './manifest.js';
 import { LocalWalletAdapter, type Job } from './wallet.js';
-import { loadRun, outputHash } from './evaluate.js';
-import { RUNS_ROOT, fixtureDir } from './scripted.js';
+import { listRunIds, loadRun, outputHash } from './evaluate.js';
+import { fixtureDir } from './scripted.js';
 import { KuboStorage, readArchivedArtifact } from './storage.js';
-import { taskSchema, deliverySchema, reportSchema, templateIdSchema } from './demo-schema.js';
+import { taskSchema, deliverySchema, reportSchema, templateIdSchema, type DemoRun } from './demo-schema.js';
+import { buildRepairPrompt, parseAgyStream, repairFeedback } from './agy.js';
 
 function check(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
 const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
@@ -74,7 +75,7 @@ function matchSummary(execution: Execution, summary: { total: number; passed: nu
 
 // These checks bind records from the trusted external driver to the committed
 // candidate and frozen rules. Local logs cannot cryptographically prove CPU execution.
-async function verifyExecution(record: Buffer, suite: 'public' | 'private', template: string, candidate: Buffer,
+export async function verifyExecution(record: Buffer, suite: 'public' | 'private', template: string, candidate: Buffer,
   policyBytes: Buffer, imageDigest: string): Promise<Execution> {
   const execution = executionSchema.parse(JSON.parse(record.toString('utf8')));
   check(execution.suite === suite && execution.templateId === template, 'Execution suite/template mismatch');
@@ -111,6 +112,81 @@ async function verifyExecution(record: Buffer, suite: 'public' | 'private', temp
   if (execution.verdict !== 'infrastructure_error') check(execution.cases.length === bundle.cases.length, 'Execution omitted frozen cases');
   return execution;
 }
+// This verifies the trusted controller's CLI generation record. It does not
+// claim that a local stdout archive proves a remote provider's identity.
+export async function verifyLiveEvidence(dir: string, run: DemoRun, policyBytes: Buffer, imageDigest: string,
+  finalCandidate?: Buffer): Promise<void> {
+  if (run.mode === 'scripted') {
+    check(run.modelCalls === 0 && !run.model, 'Scripted run claims model generation');
+    return;
+  }
+  const model = run.model;
+  check(model && model.provider === 'agy-cli' && model.invocationSemantics === 'cli-generations' &&
+    model.attempts.length === run.modelCalls, 'Live generation count/provider mismatch');
+  check(model.reportedModel === null, 'Live run claims an unverified returned model identity');
+  const initialSource = (await readFile(join(fixtureDir(run.templateId), 'src/solution.py'))).toString('utf8');
+  const publicCases = (await readFile(join(fixtureDir(run.templateId), 'public-cases.json'))).toString('utf8');
+  let currentSource = initialSource; let feedback: unknown = null;
+  let finalAttemptCandidate: Buffer | null = null; let finalPublicRecord: Buffer | null = null;
+  for (const [index, attempt] of model.attempts.entries()) {
+    const base = `provider/attempts/${index + 1}`;
+    check(attempt.attempt === index + 1 && attempt.requestPath === `${base}/request.txt` &&
+      attempt.responsePath === `${base}/response.ndjson`, 'Live attempt request/response path mismatch');
+    check(attempt.finishedAt === null ? attempt.status === 'running' :
+      attempt.status !== 'running' && Date.parse(attempt.finishedAt) >= Date.parse(attempt.startedAt), 'Live attempt timing/status mismatch');
+    const request = await readRunFile(dir, attempt.requestPath, true);
+    check(request && request.length > 0 && sha256(request) === attempt.requestHash, 'Live request bytes/hash mismatch');
+    check(request.equals(Buffer.from(buildRepairPrompt(run.templateId, initialSource, currentSource, publicCases, feedback), 'utf8')),
+      'Live request differs from the frozen public task and prior test feedback');
+    const response = await readRunFile(dir, attempt.responsePath, attempt.responseHash !== null);
+    if (response) check(attempt.responseHash !== null && sha256(response) === attempt.responseHash, 'Live response bytes/hash mismatch');
+    else check(attempt.responseHash === null, 'Live attempt is missing its response');
+    const invocationRecord = await readRunFile(dir, `${base}/invocation.json`, attempt.responseHash !== null);
+    const invocation = invocationRecord ? z.object({ exitCode: z.number().int().nullable(), timedOut: z.boolean(), error: z.string().nullable(),
+      stderrBytes: z.number().int().nonnegative().max(65536), stdoutBytes: z.number().int().nonnegative() })
+      .parse(JSON.parse(invocationRecord.toString('utf8'))) : null;
+    if (invocation) check(response && invocation.stdoutBytes === response.byteLength, 'Live invocation stdout count differs from response');
+    const hasCandidate = attempt.candidatePath !== null || attempt.candidateHash !== null;
+    check((attempt.candidatePath === null) === (attempt.candidateHash === null), 'Live candidate path/hash mismatch');
+    check((attempt.publicReportPath === null) === (attempt.publicVerdict === null), 'Live public report path/verdict mismatch');
+    if (!hasCandidate) {
+      check(['running', 'model_error', 'infrastructure_error'].includes(attempt.status) && attempt.publicReportPath === null,
+        'Generated live attempt lacks a candidate');
+      check(attempt.usage === null, 'Unparsed model response cannot claim token usage');
+      continue;
+    }
+    check(invocation && invocation.exitCode === 0 && !invocation.timedOut && invocation.error === null,
+      'Generated live candidate contradicts CLI process outcome');
+    check(response && ['generated', 'pass', 'fail', 'infrastructure_error'].includes(attempt.status), 'Live candidate lacks successful CLI generation');
+    check(attempt.candidatePath === `${base}/solution.py`, 'Live candidate path mismatch');
+    const candidate = await readRunFile(dir, attempt.candidatePath, true, 262143);
+    const generation = parseAgyStream(response.toString('utf8'));
+    check(candidate && sha256(candidate) === attempt.candidateHash && candidate.equals(Buffer.from(generation.solution, 'utf8')),
+      'Live candidate differs from agy response bytes');
+    check(JSON.stringify(generation.usage) === JSON.stringify(attempt.usage), 'Live token usage differs from agy response');
+    currentSource = candidate.toString('utf8');
+    if (attempt.publicReportPath !== null) {
+      check(attempt.publicReportPath === `${base}/public-execution.json`, 'Live public report path mismatch');
+      const record = await readRunFile(dir, attempt.publicReportPath, true);
+      check(record, 'Live attempt has no public execution evidence');
+      const execution = await verifyExecution(record, 'public', run.templateId, candidate, policyBytes, imageDigest);
+      check(execution.verdict === attempt.publicVerdict && attempt.status ===
+        (execution.verdict === 'infrastructure_error' ? 'infrastructure_error' : execution.verdict), 'Live public verdict/status mismatch');
+      feedback = repairFeedback(execution);
+      finalAttemptCandidate = candidate; finalPublicRecord = record;
+    } else check(attempt.status === 'generated' || attempt.status === 'infrastructure_error', 'Finished live attempt lacks its public test report');
+  }
+  if (finalCandidate) {
+    const last = model.attempts.at(-1);
+    check(last && ['pass', 'fail'].includes(last.status) && finalAttemptCandidate && finalPublicRecord,
+      'Submitted live run lacks its last actual generated and tested candidate');
+    const providerCandidate = await readRunFile(dir, 'provider/src/solution.py', true, 262143);
+    const publicRecord = await readRunFile(dir, 'public-execution.json', true);
+    check(providerCandidate && providerCandidate.equals(finalCandidate) && finalCandidate.equals(finalAttemptCandidate),
+      'Final live candidate is not the last agy generated candidate');
+    check(publicRecord && publicRecord.equals(finalPublicRecord), 'Final public record differs from the last live attempt');
+  }
+}
 export async function balancesAt(wallet: LocalWalletAdapter, abi: Abi, blockNumber: bigint): Promise<Record<string, string>> {
   const roles = wallet.manifest.roles;
   const entries = [...Object.entries(roles).filter(([role]) => role !== 'deployer'), ['escrow', wallet.manifest.escrowAddress]];
@@ -118,6 +194,92 @@ export async function balancesAt(wallet: LocalWalletAdapter, abi: Abi, blockNumb
     String(await wallet.publicClient.readContract({ address: wallet.manifest.tokenAddress, abi, functionName: 'balanceOf', args: [address], blockNumber })),
   ])));
 }
+
+export interface FundReceipt {
+  transactionHash: Hash; status: 'success' | 'reverted'; blockNumber: bigint;
+  logs: readonly { address: string; data: Hex; topics: readonly Hex[]; logIndex: number | null }[];
+}
+export interface FundAttribution {
+  schemaVersion: 'agentbounty.fund-attribution.v1'; verified: true; jobId: string;
+  fundTransactionHash: Hash; settlementTransactionHash: Hash;
+  transfers: { phase: 'fund' | 'complete' | 'reject'; transactionHash: Hash; blockNumber: string;
+    logIndex: number | null; from: string; to: string; valueBaseUnits: string }[];
+  jobAttributedDelta: Record<string, string>; windowDelta: Record<string, string>; otherActivityDelta: Record<string, string>;
+  windowContainsOtherActivity: boolean;
+  escrowLiability: { fundedBaseUnits: string; releasedBaseUnits: string; remainingBaseUnits: '0' };
+}
+
+/** The caller first checks each receipt against its canonical RPC block and transaction.
+ * The whole-account historical window may include other jobs. Only this job's
+ * successful fund and settlement receipts establish its token attribution. */
+export function verifyJobFundAttribution(input: {
+  jobId: bigint; job: Pick<Job, 'client' | 'provider' | 'evaluator' | 'budget'>;
+  escrowAddress: string; tokenAddress: string; treasuryAddress: string;
+  platformFeeBP: number; evaluatorFeeBP: number; abis: { escrow: Abi; token: Abi };
+  funding: FundReceipt; settlement: FundReceipt; command: 'complete' | 'reject';
+  before: Record<string, string>; after: Record<string, string>;
+}): FundAttribution {
+  const { job, funding, settlement, command } = input;
+  check(job.budget > 0n && funding.status === 'success' && settlement.status === 'success' &&
+    funding.transactionHash !== settlement.transactionHash && funding.blockNumber < settlement.blockNumber, 'Invalid funds receipt sequence');
+  check(Number.isInteger(input.platformFeeBP) && input.platformFeeBP >= 0 && Number.isInteger(input.evaluatorFeeBP) &&
+    input.evaluatorFeeBP >= 0 && input.platformFeeBP + input.evaluatorFeeBP <= 10000, 'Invalid settlement fee rates');
+  const decode = (receipt: FundReceipt, address: string, abi: Abi) => receipt.logs.filter(log => same(log.address, address)).map(log => {
+    try { return { log, event: decodeEventLog({ abi, data: log.data, topics: log.topics as [Hex, ...Hex[]] }) }; }
+    catch { return null; }
+  }).filter((item): item is NonNullable<typeof item> => item !== null);
+  const escrowEvent = (receipt: FundReceipt, name: string) => {
+    const events = decode(receipt, input.escrowAddress, input.abis.escrow).filter(item => item.event.eventName === name);
+    check(events.length === 1, 'Missing or repeated funds job event');
+    const args = events[0].event.args as unknown as Record<string, unknown>;
+    check(args.jobId === input.jobId, 'Funds receipt belongs to another job'); return args;
+  };
+  check(escrowEvent(funding, 'JobFunded').amount === job.budget, 'Funded event amount mismatch');
+  const platformFee = job.budget * BigInt(input.platformFeeBP) / 10000n;
+  const evaluatorFee = job.budget * BigInt(input.evaluatorFeeBP) / 10000n;
+  const providerPayout = job.budget - platformFee - evaluatorFee;
+  const final = escrowEvent(settlement, command === 'complete' ? 'JobCompleted' : 'JobRejected');
+  if (command === 'complete') check(final.providerPayout === providerPayout && final.evaluatorPayout === evaluatorFee &&
+    final.platformFee === platformFee, 'Completed event payout mismatch');
+  else check(typeof final.rejectedBy === 'string' && same(final.rejectedBy, job.evaluator), 'Funded rejection is not from its evaluator');
+  type Transfer = { from: string; to: string; value: bigint };
+  const expectTransfers = (receipt: FundReceipt, expected: Transfer[], phase: 'fund' | 'complete' | 'reject') => {
+    const actual = decode(receipt, input.tokenAddress, input.abis.token).filter(item => item.event.eventName === 'Transfer');
+    check(actual.length === expected.length, 'Funds receipt token transfer count mismatch');
+    const remaining = [...expected];
+    return actual.map(({ log, event }) => {
+      const args = event.args as unknown as Transfer;
+      check(typeof args.from === 'string' && typeof args.to === 'string' && typeof args.value === 'bigint', 'Malformed token transfer');
+      const index = remaining.findIndex(item => same(item.from, args.from) && same(item.to, args.to) && item.value === args.value);
+      check(index >= 0, 'Funds receipt token transfer recipient/amount mismatch'); remaining.splice(index, 1);
+      return { phase, transactionHash: receipt.transactionHash, blockNumber: String(receipt.blockNumber), logIndex: log.logIndex,
+        from: args.from, to: args.to, valueBaseUnits: String(args.value) };
+    });
+  };
+  const expectedFinal: Transfer[] = command === 'reject' ? [{ from: input.escrowAddress, to: job.client, value: job.budget }] : [
+    ...(platformFee > 0n ? [{ from: input.escrowAddress, to: input.treasuryAddress, value: platformFee }] : []),
+    ...(evaluatorFee > 0n ? [{ from: input.escrowAddress, to: job.evaluator, value: evaluatorFee }] : []),
+    { from: input.escrowAddress, to: job.provider, value: providerPayout },
+  ];
+  const transfers = [...expectTransfers(funding, [{ from: job.client, to: input.escrowAddress, value: job.budget }], 'fund'),
+    ...expectTransfers(settlement, expectedFinal, command)];
+  const roles = { client: job.client, provider: job.provider, evaluator: job.evaluator, treasury: input.treasuryAddress, escrow: input.escrowAddress };
+  const jobAttributedDelta: Record<string, string> = {}; const windowDelta: Record<string, string> = {}; const otherActivityDelta: Record<string, string> = {};
+  for (const [role, address] of Object.entries(roles)) {
+    check(typeof input.before[role] === 'string' && typeof input.after[role] === 'string', 'Missing funds historical snapshot');
+    const attributed = transfers.reduce((total, transfer) => total + (same(transfer.to, address) ? BigInt(transfer.valueBaseUnits) : 0n)
+      - (same(transfer.from, address) ? BigInt(transfer.valueBaseUnits) : 0n), 0n);
+    const window = BigInt(input.after[role]) - BigInt(input.before[role]);
+    jobAttributedDelta[role] = String(attributed); windowDelta[role] = String(window); otherActivityDelta[role] = String(window - attributed);
+  }
+  const released = expectedFinal.reduce((sum, transfer) => sum + transfer.value, 0n);
+  check(released === job.budget && jobAttributedDelta.escrow === '0', 'This job retains an escrow liability');
+  return { schemaVersion: 'agentbounty.fund-attribution.v1', verified: true, jobId: String(input.jobId),
+    fundTransactionHash: funding.transactionHash, settlementTransactionHash: settlement.transactionHash, transfers,
+    jobAttributedDelta, windowDelta, otherActivityDelta, windowContainsOtherActivity: Object.values(otherActivityDelta).some(value => BigInt(value) !== 0n),
+    escrowLiability: { fundedBaseUnits: String(job.budget), releasedBaseUnits: String(released), remainingBaseUnits: '0' } };
+}
+
 export async function verifyScriptedRun(runId: string, options: { wallet?: LocalWalletAdapter; kubo?: boolean; blockNumber?: bigint } = {}) {
   const { dir, run } = await loadRun(runId);
   check(run.scope, 'Run has no confirmed job scope');
@@ -146,6 +308,7 @@ export async function verifyScriptedRun(runId: string, options: { wallet?: Local
     .parse(JSON.parse(await readFile(join(PROJECT_ROOT, 'versions.json'), 'utf8')));
   check(keccak256(policyBytes) === task.evaluationPolicy.policyHash && task.runtimeImageDigest === versions.images.pythonSandbox,
     'Task execution policy or pinned image changed');
+  await verifyLiveEvidence(dir, run, policyBytes, versions.images.pythonSandbox, bytes.get('candidate'));
   const publicRecord = await readRunFile(dir, 'public-execution.json', run.status === 'PASS' || run.publicTests !== null || bytes.has('delivery'));
   const privateRecord = await readRunFile(dir, 'evaluator/execution.json', run.status === 'PASS' || run.verification !== null || run.settlement !== null || bytes.has('report'));
   let publicExecution: Execution | null = null; let privateExecution: Execution | null = null;
@@ -162,6 +325,10 @@ export async function verifyScriptedRun(runId: string, options: { wallet?: Local
   if (bytes.has('delivery')) {
     const delivery = deliverySchema.parse(JSON.parse(bytes.get('delivery')!.toString('utf8')));
     check(delivery.taskManifestCid === ref('task').cid && delivery.runId === runId && JSON.stringify(delivery.scope) === JSON.stringify(run.scope) && same(delivery.provider, job.provider), 'Delivery scope mismatch');
+    check(delivery.mode === run.mode && delivery.agentMetadata.modelCalls === run.modelCalls, 'Delivery mode/model call metadata differs from run');
+    if (run.mode === 'live') check(run.model && delivery.agentMetadata.controllerVersion === 'agy-cli.v1' &&
+      delivery.agentMetadata.modelLabel === run.model.label && delivery.agentMetadata.attempts === run.model.attempts.length,
+      'Delivery live controller/model/attempt metadata differs from generation evidence');
     check(delivery.files[0].logicalPath === 'src/solution.py' && delivery.files[0].cid === ref('candidate').cid &&
       delivery.files[0].contentHash === ref('candidate').contentHash && run.source.candidate === bytes.get('candidate')!.toString('utf8'), 'Candidate source/reference mismatch');
     if (job.status >= 2) check(job.deliverable === ref('delivery').cidCommitment, 'Delivery is not bound to chain');
@@ -203,11 +370,12 @@ export async function verifyScriptedRun(runId: string, options: { wallet?: Local
     const token = item.command === 'approve';
     check(tx.to && same(tx.to, token ? manifest.tokenAddress : manifest.escrowAddress), 'Transaction target mismatch');
     const decoded = decodeFunctionData({ abi: token ? abis.token : abis.escrow, data: tx.input });
-    const names: Record<string, string> = { create: 'createJob', 'set-budget': 'setBudget', approve: 'approve', fund: 'fund', submit: 'submit', complete: 'complete', reject: 'reject' };
+    const names: Record<string, string> = { create: 'createJob', 'set-provider': 'setProvider', 'set-budget': 'setBudget', approve: 'approve', fund: 'fund', submit: 'submit', complete: 'complete', reject: 'reject' };
     check(decoded.functionName === names[item.command], 'Transaction method differs from timeline');
     const args = decoded.args ?? [];
     if (item.command === 'create') {
-      check(same(String(args[0]), job.provider) && same(String(args[1]), job.evaluator) && args[2] === job.expiredAt && args[3] === ref('task').cidCommitment, 'Creation fields mismatch');
+      check((same(String(args[0]), job.provider) || same(String(args[0]), zeroAddress) && run.transactions.some(item => item.command === 'set-provider')) &&
+        same(String(args[1]), job.evaluator) && args[2] === job.expiredAt && args[3] === ref('task').cidCommitment, 'Creation fields mismatch');
       const event = receipt.logs.filter(log => same(log.address, manifest.escrowAddress)).map(log => {
         try { return decodeEventLog({ abi: abis.escrow, data: log.data, topics: log.topics }); } catch { return null; }
       }).find(log => log?.eventName === 'JobCreated');
@@ -215,6 +383,7 @@ export async function verifyScriptedRun(runId: string, options: { wallet?: Local
     } else if (item.command === 'approve') check(same(String(args[0]), manifest.escrowAddress) && args[1] === 100000000n, 'Approve scope mismatch');
     else {
       check(args[0] === id, 'Transaction job ID mismatch');
+      if (item.command === 'set-provider') check(item.role === 'client' && same(String(args[1]), job.provider), 'Provider assignment signer/scope mismatch');
       if (['set-budget', 'fund'].includes(item.command)) check(args[1] === 100000000n, 'Budget mismatch');
       if (item.command === 'submit') check(args[1] === ref('delivery').cidCommitment, 'Submit commitment mismatch');
       if (['complete', 'reject'].includes(item.command)) check(args[1] === ref('report').cidCommitment, 'Settlement report commitment mismatch');
@@ -224,11 +393,18 @@ export async function verifyScriptedRun(runId: string, options: { wallet?: Local
   check(new Set(transactions.map(tx => tx.item.hash)).size === transactions.length, 'Repeated transaction in evidence');
   for (let i = 1; i < transactions.length; i++) check(transactions[i].receipt.blockNumber > transactions[i - 1].receipt.blockNumber, 'Transaction ordering mismatch');
   check(transactions.length > 0 && transactions[0].item.command === 'create', 'Run has no confirmed creation');
+  const creationProvider = String(transactions[0].decoded.args?.[0]);
+  const assignment = transactions.find(item => item.item.command === 'set-provider');
+  if (same(creationProvider, zeroAddress)) {
+    const funding = transactions.find(item => item.item.command === 'fund');
+    check(assignment && funding && assignment.receipt.blockNumber < funding.receipt.blockNumber, 'Open task lacks its confirmed provider assignment before funding');
+  } else check(!assignment, 'A task created with a provider cannot include another assignment');
   if (run.balanceBefore) {
     check(run.balanceBeforeBlock, 'Missing initial balance block');
     const before = await balancesAt(wallet, abis.token, BigInt(run.balanceBeforeBlock));
     for (const key of Object.keys(before)) check(before[key] === run.balanceBefore[key], 'Initial historical balance mismatch');
   }
+  let fundAttribution: FundAttribution | null = null;
   if (run.settlement) {
     check(run.verification && bytes.has('report'), 'Settlement has no verification report');
     const report = reportSchema.parse(JSON.parse(bytes.get('report')!.toString('utf8')));
@@ -243,26 +419,41 @@ export async function verifyScriptedRun(runId: string, options: { wallet?: Local
     const after = await balancesAt(wallet, abis.token, last.receipt.blockNumber);
     check(run.balanceAfterBlock === String(last.receipt.blockNumber), 'Final balance block mismatch');
     for (const key of Object.keys(after)) check(after[key] === run.balanceAfter[key], 'Final historical balance mismatch');
-    const delta = (key: string) => BigInt(after[key]) - BigInt(run.balanceBefore![key]);
-    check(delta('escrow') === 0n, 'Escrow liability mismatch');
-    check(command === 'complete' ? delta('client') === -100000000n && delta('provider') === 90000000n && delta('evaluator') === 5000000n && delta('treasury') === 5000000n
-      : Object.keys(after).every(key => delta(key) === 0n), 'Confirmed funds mismatch');
+    const funding = transactions.filter(item => item.item.command === 'fund');
+    check(funding.length === 1, 'Settlement requires exactly one confirmed fund receipt');
+    fundAttribution = verifyJobFundAttribution({ jobId: id, job, escrowAddress: manifest.escrowAddress, tokenAddress: manifest.tokenAddress,
+      treasuryAddress: manifest.treasuryAddress, platformFeeBP: manifest.platformFeeBP, evaluatorFeeBP: manifest.evaluatorFeeBP, abis,
+      funding: funding[0].receipt, settlement: last.receipt, command, before: run.balanceBefore, after });
   } else check(run.status !== 'PASS', 'PASS run is missing a settlement');
-  return { run, job, transactions: transactions.length, artifacts: run.artifacts.length };
+  return { run, job, transactions: transactions.length, artifacts: run.artifacts.length, fundAttribution };
 }
 
+export function parseVerifyArgs(args: string[]): { target: string; mode?: 'live' | 'scripted' } {
+  const usage = 'Usage: verify-scripted all|RUN_UUID [--mode live|scripted]';
+  check((args.length === 1 || args.length === 3) &&
+    (args[0] === 'all' || /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(args[0])), usage);
+  if (args.length === 1) return { target: args[0] };
+  check(args[1] === '--mode' && (args[2] === 'live' || args[2] === 'scripted'), usage);
+  return { target: args[0], mode: args[2] };
+}
 async function main() {
-  const args = process.argv.slice(2);
-  check(args.length === 1, 'Usage: verify-scripted all|RUN_UUID');
-  const ids = args[0] === 'all' ? await readdir(RUNS_ROOT) : args;
+  const args = parseVerifyArgs(process.argv.slice(2));
+  const ids = args.target === 'all' ? await listRunIds() : [args.target];
   const results = [];
   for (const id of ids) {
     const { run } = await loadRun(id);
-    if (args[0] === 'all' && run.status !== 'PASS') continue;
+    if (args.mode && run.mode !== args.mode) {
+      check(args.target === 'all', `Selected run mode is ${run.mode}; requested mode is ${args.mode}`);
+      continue;
+    }
+    if (args.target === 'all' && run.status !== 'PASS') continue;
     const result = await verifyScriptedRun(id, { kubo: true });
-    results.push({ runId: id, jobId: result.run.scope!.jobId, transactions: result.transactions, artifacts: result.artifacts, status: 'PASS' });
+    results.push({ runId: id, jobId: result.run.scope!.jobId, mode: result.run.mode, modelCalls: result.run.modelCalls,
+      transactions: result.transactions, artifacts: result.artifacts, status: 'PASS' });
   }
-  check(results.length > 0, 'No completed scripted evidence exists');
-  console.log(JSON.stringify({ ok: true, mode: 'scripted', modelCalls: 0, results }));
+  check(results.length > 0, 'No completed demo evidence exists');
+  const modes = [...new Set(results.map(result => result.mode))].sort();
+  console.log(JSON.stringify({ ok: true, mode: modes.length === 1 ? modes[0] : 'mixed', modes,
+    modelCalls: results.reduce((total, result) => total + result.modelCalls, 0), results }));
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(error => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1; });

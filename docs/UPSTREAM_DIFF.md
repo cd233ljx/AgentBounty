@@ -1,6 +1,6 @@
 # 上游基线与环境差异
 
-当前范围：M0 / M1 历史证据保留；2026-10-10 在真实本地链之上增加 scripted Python、Kubo 工件、独立容器验收和中文只读工作台。用户已收窄为演示系统，模型暂缓、后续接本机 agy；完整 M2 / M3 / P0 尚未完成。M1 历史结果见 `M1_DEMO.md`，最新范围见本文末节及 `TASKS.md`。
+当前范围：按用户“完整原型即可，不用太复杂”的要求，完成本地 Relay、RPC 索引、角色 MCP、浏览器创建资助和持久运行恢复。协调服务采用 Node 与项目内文件，无需云端服务或 SQL；该取舍记录在 ADR-0004。实测、截图和论文增补材料集中于 `evidence/m4-20261011-prototype/`、`docs/PROTOTYPE.md` 与本文末节。下文 M0—M3 是各阶段历史说明，保留当时范围和首次失败。完整原始 SPEC 的未运行项仍在验收表中明列。
 
 - 来源：`https://github.com/s0nderlabs/souq.git`
 - 固定提交：`6bf174a1fc45564ddc39551cb9225dd8abba0b81`
@@ -8,6 +8,8 @@
 - 原始 SPEC 包：`docs/spec-bundle/`，SHA256SUMS 已逐项通过。
 - 指定源码 blob：`evidence/m0-20261009-environment/baseline-checks.json` 已通过。
 - 原始 README / AGENTS 保存在 `docs/upstream/`；Apache-2.0 LICENSE 保留。
+
+以下模块表和紧随其后的检查结果记录 M0 环境阶段，当前业务实现以本文末尾 M4 节为准。
 
 | 模块 | 上游入口 | 环境处理 | 本地业务限制 |
 |---|---|---|---|
@@ -112,7 +114,7 @@ Anvil Compose 新增 `--preserve-historical-states`，用于重启后仍能复�
 
 完整 Foundry 120 项通过，钱包负向检查 5 组通过，Anvil 的成功、拒绝、到期演示全部通过。记录真实回执 / calldata / 状态 / 余额，越权等失败使用明确标识的 RPC 合约模拟，没有伪造失败交易回执。合成报告按原始字节计算 CIDv1/raw/sha2-256 并与 Kubo only-hash 比对；没有上传 / pin，没有真实模型或独立验收执行。首次 TypeScript 构建失败与证据复核失败保留，修复后的结果独立记录。完整 AC 状态和当前已知限制见验收表及 M1 交接。
 
-## 2026-10-10 scripted Python 与中文工作台（最新阶段）
+## 2026-10-10 scripted Python 与中文工作台（历史阶段）
 
 [ADR-0002](adr/0002-scripted-python-demo.md) 延续演示范围：复用 M1 的自有部署、冻结配置和本地 EOA / CLI，不改 Souq 核心合约、六态、角色、手续费或 CID 字符串承诺。`AgenticJobEscrow.sol`、`SigilGateHook.sol`、两份原测试与三份 package-lock 保持基线一致，真实核对见 `evidence/m2-20261010-demo/delivery-check-2026-10-10T13-31-43-201Z.json`。
 
@@ -133,3 +135,45 @@ Anvil Compose 新增 `--preserve-historical-states`，用于重启后仍能复�
 `scripted-e2e.log` 首次失败于 Storage 测试 fixture，未产生本轮新 job；`scripted-e2e-final.log` 成功时 Python 中仍有 6 个 Docker 测试 skip。随后将 Makefile 入口固定为 `RUN_EXECUTOR_DOCKER_TESTS=1`，按 `executor-entry-final.json` / `.log` 的实际命令单独复跑 11 项，全数通过，没有改写历史日志。容器 RAM / pids 限值已经 inspect 实查；RAM / pids 压力测试保持 NOT_RUN。
 
 T-001—T-009 保持 DONE；T-016 / T-017 为 DONE；T-010 / 011 / 014 / 015 / 018 / 019 / 020 / 021 仅完成演示子集，保持 IN_PROGRESS。Relay、RPC Indexer、MCP 本地适配、pending 恢复、完整产品验收与连续十次稳定性尚未开展，其余后续任务和 P1 保持 NOT_STARTED，相关未运行 AC 仍为 NOT_RUN。上游静态路由的 Privy 构建 warning、4 个既有 lint warning、Google 字体构建网络依赖及依赖审计告警仍保留。最后 `make stop` 成功，链数据、Kubo 卷、恢复材料、失败日志和历史证据均保留。
+
+## 2026-10-10 真实 agy CLI 接入（本轮演示子集完成）
+
+用户本轮授权接入已有本机 agy CLI，沿用受控 Python、Kubo、独立验收与本地真实链结算，不展开完整平台或课设报告。原 scripted 文件和失败历史保留；新的模型请求与运行证据使用 `evidence/m3-20261010-agy/`，live run 使用独立 `runs/<UUID>/` 根目录。核心 Escrow、六态、角色、费率及 CID 字符串承诺没有范围变更。
+
+当前已实际运行公开 CLI 帮助、模型/Agent 列举和两次最小纯文本请求，版本为 1.3.3。JSON + schema 探测产生嵌套 JSON，且禁用 slash command expansion 后 plan 无效；第二次 plan + sandbox 的 stream-json 请求返回严格 solution JSON，仅出现 user_input / agent_response step，未观察到工具调用，工作目录为空。真实 CLI 输出 usage，默认模型 id 未返回时标 unknown。help 没有禁止全部工具的配置参数，实际 init.permission_mode 仍为 always-proceed；plan / sandbox 不等同于宿主文件强隔离。公开原件与身份哈希在 `cli-probe/`、`cli-probe-stream/`，内部 CLI 日志原件移至 gitignored `.runtime/agy-probe-private/`，公开保留脱敏副本，不读写认证文件。
+
+Makefile 新增显式 `MODE=live`、`test-live`、`verify-live`，两个 local profile 共用 Anvil/Kubo 且 `make up` 不调用模型。检查记录与交付扫描支持仅指向项目 `evidence/` 子目录的 `AGENTBOUNTY_EVIDENCE_DIR`，默认历史 m2 目录不变，同名记录不得覆盖；交付扫描增加 m3 公开 CLI 和运行证据。AC-21 根据两个完整真实任务与独立复核正式 PASS；完整验收表为 27 PASS / 0 FAIL / 13 NOT_RUN，不将演示子集提升为完整 M3 或 P0。
+
+实跑已取得 job 7 稳定去重、job 8 区间合并两个 live 结果，各一次 CLI 生成、公开 4/4 和私有 6/6 通过，每项六笔真实交易、100 BOUNTY 实际分账 90/5/5，工件上传取回并以 calldata 绑定报告。运行 UUID 分别 `c20d5816-fef4-46e1-9547-aedf44c6604b`、`d9bf0c2d-71d6-4b88-89db-005cca987d87`，原件位于本轮 `runs/`；历史余额区块 45→51、51→57。最终 plugin build、24 项 adapter/证据/Storage 测试（0 skip）、前端类型/lint/生产 build 均有 exit 0 原件；plugin 初次 TypeScript 失败保留，本轮各次前端类型检查均 PASS。`live-e2e-first.json/.log` 记录 `make test-live` 整体 exit 2，失败位于末尾 verifier 尚未接纳 `--mode live`，不改写为 PASS。修复后 `make verify-live` 独立复核 jobs 7 / 8 PASS，calls 2、交易 12、工件引用 12，没有重发模型或已确认交易。
+
+`scripted-refund-regression` 实际创建 job 9、run `d0830c6e-f2ab-4441-ab73-c258757eff93`，独立 fail 后全额退款 100 BOUNTY，mode=scripted / modelCalls=0，原件仍在 m2 runs 根目录。`historical-and-live-verify` 对 scripted jobs 4 / 5 / 6 / 9 及 live jobs 7 / 8 共同复核 PASS。浏览器最终 25 项 PASS、无 console error、六张两种屏幕尺寸的真实时间线/diff/拒绝报告截图；首轮并行 Open job 9 导致的历史场景筛选失败原件保留。`delivery-scan-final` 七个冻结基线与已知开发密钥扫描 PASS。最终 Web Ctrl+C exit 130、`make stop` exit 0，保留链/Kubo 数据、恢复材料、失败历史，源码与公开证据按 SOURCE/EVIDENCE 哈希清单归档。
+
+正式适配器默认 `requestedModel=gemini-3.8-flash-low`，支持 `AGENTBOUNTY_AGY_MODEL` 覆盖，`reportedModel=null` 保留未报告身份；`modelCalls` 为 CLI 生成次数，不能冒充底层 API 请求数。`binarySha256` 是执行入口 wrapper 的 digest，原生二进制身份另见 `cli-probe-stream/cli-identity.json`。原始 stderr 私下保留于 `.runtime/agy-diagnostics/<run>/<attempt>/`，0600；公开 invocation 仅含状态/错误分类/计数，未读写认证。完整平台与未运行项仍按历史状态保留。
+
+## 2026-10-11 M4 完整轻量本地原型（最终范围）
+
+本轮依据用户追加授权与 [ADR-0004](adr/0004-complete-local-prototype.md)，在 M1—M3 的本地链、Kubo、冻结模板、真实 CLI 和独立验收上补齐产品闭环。Souq 固定提交仍是托管协议与核心合约的来源，本项目贡献是本地适配、业务编排、查询与恢复，未将原协议宣称为自行发明。采用 Node HTTP 和本地文件代替原型对云协调服务的依赖，没有把上游 `relay/` 的 Wrangler/Durable Objects、x402 或作者 API 改造成新的生产后端；原文件与历史说明保留，当前入口使用本项目新增实现。
+
+| 模块 | 复用与新增位置 | 当前实现及边界 |
+| --- | --- | --- |
+| 部署与合约 | 复用 Souq 合约、M1 自有部署、`packages/shared/abi/` | GET config 共用编译 ABI、manifestHash 与公共角色地址；核心六态、角色权限、预算和 90/5/5 资金规则不改 |
+| 本地 API 与认证 | 新增 `plugin/src/local/prototype/server.ts`、`auth.ts` | 仅监听 127.0.0.1:8787；EIP-191 绑定 address/environment/chain/escrow/job/action/requestId/bodyHash/nonce/expires，持久一次性 nonce 与请求幂等；不以平台账户替浏览器发送资金交易 |
+| RPC 查询投影 | 新增 `plugin/src/local/prototype/indexer.ts` | 从部署块按规范 RPC 日志建投影，交易/日志去重、checkpoint/hash 校验、回退重建；游标包含重建边界。签名通知不能把无效回执变成链上完成状态 |
+| 运行与交易恢复 | 新增 `plugin/src/local/prototype/runtime.ts`、`journal.ts`、`execution-cache.ts`；改造已有 `scripted.ts`、`wallet.ts` | 独立 Provider/Evaluator，scope/账户及控制锁，同 requestId 指向原 run；广播前持久化原签名交易与意图，恢复优先查询原 hash/nonce。取消停止计算，不自动退款；未知交易结果阻止重新支付 |
+| CLI 生成与验收 | 复用 agy 适配器、两个冻结模板、`services/executor/` | scripted 零模型调用；live 请求/响应与 attempt 哈希保存，恢复保留公开反馈和已有候选；基础设施失败与代码验收失败分开。容器外可信驱动器验收，不声称 CPU 执行的密码学证明 |
+| 角色 MCP | 新增 `plugin/src/local/prototype/mcp.ts`，复用现有 MCP SDK/viem/zod | 标准 stdio；四个角色工具合计覆盖 13 个必需工具，Provider 不注册 complete/reject；可直接使用 RPC/Kubo 与 Runtime，不要求 Web/Relay 在线 |
+| 浏览器产品页 | 新增 `frontend/src/components/prototype-app.tsx`、`frontend/src/lib/prototype-api.ts`、`prototype-wallet.ts` 与固定本地 API 代理 | 市场、创建、详情、目录、运行、证据与演示页；EIP-1193 浏览器签名、四笔资金交易、回执/nonce 恢复。原 `/local` 保留历史对照 |
+| 资金归属与导出 | 改造 `plugin/src/local/verify-scripted.ts` 和本地 evidence API | 用本任务规范 fund/settlement 回执的 Token Transfer 与 Job 事件核对归属；保留真实历史快照，输出 jobAttributedDelta/windowDelta/otherActivityDelta，核对本任务剩余负债，不要求全 Escrow 为零 |
+| 复现与交付 | 新增 `scripts/prototype-*.mjs`、`prototype-record.py`、`prototype-measure.py` 与 [PROTOTYPE.md](PROTOTYPE.md) | 命令、退出码、原日志和摘要分别留存；产品图为真实本地页面截图，首次失败与续检保留；不修改宿主认证、默认工具链或其他项目 |
+
+持久化采用本机 JSON 文件及原子替换，不新增 SQL 数据库、多租户账户、生产集群或公网部署。公开 config/health/run/evidence 不返回角色私钥、已签原交易或 CLI 原始诊断；这些私有恢复材料留在项目 gitignored 路径。浏览器自动化的 EIP-1193 fixture 由 Node 侧公开开发账户签名，是真实本地交易测试，但不是已安装钱包扩展的兼容性认证。
+
+最终证据总入口为 [`evidence/m4-20261011-prototype/final-summary.json`](../evidence/m4-20261011-prototype/final-summary.json)。模块 34、adapter/wallet 29、UI 控制 7、HTTP 功能 14、运行控制 10、合约 120、实际 Docker 11、资源压力 3、索引 4、真实交易中断恢复 6、浏览器闭环 10 项均通过；入口可能重叠，不求和为独立业务样本。连续 scripted 10/10，真实 CLI 20 次中 19 次完成，原失败 job36 因 90 秒超时保持 Funded、托管 100、无结算，不恢复或替换该统计样本。两个交错任务 jobs52/53 的归属校验通过；job54 重复签名提交消息不启动验收，原 run 显式恢复后只验收一次并全额退款；对 job36 的伪造完成消息被拒绝。
+
+对应原件为 `commands/modules-controls-final-102911116921.json`、`commands/adapter-wallet-controls-102636375572.json`、`commands/frontend-control-state-102224814493.json`、`http-controls-final/summary.json`、`runtime-control-concurrent-final/control-summary.json`、`contracts-test.log`、`executor-test.log`、`pressure/summary.json`、`indexer/summary.json`、`recovery-final/recovery-summary.json`、`browser/2026-10-11T09-39-30-439Z/browser-report.json`、`scripted-repetitions/summary.json`、`live-repetitions/summary.json`、`fund-attribution/summary.json` 与 `relay-refund-2026-10-11T10-21-46-357Z/summary.json`，路径均相对本轮证据根目录。工件离线恢复与平台退出分别在 `storage-recovery-final/summary.json`、`platform-exit/2026-10-11T10-08-17-128Z/summary.json`。各 command JSON 保存真实命令、cwd、时间、退出码及日志哈希；最终 plugin、前端类型/lint/build 均有独立成功记录。
+
+最终 HTTP 测量 `performance-final/summary.json` 共 800 个采样请求全部成功，另 40 次预热不计入；8 组中 7 组达到 P95 小于 1000 ms，运行查询 5 并发组为 1078.089740 ms，未全部满足响应目标。前轮 `performance/summary.json` 保留，不合并、不择优。单机、两模板和本地链结果不能推广为生产承载能力或任意代码安全保证。
+
+当前完整原规格为 37 PASS / 0 FAIL / 3 NOT_RUN：AC-23 全面测试篡改/路径越界、AC-26 完整角色及模型密钥泄漏、AC-34 新环境重置隔离仍待验收。已知开发密钥扫描和上游冻结基线检查在 `delivery-check-2026-10-11T10-33-21-190Z.json` 通过，不能代替全面凭据泄漏检查。P1 与生产扩展未实施，既有依赖告警和构建限制不宣称全部解决。最新逐项状态见 [ACCEPTANCE_STATUS.json](ACCEPTANCE_STATUS.json)，操作说明见 [PROTOTYPE.md](PROTOTYPE.md)。
+
+收尾已停止本任务 Web/Relay 监听，`application-stop.json` 记录前后状态；`commands/final-stop-103406321855.json` 记录 `make stop` exit 0，停止 Anvil/Kubo 并保留数据。未使用 Compose down，未删卷、历史记录、备份或认证；M0—M3 以及 M4 首次失败原件均保留。
