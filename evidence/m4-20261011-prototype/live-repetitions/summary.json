@@ -1,0 +1,1753 @@
+{
+  "schemaVersion": "agentbounty.prototype-repetitions.v1",
+  "mode": "live",
+  "startedAt": "2026-10-11T09:43:21.491377+00:00",
+  "finishedAt": "2026-10-11T09:54:59.228947+00:00",
+  "plannedPerTemplate": 10,
+  "planned": 20,
+  "cases": [
+    {
+      "number": 1,
+      "templateId": "dedupe-stable-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "dedupe-stable-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:43:21.491506+00:00",
+      "finishedAt": "2026-10-11T09:43:47.802188+00:00",
+      "commandSeconds": 26.31070153787732,
+      "exitCode": 0,
+      "runId": "1f1dddaf-51df-4907-84a2-d6cfb589694d",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/01-dedupe-stable-v1.log",
+      "logSha256": "b1c6bb14885bad7edc7203447def10d7e9c64cb1b7714b1fc77bf69cd36a34de",
+      "source": "evidence/m4-20261011-prototype/runtime/1f1dddaf-51df-4907-84a2-d6cfb589694d/evidence.json",
+      "sourceSha256": "97035070c1dbe204d9bf82ed24e6340b3e6c0cf41df6a7b77ccf92391b34ab49",
+      "jobId": "30",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 21.324,
+      "balanceBefore": {
+        "client": "8000000000",
+        "provider": "2250000000",
+        "evaluator": "125000000",
+        "treasury": "125000000",
+        "escrow": "0"
+      },
+      "balanceAfter": {
+        "client": "7900000000",
+        "provider": "2340000000",
+        "evaluator": "130000000",
+        "treasury": "130000000",
+        "escrow": "0"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreic76fvqmhlazigfdamfsn6to5kntj4c2n5t6uodsifktd7ftn74hm",
+        "reason": "0x329bbb2f452e0bdd2736356cbb0d79e6368052fc42883770adb8eab669784329",
+        "decodedReason": "0x329bbb2f452e0bdd2736356cbb0d79e6368052fc42883770adb8eab669784329",
+        "transactionHash": "0xac2954d4357eb4e463073fdce95e411cf7f74c6b2fc0f13b0943040f27502bfd",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:43:24.871Z",
+            "finishedAt": "2026-10-11T09:43:37.215Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:571afcb43df5c9b198d2055586e5221ae64e52f1edb5476952aad3ebdd57915a",
+            "responseHash": "sha256:f508b70aeaa2fb02033dc6d729de756f4b78136d023b69012009d3caab58ad62",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:78b1a3de17b379395eaac259445fa4b505d2e1d59915e4c2544bde101071e36b",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14499,
+              "outputTokens": 80
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 2,
+      "templateId": "merge-intervals-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "merge-intervals-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:43:47.803573+00:00",
+      "finishedAt": "2026-10-11T09:44:24.220203+00:00",
+      "commandSeconds": 36.41664994414896,
+      "exitCode": 0,
+      "runId": "88cd3845-9ae9-4588-993b-a9cdb6dfe6b9",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/02-merge-intervals-v1.log",
+      "logSha256": "253e5f0b6713228fc3d1992183b722b5e1ef1bf48795e864194bc2d8d024ba1a",
+      "source": "evidence/m4-20261011-prototype/runtime/88cd3845-9ae9-4588-993b-a9cdb6dfe6b9/evidence.json",
+      "sourceSha256": "f7d56734bae78d836122c0cbea4f4cb06a49ae52e228b1bcdaddf6b9ad1ae97a",
+      "jobId": "31",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 31.418,
+      "balanceBefore": {
+        "client": "7900000000",
+        "provider": "2340000000",
+        "evaluator": "130000000",
+        "treasury": "130000000",
+        "escrow": "0"
+      },
+      "balanceAfter": {
+        "client": "7800000000",
+        "provider": "2430000000",
+        "evaluator": "135000000",
+        "treasury": "135000000",
+        "escrow": "0"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreifepmyastq3aibvz56yx7ejdk4y2xsyaa5ubwpdglebllh5gzsyua",
+        "reason": "0xaef76afa4cb95e859e082c53e9e8292e6ee07123bbe279d492fb9718ffd56a86",
+        "decodedReason": "0xaef76afa4cb95e859e082c53e9e8292e6ee07123bbe279d492fb9718ffd56a86",
+        "transactionHash": "0x663fff84c42172f59e83187743ff170d824867bc42b7c90f14fa4f6056de57ce",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:43:51.182Z",
+            "finishedAt": "2026-10-11T09:44:13.543Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:ecc3ef54278f547bda71a469ff5d45156a48c15e735218dd1b70296595c23a3a",
+            "responseHash": "sha256:6629c193d1da1b8a4f0edc8b5eb459a6cc8168e95c37de844f45bc20ff3e6450",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:3d32e639ae3feff1b023c1adc5ff24348bc6cebc1be632969107f0109096048a",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14702,
+              "outputTokens": 1175
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 3,
+      "templateId": "dedupe-stable-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "dedupe-stable-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:44:24.222156+00:00",
+      "finishedAt": "2026-10-11T09:44:57.167366+00:00",
+      "commandSeconds": 32.94521549763158,
+      "exitCode": 0,
+      "runId": "368731e7-bf49-4ab6-9dc5-928cf0233bf4",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/03-dedupe-stable-v1.log",
+      "logSha256": "e20b5241c137de4698da1980dd4b958b167ccca8134de747c9c072af1b14e283",
+      "source": "evidence/m4-20261011-prototype/runtime/368731e7-bf49-4ab6-9dc5-928cf0233bf4/evidence.json",
+      "sourceSha256": "f04b67af8bdafbc14d7e1786f3e51563a9164a8ccbd1d4990611106f8a65adaa",
+      "jobId": "32",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 28.004,
+      "balanceBefore": {
+        "client": "7800000000",
+        "provider": "2430000000",
+        "evaluator": "135000000",
+        "treasury": "135000000",
+        "escrow": "0"
+      },
+      "balanceAfter": {
+        "client": "7700000000",
+        "provider": "2520000000",
+        "evaluator": "140000000",
+        "treasury": "140000000",
+        "escrow": "0"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreicmrvavw5zhmoynweobk4vi6ragsfhdws46bngs2ljh4wxy3hogni",
+        "reason": "0x6adf7116b883cf74b6526a9b63a219f4bf64c1a721053acaf1cec6fea2507873",
+        "decodedReason": "0x6adf7116b883cf74b6526a9b63a219f4bf64c1a721053acaf1cec6fea2507873",
+        "transactionHash": "0xd9a1fe4596bb3650aa3c13dd6b7efe97588c5fc0b6010c3190b5bcb28eb5e8a8",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:44:27.572Z",
+            "finishedAt": "2026-10-11T09:44:46.490Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:571afcb43df5c9b198d2055586e5221ae64e52f1edb5476952aad3ebdd57915a",
+            "responseHash": "sha256:9987c7af174fe4af4bfc4a27f77d769d67ec3f999730b1637f01603fd2bbd915",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:fc7ccd0cf8b71403738989ae6ad0eb1cb67233af5c4de3c57231491a306e96b0",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14500,
+              "outputTokens": 740
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 4,
+      "templateId": "merge-intervals-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "merge-intervals-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:44:57.169070+00:00",
+      "finishedAt": "2026-10-11T09:45:30.638817+00:00",
+      "commandSeconds": 33.46975614922121,
+      "exitCode": 0,
+      "runId": "e9176038-fd43-454a-add3-ca219040e5a0",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/04-merge-intervals-v1.log",
+      "logSha256": "46a0aa8ad858d5a12f843c567ae8c7352a03098ac1460220629a4f44a9d5f925",
+      "source": "evidence/m4-20261011-prototype/runtime/e9176038-fd43-454a-add3-ca219040e5a0/evidence.json",
+      "sourceSha256": "3252d3ef4162004bded424fe88e84e08106005c3ace4d36c038fe46d2a0cca47",
+      "jobId": "33",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 28.533,
+      "balanceBefore": {
+        "client": "7700000000",
+        "provider": "2520000000",
+        "evaluator": "140000000",
+        "treasury": "140000000",
+        "escrow": "0"
+      },
+      "balanceAfter": {
+        "client": "7600000000",
+        "provider": "2610000000",
+        "evaluator": "145000000",
+        "treasury": "145000000",
+        "escrow": "0"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreicblbccsiees7y3vbw3nf4iyatxu4z7rfg4jv5aukf7nxneen3by4",
+        "reason": "0xbe73feed5cafc9d9533360a028e983f72d5ce81cd77cc4287ce4f708dd0a0060",
+        "decodedReason": "0xbe73feed5cafc9d9533360a028e983f72d5ce81cd77cc4287ce4f708dd0a0060",
+        "transactionHash": "0xe141969cafd4ec5bf127fe422268ed5f24763a870d8c214c1ba51a00a1e21f5d",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:45:00.721Z",
+            "finishedAt": "2026-10-11T09:45:20.211Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:ecc3ef54278f547bda71a469ff5d45156a48c15e735218dd1b70296595c23a3a",
+            "responseHash": "sha256:5fe76cde928fccab42858fc04118733fa26b6ec2dbd7b4bc35d6542a812e6289",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:3ebcc28b56d2f3e363adba518a3b9b597df141efba7f4e8dc373b6e171b256b7",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14702,
+              "outputTokens": 1651
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 5,
+      "templateId": "dedupe-stable-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "dedupe-stable-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:45:30.641187+00:00",
+      "finishedAt": "2026-10-11T09:45:56.818889+00:00",
+      "commandSeconds": 26.177707104943693,
+      "exitCode": 0,
+      "runId": "1b2e478d-78b9-4a53-bc7e-bbee18337bb4",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/05-dedupe-stable-v1.log",
+      "logSha256": "0959922e3494e2b6166b763c7987af0d4a35a51f5675ef6fb7d8183392244994",
+      "source": "evidence/m4-20261011-prototype/runtime/1b2e478d-78b9-4a53-bc7e-bbee18337bb4/evidence.json",
+      "sourceSha256": "fe24cdbbeb6b747ab6e2a74af9a18ba5fc2c2324342fdfc2d8b9bc02667be397",
+      "jobId": "34",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 21.183,
+      "balanceBefore": {
+        "client": "7600000000",
+        "provider": "2610000000",
+        "evaluator": "145000000",
+        "treasury": "145000000",
+        "escrow": "0"
+      },
+      "balanceAfter": {
+        "client": "7500000000",
+        "provider": "2700000000",
+        "evaluator": "150000000",
+        "treasury": "150000000",
+        "escrow": "0"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreiho3oqqvnuawlbhei7ilne6iknmeoedsbto6xnnkjoehrkjzgdquq",
+        "reason": "0x28dd15e4b5411d5e1062a155bf5cbf983728219887abab34187725bbf9d57eab",
+        "decodedReason": "0x28dd15e4b5411d5e1062a155bf5cbf983728219887abab34187725bbf9d57eab",
+        "transactionHash": "0xacf7e91ba500e2a4fb3331ead1a924c7940db893964704b2b9d219a2dd1daa3d",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:45:34.011Z",
+            "finishedAt": "2026-10-11T09:45:46.170Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:571afcb43df5c9b198d2055586e5221ae64e52f1edb5476952aad3ebdd57915a",
+            "responseHash": "sha256:958325ade1ff6e6c3c1ddea0e07e9ad964b174891c401780b38a3f42f50a311d",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:858e4849fbd6ced7b2038f7ea58cd81936c998166483570db14aabec21a13049",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14499,
+              "outputTokens": 565
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 6,
+      "templateId": "merge-intervals-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "merge-intervals-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:45:56.821303+00:00",
+      "finishedAt": "2026-10-11T09:46:22.803764+00:00",
+      "commandSeconds": 25.98247170681134,
+      "exitCode": 0,
+      "runId": "2b9fe562-4ccc-42e4-88c0-85a3a18955b2",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/06-merge-intervals-v1.log",
+      "logSha256": "168a1446c118d129cc3f711787d70a62faefd4313ca30898ff17ba675fb7ff92",
+      "source": "evidence/m4-20261011-prototype/runtime/2b9fe562-4ccc-42e4-88c0-85a3a18955b2/evidence.json",
+      "sourceSha256": "cb0610ab37d935fbe9100ce0484927ac364f29e2ecda0cfd5ca06113eb7b3c8c",
+      "jobId": "35",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 20.998,
+      "balanceBefore": {
+        "client": "7500000000",
+        "provider": "2700000000",
+        "evaluator": "150000000",
+        "treasury": "150000000",
+        "escrow": "0"
+      },
+      "balanceAfter": {
+        "client": "7400000000",
+        "provider": "2790000000",
+        "evaluator": "155000000",
+        "treasury": "155000000",
+        "escrow": "0"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreihf7n45xvwq7lejxkgcrmxislrpoccom6doppkprteq7gqktastqu",
+        "reason": "0x22987c54ac4b754c94075d563be72ee5b269ba7bd022c8bfd43e2405845f6aa4",
+        "decodedReason": "0x22987c54ac4b754c94075d563be72ee5b269ba7bd022c8bfd43e2405845f6aa4",
+        "transactionHash": "0x4a229c9b2564b9ddad2d06b606076d3d961105a84508f6816bf90a8c59c4473f",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:46:00.213Z",
+            "finishedAt": "2026-10-11T09:46:12.363Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:ecc3ef54278f547bda71a469ff5d45156a48c15e735218dd1b70296595c23a3a",
+            "responseHash": "sha256:74b5724e56e35f1eb9d91ec9ed49b0785b2190d707fcf1b1a376e12728e6c046",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:df2296144398f504090c766d7a49699486b5fe818bf2e783967afc93d20f005b",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14698,
+              "outputTokens": 146
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 7,
+      "templateId": "dedupe-stable-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "dedupe-stable-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:46:22.806448+00:00",
+      "finishedAt": "2026-10-11T09:47:56.365200+00:00",
+      "commandSeconds": 93.55876258062199,
+      "exitCode": 1,
+      "runId": "819a7ac7-6d03-4d7c-9f40-1c227ba34715",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/07-dedupe-stable-v1.log",
+      "logSha256": "b06f31c6b42e8b4e805d04e8f36817037acc1eb77ac9d6dfb9b42b10565ff199",
+      "source": "evidence/m4-20261011-prototype/runtime/819a7ac7-6d03-4d7c-9f40-1c227ba34715/evidence.json",
+      "sourceSha256": "cd83d90bda4b075fe2d24c9b176eef646a3f0bc52c8cac284ed76776114a0808",
+      "jobId": "36",
+      "status": "FAIL",
+      "stage": "Fault",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": null,
+      "transactions": 4,
+      "uniqueTransactionHashes": 4,
+      "businessSeconds": 92.679,
+      "balanceBefore": {
+        "client": "7400000000",
+        "provider": "2790000000",
+        "evaluator": "155000000",
+        "treasury": "155000000",
+        "escrow": "0"
+      },
+      "balanceAfter": null,
+      "failure": "agy 第 1 轮生成失败或响应不符合受控约定；已保留原始证据，未切换脚本结果。",
+      "settlement": null,
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:46:26.201Z",
+            "finishedAt": "2026-10-11T09:47:56.299Z",
+            "status": "model_error",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:571afcb43df5c9b198d2055586e5221ae64e52f1edb5476952aad3ebdd57915a",
+            "responseHash": "sha256:d6b32bcc439a37ebe6bd95d0f2dae322a4ec75464045f7308191b22616e1754d",
+            "candidatePath": null,
+            "candidateHash": null,
+            "publicReportPath": null,
+            "publicVerdict": null,
+            "usage": null
+          }
+        ]
+      },
+      "passed": false
+    },
+    {
+      "number": 8,
+      "templateId": "merge-intervals-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "merge-intervals-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:47:56.367891+00:00",
+      "finishedAt": "2026-10-11T09:48:26.169791+00:00",
+      "commandSeconds": 29.801909352187067,
+      "exitCode": 0,
+      "runId": "c9d820dc-5001-44f2-973d-c8a42aa848f8",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/08-merge-intervals-v1.log",
+      "logSha256": "895a1b80d8be20b94ee9d0ef1268ca38577ad1a3f663398e0e4bd7d3e0891054",
+      "source": "evidence/m4-20261011-prototype/runtime/c9d820dc-5001-44f2-973d-c8a42aa848f8/evidence.json",
+      "sourceSha256": "ea5c59e8f24bf0a27549f3062247c9bb90ec397756bce6b8c182235d896eebcc",
+      "jobId": "37",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 24.813,
+      "balanceBefore": {
+        "client": "7300000000",
+        "provider": "2790000000",
+        "evaluator": "155000000",
+        "treasury": "155000000",
+        "escrow": "100000000"
+      },
+      "balanceAfter": {
+        "client": "7200000000",
+        "provider": "2880000000",
+        "evaluator": "160000000",
+        "treasury": "160000000",
+        "escrow": "100000000"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreigw5lc6f3fj2pekhpuxd62auulzuvvcrbadesxji3vahvyuu6edqq",
+        "reason": "0xad993d3bc32ea3a679784db71780613b502cabc9c4af48c90bd2112bfdee0955",
+        "decodedReason": "0xad993d3bc32ea3a679784db71780613b502cabc9c4af48c90bd2112bfdee0955",
+        "transactionHash": "0x211428e8bea1fd9774031aa4819ca25696a5aea727a33a169ce18394c8aaf5db",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:47:59.712Z",
+            "finishedAt": "2026-10-11T09:48:15.827Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:ecc3ef54278f547bda71a469ff5d45156a48c15e735218dd1b70296595c23a3a",
+            "responseHash": "sha256:61506d4bb7e9cf7bd6d29ebd9e025e6ead3576907cb4f49973285a32964de3c8",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:379954c56b65e576e7e3173c13ce9804c56f565d7eb8ae2337d3001fa6ad6fa6",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14703,
+              "outputTokens": 1264
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 9,
+      "templateId": "dedupe-stable-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "dedupe-stable-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:48:26.172920+00:00",
+      "finishedAt": "2026-10-11T09:49:05.031598+00:00",
+      "commandSeconds": 38.858687752857804,
+      "exitCode": 0,
+      "runId": "b2599fea-1dbc-4ca1-a44b-0521dea43455",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/09-dedupe-stable-v1.log",
+      "logSha256": "8d76ae436ac2d949c73b16a72b327c05eb27226fb525b3e5cfee8ca0f45070ab",
+      "source": "evidence/m4-20261011-prototype/runtime/b2599fea-1dbc-4ca1-a44b-0521dea43455/evidence.json",
+      "sourceSha256": "ac16f292d2fc514ae6c93c7fdac62737acf0396ff14cb508fb4f52078a5b5dde",
+      "jobId": "38",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 33.869,
+      "balanceBefore": {
+        "client": "7200000000",
+        "provider": "2880000000",
+        "evaluator": "160000000",
+        "treasury": "160000000",
+        "escrow": "100000000"
+      },
+      "balanceAfter": {
+        "client": "7100000000",
+        "provider": "2970000000",
+        "evaluator": "165000000",
+        "treasury": "165000000",
+        "escrow": "100000000"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreibyi3dfuqszywotd5nsd6jg5vjlnzvtrcgkg2ycj4qqohzxqzkejy",
+        "reason": "0x587a52262c5ed9cd17822423bb08ef042084dbbf8c2339802f629267fc14310b",
+        "decodedReason": "0x587a52262c5ed9cd17822423bb08ef042084dbbf8c2339802f629267fc14310b",
+        "transactionHash": "0x00c400f5d2e5125cf1b230afd87156489f18feaa14d2f5b0c7b34d36b8c6610e",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:48:29.592Z",
+            "finishedAt": "2026-10-11T09:48:54.375Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:571afcb43df5c9b198d2055586e5221ae64e52f1edb5476952aad3ebdd57915a",
+            "responseHash": "sha256:1d209b3af77259bd9a593e6f549502ef0934a55960b1847fa150c7542798801b",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:25b98cda766a29d4e9749bef4d493919c4fc8f21d4a6c6a925c4f61718124640",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14497,
+              "outputTokens": 80
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 10,
+      "templateId": "merge-intervals-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "merge-intervals-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:49:05.035114+00:00",
+      "finishedAt": "2026-10-11T09:49:45.554624+00:00",
+      "commandSeconds": 40.51951260585338,
+      "exitCode": 0,
+      "runId": "4cf97c2b-0f19-4803-9303-3a3970c58109",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/10-merge-intervals-v1.log",
+      "logSha256": "0a40498a3f7d67938ed54a1534125fa4c08cb58d1847f0967d6c7918a4ff1f7d",
+      "source": "evidence/m4-20261011-prototype/runtime/4cf97c2b-0f19-4803-9303-3a3970c58109/evidence.json",
+      "sourceSha256": "747ffe86d999f55c77064696fa1242ccf7503177a556792549d02c59c7127886",
+      "jobId": "39",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 35.522,
+      "balanceBefore": {
+        "client": "7100000000",
+        "provider": "2970000000",
+        "evaluator": "165000000",
+        "treasury": "165000000",
+        "escrow": "100000000"
+      },
+      "balanceAfter": {
+        "client": "7000000000",
+        "provider": "3060000000",
+        "evaluator": "170000000",
+        "treasury": "170000000",
+        "escrow": "100000000"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreifgtdczbea5fhsc342nt2smp6nslfqioeeovnb5j35j5ffvpmhtje",
+        "reason": "0x45f22879ce7a32230fcdf7b411843c684b611474a903b895fff3fb62c1909f98",
+        "decodedReason": "0x45f22879ce7a32230fcdf7b411843c684b611474a903b895fff3fb62c1909f98",
+        "transactionHash": "0x9305373fb73b1be6b5416a1437a23bb356a925392f869aef04e3affdfb07169b",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:49:08.439Z",
+            "finishedAt": "2026-10-11T09:49:34.937Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:ecc3ef54278f547bda71a469ff5d45156a48c15e735218dd1b70296595c23a3a",
+            "responseHash": "sha256:586d8fd4d756f8cf265e8bd1c410cf9e86a13b98db4b04173d3749aff5c226fa",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:00fdff435b1e90078664dccc08bbd3656ee414aeb82a44159617ce0be694260b",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14698,
+              "outputTokens": 1866
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 11,
+      "templateId": "dedupe-stable-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "dedupe-stable-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:49:45.556817+00:00",
+      "finishedAt": "2026-10-11T09:50:21.596619+00:00",
+      "commandSeconds": 36.03982074884698,
+      "exitCode": 0,
+      "runId": "62aa0df6-1040-4482-ba6f-8334b63d06e4",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/11-dedupe-stable-v1.log",
+      "logSha256": "d4061adee6f06a238eb1e2a3361d2d0d55886867bf6494075a06d7f0d520c4be",
+      "source": "evidence/m4-20261011-prototype/runtime/62aa0df6-1040-4482-ba6f-8334b63d06e4/evidence.json",
+      "sourceSha256": "97f168b05f1b34fdf31dec5778b185d986cad7b910106904dad32b8b8cefb491",
+      "jobId": "40",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 31.057,
+      "balanceBefore": {
+        "client": "7000000000",
+        "provider": "3060000000",
+        "evaluator": "170000000",
+        "treasury": "170000000",
+        "escrow": "100000000"
+      },
+      "balanceAfter": {
+        "client": "6900000000",
+        "provider": "3150000000",
+        "evaluator": "175000000",
+        "treasury": "175000000",
+        "escrow": "100000000"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreidsk4jofr4rbh23d4hvqvxnfeittm7nljxx2adhen3up5fs2xujpy",
+        "reason": "0xea4eb2cfeb016c8ac8f0689a23e8cde076ea7ec9ef6a0d713e6c7487ec08c493",
+        "decodedReason": "0xea4eb2cfeb016c8ac8f0689a23e8cde076ea7ec9ef6a0d713e6c7487ec08c493",
+        "transactionHash": "0xd672ef9aef7340ace469ed0badfcaa82cf923ed9df0eeb74fecee4ac19b043d5",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:49:48.936Z",
+            "finishedAt": "2026-10-11T09:50:10.953Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:571afcb43df5c9b198d2055586e5221ae64e52f1edb5476952aad3ebdd57915a",
+            "responseHash": "sha256:790eefd85abde9f3eda15fafa444bf80390f9999dc560ae3bc3eac7510e4baa1",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:25b98cda766a29d4e9749bef4d493919c4fc8f21d4a6c6a925c4f61718124640",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14499,
+              "outputTokens": 1165
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 12,
+      "templateId": "merge-intervals-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "merge-intervals-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:50:21.600341+00:00",
+      "finishedAt": "2026-10-11T09:50:47.705175+00:00",
+      "commandSeconds": 26.104843732900918,
+      "exitCode": 0,
+      "runId": "d19c0c8e-498b-48c8-aa78-15b521185e5c",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/12-merge-intervals-v1.log",
+      "logSha256": "c0f55f70f2063be08b1a9052e44f934997808e4e4d3e6ac06c885c211c0085fa",
+      "source": "evidence/m4-20261011-prototype/runtime/d19c0c8e-498b-48c8-aa78-15b521185e5c/evidence.json",
+      "sourceSha256": "8aeefc8ac87fcc689186ae769b7d3f9ce693b516633624bb1d1719bc417afd86",
+      "jobId": "41",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 21.106,
+      "balanceBefore": {
+        "client": "6900000000",
+        "provider": "3150000000",
+        "evaluator": "175000000",
+        "treasury": "175000000",
+        "escrow": "100000000"
+      },
+      "balanceAfter": {
+        "client": "6800000000",
+        "provider": "3240000000",
+        "evaluator": "180000000",
+        "treasury": "180000000",
+        "escrow": "100000000"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreidqv6gqwy3cvnxpcjtbfo7rrppwy4vahrarq2gbw2l7d5ipcvx3xi",
+        "reason": "0x638894816f13b02076768165ccce225d789075c62313daf4d32799ee7170bdc3",
+        "decodedReason": "0x638894816f13b02076768165ccce225d789075c62313daf4d32799ee7170bdc3",
+        "transactionHash": "0xce76f69db6c735c33b8ec6c2d3b79105369fdd296ee6fbd44b81e2b5921ebfe4",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:50:25.031Z",
+            "finishedAt": "2026-10-11T09:50:37.195Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:ecc3ef54278f547bda71a469ff5d45156a48c15e735218dd1b70296595c23a3a",
+            "responseHash": "sha256:5348dadf417020f13180ecd1dfb2815cfdc7b0974a36da4a609eaf926f8ca06e",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:17e6a9af738f3ca0b9c2e83406b78895649b6b6fcb611c573aa466b601d95c30",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14710,
+              "outputTokens": 1276
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 13,
+      "templateId": "dedupe-stable-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "dedupe-stable-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:50:47.709166+00:00",
+      "finishedAt": "2026-10-11T09:51:36.520108+00:00",
+      "commandSeconds": 48.81095014885068,
+      "exitCode": 0,
+      "runId": "ec7a14cd-4c88-44ef-83c5-7256c51a5b9f",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/13-dedupe-stable-v1.log",
+      "logSha256": "7ba0d0917e023204927c8e8430cf69ec4ecf747c34a6fa9e0fab1dcf1a3f7257",
+      "source": "evidence/m4-20261011-prototype/runtime/ec7a14cd-4c88-44ef-83c5-7256c51a5b9f/evidence.json",
+      "sourceSha256": "2afe9df5ac03a015f9934c1ce9cf1fda1f6869fe0aeffb2247ffc748b42c1ba6",
+      "jobId": "42",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 43.72,
+      "balanceBefore": {
+        "client": "6800000000",
+        "provider": "3240000000",
+        "evaluator": "180000000",
+        "treasury": "180000000",
+        "escrow": "100000000"
+      },
+      "balanceAfter": {
+        "client": "6700000000",
+        "provider": "3330000000",
+        "evaluator": "185000000",
+        "treasury": "185000000",
+        "escrow": "100000000"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreiao26rx3kg4wiutwnoslcy52bpnf34kydsaajvokocsxv5smor44a",
+        "reason": "0x197250ab5291abd19988e3284372549da7ba151b09bee36ad0f9134a78861722",
+        "decodedReason": "0x197250ab5291abd19988e3284372549da7ba151b09bee36ad0f9134a78861722",
+        "transactionHash": "0xd2b13464f71557f5bb9a7f69b87b97e70cce7b18927e662095fd053ce8002df0",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:50:51.069Z",
+            "finishedAt": "2026-10-11T09:51:25.840Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:571afcb43df5c9b198d2055586e5221ae64e52f1edb5476952aad3ebdd57915a",
+            "responseHash": "sha256:68b01590af4f5ddf23b5e4cf8c2053e9e0e222f583ed6357f1062742a13c860c",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:25b98cda766a29d4e9749bef4d493919c4fc8f21d4a6c6a925c4f61718124640",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14507,
+              "outputTokens": 722
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 14,
+      "templateId": "merge-intervals-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "merge-intervals-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:51:36.524356+00:00",
+      "finishedAt": "2026-10-11T09:52:05.817184+00:00",
+      "commandSeconds": 29.2928361534141,
+      "exitCode": 0,
+      "runId": "f9af8038-5a47-478f-b138-839a03ab8ce0",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/14-merge-intervals-v1.log",
+      "logSha256": "0b2f3d4a04190c192700e6a221df01709fc1b982030e191a1539685dca92c596",
+      "source": "evidence/m4-20261011-prototype/runtime/f9af8038-5a47-478f-b138-839a03ab8ce0/evidence.json",
+      "sourceSha256": "fa4295fc8eba73e7cde6108beb1f1c667e2e4314e01430dc17d415b9a5f52cf2",
+      "jobId": "43",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 24.306,
+      "balanceBefore": {
+        "client": "6700000000",
+        "provider": "3330000000",
+        "evaluator": "185000000",
+        "treasury": "185000000",
+        "escrow": "100000000"
+      },
+      "balanceAfter": {
+        "client": "6600000000",
+        "provider": "3420000000",
+        "evaluator": "190000000",
+        "treasury": "190000000",
+        "escrow": "100000000"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreidxzmd37ttnzcrhwoetgir2gkjuwijdcpjqwfdjr7yczauc6crlai",
+        "reason": "0x95817e204193089e4eb75bd2622739cefdbf3445de6c56886c9bea1eea975841",
+        "decodedReason": "0x95817e204193089e4eb75bd2622739cefdbf3445de6c56886c9bea1eea975841",
+        "transactionHash": "0x3403b9ce3d1f7a9a3ff795e1abc236f4b089920f0822aae32732bb5cec8704c4",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:51:39.895Z",
+            "finishedAt": "2026-10-11T09:51:55.273Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:ecc3ef54278f547bda71a469ff5d45156a48c15e735218dd1b70296595c23a3a",
+            "responseHash": "sha256:c64daa15554b9dee530ede6faabe4af10417c8be7f1151786424bf770f1fbe38",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:b193c8016dff72b9e98c447a4b2fd58f61344ea5f43c5038389547830d779646",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14695,
+              "outputTokens": 1393
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 15,
+      "templateId": "dedupe-stable-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "dedupe-stable-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:52:05.821771+00:00",
+      "finishedAt": "2026-10-11T09:52:27.474570+00:00",
+      "commandSeconds": 21.652800912037492,
+      "exitCode": 0,
+      "runId": "9bf52ce4-75bb-484a-9a32-44937a8074ee",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/15-dedupe-stable-v1.log",
+      "logSha256": "7ed71652470b902291761b956b6fc457618eb8f66af5cb89edff24d634b01fbd",
+      "source": "evidence/m4-20261011-prototype/runtime/9bf52ce4-75bb-484a-9a32-44937a8074ee/evidence.json",
+      "sourceSha256": "e89009d55bc9fb017e9d7975c92f2f0e605e2a6fd3a3e18c338aef7dc15aea05",
+      "jobId": "44",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 16.578,
+      "balanceBefore": {
+        "client": "6600000000",
+        "provider": "3420000000",
+        "evaluator": "190000000",
+        "treasury": "190000000",
+        "escrow": "100000000"
+      },
+      "balanceAfter": {
+        "client": "6500000000",
+        "provider": "3510000000",
+        "evaluator": "195000000",
+        "treasury": "195000000",
+        "escrow": "100000000"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreiamdybh5cm3zoget472coryg6a5alyvicbj77dpy4x2andos4cg3u",
+        "reason": "0x1067ea44f0ff28490c3c02bc1c3ca2bcf3cf2372f9cbb056cbe55d69a7812050",
+        "decodedReason": "0x1067ea44f0ff28490c3c02bc1c3ca2bcf3cf2372f9cbb056cbe55d69a7812050",
+        "transactionHash": "0xb04ee8ee6ca6775e030ac88c32f0533f2331f8c6cbe423e16e0c95021135023f",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:52:09.268Z",
+            "finishedAt": "2026-10-11T09:52:16.582Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:571afcb43df5c9b198d2055586e5221ae64e52f1edb5476952aad3ebdd57915a",
+            "responseHash": "sha256:77833e33564f5bc1ec27ed5595af96129a4ef0de4e3ea27a5f26b6b12302b2c8",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:25b98cda766a29d4e9749bef4d493919c4fc8f21d4a6c6a925c4f61718124640",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14506,
+              "outputTokens": 80
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 16,
+      "templateId": "merge-intervals-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "merge-intervals-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:52:27.478280+00:00",
+      "finishedAt": "2026-10-11T09:52:53.439506+00:00",
+      "commandSeconds": 25.961236320436,
+      "exitCode": 0,
+      "runId": "b2375e26-88db-4b44-ac20-bdf0cb2da2c1",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/16-merge-intervals-v1.log",
+      "logSha256": "a5caefe11f80d8c8f907487fca9f05129d9f1980b88474ac3c9de2ad9b827ccd",
+      "source": "evidence/m4-20261011-prototype/runtime/b2375e26-88db-4b44-ac20-bdf0cb2da2c1/evidence.json",
+      "sourceSha256": "dd893e86f50ca75bd1252f0eace2811e3fd16f6f66885dcfb89f2546f0624b7e",
+      "jobId": "45",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 20.963,
+      "balanceBefore": {
+        "client": "6500000000",
+        "provider": "3510000000",
+        "evaluator": "195000000",
+        "treasury": "195000000",
+        "escrow": "100000000"
+      },
+      "balanceAfter": {
+        "client": "6400000000",
+        "provider": "3600000000",
+        "evaluator": "200000000",
+        "treasury": "200000000",
+        "escrow": "100000000"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreiflekgfmkpqntq2s6gvsrkymqopm3kdcr2tnaz7zzlde42b25vefu",
+        "reason": "0x1d21c279dfb45668ecfbd04178e3dfc7da22f22cee516f5166196cf4d0ffbc02",
+        "decodedReason": "0x1d21c279dfb45668ecfbd04178e3dfc7da22f22cee516f5166196cf4d0ffbc02",
+        "transactionHash": "0xe4c92693878815a929f3d9dc94ce9ae1e587fb99977bdb8872447ed72db9225e",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:52:30.879Z",
+            "finishedAt": "2026-10-11T09:52:42.854Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:ecc3ef54278f547bda71a469ff5d45156a48c15e735218dd1b70296595c23a3a",
+            "responseHash": "sha256:ccd84c452f951bbd540bf38589caef4b13a860576d28de3b75c7c1161f514c20",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:ceeddcafb14e23a03b2866f1e7a76e4d8a37662737095e821ed60fc631d991b4",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14700,
+              "outputTokens": 935
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 17,
+      "templateId": "dedupe-stable-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "dedupe-stable-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:52:53.444347+00:00",
+      "finishedAt": "2026-10-11T09:53:17.009407+00:00",
+      "commandSeconds": 23.565062410663813,
+      "exitCode": 0,
+      "runId": "875a3780-c509-43c5-8f8a-b9b1df1b4f65",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/17-dedupe-stable-v1.log",
+      "logSha256": "70bf77b649571969c1bcfc268491abf3ce6e8cedb4190897c78e0f46c2382123",
+      "source": "evidence/m4-20261011-prototype/runtime/875a3780-c509-43c5-8f8a-b9b1df1b4f65/evidence.json",
+      "sourceSha256": "f34e97a4f3c9bda4b3e8196719d2ea254207f99b7354fd522e6b675a8cca0c52",
+      "jobId": "46",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 18.569,
+      "balanceBefore": {
+        "client": "6400000000",
+        "provider": "3600000000",
+        "evaluator": "200000000",
+        "treasury": "200000000",
+        "escrow": "100000000"
+      },
+      "balanceAfter": {
+        "client": "6300000000",
+        "provider": "3690000000",
+        "evaluator": "205000000",
+        "treasury": "205000000",
+        "escrow": "100000000"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreig7bhowe5ab3bie43g2oydzespuytzm7m5gq3yoqhbbqzexzxbfki",
+        "reason": "0x3c2ea8cb16573271851890e324d24cbf9aac16e1aaa7f466854c06e04cc6cfc2",
+        "decodedReason": "0x3c2ea8cb16573271851890e324d24cbf9aac16e1aaa7f466854c06e04cc6cfc2",
+        "transactionHash": "0xe53e40ef3cae8bdab727654b49f3fe738028d63b4b17b8fbd48561a6346123c8",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:52:56.828Z",
+            "finishedAt": "2026-10-11T09:53:06.460Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:571afcb43df5c9b198d2055586e5221ae64e52f1edb5476952aad3ebdd57915a",
+            "responseHash": "sha256:5e3dded048b68d78079e9f7b0abe58cfc8dac3c59bac186ea5624f3190b0ef65",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:bb60ad7d9b3e2746a77bcb29285b0d6d32102693a56a01598d159e47eeed9216",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14501,
+              "outputTokens": 596
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 18,
+      "templateId": "merge-intervals-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "merge-intervals-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:53:17.014035+00:00",
+      "finishedAt": "2026-10-11T09:53:45.019867+00:00",
+      "commandSeconds": 28.005835589021444,
+      "exitCode": 0,
+      "runId": "9cf54883-081e-446c-b183-c4914d55cdb8",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/18-merge-intervals-v1.log",
+      "logSha256": "8cf3da74d3b5b1ff0a5aeedf44931507a72cb60e509dbce3985f258e6c1a518a",
+      "source": "evidence/m4-20261011-prototype/runtime/9cf54883-081e-446c-b183-c4914d55cdb8/evidence.json",
+      "sourceSha256": "a36d68a5db882dc148a80b7fa8d5b63f44e881b6bd5146120a0d83e94f0e310a",
+      "jobId": "47",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 23.014,
+      "balanceBefore": {
+        "client": "6300000000",
+        "provider": "3690000000",
+        "evaluator": "205000000",
+        "treasury": "205000000",
+        "escrow": "100000000"
+      },
+      "balanceAfter": {
+        "client": "6200000000",
+        "provider": "3780000000",
+        "evaluator": "210000000",
+        "treasury": "210000000",
+        "escrow": "100000000"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreiderx4ovhsls35bww5f7k4cnh6pdnyyxswgatsmrkxljtwdjcujvi",
+        "reason": "0x3b5810185a39cb249b2fbe150e9246f95dd5e154dccbbee752bda181f61ab56c",
+        "decodedReason": "0x3b5810185a39cb249b2fbe150e9246f95dd5e154dccbbee752bda181f61ab56c",
+        "transactionHash": "0xd7065939aaf9cbc5f270b71740152ca79411271569336d97eff4a7c81b938abe",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:53:20.513Z",
+            "finishedAt": "2026-10-11T09:53:34.524Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:ecc3ef54278f547bda71a469ff5d45156a48c15e735218dd1b70296595c23a3a",
+            "responseHash": "sha256:4f946ea5cdd3b18c391e0e69056978813766d3ed1f9347f514247b80a2f04a45",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:379954c56b65e576e7e3173c13ce9804c56f565d7eb8ae2337d3001fa6ad6fa6",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14706,
+              "outputTokens": 1063
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 19,
+      "templateId": "dedupe-stable-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "dedupe-stable-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:53:45.024117+00:00",
+      "finishedAt": "2026-10-11T09:54:18.275664+00:00",
+      "commandSeconds": 33.2515763589181,
+      "exitCode": 0,
+      "runId": "89c6c043-19e4-48a1-989d-c09c6558ff41",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/19-dedupe-stable-v1.log",
+      "logSha256": "9684d1f8174cb8880dc96ab3677c5a1a1fb4ef25a8495b2bc38519c2c89ca063",
+      "source": "evidence/m4-20261011-prototype/runtime/89c6c043-19e4-48a1-989d-c09c6558ff41/evidence.json",
+      "sourceSha256": "d5b698c77182ebc77963a639a6132ea8f996a5b5349bef337031a4459af93489",
+      "jobId": "48",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 28.248,
+      "balanceBefore": {
+        "client": "6200000000",
+        "provider": "3780000000",
+        "evaluator": "210000000",
+        "treasury": "210000000",
+        "escrow": "100000000"
+      },
+      "balanceAfter": {
+        "client": "6100000000",
+        "provider": "3870000000",
+        "evaluator": "215000000",
+        "treasury": "215000000",
+        "escrow": "100000000"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreich3r2ujqoe52atskz32scwi5elanx6vw6jfnszmscjq4ut3v6f7e",
+        "reason": "0x156b1499c60718616739f45eec0c6e42a8227acd902fc55dc9433add9248d707",
+        "decodedReason": "0x156b1499c60718616739f45eec0c6e42a8227acd902fc55dc9433add9248d707",
+        "transactionHash": "0xf2e073d1a66f268b05b8092397db4a718d0f5c5be5fdc118d41cad1552bae21b",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:53:48.421Z",
+            "finishedAt": "2026-10-11T09:54:07.548Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:571afcb43df5c9b198d2055586e5221ae64e52f1edb5476952aad3ebdd57915a",
+            "responseHash": "sha256:b56f9305bfac8dc9886536c083bead4bcb86f0aae816c2a595414b9ff9adfffd",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:bb60ad7d9b3e2746a77bcb29285b0d6d32102693a56a01598d159e47eeed9216",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14507,
+              "outputTokens": 785
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "number": 20,
+      "templateId": "merge-intervals-v1",
+      "mode": "live",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "merge-intervals-v1",
+        "success",
+        "live"
+      ],
+      "startedAt": "2026-10-11T09:54:18.278285+00:00",
+      "finishedAt": "2026-10-11T09:54:59.226710+00:00",
+      "commandSeconds": 40.94843089301139,
+      "exitCode": 0,
+      "runId": "d0101c93-da5c-41e0-a2df-d6b79d49e17d",
+      "log": "evidence/m4-20261011-prototype/live-repetitions/20-merge-intervals-v1.log",
+      "logSha256": "4bbcbe682833e847361381bd2347e14e7e948c2f314b198075aac833a9e5f4c6",
+      "source": "evidence/m4-20261011-prototype/runtime/d0101c93-da5c-41e0-a2df-d6b79d49e17d/evidence.json",
+      "sourceSha256": "a25606b4e30761eaa7b077ab6a131736ef7f3fe9751f5e2ee6968291a1b3d551",
+      "jobId": "49",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 1,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 35.971,
+      "balanceBefore": {
+        "client": "6100000000",
+        "provider": "3870000000",
+        "evaluator": "215000000",
+        "treasury": "215000000",
+        "escrow": "100000000"
+      },
+      "balanceAfter": {
+        "client": "6000000000",
+        "provider": "3960000000",
+        "evaluator": "220000000",
+        "treasury": "220000000",
+        "escrow": "100000000"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreihowe5vlzxeeqxo46z6fmk2rqhoyxuqoexfc2y5y7x6xiqhbvsxa4",
+        "reason": "0x7efe40f54545f655b7d10975f18558eda194d07df2e959247d6c9cd3dde26cef",
+        "decodedReason": "0x7efe40f54545f655b7d10975f18558eda194d07df2e959247d6c9cd3dde26cef",
+        "transactionHash": "0x212e1f6bed989d9b5069e838ce59d846e08541401088ead4a3aaba893b47e5fb",
+        "verified": true
+      },
+      "model": {
+        "provider": "agy-cli",
+        "label": "agy / gemini-3.8-flash-low",
+        "requestedModel": "gemini-3.8-flash-low",
+        "reportedModel": null,
+        "invocationSemantics": "cli-generations",
+        "binarySha256": "sha256:65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840",
+        "attempts": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-10-11T09:54:21.788Z",
+            "finishedAt": "2026-10-11T09:54:48.469Z",
+            "status": "pass",
+            "requestPath": "provider/attempts/1/request.txt",
+            "responsePath": "provider/attempts/1/response.ndjson",
+            "requestHash": "sha256:ecc3ef54278f547bda71a469ff5d45156a48c15e735218dd1b70296595c23a3a",
+            "responseHash": "sha256:e503d96fc868daf8a5197713aa048bf51b34602b6d897c5752dc624365c27dad",
+            "candidatePath": "provider/attempts/1/solution.py",
+            "candidateHash": "sha256:3ebcc28b56d2f3e363adba518a3b9b597df141efba7f4e8dc373b6e171b256b7",
+            "publicReportPath": "provider/attempts/1/public-execution.json",
+            "publicVerdict": "pass",
+            "usage": {
+              "inputTokens": 14708,
+              "outputTokens": 2278
+            }
+          }
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "status": "FAIL",
+  "sampling": "All scheduled jobs, alternating frozen templates; no omitted failed attempts or automatic retries.",
+  "passed": 19
+}

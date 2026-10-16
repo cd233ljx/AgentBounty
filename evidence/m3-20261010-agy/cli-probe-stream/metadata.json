@@ -1,0 +1,11 @@
+{
+  "startedAt": "2026-10-10T14:09:34.331322+00:00",
+  "finishedAt": "2026-10-10T14:10:07.741280+00:00",
+  "durationSeconds": 33.41,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 2643,
+  "stderrBytes": 0,
+  "evidencePath": "/home/cd233/CODE/AgentBounty/evidence/m3-20261010-agy/cli-probe-stream",
+  "workspaceFiles": []
+}

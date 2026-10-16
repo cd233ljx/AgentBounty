@@ -1,0 +1,21 @@
+{
+  "label": "live-repetitions",
+  "command": [
+    "./scripts/with-env.sh",
+    "python",
+    "scripts/prototype-repeat.py",
+    "--mode",
+    "live",
+    "--per-template",
+    "10",
+    "--output",
+    "evidence/m4-20261011-prototype/live-repetitions"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T09:43:21.450356+00:00",
+  "finishedAt": "2026-10-11T09:54:59.246578+00:00",
+  "exitCode": 1,
+  "status": "FAIL",
+  "log": "evidence/m4-20261011-prototype/commands/live-repetitions-094321450316.log",
+  "logSha256": "dcd19efa7530883c407282160af0a7b3406625d20c3426cf4a7bb6eede5d6682"
+}

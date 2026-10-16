@@ -1,0 +1,64 @@
+[
+  {
+    "seq": 1,
+    "at": "2026-10-11T09:46:23.655Z",
+    "type": "Queued",
+    "message": "运行已保存，等待受控Worker。"
+  },
+  {
+    "seq": 2,
+    "at": "2026-10-11T09:46:24.491Z",
+    "type": "TransactionConfirmed",
+    "message": "create 已确认。",
+    "data": {
+      "hash": "0xeb0fa5928c147364d3598509439cc8f1c6ebd22f07f67f08faeaa3a96929a3b2",
+      "role": "client",
+      "blockNumber": "222"
+    }
+  },
+  {
+    "seq": 3,
+    "at": "2026-10-11T09:46:25.014Z",
+    "type": "TransactionConfirmed",
+    "message": "set-budget 已确认。",
+    "data": {
+      "hash": "0xcff2558b4404614911fd324d5df2dddf3bdb91f0e415ccfde2b949866d20e1ba",
+      "role": "client",
+      "blockNumber": "223"
+    }
+  },
+  {
+    "seq": 4,
+    "at": "2026-10-11T09:46:25.532Z",
+    "type": "TransactionConfirmed",
+    "message": "approve 已确认。",
+    "data": {
+      "hash": "0x2b422b414ddfe7ff1795a835c6ce7786cde8a176c103a2670d277762bb19bcb2",
+      "role": "client",
+      "blockNumber": "224"
+    }
+  },
+  {
+    "seq": 5,
+    "at": "2026-10-11T09:46:26.038Z",
+    "type": "TransactionConfirmed",
+    "message": "fund 已确认。",
+    "data": {
+      "hash": "0xb25684afe56b4eaf7f1b0277ea9deb5d74dff7638d610036feeeb7bfe8ae7cde",
+      "role": "client",
+      "blockNumber": "225"
+    }
+  },
+  {
+    "seq": 6,
+    "at": "2026-10-11T09:46:26.207Z",
+    "type": "Generating",
+    "message": "第 1 轮 agy 真实生成；只使用任务源码、公开案例和已有公开测试反馈。"
+  },
+  {
+    "seq": 7,
+    "at": "2026-10-11T09:47:56.325Z",
+    "type": "Fault",
+    "message": "agy 第 1 轮生成失败或响应不符合受控约定；已保留原始证据，未切换脚本结果。"
+  }
+]

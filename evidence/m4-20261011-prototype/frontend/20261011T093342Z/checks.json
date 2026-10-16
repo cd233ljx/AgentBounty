@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-10-11T09:34:18.257087+00:00",
+  "checks": [
+    {
+      "check": "typecheck",
+      "command": [
+        "npx",
+        "tsc",
+        "--noEmit"
+      ],
+      "cwd": "frontend",
+      "exitCode": 0,
+      "durationSeconds": 6.554,
+      "status": "PASS",
+      "log": "evidence/m4-20261011-prototype/frontend/20261011T093342Z/typecheck.log"
+    },
+    {
+      "check": "lint-prototype",
+      "command": [
+        "npx",
+        "eslint",
+        "src/components/prototype-app.tsx",
+        "src/lib/prototype-api.ts",
+        "src/lib/prototype-wallet.ts",
+        "src/app/api/prototype/",
+        "src/app/jobs/",
+        "src/app/create/",
+        "src/app/agents/",
+        "src/app/runs/",
+        "src/app/evidence/",
+        "src/app/demo/"
+      ],
+      "cwd": "frontend",
+      "exitCode": 0,
+      "durationSeconds": 2.621,
+      "status": "PASS",
+      "log": "evidence/m4-20261011-prototype/frontend/20261011T093342Z/lint-prototype.log"
+    },
+    {
+      "check": "build",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "frontend",
+      "exitCode": 0,
+      "durationSeconds": 26.131,
+      "status": "PASS",
+      "log": "evidence/m4-20261011-prototype/frontend/20261011T093342Z/build.log"
+    }
+  ]
+}

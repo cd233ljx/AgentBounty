@@ -1,0 +1,495 @@
+{
+  "schemaVersion": "agentbounty.thesis.manual-visual-qc-ui.v3",
+  "checkedAt": "2026-10-11",
+  "reviewer": "thesis_research",
+  "status": "PASS",
+  "scope": "第4章系统设计与第5章系统实现；重点为架构、模块、流程图以及8张产品整页截图与5张原生局部截图。",
+  "reviewedBaseline": {
+    "pdfPath": "/home/cd233/CODE/AgentBounty/docs/thesis/output/AgentBounty_系统设计论文_原型实测完善版.pdf",
+    "pdfSha256": "c8eadeb82aae73aea3a5fb8afea64d89ff3c03e5819f3eeca193bbea76b0b339",
+    "pdfPages": 179,
+    "mainFirstPhysicalPage": 15,
+    "chapterPhysicalRanges": {
+      "4": [
+        46,
+        72
+      ],
+      "5": [
+        73,
+        117
+      ]
+    },
+    "cacheIndex": ".cache/thesis/qc-v3-ui/index.json"
+  },
+  "finalArtifact": {
+    "pdfPath": "/home/cd233/CODE/AgentBounty/docs/thesis/output/AgentBounty_系统设计论文_原型实测完善版.pdf",
+    "pdfSha256": "9cb0cbc833dd5480765ab67481db2beb750e891389892a51e63b3b09e2b00f6f",
+    "pdfPages": 178,
+    "docxPath": "/home/cd233/CODE/AgentBounty/docs/thesis/output/AgentBounty_系统设计论文_原型实测完善版.docx",
+    "docxSha256": "326c75d1ed728e35da4aed7933e73984d04c5d3eb7bf5becd38ab3d4484cbd04",
+    "mainFirstPhysicalPage": 14,
+    "chapterPhysicalRanges": {
+      "4": [
+        45,
+        71
+      ],
+      "5": [
+        72,
+        116
+      ]
+    }
+  },
+  "method": {
+    "pageRender": "本地PyMuPDF 1.26.7，1.7倍矩阵渲染A4页面；人工通过view_image查看。",
+    "coverage": "旧179页渲染第4、5章共72页，12张6页联系图全部实际查看；39幅图所在38页全部查看独立页面大图。修正后渲染再查看全部72页联系图，并逐页复核四张表与第4章小结，共11页独立大图。最终178页PDF的对应72页逐页PNG哈希与修正后人工查看缓存完全相同。",
+    "individualPhysicalPages": [
+      47,
+      49,
+      52,
+      54,
+      55,
+      56,
+      64,
+      67,
+      70,
+      75,
+      77,
+      79,
+      80,
+      81,
+      83,
+      86,
+      87,
+      88,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      102,
+      104,
+      106,
+      107,
+      108,
+      109,
+      112,
+      114,
+      115,
+      116
+    ],
+    "checked": [
+      "图题与对应图片同页",
+      "图片边缘、图内文字与箭头完整",
+      "图片与正文、页眉、页脚无重叠",
+      "原生局部关键字段可读",
+      "跨页表头重复与单行表片",
+      "章节末页孤段"
+    ],
+    "boundaries": "只读现有PDF与原始截图；没有重新生成界面、调用API、开启服务或修改论文来源文件。",
+    "nativeWordLimitation": "人工查看的是LibreOffice将Word排版渲染出的PDF页面，没有在Microsoft Word界面直接打开文档。",
+    "finalIndividualPhysicalPages": [
+      49,
+      50,
+      66,
+      67,
+      68,
+      70,
+      71,
+      101,
+      102,
+      109,
+      110
+    ]
+  },
+  "imageResults": {
+    "architectureAndModuleDiagrams": {
+      "figures": "图4-1至图4-9；图5-1、2、3、6、7、9、10、18、20、21、22、23、26、27",
+      "result": "PASS",
+      "notes": "主要图内标签、箭头、角色和状态分支能读清；图题与图片同页，未见Word裁切或元素叠盖。"
+    },
+    "fullProductScreenshots": {
+      "figures": [
+        "图5-4",
+        "图5-12",
+        "图5-13",
+        "图5-15",
+        "图5-16",
+        "图5-17",
+        "图5-24",
+        "图5-28"
+      ],
+      "result": "PASS_WITH_READABILITY_LIMIT",
+      "notes": "8张截图实际查看。桌面1440px全页按15.4cm展示时，普通细项约3.6至4.2pt，用于说明页面组织与业务入口，具体回执、源码、事件和资金另由5张原生局部及正文提供。窄屏图关键导航和筛选可读。"
+    },
+    "nativeRegions": [
+      {
+        "figure": "图5-5",
+        "content": "任务19四步真实交易确认",
+        "result": "PASS",
+        "notes": "四个步骤、成功状态、区块与交易hash均可辨认。"
+      },
+      {
+        "figure": "图5-14",
+        "content": "任务19实际候选源码",
+        "result": "PASS",
+        "notes": "候选函数和保序去重逻辑完整，代码不越出图片边缘。"
+      },
+      {
+        "figure": "图5-25",
+        "content": "任务44真实运行事件",
+        "result": "PASS",
+        "notes": "完整13个递增事件可见，包括公开生成、提交、独立验收和结算。"
+      },
+      {
+        "figure": "图5-29",
+        "content": "独立验收报告",
+        "result": "PASS",
+        "notes": "公开4/4与独立6/6明确分开；六案例的caseId、结果和耗时可读。"
+      },
+      {
+        "figure": "图5-30",
+        "content": "本任务资金归因",
+        "result": "PASS",
+        "notes": "需求方-100、服务方+90、验收者+5、平台金库+5、托管0清楚；图中使用逐任务回执归因，账户观察窗口另行折叠。"
+      }
+    ],
+    "viewportLimitations": {
+      "result": "ACCEPTED_SOURCE_FRAMING",
+      "notes": "整页市场图第二排任务卡片、图5-24时间线与移动图首张任务卡片的下沿位于原浏览器viewport边界；来源像素完整保留，属于真实截图取景。图5-25已补完整运行事件，不认定为Word裁切。"
+    },
+    "historicalScreenshots": {
+      "figures": [
+        "图5-8",
+        "图5-11",
+        "图5-19"
+      ],
+      "result": "PASS_AS_OVERVIEW",
+      "notes": "保留M2/M3阶段历史取景，与新增完整原型截图来源在相邻正文中区分。"
+    }
+  },
+  "observedBaselineLayoutFindings": [
+    {
+      "id": "UI-QC-01",
+      "severity": "minor",
+      "object": "表4-2",
+      "physicalPage": 51,
+      "bodyPage": 37,
+      "issue": "末一数据行与重复表头单独形成续页小片。",
+      "resolution": "RESOLVED_AND_MANUALLY_RECHECKED",
+      "finalLocation": {
+        "physicalPages": [
+          49,
+          50
+        ],
+        "bodyPages": [
+          36,
+          37
+        ],
+        "note": "续页表头下保留运行管理、证据与页面两行，原末单行小片已消除。"
+      }
+    },
+    {
+      "id": "UI-QC-02",
+      "severity": "minor",
+      "object": "表4-12",
+      "physicalPage": 67,
+      "bodyPage": 53,
+      "issue": "表首片只有表题、表头与/一行，余行移至下一页。",
+      "resolution": "RESOLVED_AND_MANUALLY_RECHECKED",
+      "finalLocation": {
+        "physicalPages": [
+          67
+        ],
+        "bodyPages": [
+          54
+        ],
+        "note": "表题、表头与完整十行页面职责表同页，原一行首片已消除。"
+      }
+    },
+    {
+      "id": "UI-QC-03",
+      "severity": "minor",
+      "object": "4.10本章小结",
+      "physicalPage": 72,
+      "bodyPage": 58,
+      "issue": "小结末两行单独占一页，产生明显空白。",
+      "resolution": "RESOLVED_AND_MANUALLY_RECHECKED",
+      "finalLocation": {
+        "physicalPages": [
+          71
+        ],
+        "bodyPages": [
+          58
+        ],
+        "note": "4.10标题与完整小结同页，并与前段正文连排，原两行单独占页已消除。"
+      }
+    },
+    {
+      "id": "UI-QC-04",
+      "severity": "minor",
+      "object": "表5-11",
+      "physicalPage": 102,
+      "bodyPage": 88,
+      "issue": "三行小表按首片issued一行、续片pending与done两行拆分。",
+      "resolution": "RESOLVED_AND_MANUALLY_RECHECKED",
+      "finalLocation": {
+        "physicalPages": [
+          102
+        ],
+        "bodyPages": [
+          89
+        ],
+        "note": "issued、pending、done三行连同表题和表头全部同页。"
+      }
+    },
+    {
+      "id": "UI-QC-05",
+      "severity": "minor",
+      "object": "表5-13",
+      "physicalPage": 111,
+      "bodyPage": 97,
+      "issue": "末尾共享工具一行与重复表头单独占续页顶部。",
+      "resolution": "RESOLVED_AND_MANUALLY_RECHECKED",
+      "finalLocation": {
+        "physicalPages": [
+          109,
+          110
+        ],
+        "bodyPages": [
+          96,
+          97
+        ],
+        "note": "续页表头下保留Treasury、共享集合两行，原共享集合单行小片已消除。"
+      }
+    }
+  ],
+  "criticalIssues": 0,
+  "figures": [
+    {
+      "title": "图4-1 AgentBounty分层架构与服务边界",
+      "physicalPage": 46,
+      "bodyPage": 33
+    },
+    {
+      "title": "图4-2 任务合约状态、角色权限与到期分支",
+      "physicalPage": 48,
+      "bodyPage": 35
+    },
+    {
+      "title": "图4-3 完整原型的进程部署与执行边界",
+      "physicalPage": 51,
+      "bodyPage": 38
+    },
+    {
+      "title": "图4-4 创建、授权、托管、交付与结算协作时序",
+      "physicalPage": 53,
+      "bodyPage": 40
+    },
+    {
+      "title": "图4-5 原始工件、内容地址、内容哈希与链上承诺",
+      "physicalPage": 54,
+      "bodyPage": 41
+    },
+    {
+      "title": "图4-6 任务、交付、验收、运行与恢复数据关系",
+      "physicalPage": 55,
+      "bodyPage": 42
+    },
+    {
+      "title": "图4-7 功能模块依赖与主要接口调用",
+      "physicalPage": 63,
+      "bodyPage": 50
+    },
+    {
+      "title": "图4-8 页面信息架构与任务导航关系",
+      "physicalPage": 66,
+      "bodyPage": 53
+    },
+    {
+      "title": "图4-9 环境、交易、工件与任务状态驱动的恢复流程",
+      "physicalPage": 70,
+      "bodyPage": 57
+    },
+    {
+      "title": "图5-1 系统本地部署与服务调用关系",
+      "physicalPage": 74,
+      "bodyPage": 61
+    },
+    {
+      "title": "图5-2 任务发布与预算托管处理流程",
+      "physicalPage": 76,
+      "bodyPage": 63
+    },
+    {
+      "title": "图5-3 浏览器创建、定价、授权与资助的分步确认",
+      "physicalPage": 78,
+      "bodyPage": 65
+    },
+    {
+      "title": "图5-4 实际创建页面与四步资助确认",
+      "physicalPage": 79,
+      "bodyPage": 66
+    },
+    {
+      "title": "图5-5 创建任务的四步真实确认记录",
+      "physicalPage": 80,
+      "bodyPage": 67
+    },
+    {
+      "title": "图5-6 工件上传、取回与归档校验流程",
+      "physicalPage": 82,
+      "bodyPage": 69
+    },
+    {
+      "title": "图5-7 智能体生成、公开测试与交付流程",
+      "physicalPage": 85,
+      "bodyPage": 72
+    },
+    {
+      "title": "图5-8 M3阶段真实生成任务的轮次与时间线",
+      "physicalPage": 86,
+      "bodyPage": 73
+    },
+    {
+      "title": "图5-9 容器外比较与逐案例受控执行",
+      "physicalPage": 87,
+      "bodyPage": 74
+    },
+    {
+      "title": "图5-10 独立验收与链上结算调用时序",
+      "physicalPage": 89,
+      "bodyPage": 76
+    },
+    {
+      "title": "图5-11 M2阶段已知错误交付的验收与退款页面",
+      "physicalPage": 90,
+      "bodyPage": 77
+    },
+    {
+      "title": "图5-12 任务市场、状态筛选与同步信息实拍",
+      "physicalPage": 91,
+      "bodyPage": 78
+    },
+    {
+      "title": "图5-13 任务详情、真实候选代码与验收概要",
+      "physicalPage": 92,
+      "bodyPage": 79
+    },
+    {
+      "title": "图5-14 任务19的实际候选源码区域",
+      "physicalPage": 93,
+      "bodyPage": 80
+    },
+    {
+      "title": "图5-15 本地角色目录与已有任务历史",
+      "physicalPage": 94,
+      "bodyPage": 81
+    },
+    {
+      "title": "图5-16 运行模式与端到端业务说明页面",
+      "physicalPage": 95,
+      "bodyPage": 82
+    },
+    {
+      "title": "图5-17 窄屏页面的导航与内容布局",
+      "physicalPage": 96,
+      "bodyPage": 83
+    },
+    {
+      "title": "图5-18 早期中文工作台组件与展示数据关系",
+      "physicalPage": 97,
+      "bodyPage": 84
+    },
+    {
+      "title": "图5-19 M2阶段任务、代码差异与证据工作台",
+      "physicalPage": 97,
+      "bodyPage": 84
+    },
+    {
+      "title": "图5-20 早期工作台查询、记录关联与降级流程",
+      "physicalPage": 98,
+      "bodyPage": 85
+    },
+    {
+      "title": "图5-21 业务签名挑战、一次性请求与幂等处理",
+      "physicalPage": 101,
+      "bodyPage": 88
+    },
+    {
+      "title": "图5-22 RPC日志去重、规范块检查与索引重建",
+      "physicalPage": 103,
+      "bodyPage": 90
+    },
+    {
+      "title": "图5-23 持久Worker、独立验收与运行管理流程",
+      "physicalPage": 105,
+      "bodyPage": 92
+    },
+    {
+      "title": "图5-24 实际运行时间线、模式与测试反馈",
+      "physicalPage": 106,
+      "bodyPage": 93
+    },
+    {
+      "title": "图5-25 任务44的真实运行事件局部",
+      "physicalPage": 107,
+      "bodyPage": 94
+    },
+    {
+      "title": "图5-26 广播前交易预记录与原交易恢复",
+      "physicalPage": 108,
+      "bodyPage": 95
+    },
+    {
+      "title": "图5-27 公共证据汇集、核验与缺失说明",
+      "physicalPage": 111,
+      "bodyPage": 98
+    },
+    {
+      "title": "图5-28 实际报告、内容承诺、回执与资金证据页面",
+      "physicalPage": 113,
+      "bodyPage": 100
+    },
+    {
+      "title": "图5-29 独立验收结果的实际页面局部",
+      "physicalPage": 114,
+      "bodyPage": 101
+    },
+    {
+      "title": "图5-30 本任务资金归属的实际页面局部",
+      "physicalPage": 115,
+      "bodyPage": 102
+    }
+  ],
+  "finalRecheck": {
+    "result": "PASS",
+    "manuallyViewedRenderSha256": "81749b0002931bf2ea83563fd9214a1b679836022a4ac5da5f5637ceaeede78b",
+    "finalArtifactSha256": "9cb0cbc833dd5480765ab67481db2beb750e891389892a51e63b3b09e2b00f6f",
+    "finalArtifactHasSame72RenderedChapterPages": true,
+    "renderedPageHashVerification": ".cache/thesis/qc-v3-ui/final/final-artifact-verification.json",
+    "finalFigureMappingIdenticalToViewedRender": true,
+    "allFinalContactsViewed": [
+      ".cache/thesis/qc-v3-ui/final/contact-01.png",
+      ".cache/thesis/qc-v3-ui/final/contact-02.png",
+      ".cache/thesis/qc-v3-ui/final/contact-03.png",
+      ".cache/thesis/qc-v3-ui/final/contact-04.png",
+      ".cache/thesis/qc-v3-ui/final/contact-05.png",
+      ".cache/thesis/qc-v3-ui/final/contact-06.png",
+      ".cache/thesis/qc-v3-ui/final/contact-07.png",
+      ".cache/thesis/qc-v3-ui/final/contact-08.png",
+      ".cache/thesis/qc-v3-ui/final/contact-09.png",
+      ".cache/thesis/qc-v3-ui/final/contact-10.png",
+      ".cache/thesis/qc-v3-ui/final/contact-11.png",
+      ".cache/thesis/qc-v3-ui/final/contact-12.png"
+    ],
+    "resolvedLayoutFindings": 5,
+    "remainingLayoutFindings": 0,
+    "criticalIssues": 0,
+    "notes": "最终178页PDF仅在附录结尾进一步压缩，72个第4/5章页面逐页渲染后与实际人工查看的81749b版本字节哈希完全相同。39幅图的图题映射也与该版本一致。未见新增表格孤行、图题分离、图片裁切或正文重叠。整页截图细项字号限制保留在imageResults中，不以PASS宣称全页微小文本均能按正常正文字号阅读。"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "label": "delivery-scan-final",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/check-demo-delivery.mjs"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:33:19.460441+00:00",
+  "finishedAt": "2026-10-11T10:33:21.208929+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/delivery-scan-final-103319460395.log",
+  "logSha256": "25724e992d819c5482422b66bb1aa822522b40817f770b26208fd3bd21f1c11c"
+}

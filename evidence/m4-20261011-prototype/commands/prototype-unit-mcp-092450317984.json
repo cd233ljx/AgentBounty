@@ -1,0 +1,21 @@
+{
+  "label": "prototype-unit-mcp",
+  "command": [
+    "./scripts/with-env.sh",
+    "env",
+    "RUN_PROTOTYPE_MCP_READONLY=1",
+    "node",
+    "--test",
+    "plugin/dist/local/prototype/auth.test.js",
+    "plugin/dist/local/prototype/indexer.test.js",
+    "plugin/dist/local/prototype/server.test.js",
+    "plugin/dist/local/prototype/mcp.stdio.test.js"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T09:24:50.318017+00:00",
+  "finishedAt": "2026-10-11T09:24:54.594156+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/prototype-unit-mcp-092450317984.log",
+  "logSha256": "a547da5ef94dc5147e1319d56ebd8290199058fa433cfaca5fb3b51e5eb87fc6"
+}

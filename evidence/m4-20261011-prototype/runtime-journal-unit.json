@@ -1,0 +1,14 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "--test",
+    "plugin/dist/local/prototype/journal.test.js"
+  ],
+  "startedAt": "2026-10-11T09:21:21.990630+00:00",
+  "finishedAt": "2026-10-11T09:21:22.448406+00:00",
+  "durationSeconds": 0.458,
+  "exitCode": 0,
+  "result": "PASS",
+  "log": "runtime-journal-unit.log"
+}

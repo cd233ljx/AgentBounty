@@ -1,0 +1,14 @@
+[
+  {
+    "path": "/home/cd233/.local/bin/agy",
+    "realpath": "/home/cd233/.local/bin/agy",
+    "bytes": 352,
+    "sha256": "65b35ad6e29814366f583b2365e2fa481b37dae2556c55021e5a6b01ad451840"
+  },
+  {
+    "path": "/home/cd233/.local/lib/antigravity/agy",
+    "realpath": "/home/cd233/.local/lib/antigravity/agy",
+    "bytes": 214237392,
+    "sha256": "d97edcf90eda1799cd6cedc92616ef402f23c9752a723e8b8ae3e8f062ce458b"
+  }
+]

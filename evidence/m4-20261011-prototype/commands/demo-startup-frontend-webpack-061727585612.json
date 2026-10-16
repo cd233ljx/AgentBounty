@@ -1,0 +1,18 @@
+{
+  "label": "demo-startup-frontend-webpack",
+  "command": [
+    "../scripts/with-env.sh",
+    "npm",
+    "run",
+    "build",
+    "--",
+    "--webpack"
+  ],
+  "cwd": "frontend",
+  "startedAt": "2026-10-15T06:17:27.585645+00:00",
+  "finishedAt": "2026-10-15T06:18:41.965190+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/demo-startup-frontend-webpack-061727585612.log",
+  "logSha256": "aedce048bbc078d2a1ef6731ec78b9939aee9fbe086684c418a9f2bbf5749a09"
+}

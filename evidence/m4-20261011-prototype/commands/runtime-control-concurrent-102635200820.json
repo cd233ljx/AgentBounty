@@ -1,0 +1,15 @@
+{
+  "label": "runtime-control-concurrent",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-runtime-control-check.mjs"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:26:35.200856+00:00",
+  "finishedAt": "2026-10-11T10:26:48.775136+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/runtime-control-concurrent-102635200820.log",
+  "logSha256": "5bb1335a564fbb7c997f7dc3373d7b628a6688ced57c5e50c8e54a9baaa6c2af"
+}

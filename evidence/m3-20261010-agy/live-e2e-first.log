@@ -1,0 +1,345 @@
+cd contracts && ../scripts/with-env.sh forge build --offline
+No files changed, compilation skipped
+warning[reentrancy-no-eth]: external call can be reentered before `_status` is updated
+    ╭▸ src/AgenticJobEscrow.sol:157:13
+    │
+157 │ ┏             IACPHook(hook_).afterAction(
+158 │ ┃                 jobId,
+159 │ ┃                 this.createJob.selector,
+160 │ ┃                 abi.encode(msg.sender, provider_, evaluator_, optParams)
+161 │ ┃             );
+    │ ┗━━━━━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/AgenticJobEscrow.sol:132:13
+    │
+132 │         if (expiredAt_ <= block.timestamp) revert InvalidExpiry();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:153:9
+    │
+153 │         emit JobCreated(jobId, msg.sender, provider_, evaluator_, expiredAt_, hook_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-no-eth]: external call can be reentered before `_status` is updated
+    ╭▸ src/AgenticJobEscrow.sol:399:13
+    │
+399 │             IACPHook(hook).beforeAction(jobId, msg.sig, data);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `_status` is updated
+    ╭▸ src/AgenticJobEscrow.sol:405:13
+    │
+405 │             IACPHook(hook).afterAction(jobId, msg.sig, data);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:184:9
+    │
+184 │         emit ProviderSet(jobId, provider_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:207:9
+    │
+207 │         emit BudgetSet(jobId, amount_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:238:9
+    │
+238 │         emit JobFunded(jobId, budget);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/AgenticJobEscrow.sol:236:13
+    │
+236 │         if (token.balanceOf(address(this)) - balBefore != budget) revert FeeOnTransferNotSupported();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:262:9
+    │
+262 │         emit WorkSubmitted(jobId, deliverable_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/AgenticJobEscrow.sol:275:13
+    │
+275 │         if (block.timestamp >= job.expiredAt) revert JobExpired();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/USDT0Mock.sol:126:13
+    │
+126 │         if (block.timestamp <= validAfter) revert AuthorizationNotYetValid();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/USDT0Mock.sol:127:13
+    │
+127 │         if (block.timestamp >= validBefore) revert AuthorizationExpired();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:301:9
+    │
+301 │         emit JobCompleted(jobId, providerPayout, evaluatorFee, platformFee);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[uninitialized-local]: local variable is read before being initialized
+    ╭▸ src/SigilGateHook.sol:192:25
+    │
+192 │         for (uint256 i; i < policies.length;) {
+    │                         ━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ src/SigilGateHook.sol:193:18
+    │
+193 │             if (!sigil.isCompliant(wallet, policies[i])) {
+    │                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ src/SigilGateHook.sol:194:17
+    │
+194 │                 revert NotCompliant(wallet, policies[i]);
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/USDT0Mock.sol:150:9
+    │
+150 │         emit AuthorizationUsed(from, nonce);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/AgenticJobEscrow.sol:317:17
+    │
+317 │             if (block.timestamp >= job.expiredAt) revert JobExpired();
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AgenticJobEscrow.sol:336:9
+    │
+336 │         emit JobRejected(jobId, msg.sender, reason_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/AgenticJobEscrow.sol:346:13
+    │
+346 │         if (block.timestamp < job.expiredAt) revert NotExpired();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+cd plugin && ../scripts/with-env.sh npm run build
+
+> @s0nderlabs/souq-mcp@1.3.1 build
+> tsc
+
+./scripts/with-env.sh node plugin/dist/local/deploy.js
+{
+  "status": "PASS",
+  "reused": true,
+  "manifest": "/home/cd233/CODE/AgentBounty/deployments/course-local.json",
+  "evidence": "/home/cd233/CODE/AgentBounty/evidence/m1-20261010-chain/deploy-2026-10-10T14-18-33.262Z-QKFjpA"
+}
+
+./scripts/with-env.sh node plugin/dist/local/deploy.js --seed
+{
+  "status": "PASS",
+  "action": "seed",
+  "token": "BOUNTY (valueless)",
+  "clientBalance": "10000000000",
+  "evidence": "/home/cd233/CODE/AgentBounty/evidence/m1-20261010-chain/seed-2026-10-10T14-18-34.178Z-4Rzh78"
+}
+
+./scripts/with-env.sh node --test plugin/dist/local/agy.test.js plugin/dist/local/live-evidence.test.js plugin/dist/local/storage.test.js
+TAP version 13
+# Subtest: strict stream parsing binds final source and real usage without trusting advertised tools
+ok 1 - strict stream parsing binds final source and real usage without trusting advertised tools
+  ---
+  duration_ms: 1.802542
+  type: 'test'
+  ...
+# Subtest: tool steps, incomplete/error results, extra keys, wrong conversation and duplicate results are rejected
+ok 2 - tool steps, incomplete/error results, extra keys, wrong conversation and duplicate results are rejected
+  ---
+  duration_ms: 0.938322
+  type: 'test'
+  ...
+# Subtest: generation environment drops role/model secrets and project Wrangler configuration
+ok 3 - generation environment drops role/model secrets and project Wrangler configuration
+  ---
+  duration_ms: 0.175163
+  type: 'test'
+  ...
+# Subtest: repair prompt contains only explicitly provided public inputs and names one allowed file
+ok 4 - repair prompt contains only explicitly provided public inputs and names one allowed file
+  ---
+  duration_ms: 0.870785
+  type: 'test'
+  ...
+# Subtest: actual child process capture enforces exit status, an empty workspace and no secret env
+ok 5 - actual child process capture enforces exit status, an empty workspace and no secret env
+  ---
+  duration_ms: 67.735112
+  type: 'test'
+  ...
+# Subtest: watchdog kills a stalled CLI and response-size limits stop runaway output
+ok 6 - watchdog kills a stalled CLI and response-size limits stop runaway output
+  ---
+  duration_ms: 134.963245
+  type: 'test'
+  ...
+# Subtest: a tool event terminates the CLI while preserving the received evidence
+ok 7 - a tool event terminates the CLI while preserving the received evidence
+  ---
+  duration_ms: 27.822172
+  type: 'test'
+  ...
+# Subtest: controlled run loader finds both modes and rejects path traversal and duplicate identities
+ok 8 - controlled run loader finds both modes and rejects path traversal and duplicate identities
+  ---
+  duration_ms: 17.617196
+  type: 'test'
+  ...
+# Subtest: controlled run loader rejects live claims under the scripted root and symlinked evidence
+ok 9 - controlled run loader rejects live claims under the scripted root and symlinked evidence
+  ---
+  duration_ms: 3.594399
+  type: 'test'
+  ...
+# Subtest: live evidence checks reject invented calls, changed request bytes and redirected response files
+ok 10 - live evidence checks reject invented calls, changed request bytes and redirected response files
+  ---
+  duration_ms: 9.617189
+  type: 'test'
+  ...
+# Subtest: live candidate and final execution remain bound to the parsed CLI response
+ok 11 - live candidate and final execution remain bound to the parsed CLI response
+  ---
+  duration_ms: 34.978352
+  type: 'test'
+  ...
+# Subtest: artifact verification binds exact bytes to CID, content hash, commitment and size
+ok 12 - artifact verification binds exact bytes to CID, content hash, commitment and size
+  ---
+  duration_ms: 8.900474
+  type: 'test'
+  ...
+# Subtest: logical paths reject traversal, absolute paths, ambiguous separators and unsafe characters
+ok 13 - logical paths reject traversal, absolute paths, ambiguous separators and unsafe characters
+  ---
+  duration_ms: 9.406617
+  type: 'test'
+  ...
+# Subtest: task, delivery, report and run contracts reject unknown versions and inconsistent mode claims
+ok 14 - task, delivery, report and run contracts reject unknown versions and inconsistent mode claims
+  ---
+  duration_ms: 4.916639
+  type: 'test'
+  ...
+# Subtest: live run contract preserves every CLI attempt and prevents scripted relabeling
+ok 15 - live run contract preserves every CLI attempt and prevents scripted relabeling
+  ---
+  duration_ms: 2.422805
+  type: 'test'
+  ...
+# Subtest: live delivery requires matching agy controller and nonzero generation attempts
+ok 16 - live delivery requires matching agy controller and nonzero generation attempts
+  ---
+  duration_ms: 1.3492
+  type: 'test'
+  ...
+# Subtest: Kubo configuration accepts only credential-free HTTP 127.0.0.1 endpoints
+ok 17 - Kubo configuration accepts only credential-free HTTP 127.0.0.1 endpoints
+  ---
+  duration_ms: 0.414091
+  type: 'test'
+  ...
+# Subtest: Kubo put uses the frozen import parameters and independently retrieves exact bytes
+ok 18 - Kubo put uses the frozen import parameters and independently retrieves exact bytes
+  ---
+  duration_ms: 50.697812
+  type: 'test'
+  ...
+# Subtest: Kubo refuses redirect responses without requesting the redirect target
+ok 19 - Kubo refuses redirect responses without requesting the redirect target
+  ---
+  duration_ms: 8.965916
+  type: 'test'
+  ...
+# Subtest: Kubo upload CID substitution and retrieved content tampering stop packaging
+ok 20 - Kubo upload CID substitution and retrieved content tampering stop packaging
+  ---
+  duration_ms: 22.732604
+  type: 'test'
+  ...
+# Subtest: Kubo rejects empty or oversized uploads before any request and limits streamed downloads
+ok 21 - Kubo rejects empty or oversized uploads before any request and limits streamed downloads
+  ---
+  duration_ms: 5.417753
+  type: 'test'
+  ...
+# Subtest: archived recovery refuses changed bytes and symbolic links
+ok 22 - archived recovery refuses changed bytes and symbolic links
+  ---
+  duration_ms: 10.084569
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 590.769046
+./scripts/with-env.sh node plugin/dist/local/live.js all
+{"ok":true,"runId":"c20d5816-fef4-46e1-9547-aedf44c6604b","templateId":"dedupe-stable-v1","scenario":"success","mode":"live","modelCalls":1,"jobId":"7","verdict":"pass","evidence":"/home/cd233/CODE/AgentBounty/evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/evidence.json"}
+{"ok":true,"runId":"d9bf0c2d-71d6-4b88-89db-005cca987d87","templateId":"merge-intervals-v1","scenario":"success","mode":"live","modelCalls":1,"jobId":"8","verdict":"pass","evidence":"/home/cd233/CODE/AgentBounty/evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/evidence.json"}
+./scripts/with-env.sh node plugin/dist/local/verify-scripted.js all --mode live
+Usage: verify-scripted all|RUN_UUID
+make: *** [Makefile:113: test-live] Error 1

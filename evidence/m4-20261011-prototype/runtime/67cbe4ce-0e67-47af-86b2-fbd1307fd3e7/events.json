@@ -1,0 +1,90 @@
+[
+  {
+    "seq": 1,
+    "at": "2026-10-11T09:24:36.906Z",
+    "type": "Queued",
+    "message": "运行已保存，等待受控Worker。"
+  },
+  {
+    "seq": 2,
+    "at": "2026-10-11T09:24:38.336Z",
+    "type": "Generating",
+    "message": "预设修复；模型调用0，公开与私有执行仍实际运行。"
+  },
+  {
+    "seq": 3,
+    "at": "2026-10-11T09:24:40.089Z",
+    "type": "Packaging",
+    "message": "公开结果已记录，正在打包固定候选。"
+  },
+  {
+    "seq": 4,
+    "at": "2026-10-11T09:24:40.686Z",
+    "type": "TransactionConfirmed",
+    "message": "submit 已确认。",
+    "data": {
+      "hash": "0x722443f66f3efd2aa8e694ba205649d65bbefe1d01d8a31032335518ac67a20d",
+      "role": "provider",
+      "blockNumber": "112"
+    }
+  },
+  {
+    "seq": 5,
+    "at": "2026-10-11T09:24:40.697Z",
+    "type": "Submitted",
+    "message": "Provider提交已确认，交由独立Evaluator进程。"
+  },
+  {
+    "seq": 6,
+    "at": "2026-10-11T09:24:41.479Z",
+    "type": "Evaluating",
+    "message": "独立Evaluator从Kubo取回固定候选，运行私有案例。"
+  },
+  {
+    "seq": 7,
+    "at": "2026-10-11T09:24:44.669Z",
+    "type": "TransactionConfirmed",
+    "message": "complete 已确认。",
+    "data": {
+      "hash": "0x8ede4665cf7968b8240f2267cad4d4248bb3bdd37bb73faf1069dd573f486d1e",
+      "role": "evaluator",
+      "blockNumber": "113"
+    }
+  },
+  {
+    "seq": 8,
+    "at": "2026-10-11T09:24:44.690Z",
+    "type": "Completed",
+    "message": "独立结算已确认；报告与真实交易输入绑定。"
+  },
+  {
+    "seq": 9,
+    "at": "2026-10-11T09:24:44.930Z",
+    "type": "Fault",
+    "message": "Creation fields mismatch"
+  },
+  {
+    "seq": 10,
+    "at": "2026-10-11T09:24:48.566Z",
+    "type": "Fault",
+    "message": "Evaluator stopped without a confirmed result"
+  },
+  {
+    "seq": 11,
+    "at": "2026-10-11T09:30:28.305Z",
+    "type": "Packaging",
+    "message": "公开结果已记录，正在打包固定候选。"
+  },
+  {
+    "seq": 12,
+    "at": "2026-10-11T09:30:28.625Z",
+    "type": "Submitted",
+    "message": "Provider提交已确认，交由独立Evaluator进程。"
+  },
+  {
+    "seq": 13,
+    "at": "2026-10-11T09:30:29.788Z",
+    "type": "Completed",
+    "message": "独立结算已确认；报告与真实交易输入绑定。"
+  }
+]

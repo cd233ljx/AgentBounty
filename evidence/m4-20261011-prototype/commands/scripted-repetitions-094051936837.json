@@ -1,0 +1,21 @@
+{
+  "label": "scripted-repetitions",
+  "command": [
+    "./scripts/with-env.sh",
+    "python",
+    "scripts/prototype-repeat.py",
+    "--mode",
+    "scripted",
+    "--per-template",
+    "5",
+    "--output",
+    "evidence/m4-20261011-prototype/scripted-repetitions"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T09:40:51.936871+00:00",
+  "finishedAt": "2026-10-11T09:43:11.405450+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/scripted-repetitions-094051936837.log",
+  "logSha256": "f9e7e12363391c78822c26be335c74c883d937701c2f46fbce3a8f16ab0d6869"
+}

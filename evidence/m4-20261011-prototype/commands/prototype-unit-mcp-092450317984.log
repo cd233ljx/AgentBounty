@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: canonical JSON binds key order consistently and rejects non-JSON primitives
+ok 1 - canonical JSON binds key order consistently and rejects non-JSON primitives
+  ---
+  duration_ms: 3.242537
+  type: 'test'
+  ...
+# Subtest: EIP-191 message freezes all scope fields and durable nonces survive restart
+ok 2 - EIP-191 message freezes all scope fields and durable nonces survive restart
+  ---
+  duration_ms: 9.470663
+  type: 'test'
+  ...
+# Subtest: changed request body, action, job, role and signer fail before consuming nonce
+ok 3 - changed request body, action, job, role and signer fail before consuming nonce
+  ---
+  duration_ms: 15.412858
+  type: 'test'
+  ...
+# Subtest: same requestId cannot be rebound and parallel consumption admits only one action
+ok 4 - same requestId cannot be rebound and parallel consumption admits only one action
+  ---
+  duration_ms: 14.470275
+  type: 'test'
+  ...
+# Subtest: done response is replayed after restart and expiry without a new nonce or work
+ok 5 - done response is replayed after restart and expiry without a new nonce or work
+  ---
+  duration_ms: 11.789893
+  type: 'test'
+  ...
+# Subtest: unused expired challenge rejects old signature and obtains a fresh monotonic nonce
+ok 6 - unused expired challenge rejects old signature and obtains a fresh monotonic nonce
+  ---
+  duration_ms: 6.557848
+  type: 'test'
+  ...
+# Subtest: pending run acceptance recovers original result without rerunning the action
+ok 7 - pending run acceptance recovers original result without rerunning the action
+  ---
+  duration_ms: 15.753754
+  type: 'test'
+  ...
+# Subtest: pending unknown request remains blocked and modified deployment rejects old authorization
+ok 8 - pending unknown request remains blocked and modified deployment rejects old authorization
+  ---
+  duration_ms: 9.061391
+  type: 'test'
+  ...
+# Subtest: compiled ABI log decode deduplicates transaction/logIndex and preserves job scope
+ok 9 - compiled ABI log decode deduplicates transaction/logIndex and preserves job scope
+  ---
+  duration_ms: 28.93608
+  type: 'test'
+  ...
+# Subtest: checkpoint persistence avoids replay after restart and follows only new blocks
+ok 10 - checkpoint persistence avoids replay after restart and follows only new blocks
+  ---
+  duration_ms: 5.888207
+  type: 'test'
+  ...
+# Subtest: canonical hash replacement rebuilds stale chain facts and emits reset even for a job filter
+ok 11 - canonical hash replacement rebuilds stale chain facts and emits reset even for a job filter
+  ---
+  duration_ms: 6.765837
+  type: 'test'
+  ...
+# Subtest: head rewind rebuilds from deployment and keeps cursor monotonic
+ok 12 - head rewind rebuilds from deployment and keeps cursor monotonic
+  ---
+  duration_ms: 3.832768
+  type: 'test'
+  ...
+# Subtest: signed notices are idempotent and cannot masquerade as RPC chain events
+ok 13 - signed notices are idempotent and cannot masquerade as RPC chain events
+  ---
+  duration_ms: 3.679885
+  type: 'test'
+  ...
+# Subtest: invalid cursors, limits and job filters fail before any RPC access
+ok 14 - invalid cursors, limits and job filters fail before any RPC access
+  ---
+  duration_ms: 2.67242
+  type: 'test'
+  ...
+# Subtest: replaced sampled head never commits an inconsistent checkpoint
+ok 15 - replaced sampled head never commits an inconsistent checkpoint
+  ---
+  duration_ms: 3.216626
+  type: 'test'
+  ...
+# Subtest: indexes cannot be reused with a different deployment
+ok 16 - indexes cannot be reused with a different deployment
+  ---
+  duration_ms: 2.584
+  type: 'test'
+  ...
+# Subtest: role tool union covers all 13 required tools without exposing evaluator decisions to Provider
+ok 17 - role tool union covers all 13 required tools without exposing evaluator decisions to Provider
+  ---
+  duration_ms: 1.446769
+  type: 'test'
+  ...
+# Subtest: real SDK stdio initialization, tool enumeration, read-only call and role denial
+ok 18 - real SDK stdio initialization, tool enumeration, read-only call and role denial
+  ---
+  duration_ms: 3661.620434
+  type: 'test'
+  ...
+# Subtest: HTTP public run keeps navigation/recovery metadata and strips private journal and model invocation files
+ok 19 - HTTP public run keeps navigation/recovery metadata and strips private journal and model invocation files
+  ---
+  duration_ms: 1.654688
+  type: 'test'
+  ...
+# Subtest: HTTP errors disclose structured safe errors without original exception paths or schema values
+ok 20 - HTTP errors disclose structured safe errors without original exception paths or schema values
+  ---
+  duration_ms: 1.409893
+  type: 'test'
+  ...
+# Subtest: bounded storage response checks stream bytes and rejects oversized or empty bodies
+ok 21 - bounded storage response checks stream bytes and rejects oversized or empty bodies
+  ---
+  duration_ms: 3.46149
+  type: 'test'
+  ...
+# Subtest: template catalog describes only actual frozen templates
+ok 22 - template catalog describes only actual frozen templates
+  ---
+  duration_ms: 0.168318
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4214.220235

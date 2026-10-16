@@ -1,0 +1,11 @@
+{"number": 1, "templateId": "dedupe-stable-v1", "jobId": "20", "runId": "8bc9323d-d536-4e0a-9140-fa277ae78180", "passed": true, "stage": "Completed", "modelCalls": 0, "businessSeconds": 8.815}
+{"number": 2, "templateId": "merge-intervals-v1", "jobId": "21", "runId": "a2d2ad9f-08c9-4d5e-9eaf-6bb8a900a08a", "passed": true, "stage": "Completed", "modelCalls": 0, "businessSeconds": 8.966}
+{"number": 3, "templateId": "dedupe-stable-v1", "jobId": "22", "runId": "82b544d7-4b8e-4742-bb73-c2a08a5a977f", "passed": true, "stage": "Completed", "modelCalls": 0, "businessSeconds": 9.129}
+{"number": 4, "templateId": "merge-intervals-v1", "jobId": "23", "runId": "8fa0192a-95a0-4747-ad0f-9645b60af948", "passed": true, "stage": "Completed", "modelCalls": 0, "businessSeconds": 9.045}
+{"number": 5, "templateId": "dedupe-stable-v1", "jobId": "24", "runId": "25a76737-4699-4843-9882-6c73059d5e13", "passed": true, "stage": "Completed", "modelCalls": 0, "businessSeconds": 8.965}
+{"number": 6, "templateId": "merge-intervals-v1", "jobId": "25", "runId": "5237ec50-1d92-446f-a412-49853e58e8a5", "passed": true, "stage": "Completed", "modelCalls": 0, "businessSeconds": 8.915}
+{"number": 7, "templateId": "dedupe-stable-v1", "jobId": "26", "runId": "f4c68301-2ede-4720-8861-442459076f98", "passed": true, "stage": "Completed", "modelCalls": 0, "businessSeconds": 8.887}
+{"number": 8, "templateId": "merge-intervals-v1", "jobId": "27", "runId": "2c8a3b0a-4f61-439d-b17b-32ad69730bd4", "passed": true, "stage": "Completed", "modelCalls": 0, "businessSeconds": 9.025}
+{"number": 9, "templateId": "dedupe-stable-v1", "jobId": "28", "runId": "1c971d60-f96c-4f73-85e3-a7e0010c76d6", "passed": true, "stage": "Completed", "modelCalls": 0, "businessSeconds": 8.853}
+{"number": 10, "templateId": "merge-intervals-v1", "jobId": "29", "runId": "798b7e05-0ce4-4da4-8226-b48f18da64d0", "passed": true, "stage": "Completed", "modelCalls": 0, "businessSeconds": 9.047}
+{"mode": "scripted", "passed": 10, "planned": 10, "summary": "evidence/m4-20261011-prototype/scripted-repetitions/summary.json"}

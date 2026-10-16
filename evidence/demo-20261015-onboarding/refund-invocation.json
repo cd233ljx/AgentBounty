@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "agentbounty.guided-refund.v1",
+  "startedAt": "2026-10-15T06:32:39.966Z",
+  "templateId": "dedupe-stable-v1",
+  "mode": "scripted",
+  "scenario": "reject",
+  "stage": "Rejected",
+  "runId": "2258a45a-565c-4201-9c3e-28a26a341546",
+  "jobId": "57",
+  "status": "PASS",
+  "modelCalls": 0,
+  "publicTests": {
+    "total": 4,
+    "passed": 2,
+    "failed": 2,
+    "timedOut": 0
+  },
+  "independentTests": {
+    "total": 6,
+    "passed": 2,
+    "failed": 4,
+    "timedOut": 0
+  },
+  "settlement": {
+    "reportCid": "bafkreiebh3ypbjry53y53auvtnwqf3ldulgyzwnwm2gdkkhnkyfll7echu",
+    "reason": "0x21ad8d0afab5eaf9edd6b3462bbd29a2444a555ab0309b9481e0d94f0fb86b1e",
+    "decodedReason": "0x21ad8d0afab5eaf9edd6b3462bbd29a2444a555ab0309b9481e0d94f0fb86b1e",
+    "transactionHash": "0x538d012418e64b29f094f492827be4f54057b2024b88a8069782d453c0c656c1",
+    "verified": true
+  },
+  "finishedAt": "2026-10-15T06:32:53.469Z"
+}

@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: verification CLI accepts legacy targets and explicit modes while rejecting ambiguous arguments
+ok 1 - verification CLI accepts legacy targets and explicit modes while rejecting ambiguous arguments
+  ---
+  duration_ms: 1.824822
+  type: 'test'
+  ...
+# Subtest: verification CLI rejects an explicit UUID mode mismatch before contacting chain or Kubo
+ok 2 - verification CLI rejects an explicit UUID mode mismatch before contacting chain or Kubo
+  ---
+  duration_ms: 384.825785
+  type: 'test'
+  ...
+# Subtest: controlled run loader finds both modes and rejects path traversal and duplicate identities
+ok 3 - controlled run loader finds both modes and rejects path traversal and duplicate identities
+  ---
+  duration_ms: 8.640318
+  type: 'test'
+  ...
+# Subtest: controlled run loader rejects live claims under the scripted root and symlinked evidence
+ok 4 - controlled run loader rejects live claims under the scripted root and symlinked evidence
+  ---
+  duration_ms: 3.404291
+  type: 'test'
+  ...
+# Subtest: live evidence checks reject invented calls, changed request bytes and redirected response files
+ok 5 - live evidence checks reject invented calls, changed request bytes and redirected response files
+  ---
+  duration_ms: 9.517458
+  type: 'test'
+  ...
+# Subtest: live candidate and final execution remain bound to the parsed CLI response
+ok 6 - live candidate and final execution remain bound to the parsed CLI response
+  ---
+  duration_ms: 75.96374
+  type: 'test'
+  ...
+# Subtest: unavailable private execution is preserved; successful retry is reused and tampering blocks recovery
+ok 7 - unavailable private execution is preserved; successful retry is reused and tampering blocks recovery
+  ---
+  duration_ms: 10.086529
+  type: 'test'
+  ...
+# Subtest: per-run control serializes concurrent launch/cancel metadata actions and releases after errors
+ok 8 - per-run control serializes concurrent launch/cancel metadata actions and releases after errors
+  ---
+  duration_ms: 45.827634
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 866.238984

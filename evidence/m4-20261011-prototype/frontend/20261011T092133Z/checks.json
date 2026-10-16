@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-10-11T09:22:01.845367+00:00",
+  "checks": [
+    {
+      "check": "typecheck",
+      "command": [
+        "npx",
+        "tsc",
+        "--noEmit"
+      ],
+      "cwd": "frontend",
+      "exitCode": 0,
+      "durationSeconds": 3.665,
+      "status": "PASS",
+      "log": "evidence/m4-20261011-prototype/frontend/20261011T092133Z/typecheck.log"
+    },
+    {
+      "check": "build",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "frontend",
+      "exitCode": 0,
+      "durationSeconds": 24.904,
+      "status": "PASS",
+      "log": "evidence/m4-20261011-prototype/frontend/20261011T092133Z/build.log"
+    },
+    {
+      "check": "typecheck-final",
+      "command": [
+        "npx",
+        "tsc",
+        "--noEmit"
+      ],
+      "cwd": "frontend",
+      "exitCode": 0,
+      "durationSeconds": 9.193,
+      "status": "PASS",
+      "log": "evidence/m4-20261011-prototype/frontend/20261011T092133Z/typecheck-final.log"
+    },
+    {
+      "check": "lint-prototype",
+      "command": [
+        "npx",
+        "eslint",
+        "src/components/prototype-app.tsx",
+        "src/lib/prototype-api.ts",
+        "src/lib/prototype-wallet.ts",
+        "src/app/api/prototype/",
+        "src/app/jobs/",
+        "src/app/create/",
+        "src/app/agents/",
+        "src/app/runs/",
+        "src/app/evidence/",
+        "src/app/demo/"
+      ],
+      "cwd": "frontend",
+      "exitCode": 0,
+      "durationSeconds": 2.543,
+      "status": "PASS",
+      "log": "evidence/m4-20261011-prototype/frontend/20261011T092133Z/lint-prototype.log"
+    }
+  ]
+}

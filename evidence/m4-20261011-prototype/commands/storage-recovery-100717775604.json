@@ -1,0 +1,15 @@
+{
+  "label": "storage-recovery",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-storage-recovery-check.mjs"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:07:17.775646+00:00",
+  "finishedAt": "2026-10-11T10:07:36.961392+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/storage-recovery-100717775604.log",
+  "logSha256": "f43d11b34b4d05065ba89812dfbe28dba69cf1df79e53b86ad6505707f1f51ac"
+}

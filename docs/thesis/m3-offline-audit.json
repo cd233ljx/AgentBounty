@@ -1,0 +1,141 @@
+{
+  "scope": "Archive-only audit; no network or model call",
+  "checks": [
+    {
+      "jobId": "7",
+      "sourcePath": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/evidence.json",
+      "receiptChecks": true,
+      "checks": [
+        {
+          "kind": "input",
+          "contentHashMatches": true,
+          "cidCommitmentMatches": true
+        },
+        {
+          "kind": "public-cases",
+          "contentHashMatches": true,
+          "cidCommitmentMatches": true
+        },
+        {
+          "kind": "task",
+          "contentHashMatches": true,
+          "cidCommitmentMatches": true
+        },
+        {
+          "kind": "candidate",
+          "contentHashMatches": true,
+          "cidCommitmentMatches": true
+        },
+        {
+          "kind": "delivery",
+          "contentHashMatches": true,
+          "cidCommitmentMatches": true
+        },
+        {
+          "kind": "report",
+          "contentHashMatches": true,
+          "cidCommitmentMatches": true
+        }
+      ],
+      "settlementFunction": "complete",
+      "settlementJobId": "7",
+      "reasonMatches": true,
+      "reportCommitmentMatches": true,
+      "candidateResponseMatches": true,
+      "stepTypes": [
+        "user_input",
+        "agent_response",
+        "agent_response",
+        "agent_response",
+        "agent_response"
+      ],
+      "initPermissionMode": "always-proceed",
+      "cliResultStatus": "SUCCESS",
+      "usage": {
+        "input_tokens": 14505,
+        "output_tokens": 684,
+        "thinking_tokens": 640,
+        "cache_read_tokens": 0,
+        "total_tokens": 15189
+      },
+      "verifiedModelId": null,
+      "observedToolSteps": 0,
+      "responseRequestAndCandidateSha256Verified": true
+    },
+    {
+      "jobId": "8",
+      "sourcePath": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/evidence.json",
+      "receiptChecks": true,
+      "checks": [
+        {
+          "kind": "input",
+          "contentHashMatches": true,
+          "cidCommitmentMatches": true
+        },
+        {
+          "kind": "public-cases",
+          "contentHashMatches": true,
+          "cidCommitmentMatches": true
+        },
+        {
+          "kind": "task",
+          "contentHashMatches": true,
+          "cidCommitmentMatches": true
+        },
+        {
+          "kind": "candidate",
+          "contentHashMatches": true,
+          "cidCommitmentMatches": true
+        },
+        {
+          "kind": "delivery",
+          "contentHashMatches": true,
+          "cidCommitmentMatches": true
+        },
+        {
+          "kind": "report",
+          "contentHashMatches": true,
+          "cidCommitmentMatches": true
+        }
+      ],
+      "settlementFunction": "complete",
+      "settlementJobId": "8",
+      "reasonMatches": true,
+      "reportCommitmentMatches": true,
+      "candidateResponseMatches": true,
+      "stepTypes": [
+        "user_input",
+        "agent_response",
+        "agent_response",
+        "agent_response",
+        "agent_response",
+        "agent_response",
+        "agent_response",
+        "agent_response",
+        "agent_response",
+        "agent_response",
+        "agent_response",
+        "agent_response",
+        "agent_response",
+        "agent_response",
+        "agent_response",
+        "agent_response",
+        "agent_response",
+        "agent_response",
+        "agent_response"
+      ],
+      "initPermissionMode": "always-proceed",
+      "cliResultStatus": "SUCCESS",
+      "usage": {
+        "input_tokens": 14704,
+        "output_tokens": 1629,
+        "thinking_tokens": 1496,
+        "cache_read_tokens": 0,
+        "total_tokens": 16333
+      },
+      "verifiedModelId": null,
+      "observedToolSteps": 0,
+      "responseRequestAndCandidateSha256Verified": true
+    }
+  ]
+}

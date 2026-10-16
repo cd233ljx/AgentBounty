@@ -1,0 +1,19 @@
+{
+  "label": "runtime-scripted-smoke",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "plugin/dist/local/prototype/runtime.js",
+    "run-new",
+    "dedupe-stable-v1",
+    "success",
+    "scripted"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T09:14:45.570372+00:00",
+  "finishedAt": "2026-10-11T09:14:59.313708+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/runtime-scripted-smoke-091445570340.log",
+  "logSha256": "f939b77489aea709793b29ffec6e7016950ff7d0c9f2ab02510726e1bab1811a"
+}

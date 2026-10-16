@@ -1,0 +1,16 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "--test",
+    "plugin/dist/local/agy.test.js",
+    "plugin/dist/local/live-evidence.test.js",
+    "plugin/dist/local/storage.test.js"
+  ],
+  "startedAt": "2026-10-10T14:17:15.133869+00:00",
+  "finishedAt": "2026-10-10T14:17:15.779680+00:00",
+  "durationSeconds": 0.646,
+  "exitCode": 0,
+  "result": "PASS",
+  "log": "adapter-tests-first.log"
+}

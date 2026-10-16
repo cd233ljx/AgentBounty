@@ -1,0 +1,17 @@
+{
+  "label": "runtime-control",
+  "command": [
+    "./scripts/with-env.sh",
+    "env",
+    "AGENTBOUNTY_CONTROL_OUTPUT=evidence/m4-20261011-prototype/runtime-control-final",
+    "node",
+    "scripts/prototype-runtime-control-check.mjs"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T09:33:07.400296+00:00",
+  "finishedAt": "2026-10-11T09:33:20.700609+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/runtime-control-093307400264.log",
+  "logSha256": "1306d7133c4b9769e09e7599362f1df9049aa7b312d6568e768d8412f809643c"
+}

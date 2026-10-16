@@ -1,0 +1,16 @@
+{
+  "label": "plugin-build-final",
+  "command": [
+    "../scripts/with-env.sh",
+    "npm",
+    "run",
+    "build"
+  ],
+  "cwd": "plugin",
+  "startedAt": "2026-10-11T09:34:04.039034+00:00",
+  "finishedAt": "2026-10-11T09:34:12.357344+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/plugin-build-final-093404038976.log",
+  "logSha256": "c3109f3a8085c2e108f078396344d07de5e7f533eab7fa71f303d627abeed5c7"
+}

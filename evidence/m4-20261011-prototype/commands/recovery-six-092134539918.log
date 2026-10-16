@@ -1,0 +1,7 @@
+{"point":"create","runId":"cc5ce7f8-5f55-4149-be6b-bcc9dd112bb8","jobId":"11","status":"PASS","originalHash":"0xa725e82847be61597c874ab8646c937c4820e24841cda62b21a9464cc2fa9c0b"}
+{"point":"set-budget","runId":"8d571e23-bc04-4041-b235-f4029c09a6c7","jobId":"12","status":"PASS","originalHash":"0x974a7b377f880e0a78b40ad44b7c0b6f721a7b284336ffb983f19b746ece4a50"}
+{"point":"approve","runId":"b4cd1e4d-245f-4bd5-80b9-c81c2649b8d3","jobId":"13","status":"PASS","originalHash":"0x865b5e8cbc5d0c0c016cc3751ec5716b4fcb7d1bb0540d0c69445078e9cbc552"}
+{"point":"fund","runId":"c603ae6a-47c0-4a17-89d1-b0feae543870","jobId":"14","status":"PASS","originalHash":"0x683fa655ae2bfbc7240c90a4a26ce26fe485b404a512bb8200779f379b9dd9ed"}
+{"point":"submit","runId":"4002d3e9-d561-4248-afc6-00c2cfaac414","jobId":"15","status":"PASS","originalHash":"0xf1f6333979da4c221b67679a463e7a2ca3929e480663ae9ef6a89d8c43513836"}
+{"point":"complete","runId":"0022ab9b-f956-44a8-962b-01f266ce6d2b","jobId":"16","status":"PASS","originalHash":"0x79abbac7bd9c2cd130721c5082d6a6c93a0f04003237dabf5793e1482af77f8e"}
+{"status":"PASS","completed":6,"expected":6,"evidence":"/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/recovery-final/recovery-summary.json"}

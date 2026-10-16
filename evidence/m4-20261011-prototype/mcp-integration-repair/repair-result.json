@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-10-11T09:31:04.355Z",
+  "runId": "67cbe4ce-0e67-47af-86b2-fbd1307fd3e7",
+  "jobId": "17",
+  "status": "PASS",
+  "verified": true,
+  "originalSixHashesPreserved": true,
+  "finalCommands": [
+    "create",
+    "set-provider",
+    "set-budget",
+    "approve",
+    "fund",
+    "submit",
+    "complete"
+  ],
+  "nonces": {
+    "client": 71,
+    "provider": 17,
+    "evaluator": 16
+  },
+  "expectedWithoutNewTransactions": {
+    "client": 71,
+    "provider": 17,
+    "evaluator": 16
+  },
+  "noNewTransactionNonce": true,
+  "journal": [
+    {
+      "key": "submit",
+      "role": "provider",
+      "state": "confirmed",
+      "hash": "0x722443f66f3efd2aa8e694ba205649d65bbefe1d01d8a31032335518ac67a20d",
+      "nonce": 16,
+      "blockNumber": "112",
+      "recovered": true
+    },
+    {
+      "key": "complete",
+      "role": "evaluator",
+      "state": "confirmed",
+      "hash": "0x8ede4665cf7968b8240f2267cad4d4248bb3bdd37bb73faf1069dd573f486d1e",
+      "nonce": 15,
+      "blockNumber": "113",
+      "recovered": true
+    }
+  ]
+}

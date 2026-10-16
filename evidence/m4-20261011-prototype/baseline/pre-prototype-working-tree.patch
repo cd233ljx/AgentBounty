@@ -1,0 +1,1265 @@
+diff --git a/Makefile b/Makefile
+index 47b0b7a..49c620e 100644
+--- a/Makefile
++++ b/Makefile
+@@ -4,7 +4,7 @@ MODE ?= chain
+ ENV := ./scripts/with-env.sh
+ COMPOSE := docker compose -f infra/compose.local.yaml
+ 
+-.PHONY: doctor bootstrap build typecheck lint test up stop down status check-services relay-bundle local-build deploy-local seed-demo demo-success demo-reject demo-expiry test-e2e cli test-scripted verify-scripted web
++.PHONY: doctor bootstrap build typecheck lint test up stop down status check-services relay-bundle local-build deploy-local seed-demo demo-success demo-reject demo-expiry test-e2e cli test-scripted verify-scripted test-live verify-live web
+ 
+ doctor:
+ 	$(ENV) python scripts/doctor.py
+@@ -30,7 +30,7 @@ test:
+ 
+ # Starts infrastructure only; application services come in later milestones.
+ up:
+-	@test "$(PROFILE)" = "course-local-scripted" || { echo 'Only PROFILE=course-local-scripted is prepared'; exit 2; }
++	@case "$(PROFILE)" in course-local-scripted|course-local-live) ;; *) echo 'Supported profiles: course-local-scripted, course-local-live'; exit 2;; esac
+ 	mkdir -p .local-data/anvil
+ 	$(COMPOSE) up -d --wait --wait-timeout 60
+ 
+@@ -67,9 +67,12 @@ demo-success: seed-demo
+ else ifeq ($(MODE),scripted)
+ demo-success: seed-demo
+ 	$(ENV) node plugin/dist/local/scripted.js success $(TEMPLATE)
++else ifeq ($(MODE),live)
++demo-success: seed-demo
++	$(ENV) node plugin/dist/local/live.js success $(TEMPLATE)
+ else
+ demo-success:
+-	@echo 'Implemented modes: chain (synthetic commitments), scripted (real Python verification); live/agy integration is deferred'; exit 2
++	@echo 'Supported modes: chain, scripted, live'; exit 2
+ endif
+ 
+ ifeq ($(MODE),scripted)
+@@ -80,7 +83,7 @@ demo-reject: seed-demo
+ 	$(ENV) node plugin/dist/local/demo.js --scenario reject
+ else
+ demo-reject:
+-	@echo 'Implemented modes: chain and scripted; live/agy integration is deferred'; exit 2
++	@echo 'demo-reject supports MODE=chain or MODE=scripted; live model output uses the evaluator verdict'; exit 2
+ endif
+ 
+ demo-expiry: seed-demo
+@@ -103,6 +106,15 @@ test-scripted: seed-demo
+ verify-scripted: local-build
+ 	$(ENV) node plugin/dist/local/verify-scripted.js $(if $(RUN),$(RUN),all)
+ 
++# Explicitly invokes the authenticated local agy CLI; PROFILE alone never starts a model.
++test-live: seed-demo
++	$(ENV) node --test plugin/dist/local/agy.test.js plugin/dist/local/live-evidence.test.js plugin/dist/local/storage.test.js
++	$(ENV) node plugin/dist/local/live.js all
++	$(ENV) node plugin/dist/local/verify-scripted.js all --mode live
++
++verify-live: local-build
++	$(ENV) node plugin/dist/local/verify-scripted.js $(if $(RUN),$(RUN),all) --mode live
++
+ # The Chinese workbench is read-only; role transactions remain in the local CLI.
+ web:
+ 	cd frontend && ../scripts/with-env.sh npm run dev -- --hostname 127.0.0.1 --port 3000
+diff --git a/README.md b/README.md
+index e2ed3cf..b8d4e65 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ 基于 Souq 的 AI Agent 任务交易课设项目。上游固定为 `6bf174a1fc45564ddc39551cb9225dd8abba0b81`，保留 Git 历史和 Apache-2.0 许可证。原说明在 [docs/upstream/README.md](docs/upstream/README.md)，完整需求在 [docs/SPEC.md](docs/SPEC.md)，任务在 [docs/TASKS.md](docs/TASKS.md)。
+ 
+-**当前目标：可运行的课程演示系统。** 在 M1 真实链上闭环之上，现已增加中文只读工作台、两个受控 Python 模板、Kubo 工件和独立容器验收。scripted 修复明确标注为演练，模型调用为 0；真实模型留待后续通过本机 agy 接入。结果、命令和限制见 [Python 演练交接](docs/SCRIPTED_DEMO.md)；原 [M1 链上记录](docs/M1_DEMO.md)保留。
++**本轮真实 agy 课程演示子集已完成。** 本机 agy 真实完成去重与区间合并两个修复任务，各一次 CLI 生成、公开 4/4 和独立私有 6/6 通过，链上实际分账 90/5/5 BOUNTY；独立证据复核、24 项测试、前端构建和 25 项浏览器检查通过，scripted 错误交付退款也完成回归。完整 M3 / P0 仍未完成。命令、首次失败与最终分步验证见 [真实 CLI 演示](docs/LIVE_DEMO.md)，历史 [Python 演练交接](docs/SCRIPTED_DEMO.md)和 [M1 链上记录](docs/M1_DEMO.md)保留。
+ 
+ 2026-10-09 的 [M0 收尾报告](docs/M0_CLOSEOUT.md)保留构建与依赖历史；[验收表](docs/ACCEPTANCE_STATUS.json)持续区分已验证项与 NOT_RUN。原完整 [SPEC](docs/SPEC.md)保持原样，演示范围以 [ADR-0001](docs/adr/0001-course-local-demo.md)、[ADR-0002](docs/adr/0002-scripted-python-demo.md) 和用户当前要求为准。
+ 
+@@ -23,6 +23,26 @@ make web
+ 
+ 每次演练新建 job，保留 `evidence/m2-20261010-demo/runs/<UUID>/` 原始工件与执行记录，以及 `recovery/<environmentId>/job-<id>.json`。没有自动 pending 恢复；交易确认未确定时停止，先按已知 hash 查询，不直接重试。结束时在 Web 终端按 Ctrl+C，再运行 `make stop`，保留链与 Kubo 数据。
+ 
++## 运行真实 agy CLI 演示
++
++以下入口已接入本机现有 agy 登录态和命令 wrapper，实际验收状态见 [LIVE_DEMO.md](docs/LIVE_DEMO.md)。不读取或复制认证文件、不安装或升级 CLI。模型请求只提供公开课程样例，候选代码仍交由既有容器和独立 Evaluator 检查。首次 `test-live` 的最后复核参数错误及修复后的结果单独保留，不为修复入口重复模型或已确认交易。
++
++查看已验证结果只需 `make up PROFILE=course-local-live`、`make verify-live`、`make web`。下方 `make test-live` 会创建两个新任务并实际请求模型；首次整体命令曾 exit 2，修复后已有结果的 `make verify-live` 已独立通过，未为修复末尾入口重跑模型。
++
++```bash
++cd /home/cd233/CODE/AgentBounty
++make up PROFILE=course-local-live
++make test-live
++# 或只运行一个真实模型任务：
++make demo-success MODE=live TEMPLATE=dedupe-stable-v1
++make verify-live
++make web
++```
++
++`PROFILE=course-local-live` 与 scripted 共用本项目 Anvil/Kubo，只启动基础设施；只有 `test-live` 或显式 `MODE=live` 才请求模型。新运行保存到 `evidence/m3-20261010-agy/runs/<UUID>/`，旧 scripted 原件不覆盖。默认请求 `gemini-3.8-flash-low`，可用 `AGENTBOUNTY_AGY_MODEL` 覆盖；请求标签与 CLI 返回的实际身份分开，未返回的 `reportedModel` 记录 null。真实模型失败保留失败证据，不静默改用 scripted。稳定备用入口仍是上方的 `make test-scripted`。
++
++本轮已停止 Web、Anvil 和 Kubo，保留链、存储卷、恢复材料和历史日志。完整验收表当前 27 PASS / 13 NOT_RUN；未运行项与 CLI 权限边界仍明确列在交接文档中。
++
+ ## 运行链上演示
+ 
+ ```bash
+@@ -45,7 +65,7 @@ make stop
+ ./scripts/with-env.sh node plugin/dist/local/verify-evidence.js /absolute/run/evidence.json
+ ```
+ 
+-`MODE=chain` 是 M1 合成数据的真实链上演示，**没有执行 AI 或独立 Python 验收器**，工件只保存在本地；上方 `MODE=scripted` 则实际执行 Python、独立验收与 Kubo 上传。两者都没有调用模型。`MODE=live` 尚未实现，会直接报错。
++`MODE=chain` 是 M1 合成数据的真实链上演示，**没有执行 AI 或独立 Python 验收器**，工件只保存在本地；`MODE=scripted` 实际执行 Python、独立验收与 Kubo 上传，两者均不请求模型。`MODE=live` 显式接入本机 agy，模型和链上结果按实际证据标注，见 [LIVE_DEMO.md](docs/LIVE_DEMO.md)。
+ 
+ ## 开始开发
+ 
+@@ -75,7 +95,7 @@ make status
+ make stop
+ ```
+ 
+-`make up` 当前只启动 Anvil 和 Kubo，并等待它们健康；不启动 Web、Relay、模型、Agent 或 Evaluator。验证结束后默认停止服务，后续按需运行 `make up`。
++`make up` 支持 `PROFILE=course-local-scripted` 和 `PROFILE=course-local-live`，共用原有 Anvil/Kubo 并等待健康；不启动 Web、Relay、模型、Agent 或 Evaluator。验证结束后默认停止服务，后续按需运行 `make up`。
+ 
+ | 基础设施 | 本机地址 | 数据 |
+ |---|---|---|
+@@ -117,7 +137,7 @@ M0 合约 2 套、101 项上游测试通过，核心合约与原测试源码未
+ 
+ 依赖扫描记录了上游锁文件中的现有漏洞告警：frontend 70（critical 1、high 27）、plugin 21（critical 1、high 11）、relay 11（high 5）。本轮为基线复现，没有批量升级依赖。后续发布需要另行处理；项目只允许本地/测试资产。
+ 
+-验收表区分完整 AC 与演示证据；未实际完成的业务验收不得标为通过。当前已有部署、直接 CLI、中文工作台、受控 scripted 执行与独立验收；真实模型、完整 Relay/Indexer/MCP、pending 恢复和重置/导出仍未完成。
++验收表区分完整 AC 与演示证据；未实际完成的业务验收不得标为通过。已有部署、直接 CLI、中文工作台、受控 scripted 执行与独立验收；真实 CLI 的最新状态见 [LIVE_DEMO.md](docs/LIVE_DEMO.md)。完整 Relay/Indexer/MCP、pending 恢复和重置/导出仍未完成。
+ 
+ ## 停止与回滚
+ 
+@@ -134,4 +154,4 @@ M0 合约 2 套、101 项上游测试通过，核心合约与原测试源码未
+ - 阶段通过真实验收后合入 `main`、推送项目仓库并打里程碑标签，代码、文档与脱敏证据同步更新。
+ - 私钥、实际 `.env`、本地链数据、模型凭据、node_modules、工具下载目录和容器卷不入库。
+ - M0 收尾在 `codex/m0-closure` 分支实施，完成后归档为 `m0-complete`；`m0-environment` 仍保留首次环境准备历史。
+-- M0 / M1 已完成，中文工作台和受控 scripted 演练见最新交接。后续按演示需要接本机 agy，不把完整平台工程或 P1 增强作为演示前置条件。
++- M0 / M1 已完成，中文工作台和受控 scripted 演练保留；本轮接入本机 agy CLI，不把完整平台工程、完整课设报告或 P1 增强作为本轮前置条件。
+diff --git a/docs/ACCEPTANCE_STATUS.json b/docs/ACCEPTANCE_STATUS.json
+index 72cee2c..58e7697 100644
+--- a/docs/ACCEPTANCE_STATUS.json
++++ b/docs/ACCEPTANCE_STATUS.json
+@@ -2,25 +2,25 @@
+   "schemaVersion": "agentbounty.acceptance-status.v1",
+   "specVersion": "1.0.0",
+   "generatedOn": "2026-10-10",
+-  "purpose": "保留 M0/M1 历史证据；新增本地 scripted Python/Kubo/独立验收与只读中文工作台的实际验收。完整 live、恢复和平台能力按实际范围保留 NOT_RUN。",
++  "purpose": "保留 M0/M1/scripted 历史证据；新增本机 agy CLI 两模板真实生成、独立验收与链上结算的实际验收。完整恢复和平台能力按实际范围保留 NOT_RUN。",
+   "projectCommit": "6989a2e6b61f12540eb4e8cd9feb82f3a36b9c75",
+   "environment": {
+-    "scope": "course-local-scripted：Anvil 31337、Kubo 离线、两个固定 Python 模板、独立容器验收、只读中文 Web；modelCalls=0，后续本机 agy 接入。",
++    "scope": "course-local-live/scripted：Anvil 31337、Kubo 离线、两个固定 Python 模板、真实 agy CLI 生成、独立容器验收及中文只读 Web；历史 scripted 模型调用仍为0。",
+     "platform": "Linux x86_64 development host",
+-    "profile": "course-local-scripted",
++    "profile": "course-local-live",
+     "chainId": 31337,
+     "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+     "deploymentManifest": "deployments/course-local.json",
+     "versionsManifest": "versions.json",
+     "sourceProjectCommit": "6989a2e6b61f12540eb4e8cd9feb82f3a36b9c75",
+     "sourceHashes": "evidence/m1-20261010-chain/SOURCE_SHA256SUMS",
+-    "implementationSourceHashes": "evidence/m2-20261010-demo/SOURCE_SHA256SUMS"
++    "implementationSourceHashes": "evidence/m3-20261010-agy/SOURCE_SHA256SUMS"
+   },
+-  "runId": "m2-20261010-demo",
++  "runId": "m3-20261010-agy",
+   "summary": {
+-    "pass": 26,
++    "pass": 27,
+     "fail": 0,
+-    "notRun": 14
++    "notRun": 13
+   },
+   "cases": [
+     {
+@@ -478,15 +478,28 @@
+       "id": "AC-21",
+       "scenario": "真实 Agent 成功",
+       "expectedEvidence": "实际模型调用、补丁、公开测试、正式验收和链上结算",
+-      "status": "NOT_RUN",
+-      "actualResult": null,
+-      "command": null,
+-      "runId": null,
+-      "evidencePaths": [],
+-      "limitations": [
+-        "模型接入按用户要求延后，后续通过本机 agy 演示；当前 scripted 全部 modelCalls=0。"
++      "status": "PASS",
++      "actualResult": "job 7 稳定去重和 job 8 区间合并均实际调用本机 agy CLI 生成候选，各一次 CLI 生成（不冒充内部 API 请求数），公开4/4、独立私有6/6通过，工件真实上传取回，六笔成功交易各结算100 BOUNTY为90/5/5。最终 make verify-live 对生成字节、可信测试记录、CID、真实回执、calldata及历史余额独立复核 PASS；页面实际浏览器核对 live 模式与真实代码差异。",
++      "command": [
++        "make test-live PROFILE=course-local-live",
++        "make verify-live",
++        "AGENTBOUNTY_EVIDENCE_DIR=evidence/m3-20261010-agy BROWSER_DEMO_MODE=live ./scripts/with-env.sh node scripts/browser-demo-check.mjs"
+       ],
+-      "partialEvidencePaths": []
++      "runId": "m3-20261010-agy",
++      "evidencePaths": [
++        "evidence/m3-20261010-agy/live-e2e-first.json",
++        "evidence/m3-20261010-agy/live-e2e-first.log",
++        "evidence/m3-20261010-agy/live-verify-final.json",
++        "evidence/m3-20261010-agy/live-verify-final.log",
++        "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/evidence.json",
++        "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/evidence.json",
++        "evidence/m3-20261010-agy/browser-checks-2026-10-10T14-24-11-924Z.json"
++      ],
++      "limitations": [
++        "首次 make test-live 整体 exit 2：两个实际运行均已结算，失败仅发生在末尾 verifier 尚未支持 --mode；修复后单独 make verify-live exit 0，没有重发模型或资金交易。",
++        "agy plan/sandbox 不等于禁用所有宿主工具；适配器监控并拒绝工具/未知事件，本轮实际流仅 user_input/agent_response，没有观察到工具步骤。候选代码由独立受限容器执行。",
++        "CLI 不报告供应商实际返回模型身份，reportedModel=null；页面标签是请求 gemini-3.8-flash-low。运行记录和签名依赖本地可信控制器，不是模型生成或 CPU 执行的密码学证明。"
++      ]
+     },
+     {
+       "id": "AC-22",
+@@ -806,5 +819,6 @@
+   "m0ClosureEvidence": "evidence/m0-20261009-closure/",
+   "m1DemoEvidence": "evidence/m1-20261010-chain/",
+   "projectCommitMeaning": "projectCommit 为保留的 M1 部署来源提交；本轮实施源码由 implementationSourceHashes 绑定。",
+-  "m2DemoEvidence": "evidence/m2-20261010-demo/"
++  "m2DemoEvidence": "evidence/m2-20261010-demo/",
++  "m3LiveEvidence": "evidence/m3-20261010-agy/"
+ }
+diff --git a/docs/TASKS.md b/docs/TASKS.md
+index 9864c32..44bb191 100644
+--- a/docs/TASKS.md
++++ b/docs/TASKS.md
+@@ -166,7 +166,7 @@ M0 的构建与依赖基础已通过；完整 M0 收尾尚未完成。M1—M4 
+ 
+ 边界：合成任务 / 交付 / 报告、没有模型或 Python 验收执行、工件本地保存而非上传 IPFS；没有完整 pending 恢复与多进程 nonce 锁。Web 与默认上游 MCP 仍未适配，不能作为本轮本地产品入口。下一步只按演示需要接入中文页面和最小受控任务 / Agent，不展开完整平台工程。
+ 
+-## 2026-10-10 scripted 中文工作台交接（最新状态）
++## 2026-10-10 scripted 中文工作台交接（历史状态）
+ 
+ 延续用户的演示范围，依据 [ADR-0002](adr/0002-scripted-python-demo.md) 接入两个受控 Python 模板、Kubo 工件、独立容器验收与中文只读工作台。用户确认模型暂缓，后续接本机 agy；本轮所有运行均为 `mode=scripted`、`modelCalls=0`。以上 M1 交接保留为该轮历史，不将当前演示子集计为完整 M2、M3 或 P0 完成。
+ 
+@@ -197,3 +197,21 @@ M0 的构建与依赖基础已通过；完整 M0 收尾尚未完成。M1—M4 
+ 历史失败和验证范围保留：首次 `scripted-e2e.log` 在 Storage fixture 缺失新增余额区块字段时失败，尚未进入新 Python / 链上场景；修正后 `scripted-e2e-final.log` 中的 Python 测试当时仍有 6 项 Docker skip。随后 Makefile 显式设置 `RUN_EXECUTOR_DOCKER_TESTS=1`，按 `executor-entry-final.json` 中实际命令单独复跑，11 项全部 PASS / 0 skip，没有改写前述日志。首次 TypeScript、执行器与浏览器失败日志也均保留；`frontend-checks.json` 中尚未运行的历史 build / browser 行，由后续独立文件记录实际结果。
+ 
+ 限制：执行日志复核绑定的是本地可信驱动器记录、候选字节及冻结规则，不是 CPU 执行的密码学证明；JSON 二次哈希比较覆盖当前两个整数数组模板。上游静态路由的 Privy 构建 warning、Google 字体构建网络依赖与既有依赖告警仍在。无 live 模型、pending 恢复、RPC Indexer、Relay / MCP 本地适配或连续十次稳定性；未运行的完整验收项继续保持 NOT_RUN。下一步按演示需要接本机 agy，保留 scripted 备用路径。
++
++## 2026-10-10 真实本机 agy CLI 接入（本轮演示子集完成）
++
++用户本轮要求的真实 CLI 演示子集已完成；完整平台与课设报告不作为本轮实施前置条件。复用现有三角色、受控 Python 模板、Kubo、独立 Evaluator 和资金语义，保留原 scripted 备用路径；具体命令、实测与限制见 [LIVE_DEMO.md](LIVE_DEMO.md)。完整 M3 / P0 仍未完成。
++
++| 任务 / 范围 | 当前状态 | 已知结果与未运行项 |
++|---|---|---|
++| T-018 live 演示子集 | 子集完成，完整任务 IN_PROGRESS | 两个模板各一轮真实 agy 生成成功，原始请求/响应、usage、候选和公开测试已保存；完整原规格工具面仍不概括为完成 |
++| T-019—T-021 live 集成子集 | 子集完成，完整任务 IN_PROGRESS | job 7 / 8 各公开 4/4、独立私有 6/6 通过；各六笔交易、90/5/5 分账，经独立 RPC/Kubo 复核；25 项浏览器检查通过 |
++| 命令和证据入口 | 本轮子集完成 | `MODE=live`、`test-live`、`verify-live` 与独立 m3 目录已接入；首次 test-live 最后 verifier 参数失败、整体 exit 2 保留；修复后 `make verify-live` PASS，不重复模型或交易 |
++| AC-21 真实 Agent 成功 | PASS | 两个完整真实任务、实际候选来源与独立复核齐备；验收表现为 27 PASS / 0 FAIL / 13 NOT_RUN |
++| 完整 M3 / M4 / P0 与 P1 | 保持原状态 | 不将单次 CLI 或演示子集概括为原规格全部完成 |
++
++真实 CLI 探测记录在 `evidence/m3-20261010-agy/cli-probe/` 与 `cli-probe-stream/`。公开帮助显示 plan / sandbox 不能禁止全部工具；实际任务响应没有工具 step，未返回模型身份时 `reportedModel=null`，请求标签与实际身份分开。内部 CLI 原日志已保存到 gitignored `.runtime/agy-probe-private/` 且权限 0600，当前适配器的 raw stderr 私下保存到 `.runtime/agy-diagnostics/`；公开记录只含脱敏副本或状态/计数。未读取、复制或修改宿主认证、token、MCP 凭据，不升级 CLI 或修改全局工具配置，不覆盖历史日志。
++
++最终证据在 `evidence/m3-20261010-agy/`：`plugin-build-final` PASS，`adapter-tests-final` 24 PASS / 0 skip，最终前端类型/lint/生产 build PASS，`live-verify-final` PASS，`browser-live-final` 25 PASS / 0 console error，六张真实截图；`delivery-scan-final` 七个冻结基线与指定已知开发密钥扫描 PASS。真实任务 run 为 `c20d5816-fef4-46e1-9547-aedf44c6604b`（job 7）和 `d9bf0c2d-71d6-4b88-89db-005cca987d87`（job 8），各 CLI 生成一次，共十二笔交易/十二个工件引用。`historical-and-live-verify` 复核 scripted jobs 4 / 5 / 6 / 9 与 live jobs 7 / 8 全部通过。
++
++scripted 退款回归新建 job 9、run `d0830c6e-f2ab-4441-ab73-c258757eff93`，独立验收失败并真实全额退回 100 BOUNTY；原件保存在既有 m2 runs 根目录，不混入 live 统计。首次入口 `live-e2e-first` exit 2、首次浏览器筛选失败及 plugin 初次 TypeScript 失败日志均保留；本轮各次前端类型检查均 PASS。修复后独立分步验证，没有为修复末尾入口重发模型或已确认交易。Web 最终 Ctrl+C exit 130，`final-stop` 的 `make stop` exit 0，保留链、Kubo 卷、恢复材料及全部历史证据，源码与公开证据按 SOURCE/EVIDENCE 哈希清单归档。完整 Relay/Indexer/MCP、pending 恢复、连续十次稳定性、平台退出及重置/导出仍未完成，本轮不启动完整课设报告或其它未授权范围。
+diff --git a/docs/UPSTREAM_DIFF.md b/docs/UPSTREAM_DIFF.md
+index 6a4a90f..dafb0c4 100644
+--- a/docs/UPSTREAM_DIFF.md
++++ b/docs/UPSTREAM_DIFF.md
+@@ -1,6 +1,6 @@
+ # 上游基线与环境差异
+ 
+-当前范围：M0 / M1 历史证据保留；2026-10-10 在真实本地链之上增加 scripted Python、Kubo 工件、独立容器验收和中文只读工作台。用户已收窄为演示系统，模型暂缓、后续接本机 agy；完整 M2 / M3 / P0 尚未完成。M1 历史结果见 `M1_DEMO.md`，最新范围见本文末节及 `TASKS.md`。
++当前范围：M0 / M1 与 scripted 历史证据保留；2026-10-10 用户要求的真实本机 agy CLI 演示子集已完成。两个模板的真实生成、独立验收、链上结算和独立复核通过，scripted 退款回归、构建与浏览器验证通过；首次失败原件保留。完整 M2 / M3 / P0 尚未完成。历史结果见 `M1_DEMO.md`、`SCRIPTED_DEMO.md`，最新交接见 `LIVE_DEMO.md`、本文末节及 `TASKS.md`。
+ 
+ - 来源：`https://github.com/s0nderlabs/souq.git`
+ - 固定提交：`6bf174a1fc45564ddc39551cb9225dd8abba0b81`
+@@ -112,7 +112,7 @@ Anvil Compose 新增 `--preserve-historical-states`，用于重启后仍能复
+ 
+ 完整 Foundry 120 项通过，钱包负向检查 5 组通过，Anvil 的成功、拒绝、到期演示全部通过。记录真实回执 / calldata / 状态 / 余额，越权等失败使用明确标识的 RPC 合约模拟，没有伪造失败交易回执。合成报告按原始字节计算 CIDv1/raw/sha2-256 并与 Kubo only-hash 比对；没有上传 / pin，没有真实模型或独立验收执行。首次 TypeScript 构建失败与证据复核失败保留，修复后的结果独立记录。完整 AC 状态和当前已知限制见验收表及 M1 交接。
+ 
+-## 2026-10-10 scripted Python 与中文工作台（最新阶段）
++## 2026-10-10 scripted Python 与中文工作台（历史阶段）
+ 
+ [ADR-0002](adr/0002-scripted-python-demo.md) 延续演示范围：复用 M1 的自有部署、冻结配置和本地 EOA / CLI，不改 Souq 核心合约、六态、角色、手续费或 CID 字符串承诺。`AgenticJobEscrow.sol`、`SigilGateHook.sol`、两份原测试与三份 package-lock 保持基线一致，真实核对见 `evidence/m2-20261010-demo/delivery-check-2026-10-10T13-31-43-201Z.json`。
+ 
+@@ -133,3 +133,17 @@ Anvil Compose 新增 `--preserve-historical-states`，用于重启后仍能复
+ `scripted-e2e.log` 首次失败于 Storage 测试 fixture，未产生本轮新 job；`scripted-e2e-final.log` 成功时 Python 中仍有 6 个 Docker 测试 skip。随后将 Makefile 入口固定为 `RUN_EXECUTOR_DOCKER_TESTS=1`，按 `executor-entry-final.json` / `.log` 的实际命令单独复跑 11 项，全数通过，没有改写历史日志。容器 RAM / pids 限值已经 inspect 实查；RAM / pids 压力测试保持 NOT_RUN。
+ 
+ T-001—T-009 保持 DONE；T-016 / T-017 为 DONE；T-010 / 011 / 014 / 015 / 018 / 019 / 020 / 021 仅完成演示子集，保持 IN_PROGRESS。Relay、RPC Indexer、MCP 本地适配、pending 恢复、完整产品验收与连续十次稳定性尚未开展，其余后续任务和 P1 保持 NOT_STARTED，相关未运行 AC 仍为 NOT_RUN。上游静态路由的 Privy 构建 warning、4 个既有 lint warning、Google 字体构建网络依赖及依赖审计告警仍保留。最后 `make stop` 成功，链数据、Kubo 卷、恢复材料、失败日志和历史证据均保留。
++
++## 2026-10-10 真实 agy CLI 接入（本轮演示子集完成）
++
++用户本轮授权接入已有本机 agy CLI，沿用受控 Python、Kubo、独立验收与本地真实链结算，不展开完整平台或课设报告。原 scripted 文件和失败历史保留；新的模型请求与运行证据使用 `evidence/m3-20261010-agy/`，live run 使用独立 `runs/<UUID>/` 根目录。核心 Escrow、六态、角色、费率及 CID 字符串承诺没有范围变更。
++
++当前已实际运行公开 CLI 帮助、模型/Agent 列举和两次最小纯文本请求，版本为 1.3.3。JSON + schema 探测产生嵌套 JSON，且禁用 slash command expansion 后 plan 无效；第二次 plan + sandbox 的 stream-json 请求返回严格 solution JSON，仅出现 user_input / agent_response step，未观察到工具调用，工作目录为空。真实 CLI 输出 usage，默认模型 id 未返回时标 unknown。help 没有禁止全部工具的配置参数，实际 init.permission_mode 仍为 always-proceed；plan / sandbox 不等同于宿主文件强隔离。公开原件与身份哈希在 `cli-probe/`、`cli-probe-stream/`，内部 CLI 日志原件移至 gitignored `.runtime/agy-probe-private/`，公开保留脱敏副本，不读写认证文件。
++
++Makefile 新增显式 `MODE=live`、`test-live`、`verify-live`，两个 local profile 共用 Anvil/Kubo 且 `make up` 不调用模型。检查记录与交付扫描支持仅指向项目 `evidence/` 子目录的 `AGENTBOUNTY_EVIDENCE_DIR`，默认历史 m2 目录不变，同名记录不得覆盖；交付扫描增加 m3 公开 CLI 和运行证据。AC-21 根据两个完整真实任务与独立复核正式 PASS；完整验收表为 27 PASS / 0 FAIL / 13 NOT_RUN，不将演示子集提升为完整 M3 或 P0。
++
++实跑已取得 job 7 稳定去重、job 8 区间合并两个 live 结果，各一次 CLI 生成、公开 4/4 和私有 6/6 通过，每项六笔真实交易、100 BOUNTY 实际分账 90/5/5，工件上传取回并以 calldata 绑定报告。运行 UUID 分别 `c20d5816-fef4-46e1-9547-aedf44c6604b`、`d9bf0c2d-71d6-4b88-89db-005cca987d87`，原件位于本轮 `runs/`；历史余额区块 45→51、51→57。最终 plugin build、24 项 adapter/证据/Storage 测试（0 skip）、前端类型/lint/生产 build 均有 exit 0 原件；plugin 初次 TypeScript 失败保留，本轮各次前端类型检查均 PASS。`live-e2e-first.json/.log` 记录 `make test-live` 整体 exit 2，失败位于末尾 verifier 尚未接纳 `--mode live`，不改写为 PASS。修复后 `make verify-live` 独立复核 jobs 7 / 8 PASS，calls 2、交易 12、工件引用 12，没有重发模型或已确认交易。
++
++`scripted-refund-regression` 实际创建 job 9、run `d0830c6e-f2ab-4441-ab73-c258757eff93`，独立 fail 后全额退款 100 BOUNTY，mode=scripted / modelCalls=0，原件仍在 m2 runs 根目录。`historical-and-live-verify` 对 scripted jobs 4 / 5 / 6 / 9 及 live jobs 7 / 8 共同复核 PASS。浏览器最终 25 项 PASS、无 console error、六张两种屏幕尺寸的真实时间线/diff/拒绝报告截图；首轮并行 Open job 9 导致的历史场景筛选失败原件保留。`delivery-scan-final` 七个冻结基线与已知开发密钥扫描 PASS。最终 Web Ctrl+C exit 130、`make stop` exit 0，保留链/Kubo 数据、恢复材料、失败历史，源码与公开证据按 SOURCE/EVIDENCE 哈希清单归档。
++
++正式适配器默认 `requestedModel=gemini-3.8-flash-low`，支持 `AGENTBOUNTY_AGY_MODEL` 覆盖，`reportedModel=null` 保留未报告身份；`modelCalls` 为 CLI 生成次数，不能冒充底层 API 请求数。`binarySha256` 是执行入口 wrapper 的 digest，原生二进制身份另见 `cli-probe-stream/cli-identity.json`。原始 stderr 私下保留于 `.runtime/agy-diagnostics/<run>/<attempt>/`，0600；公开 invocation 仅含状态/错误分类/计数，未读写认证。完整平台与未运行项仍按历史状态保留。
+diff --git a/frontend/src/app/local/local.css b/frontend/src/app/local/local.css
+index 59867a5..df7e55b 100644
+--- a/frontend/src/app/local/local.css
++++ b/frontend/src/app/local/local.css
+@@ -27,6 +27,16 @@
+ .local-notice { display: flex; align-items: center; gap: 16px; padding: 13px 17px; border: 1px solid #e2dccb; background: #f7f2e7; border-radius: 7px; color: #6b5d45; font-size: 12px; }
+ .local-badge { display: inline-flex; align-items: center; width: fit-content; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 500; white-space: nowrap; color: #665c48; background: #eee9dc; }
+ .local-badge.scripted { font-family: var(--font-mono), monospace; background: #eae2cf; color: #6e5736; font-size: 9px; letter-spacing: .3px; }
++.local-badge.live { font-family: var(--font-mono), monospace; background: #e5eee5; color: #38624a; font-size: 9px; letter-spacing: .3px; }
++.local-notice.live { background: #edf3e9; border-color: #ccd9c4; color: #42604b; }
++.local-run-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
++.local-model-label { color: #645947; font-size: 11px; overflow-wrap: anywhere; }
++.local-model-attempts { margin-bottom: 22px; padding: 14px 15px; background: #f2f5ec; border: 1px solid #dae0d1; border-radius: 5px; }
++.local-model-attempts h3 { margin: 0 0 8px; }
++.local-model-attempts ol { list-style: none; margin: 0; padding: 0; }
++.local-model-attempts li { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; padding: 5px 0; font-size: 11px; }
++.local-model-attempts strong { font-weight: 500; }
++.local-model-attempts time { color: #8a8175; font-size: 9px; font-family: var(--font-mono), monospace; margin-left: auto; }
+ .state-Completed { background: #e5eee5; color: #38624a; }.state-Rejected, .state-Expired { background: #f2e4de; color: #924f3e; }.state-Funded, .state-Submitted { background: #e5eaf0; color: #4e6077; }
+ .local-alert { margin-top: 14px; padding: 14px 18px; border: 1px solid #d6aca0; border-radius: 6px; color: #894636; background: #fcf1e9; }
+ .local-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 27px 0; border-bottom: 1px solid var(--color-border); }
+diff --git a/frontend/src/components/local-workbench.tsx b/frontend/src/components/local-workbench.tsx
+index ce4ac72..1912d6c 100644
+--- a/frontend/src/components/local-workbench.tsx
++++ b/frontend/src/components/local-workbench.tsx
+@@ -14,7 +14,8 @@ const TABS: { id: Tab; label: string }[] = [
+   { id: "diff", label: "代码差异" }, { id: "report", label: "独立验收" },
+ ];
+ const PHASE_LABELS: Record<string, string> = {
+-  Preparing: "准备任务", Generating: "准备交付", Testing: "公开测试", Packaging: "归档工件",
++  Queued: "等待执行", Preparing: "准备任务", Generating: "生成修复", Testing: "公开测试", Packaging: "归档工件",
++  AwaitingSubmission: "等待提交", Failed: "运行失败", Cancelled: "运行取消",
+   Submitted: "等待验收", Evaluating: "独立验收", Completed: "完成分账", Rejected: "拒绝退款",
+ };
+ const ARTIFACT_LABELS: Record<string, string> = {
+@@ -45,6 +46,42 @@ function roleLabel(role: string): string {
+ function StatusBadge({ state }: { state: JobState }) {
+   return <span className={`local-badge state-${state}`}>{STATE_LABELS[state]} · {state}</span>;
+ }
++function phaseLabel(phase: string, mode: LocalRun["mode"]): string {
++  if (phase === "Generating") return mode === "live" ? "模型生成修复" : "应用预设修复";
++  return PHASE_LABELS[phase] ?? phase;
++}
++function RunModeBadge({ run }: { run: LocalRun }) {
++  const label = run.mode === "scripted" ? "SCRIPTED · 预设修复" :
++    !run.verified ? "LIVE · 执行证据待核验" :
++      run.modelCalls > 0 ? "LIVE · 真实模型调用" : "LIVE · 等待模型调用";
++  return <span className={`local-badge ${run.mode}`} data-run-mode={run.mode}>{label}</span>;
++}
++function RunNotice({ run }: { run: LocalRun | null }) {
++  return <div className={`local-notice ${run?.mode === "live" ? "live" : ""}`} data-run-mode={run?.mode ?? "none"}>
++    {run ? <RunModeBadge run={run} /> : <span className="local-badge">只读证据工作台</span>}
++    <p>{!run ? "选中任务后查看实际执行模式与记录。页面只读，链上交易由本地 CLI 发起。" :
++      !run.verified ? "本任务执行证据尚未通过核验，代码与报告暂不可展示。页面只读。" :
++        run.mode === "live" ? `本任务 agy CLI 实际生成 ${run.modelCalls} 次。模型产物、公开测试与独立验收按实际记录展示；链上交易由本地 CLI 发起，页面只读。` :
++          "本任务使用预设 Python 修复产物，模型调用为 0；公开测试、独立验收与链上交易真实。页面只读。"}</p>
++  </div>;
++}
++function ModelAttempts({ run }: { run: LocalRun }) {
++  if (!run.verified || run.mode !== "live" || !run.model || run.model.attempts.length === 0) return null;
++  const labels = {
++    running: "生成中", generated: "已生成", pass: "公开测试通过", fail: "公开测试未通过",
++    model_error: "模型调用失败", infrastructure_error: "基础设施故障",
++  };
++  return <section className="local-model-attempts" aria-label="真实生成与公开测试轮次">
++    <h3>真实生成与公开测试轮次</h3>
++    <ol>{run.model.attempts.map(attempt => <li key={attempt.attempt}>
++      <span>第 {attempt.attempt} 轮</span><strong className={attempt.publicVerdict === "pass" ? "local-positive" :
++        attempt.publicVerdict || ["fail", "model_error", "infrastructure_error"].includes(attempt.status) ? "local-negative" : ""}>
++        {attempt.publicVerdict === "pass" ? "公开测试通过" : attempt.publicVerdict === "fail" ? "公开测试未通过" :
++          attempt.publicVerdict === "infrastructure_error" ? "公开测试基础设施故障" : labels[attempt.status]}</strong>
++      <time dateTime={attempt.startedAt}>{dateTime(attempt.startedAt)}</time>
++    </li>)}</ol>
++  </section>;
++}
+ function TestResult({ title, summary }: { title: string; summary: TestSummary }) {
+   return <div className="local-test-summary">
+     <span>{title}</span><strong>{summary.passed} / {summary.total} 通过</strong>
+@@ -142,14 +179,14 @@ function RunContent({ run, tab }: { run: LocalRun | null; tab: Tab }) {
+       </table>
+     </> : <div className="local-empty">尚无独立验收报告。</div>}
+   </>;
+-  return <ol className="local-timeline">
++  return <><ModelAttempts run={run} /><ol className="local-timeline">
+     {run.logs.map((log, index) => <li key={`${log.at}-${index}`}>
+-      <span className="local-timeline-dot" /><div><span className="local-phase">{PHASE_LABELS[log.phase] ?? log.phase} · {log.phase}</span>
++      <span className="local-timeline-dot" /><div><span className="local-phase">{phaseLabel(log.phase, run.mode)} · {log.phase}</span>
+         <time dateTime={log.at}>{dateTime(log.at)}</time><p>{log.message}</p>
+       </div>
+     </li>)}
+     {run.logs.length === 0 && <li>本次运行尚无执行日志。</li>}
+-  </ol>;
++  </ol></>;
+ }
+ function JobEvidence({ job }: { job: LocalJob }) {
+   const run = job.run;
+@@ -240,8 +277,7 @@ export function LocalWorkbench() {
+     <section className="local-intro"><div><p className="local-eyebrow">LOCAL / ON-CHAIN EVIDENCE</p>
+       <h1>让交付与资金，都有迹可循。</h1><p>需求方托管预算，服务方交付代码，独立验收者裁定。这里展示真实链上状态与本次执行证据。</p>
+     </div><button className="local-button" onClick={() => void refresh()} disabled={loading}>{loading ? "读取链上证据…" : "刷新链上证据 ↻"}</button></section>
+-    <div className="local-notice"><span className="local-badge scripted">SCRIPTED · 明确演练</span>
+-      <p>本轮使用固定 Python 修复产物与真实独立测试；模型调用为 0。交易由本地 CLI 发起，页面只读。</p></div>
++    <RunNotice run={selected?.run ?? null} />
+     {error && <div className="local-alert" role="alert">{error}</div>}
+     {data ? <>
+       <section className="local-stats" aria-label="真实链上概览">
+@@ -259,18 +295,27 @@ export function LocalWorkbench() {
+             onClick={() => { setSelectedId(job.jobId); setTab("timeline"); }} aria-pressed={selected?.jobId === job.jobId}>
+             <span className="local-job-id">JOB #{job.jobId}<span>{formatBounty(job.budgetBaseUnits)} BOUNTY</span></span>
+             <strong>{job.run?.title ?? "未附执行证据的链上任务"}</strong><StatusBadge state={job.status} />
+-            <small>{job.run ? `${job.run.templateId} · scripted` : "早期链上演示 / 无运行记录"}</small>
++            {job.run && <RunModeBadge run={job.run} />}
++            <small>{job.run ? `${job.run.templateId} · ${job.run.mode}` : "早期链上演示 / 无运行记录"}</small>
+           </button>)}</div>
+           {jobs.length === 0 && <p className="local-empty">当前筛选下没有链上任务。</p>}
+-          <div className="local-cli"><h3>运行一次真实演练</h3><p>在项目终端执行，完成后刷新。</p>
+-            <code>make demo-success MODE=scripted</code><code>make demo-reject MODE=scripted</code>
++          <div className="local-cli"><h3>运行课程演示</h3><p>在项目终端执行，完成后刷新。live 调用真实模型，scripted 使用预设修复。</p>
++            <code>make demo-success MODE=live</code><code>make demo-success MODE=scripted</code><code>make demo-reject MODE=scripted</code>
+           </div>
+         </aside>
+         <section className="local-panel local-execution" aria-label="所选任务执行详情">
+           {selected ? <>
+             <div className="local-detail-heading"><p className="local-eyebrow">JOB #{selected.jobId} / {selected.run?.templateId ?? "ON-CHAIN"}</p>
+               <h2>{selected.run?.title ?? "链上任务"}</h2><StatusBadge state={selected.status} />
+-              {selected.run && <p className="local-muted">运行 {selected.run.runId} · 模型调用 {selected.run.modelCalls} 次 · 链下阶段 {PHASE_LABELS[selected.run.stage] ?? selected.run.stage}</p>}
++              {selected.run && <>
++                <div className="local-run-summary"><RunModeBadge run={selected.run} />
++                  {selected.run.verified && selected.run.mode === "live" && <span className="local-model-label">{selected.run.model?.label ?? "agy CLI · 模型标识待核实"}</span>}
++                </div>
++                <p className="local-muted">运行 {selected.run.runId}
++                  {selected.run.verified && <>{` · ${selected.run.mode === "live" ? "agy CLI 生成" : "模型调用"} ${selected.run.modelCalls} 次`}
++                    {selected.run.mode === "live" && selected.run.model && ` · 修复 ${selected.run.model.attempts.length} 轮`}</>}
++                  {` · 链下阶段 ${phaseLabel(selected.run.stage, selected.run.mode)}`}</p>
++              </>}
+             </div>
+             <div className="local-state-legend" aria-label="Souq 六种真实链上状态">{JOB_STATES.map(state => <span key={state} className={selected.status === state ? "active" : ""}>{STATE_LABELS[state]}</span>)}</div>
+             <div className="local-tabs" role="tablist" aria-label="任务证据视图">{TABS.map(item => <button key={item.id} role="tab" id={`tab-${item.id}`}
+diff --git a/frontend/src/lib/local-demo.ts b/frontend/src/lib/local-demo.ts
+index 59c302d..4bba64f 100644
+--- a/frontend/src/lib/local-demo.ts
++++ b/frontend/src/lib/local-demo.ts
+@@ -12,14 +12,38 @@ export type BalanceRole = "client" | "provider" | "evaluator" | "treasury" | "es
+ export type Balances = Record<BalanceRole, string>;
+ 
+ export interface TestSummary { total: number; passed: number; failed: number; timedOut: number }
++export interface LocalModelAttempt {
++  attempt: number;
++  startedAt: string;
++  finishedAt: string | null;
++  status: "running" | "generated" | "pass" | "fail" | "model_error" | "infrastructure_error";
++  requestPath: string;
++  responsePath: string;
++  requestHash: string;
++  responseHash: string | null;
++  candidatePath: string | null;
++  candidateHash: string | null;
++  publicReportPath: string | null;
++  publicVerdict: "pass" | "fail" | "infrastructure_error" | null;
++  usage: { inputTokens: number | null; outputTokens: number | null } | null;
++}
+ export interface LocalRun {
+   runId: string;
+   templateId: string;
+-  mode: "scripted";
++  mode: "live" | "scripted";
+   scenario: "success" | "reject";
+   status: "IN_PROGRESS" | "PASS" | "FAIL";
+   stage: string;
+   modelCalls: number;
++  model?: {
++    provider: "agy-cli";
++    label: string;
++    requestedModel: string;
++    reportedModel: string | null;
++    invocationSemantics: "cli-generations";
++    binarySha256: string;
++    attempts: LocalModelAttempt[];
++  };
+   startedAt: string;
+   finishedAt?: string;
+   title: string;
+diff --git a/plugin/src/local/dashboard.ts b/plugin/src/local/dashboard.ts
+index 533876d..e3c9ffc 100644
+--- a/plugin/src/local/dashboard.ts
++++ b/plugin/src/local/dashboard.ts
+@@ -1,8 +1,6 @@
+-import { readdir } from 'node:fs/promises';
+ import { LocalWalletAdapter, type Job } from './wallet.js';
+ import { loadDeployment } from './manifest.js';
+-import { RUNS_ROOT } from './scripted.js';
+-import { loadRun } from './evaluate.js';
++import { listRunIds, loadRun } from './evaluate.js';
+ import { balancesAt, verifyScriptedRun } from './verify-scripted.js';
+ import { jsonBytes, type DemoRun } from './demo-schema.js';
+ 
+@@ -13,8 +11,7 @@ async function main() {
+   const block = await wallet.publicClient.getBlock();
+   const count = await wallet.publicClient.readContract({ address: manifest.escrowAddress, abi: abis.escrow, functionName: 'jobCount', blockNumber: block.number }) as bigint;
+   const balance = await balancesAt(wallet, abis.token, block.number);
+-  let entries: string[] = [];
+-  try { entries = await readdir(RUNS_ROOT); } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
++  const entries = await listRunIds();
+   const runs = new Map<string, DemoRun>();
+   for (const entry of entries.slice(-100)) {
+     try {
+diff --git a/plugin/src/local/demo-schema.ts b/plugin/src/local/demo-schema.ts
+index 2cb19ad..4b97b1d 100644
+--- a/plugin/src/local/demo-schema.ts
++++ b/plugin/src/local/demo-schema.ts
+@@ -4,6 +4,7 @@ import { isAddress } from 'viem';
+ const hash = z.string().regex(/^0x[0-9a-f]{64}$/i);
+ const address = z.string().refine(isAddress);
+ const decimal = z.string().regex(/^\d+$/);
++const sha256 = z.string().regex(/^sha256:[a-f0-9]{64}$/);
+ export const templateIdSchema = z.enum(['dedupe-stable-v1', 'merge-intervals-v1']);
+ export const cidSchema = z.string().regex(/^b[a-z2-7]{58}$/);
+ export const logicalPathSchema = z.string().max(120).refine(value =>
+@@ -29,10 +30,21 @@ export const taskSchema = z.object({
+ });
+ export const deliverySchema = z.object({
+   schemaVersion: z.literal('agentbounty.delivery.v1'), scope: scopeSchema, taskManifestCid: cidSchema,
+-  provider: address, runId: z.string().uuid(), mode: z.literal('scripted'), files: z.array(artifactSchema).length(1),
++  provider: address, runId: z.string().uuid(), mode: z.enum(['scripted', 'live']), files: z.array(artifactSchema).length(1),
+   publicTestSummary: summarySchema.extend({ durationMs: z.number().nonnegative() }),
+-  agentMetadata: z.object({ controllerVersion: z.literal('scripted-demo.v1'), modelLabel: z.literal('scripted; no model'), attempts: z.literal(1), modelCalls: z.literal(0) }),
++  agentMetadata: z.object({ controllerVersion: z.enum(['scripted-demo.v1', 'agy-cli.v1']), modelLabel: z.string().min(1),
++    attempts: z.number().int().min(1).max(3), modelCalls: z.number().int().min(0).max(3) }),
+   createdAt: z.string().datetime(),
++}).superRefine((value, ctx) => {
++  const metadata = value.agentMetadata;
++  if (value.mode === 'scripted' && (metadata.controllerVersion !== 'scripted-demo.v1' ||
++      metadata.modelLabel !== 'scripted; no model' || metadata.attempts !== 1 || metadata.modelCalls !== 0)) {
++    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['agentMetadata'], message: 'Scripted delivery must disclose one preset attempt and zero model calls' });
++  }
++  if (value.mode === 'live' && (metadata.controllerVersion !== 'agy-cli.v1' || metadata.modelCalls < 1 ||
++      metadata.attempts !== metadata.modelCalls || metadata.modelLabel === 'scripted; no model')) {
++    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['agentMetadata'], message: 'Live delivery must identify agy CLI and its actual generation attempts' });
++  }
+ });
+ export const reportSchema = z.object({
+   schemaVersion: z.literal('agentbounty.verification.v1'), scope: scopeSchema, evaluator: address,
+@@ -43,9 +55,22 @@ export const reportSchema = z.object({
+     observedOutputHash: hash.nullable(), expectedOutputHash: hash })),
+   startedAt: z.string().datetime(), finishedAt: z.string().datetime(),
+ });
++const usageSchema = z.object({ inputTokens: z.number().int().nonnegative().nullable(), outputTokens: z.number().int().nonnegative().nullable() });
++export const modelAttemptSchema = z.object({
++  attempt: z.number().int().min(1).max(3), startedAt: z.string().datetime(), finishedAt: z.string().datetime().nullable(),
++  status: z.enum(['running', 'generated', 'pass', 'fail', 'model_error', 'infrastructure_error']),
++  requestPath: logicalPathSchema, responsePath: logicalPathSchema, requestHash: sha256, responseHash: sha256.nullable(),
++  candidatePath: logicalPathSchema.nullable(), candidateHash: sha256.nullable(), publicReportPath: logicalPathSchema.nullable(),
++  publicVerdict: z.enum(['pass', 'fail', 'infrastructure_error']).nullable(), usage: usageSchema.nullable(),
++});
++export const modelSchema = z.object({
++  provider: z.literal('agy-cli'), label: z.string().min(1), requestedModel: z.string().min(1), reportedModel: z.string().min(1).nullable(),
++  invocationSemantics: z.literal('cli-generations'), binarySha256: sha256, attempts: z.array(modelAttemptSchema).max(3),
++});
+ export const runSchema = z.object({
+   schemaVersion: z.literal('agentbounty.scripted-run.v1'), runId: z.string().uuid(), scope: scopeSchema.nullable(),
+-  templateId: templateIdSchema, mode: z.literal('scripted'), modelCalls: z.literal(0), scenario: z.enum(['success', 'reject']),
++  templateId: templateIdSchema, mode: z.enum(['scripted', 'live']), modelCalls: z.number().int().min(0).max(3), scenario: z.enum(['success', 'reject']),
++  model: modelSchema.optional(),
+   title: z.string(), status: z.enum(['IN_PROGRESS', 'PASS', 'FAIL']), stage: z.string(),
+   startedAt: z.string().datetime(), finishedAt: z.string().datetime().optional(), failure: z.string().optional(),
+   logs: z.array(z.object({ at: z.string().datetime(), phase: z.string(), message: z.string() })),
+@@ -56,6 +81,19 @@ export const runSchema = z.object({
+   balanceBefore: z.record(decimal).nullable(), balanceAfter: z.record(decimal).nullable(),
+   balanceBeforeBlock: decimal.nullable(), balanceAfterBlock: decimal.nullable(),
+   settlement: z.object({ reportCid: cidSchema, reason: hash, decodedReason: hash, transactionHash: hash, verified: z.boolean() }).nullable(),
++}).superRefine((value, ctx) => {
++  if (value.mode === 'scripted' && (value.modelCalls !== 0 || value.model !== undefined)) ctx.addIssue({ code: z.ZodIssueCode.custom,
++    path: ['modelCalls'], message: 'Scripted runs cannot claim model calls' });
++  if (value.mode === 'live') {
++    if (!value.model || value.modelCalls !== value.model.attempts.length) ctx.addIssue({ code: z.ZodIssueCode.custom,
++      path: ['model'], message: 'Live run must identify agy CLI and every initiated generation attempt' });
++    if (value.status === 'PASS' && value.modelCalls < 1) ctx.addIssue({ code: z.ZodIssueCode.custom,
++      path: ['modelCalls'], message: 'Completed live runs require at least one agy CLI generation call' });
++    for (const [index, attempt] of (value.model?.attempts ?? []).entries()) {
++      if (attempt.attempt !== index + 1) ctx.addIssue({ code: z.ZodIssueCode.custom,
++        path: ['model', 'attempts', index, 'attempt'], message: 'Generation attempts must be sequential' });
++    }
++  }
+ });
+ export type DemoRun = z.infer<typeof runSchema>;
+ export const jsonBytes = (value: unknown) => Buffer.from(JSON.stringify(value, (_, item: unknown) => typeof item === 'bigint' ? String(item) : item, 2) + '\n');
+diff --git a/plugin/src/local/evaluate.ts b/plugin/src/local/evaluate.ts
+index c388a8f..9957c98 100644
+--- a/plugin/src/local/evaluate.ts
++++ b/plugin/src/local/evaluate.ts
+@@ -1,4 +1,4 @@
+-import { mkdir, readFile, writeFile, lstat } from 'node:fs/promises';
++import { mkdir, readFile, writeFile, lstat, readdir } from 'node:fs/promises';
+ import { join, resolve } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { decodeFunctionData, keccak256, toHex } from 'viem';
+@@ -6,19 +6,39 @@ import { PROJECT_ROOT, loadDeployment } from './manifest.js';
+ import { LocalWalletAdapter } from './wallet.js';
+ import { KuboStorage, verifyArtifact } from './storage.js';
+ import { taskSchema, deliverySchema, reportSchema, runSchema, jsonBytes, type StoredArtifact } from './demo-schema.js';
+-import { RUNS_ROOT, fixtureDir, executeCandidate, persistRun, runCli, recordTransaction, jsonValue } from './scripted.js';
++import { RUNS_ROOT, RUN_ROOTS, fixtureDir, executeCandidate, persistRun, runCli, recordTransaction } from './scripted.js';
+ 
+-export function runDirectory(runId: string): string {
++export function runDirectory(runId: string, root = RUNS_ROOT): string {
+   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(runId)) throw new Error('Invalid controlled run ID');
+-  return join(RUNS_ROOT, runId);
++  if (!RUN_ROOTS.includes(root)) throw new Error('Unknown controlled run root');
++  return join(root, runId);
+ }
+ export async function loadRun(runId: string) {
+-  const dir = runDirectory(runId);
+-  for (const path of [RUNS_ROOT, dir, join(dir, 'evidence.json')]) {
+-    const stat = await lstat(path);
+-    if (stat.isSymbolicLink() || (path.endsWith('evidence.json') && (!stat.isFile() || stat.size > 2 * 1024 * 1024))) throw new Error('Unsafe run record');
++  const matches = [];
++  for (const root of RUN_ROOTS) {
++    const dir = runDirectory(runId, root);
++    try {
++      for (const path of [root, dir, join(dir, 'evidence.json')]) {
++        const stat = await lstat(path);
++        if (stat.isSymbolicLink() || (path.endsWith('evidence.json') ? !stat.isFile() || stat.size > 2 * 1024 * 1024 : !stat.isDirectory())) throw new Error('Unsafe run record');
++      }
++      const run = runSchema.parse(JSON.parse(await readFile(join(dir, 'evidence.json'), 'utf8')));
++      if (run.runId !== runId || run.mode !== (root === RUNS_ROOT ? 'scripted' : 'live')) throw new Error('Run identity or mode differs from its controlled root');
++      matches.push({ dir, run });
++    } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
+   }
+-  return { dir, run: runSchema.parse(JSON.parse(await readFile(join(dir, 'evidence.json'), 'utf8'))) };
++  if (matches.length !== 1) throw new Error(matches.length ? 'Run ID occurs in multiple controlled roots' : 'Run record does not exist');
++  return matches[0];
++}
++export async function listRunIds(): Promise<string[]> {
++  const entries = await Promise.all(RUN_ROOTS.map(async root => {
++    try {
++      const stat = await lstat(root);
++      if (stat.isSymbolicLink() || !stat.isDirectory()) throw new Error('Unsafe run root');
++      return (await readdir(root)).filter(entry => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(entry));
++    } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return []; throw error; }
++  }));
++  return [...new Set(entries.flat())].sort();
+ }
+ export const outputHash = (value: unknown) => keccak256(toHex(JSON.stringify(value)));
+ export async function evaluateRun(runId: string) {
+@@ -39,7 +59,8 @@ export async function evaluateRun(runId: string) {
+   const delivery = deliverySchema.parse(JSON.parse((await storage.get(deliveryRef)).toString('utf8')));
+   if (task.templateId !== run.templateId || task.client.toLowerCase() !== job.client.toLowerCase() ||
+       task.evaluator.toLowerCase() !== job.evaluator.toLowerCase() || delivery.provider.toLowerCase() !== job.provider.toLowerCase() ||
+-      delivery.taskManifestCid !== taskRef.cid || delivery.runId !== runId || JSON.stringify(delivery.scope) !== JSON.stringify(run.scope)) throw new Error('Task/delivery identities or scope mismatch');
++      delivery.taskManifestCid !== taskRef.cid || delivery.runId !== runId || JSON.stringify(delivery.scope) !== JSON.stringify(run.scope) ||
++      delivery.mode !== run.mode || delivery.agentMetadata.modelCalls !== run.modelCalls) throw new Error('Task/delivery identities, mode or scope mismatch');
+   const fixture = fixtureDir(task.templateId);
+   const policy = await readFile(join(fixture, 'policy.json'));
+   const privateBytes = await readFile(join(fixture, 'private-cases.json'));
+@@ -60,6 +81,12 @@ export async function evaluateRun(runId: string) {
+   if (delivered.logicalPath !== 'src/solution.py') throw new Error('Delivery path is outside the allowed solution file');
+   const candidateRef: StoredArtifact = { ...delivered, kind: 'candidate', cidCommitment: keccak256(toHex(delivered.cid)) };
+   const candidate = await storage.get(candidateRef); verifyArtifact(candidate, candidateRef);
++  if (run.mode === 'live') {
++    if (!run.model || delivery.agentMetadata.modelLabel !== run.model.label ||
++        delivery.agentMetadata.attempts !== run.model.attempts.length) throw new Error('Delivery live model/attempt metadata mismatch');
++    const { verifyLiveEvidence } = await import('./verify-scripted.js');
++    await verifyLiveEvidence(dir, run, policy, versions.images.pythonSandbox, candidate);
++  }
+   const evaluatorDir = join(dir, 'evaluator');
+   await mkdir(evaluatorDir, { recursive: true });
+   const candidatePath = join(evaluatorDir, 'solution.py');
+@@ -89,7 +116,7 @@ export async function evaluateRun(runId: string) {
+     run.status = 'FAIL'; run.failure = '验收基础设施错误；未自动拒绝，链上任务保留 Submitted。'; run.finishedAt = new Date().toISOString();
+     await persistRun(dir, run); throw new Error(run.failure);
+   }
+-  if ((run.scenario === 'success') !== (report.verdict === 'pass')) throw new Error('Actual verdict differs from the declared demo scenario; no automatic settlement');
++  if (run.mode === 'scripted' && (run.scenario === 'success') !== (report.verdict === 'pass')) throw new Error('Actual verdict differs from the declared demo scenario; no automatic settlement');
+   // Re-read all scope/expiry checks inside the independent evaluator CLI immediately before signing.
+   const command = report.verdict === 'pass' ? 'complete' : 'reject';
+   const settlement = await runCli('evaluator', command, [run.scope.jobId, reportArtifact.cidCommitment], manifest.environmentId);
+diff --git a/plugin/src/local/scripted.ts b/plugin/src/local/scripted.ts
+index 83c0e23..0fd3069 100644
+--- a/plugin/src/local/scripted.ts
++++ b/plugin/src/local/scripted.ts
+@@ -1,7 +1,7 @@
+ import { execFile } from 'node:child_process';
+ import { randomUUID } from 'node:crypto';
+ import { mkdir, readFile, writeFile, rename, open } from 'node:fs/promises';
+-import { join, resolve, dirname } from 'node:path';
++import { join, resolve, dirname, relative } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { promisify } from 'node:util';
+ import { keccak256, type Hex } from 'viem';
+@@ -10,9 +10,12 @@ import { LocalWalletAdapter } from './wallet.js';
+ import { KuboStorage } from './storage.js';
+ import { taskSchema, deliverySchema, templateIdSchema, jsonBytes, runSchema, type DemoRun, type StoredArtifact } from './demo-schema.js';
+ import type { LocalRole } from './roles.js';
++import { loadAgyConfig, buildRepairPrompt, repairFeedback, invokeAgy, parseAgyStream, saveInvocation, digest, MAX_AGY_ROUNDS, type AgyConfig } from './agy.js';
+ 
+ const exec = promisify(execFile);
+ export const RUNS_ROOT = join(PROJECT_ROOT, 'evidence/m2-20261010-demo/runs');
++export const LIVE_RUNS_ROOT = join(PROJECT_ROOT, 'evidence/m3-20261010-agy/runs');
++export const RUN_ROOTS = [RUNS_ROOT, LIVE_RUNS_ROOT];
+ export const fixtureDir = (template: string) => join(PROJECT_ROOT, 'fixtures/python-function-repair', templateIdSchema.parse(template));
+ export const jsonValue = <T>(value: unknown): T => JSON.parse(jsonBytes(value).toString('utf8')) as T;
+ export async function persistRun(dir: string, run: DemoRun) {
+@@ -30,9 +33,9 @@ export async function persistRun(dir: string, run: DemoRun) {
+     } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
+     const loaded = await loadDeployment();
+     await writeFile(ticket + '.tmp', jsonBytes({ schemaVersion: 'agentbounty.recovery.v1', runId: run.runId,
+-      scope: run.scope, mode: 'scripted', modelCalls: 0, deploymentManifestHash: loaded.manifestHash, roles: loaded.manifest.roles,
++      scope: run.scope, mode: run.mode, modelCalls: run.modelCalls, deploymentManifestHash: loaded.manifestHash, roles: loaded.manifest.roles,
+       stage: run.stage, artifacts: run.artifacts, transactions: run.transactions.map(item => item.hash), settlement: run.settlement,
+-      archive: `evidence/m2-20261010-demo/runs/${run.runId}/artifacts`,
++      archive: relative(PROJECT_ROOT, join(dir, 'artifacts')),
+       retrieval: '本项目 Kubo POST /api/v0/cat?arg=<cid>；本地原始副本仍须复核 CID、keccak256 内容和链上承诺。' }));
+     await rename(ticket + '.tmp', ticket);
+   }
+@@ -80,19 +83,24 @@ export const artifactRef = (item: StoredArtifact) => {
+   const { kind: _kind, cidCommitment: _commitment, ...ref } = item; return ref;
+ };
+ 
+-export async function runScripted(template: string, scenario: 'success' | 'reject'): Promise<string> {
++export async function runDemo(template: string, scenario: 'success' | 'reject', mode: 'scripted' | 'live'): Promise<string> {
+   const templateId = templateIdSchema.parse(template);
++  if (mode === 'live' && scenario !== 'success') throw new Error('Known-error demonstrations use scripted; live uses actual model output');
++  const agy = mode === 'live' ? await loadAgyConfig() : null;
+   const wallet = await LocalWalletAdapter.fromManifest({ role: 'client' });
+   const deployment = wallet.manifest;
+   const storage = new KuboStorage();
+-  await mkdir(RUNS_ROOT, { recursive: true });
++  const root = mode === 'live' ? LIVE_RUNS_ROOT : RUNS_ROOT;
++  await mkdir(root, { recursive: true });
+   // Serializes our controller invocations; a crash leaves a visible lock, never an automatic payment retry.
+   const lockPath = join(PROJECT_ROOT, '.runtime/scripted-demo.lock');
+   await mkdir(dirname(lockPath), { recursive: true });
+   const lock = await open(lockPath, 'wx').catch(() => { throw new Error('Another scripted demo is active or unresolved; inspect the existing run before retrying'); });
+-  const runId = randomUUID(); const dir = join(RUNS_ROOT, runId);
++  const runId = randomUUID(); const dir = join(root, runId);
+   const run: DemoRun = {
+-    schemaVersion: 'agentbounty.scripted-run.v1', runId, scope: null, templateId, mode: 'scripted', modelCalls: 0,
++    schemaVersion: 'agentbounty.scripted-run.v1', runId, scope: null, templateId, mode, modelCalls: 0,
++    ...(agy ? { model: { provider: 'agy-cli' as const, label: `agy / ${agy.requestedModel}`, requestedModel: agy.requestedModel,
++      reportedModel: null, invocationSemantics: 'cli-generations' as const, binarySha256: agy.binarySha256, attempts: [] } } : {}),
+     scenario, title: templateId === 'dedupe-stable-v1' ? '稳定去重：保留首次出现顺序' : '合并整数区间：处理空输入与嵌套',
+     status: 'IN_PROGRESS', stage: 'Preparing', startedAt: new Date().toISOString(), logs: [], artifacts: [], transactions: [],
+     source: { initial: '', candidate: '' }, publicTests: null, verification: null, balanceBefore: null, balanceAfter: null, settlement: null,
+@@ -113,7 +121,8 @@ export async function runScripted(template: string, scenario: 'success' | 'rejec
+   try {
+     await mkdir(dir);
+     await lock.writeFile(jsonBytes({ runId, environmentId: deployment.environmentId, startedAt: run.startedAt }));
+-    await log('Preparing', '脚本化演练；模型调用 0 次。链上交易与 Python 验收均实际执行。');
++    await log('Preparing', mode === 'live' ? '真实 agy 生成；只提供初始代码与公开案例，候选由独立容器测试。'
++      : '脚本化演练；模型调用 0 次。链上交易与 Python 验收均实际执行。');
+     const fixture = fixtureDir(templateId);
+     const initialBytes = await readFile(join(fixture, 'src/solution.py'));
+     const publicBytes = await readFile(join(fixture, 'public-cases.json'));
+@@ -147,12 +156,18 @@ export async function runScripted(template: string, scenario: 'success' | 'rejec
+     const funded = await wallet.getJob(BigInt(creation.jobId));
+     if (funded.status !== 1 || funded.provider.toLowerCase() !== deployment.roles.provider.toLowerCase()) throw new Error('Provider job scope or funded status mismatch');
+     const providerDir = join(dir, 'provider/src'); await mkdir(providerDir, { recursive: true });
+-    // This explicit preset is the scripted fixture. It must never be described as model output.
+-    const candidate = scenario === 'success' ? await readFile(join(fixture, 'reference.py')) : initialBytes;
+-    await writeFile(join(providerDir, 'solution.py'), candidate, { flag: 'wx' });
++    // Only scripted reads the known reference. Live obtains every candidate from its actual CLI response.
++    let candidate: Buffer; let publicReport: RunnerResult;
++    if (agy) {
++      ({ candidate, publicReport } = await generateLiveCandidate(agy, templateId, initialBytes, publicBytes, dir, run, wallet, log));
++    } else {
++      candidate = scenario === 'success' ? await readFile(join(fixture, 'reference.py')) : initialBytes;
++      await log('Testing', scenario === 'success' ? '预设修复已写入白名单文件，开始实际运行公开测试。' : '故意保留已知错误实现，用于展示独立验收拒绝和退款。');
++      await writeFile(join(providerDir, 'solution.py'), candidate, { flag: 'wx' });
++      publicReport = await executeCandidate(templateId, join(providerDir, 'solution.py'), 'public');
++    }
++    if (agy) await writeFile(join(providerDir, 'solution.py'), candidate, { flag: 'wx' });
+     run.source.candidate = candidate.toString('utf8');
+-    await log('Testing', scenario === 'success' ? '预设修复已写入白名单文件，开始实际运行公开测试。' : '故意保留已知错误实现，用于展示独立验收拒绝和退款。');
+-    const publicReport = await executeCandidate(templateId, join(providerDir, 'solution.py'), 'public');
+     await writeFile(join(dir, 'public-execution.json'), jsonBytes(publicReport));
+     run.publicTests = publicReport.summary;
+     if (publicReport.verdict === 'infrastructure_error') throw new Error('Public executor infrastructure error; funded job is preserved');
+@@ -160,16 +175,18 @@ export async function runScripted(template: string, scenario: 'success' | 'rejec
+     await log('Packaging', '交付使用公开演示数据；文件与 manifest 已实际上传并在 Kubo 取回核验。');
+     const solution = await put(candidate, 'candidate', 'src/solution.py', 'text/x-python');
+     const delivery = deliverySchema.parse({ schemaVersion: 'agentbounty.delivery.v1', scope: run.scope,
+-      taskManifestCid: taskArtifact.cid, provider: deployment.roles.provider, runId, mode: 'scripted', files: [artifactRef(solution)],
++      taskManifestCid: taskArtifact.cid, provider: deployment.roles.provider, runId, mode, files: [artifactRef(solution)],
+       publicTestSummary: { ...publicReport.summary, durationMs: Date.parse(publicReport.finishedAt) - Date.parse(publicReport.startedAt) },
+-      agentMetadata: { controllerVersion: 'scripted-demo.v1', modelLabel: 'scripted; no model', attempts: 1, modelCalls: 0 }, createdAt: new Date().toISOString() });
++      agentMetadata: { controllerVersion: agy ? 'agy-cli.v1' : 'scripted-demo.v1', modelLabel: run.model?.label ?? 'scripted; no model',
++        attempts: agy ? run.modelCalls : 1, modelCalls: run.modelCalls }, createdAt: new Date().toISOString() });
+     const deliveryArtifact = await put(jsonBytes(delivery), 'delivery', 'manifests/delivery.json', 'application/json');
++    await assertProviderJob(wallet, run);
+     await transact('provider', 'submit', [creation.jobId, deliveryArtifact.cidCommitment]);
+     await log('Submitted', 'Provider 已提交真实链上交付承诺；启动独立 Evaluator 进程。');
+     await exec(process.execPath, [join(PROJECT_ROOT, 'plugin/dist/local/evaluate.js'), runId], { cwd: PROJECT_ROOT, timeout: 180_000, maxBuffer: 2 * 1024 * 1024 });
+     const completed = runSchema.parse(JSON.parse(await readFile(join(dir, 'evidence.json'), 'utf8')));
+     if (completed.status !== 'PASS') throw new Error('Evaluator did not finish a confirmed settlement');
+-    console.log(JSON.stringify({ ok: true, runId, templateId, scenario, mode: 'scripted', modelCalls: 0,
++    console.log(JSON.stringify({ ok: true, runId, templateId, scenario, mode, modelCalls: completed.modelCalls,
+       jobId: creation.jobId, verdict: completed.verification?.verdict, evidence: join(dir, 'evidence.json') }));
+     return dir;
+   } catch (error) {
+@@ -185,6 +202,62 @@ export async function runScripted(template: string, scenario: 'success' | 'rejec
+   }
+ }
+ 
++export const runScripted = (template: string, scenario: 'success' | 'reject') => runDemo(template, scenario, 'scripted');
++
++async function assertProviderJob(wallet: LocalWalletAdapter, run: DemoRun) {
++  if (!run.scope) throw new Error('Provider has no funded job scope');
++  const job = await wallet.getJob(BigInt(run.scope.jobId));
++  const block = await wallet.publicClient.getBlock();
++  if (job.status !== 1 || job.provider.toLowerCase() !== wallet.manifest.roles.provider.toLowerCase() || block.timestamp >= job.expiredAt) {
++    throw new Error('Provider requires its own unexpired Funded job; generation/submission stopped');
++  }
++}
++
++async function generateLiveCandidate(config: AgyConfig, template: string, initial: Buffer, publicCases: Buffer, dir: string,
++  run: DemoRun, wallet: LocalWalletAdapter, log: (phase: string, message: string) => Promise<void>) {
++  if (!run.model) throw new Error('Missing live model record');
++  let currentSource = initial.toString('utf8'); let feedback: unknown | null = null;
++  for (let index = 1; index <= MAX_AGY_ROUNDS; index++) {
++    await assertProviderJob(wallet, run);
++    const prefix = `provider/attempts/${index}`; const attemptDir = join(dir, prefix);
++    await mkdir(attemptDir, { recursive: true });
++    const prompt = buildRepairPrompt(template, initial.toString('utf8'), currentSource, publicCases.toString('utf8'), feedback);
++    await writeFile(join(attemptDir, 'request.txt'), prompt, { flag: 'wx' });
++    const attempt: NonNullable<DemoRun['model']>['attempts'][number] = { attempt: index, startedAt: new Date().toISOString(), finishedAt: null,
++      status: 'running', requestPath: `${prefix}/request.txt`, responsePath: `${prefix}/response.ndjson`, requestHash: digest(prompt), responseHash: null,
++      candidatePath: null, candidateHash: null, publicReportPath: null, publicVerdict: null, usage: null };
++    run.model.attempts.push(attempt); run.modelCalls++;
++    await log('Generating', `第 ${index} 轮 agy 真实生成；只使用任务源码、公开案例和已有公开测试反馈。`);
++    const invocation = await invokeAgy(config, prompt, join(attemptDir, 'workspace'));
++    await saveInvocation(attemptDir, invocation);
++    attempt.responseHash = digest(invocation.stdout); attempt.finishedAt = new Date().toISOString();
++    let response;
++    try {
++      if (invocation.exitCode !== 0 || invocation.error || invocation.timedOut) throw new Error(invocation.error ?? 'agy CLI failed; no fallback candidate');
++      response = parseAgyStream(invocation.stdout);
++    } catch {
++      attempt.status = 'model_error';
++      await persistRun(dir, run);
++      throw new Error(`agy 第 ${index} 轮生成失败或响应不符合受控约定；已保留原始证据，未切换脚本结果。`);
++    }
++    const candidate = Buffer.from(response.solution, 'utf8');
++    attempt.usage = response.usage; attempt.status = 'generated'; attempt.candidatePath = `${prefix}/solution.py`; attempt.candidateHash = digest(candidate);
++    await writeFile(join(dir, attempt.candidatePath), candidate, { flag: 'wx' });
++    run.source.candidate = response.solution;
++    await log('Testing', `第 ${index} 轮真实生成已保存；在新容器中运行公开案例。`);
++    const publicReport = await executeCandidate(template, join(dir, attempt.candidatePath), 'public');
++    attempt.publicReportPath = `${prefix}/public-execution.json`; attempt.publicVerdict = publicReport.verdict;
++    attempt.status = publicReport.verdict === 'infrastructure_error' ? 'infrastructure_error' : publicReport.verdict;
++    await writeFile(join(dir, attempt.publicReportPath), jsonBytes(publicReport), { flag: 'wx' });
++    run.publicTests = publicReport.summary; await persistRun(dir, run);
++    if (publicReport.verdict === 'infrastructure_error') throw new Error('Live public executor infrastructure error; funded job is preserved');
++    if (publicReport.verdict === 'pass') return { candidate, publicReport };
++    currentSource = response.solution; feedback = repairFeedback(publicReport);
++    await log('Testing', `第 ${index} 轮公开测试未通过：${publicReport.summary.passed}/${publicReport.summary.total}；保留结果并反馈给下一轮生成。`);
++  }
++  throw new Error('agy 已达到三轮上限，公开测试仍失败；停止生成并保留 Funded 任务，不伪造成功。');
++}
++
+ async function main() {
+   const args = process.argv.slice(2);
+   const scenario = args[0] ?? 'all';
+diff --git a/plugin/src/local/storage.test.ts b/plugin/src/local/storage.test.ts
+index 74c33e3..1e0bf25 100644
+--- a/plugin/src/local/storage.test.ts
++++ b/plugin/src/local/storage.test.ts
+@@ -126,7 +126,7 @@ test('logical paths reject traversal, absolute paths, ambiguous separators and u
+   }
+ });
+ 
+-test('task, delivery, report and run contracts reject unknown versions and live claims', () => {
++test('task, delivery, report and run contracts reject unknown versions and inconsistent mode claims', () => {
+   const examples = [
+     { schema: taskSchema, value: task() }, { schema: deliverySchema, value: delivery() },
+     { schema: reportSchema, value: report() }, { schema: runSchema, value: run() },
+@@ -143,6 +143,45 @@ test('task, delivery, report and run contracts reject unknown versions and live
+   assert.throws(() => runSchema.parse({ ...run(), modelCalls: 1 }));
+ });
+ 
++function liveModel() {
++  return { provider: 'agy-cli', label: 'agy / requested-model', requestedModel: 'requested-model', reportedModel: null,
++    invocationSemantics: 'cli-generations', binarySha256: 'sha256:' + '11'.repeat(32), attempts: [] };
++}
++function generationAttempt() {
++  return { attempt: 1, startedAt: now, finishedAt: now, status: 'pass',
++    requestPath: 'provider/attempts/1/request.txt', responsePath: 'provider/attempts/1/response.ndjson',
++    requestHash: 'sha256:' + '11'.repeat(32), responseHash: 'sha256:' + '22'.repeat(32),
++    candidatePath: 'provider/attempts/1/solution.py', candidateHash: 'sha256:' + '33'.repeat(32),
++    publicReportPath: 'provider/attempts/1/public-execution.json', publicVerdict: 'pass', usage: null };
++}
++
++test('live run contract preserves every CLI attempt and prevents scripted relabeling', () => {
++  const preparing = { ...run(), mode: 'live', model: liveModel() };
++  assert.equal(runSchema.parse(preparing).modelCalls, 0);
++  assert.throws(() => runSchema.parse({ ...preparing, status: 'PASS' }));
++  const generated = { ...preparing, modelCalls: 1, model: { ...liveModel(), attempts: [generationAttempt()] } };
++  assert.equal(runSchema.parse(generated).modelCalls, 1);
++  assert.throws(() => runSchema.parse({ ...generated, modelCalls: 0 }));
++  assert.throws(() => runSchema.parse({ ...generated, mode: 'scripted' }));
++  assert.throws(() => runSchema.parse({ ...run(), model: liveModel() }));
++  assert.throws(() => runSchema.parse({ ...generated, model: { ...liveModel(), provider: 'preset', attempts: [generationAttempt()] } }));
++  assert.throws(() => runSchema.parse({ ...generated, model: { ...liveModel(), invocationSemantics: 'internal-model-requests', attempts: [generationAttempt()] } }));
++  assert.throws(() => runSchema.parse({ ...generated, model: { ...liveModel(), attempts: [{ ...generationAttempt(), requestPath: '../request.txt' }] } }));
++  assert.throws(() => runSchema.parse({ ...generated, model: { ...liveModel(), attempts: [{ ...generationAttempt(), attempt: 2 }] } }));
++  assert.throws(() => runSchema.parse({ ...generated, modelCalls: 4 }));
++});
++
++test('live delivery requires matching agy controller and nonzero generation attempts', () => {
++  const live = { ...delivery(), mode: 'live', agentMetadata: { controllerVersion: 'agy-cli.v1', modelLabel: 'agy / requested-model', attempts: 1, modelCalls: 1 } };
++  assert.equal(deliverySchema.parse(live).mode, 'live');
++  for (const agentMetadata of [
++    { ...live.agentMetadata, modelCalls: 0 }, { ...live.agentMetadata, controllerVersion: 'scripted-demo.v1' },
++    { ...live.agentMetadata, attempts: 2 }, { ...live.agentMetadata, modelLabel: 'scripted; no model' },
++    { ...live.agentMetadata, attempts: 4, modelCalls: 4 }, { ...live.agentMetadata, modelLabel: '' },
++  ]) assert.throws(() => deliverySchema.parse({ ...live, agentMetadata }));
++  assert.throws(() => deliverySchema.parse({ ...live, mode: 'scripted' }));
++});
++
+ test('Kubo configuration accepts only credential-free HTTP 127.0.0.1 endpoints', () => {
+   assert.equal(validateKuboUrl('http://127.0.0.1:5001').hostname, '127.0.0.1');
+   for (const url of ['https://127.0.0.1:5001', 'http://localhost:5001', 'http://[::1]:5001',
+diff --git a/plugin/src/local/verify-scripted.ts b/plugin/src/local/verify-scripted.ts
+index e72d72e..c648002 100644
+--- a/plugin/src/local/verify-scripted.ts
++++ b/plugin/src/local/verify-scripted.ts
+@@ -1,5 +1,5 @@
+ import { constants } from 'node:fs';
+-import { readFile, readdir, lstat, open } from 'node:fs/promises';
++import { readFile, lstat, open } from 'node:fs/promises';
+ import { createHash } from 'node:crypto';
+ import { resolve, join } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+@@ -7,10 +7,11 @@ import { decodeFunctionData, decodeEventLog, keccak256, type Abi, type Hash } fr
+ import { z } from 'zod';
+ import { loadDeployment, PROJECT_ROOT } from './manifest.js';
+ import { LocalWalletAdapter, type Job } from './wallet.js';
+-import { loadRun, outputHash } from './evaluate.js';
+-import { RUNS_ROOT, fixtureDir } from './scripted.js';
++import { listRunIds, loadRun, outputHash } from './evaluate.js';
++import { fixtureDir } from './scripted.js';
+ import { KuboStorage, readArchivedArtifact } from './storage.js';
+-import { taskSchema, deliverySchema, reportSchema, templateIdSchema } from './demo-schema.js';
++import { taskSchema, deliverySchema, reportSchema, templateIdSchema, type DemoRun } from './demo-schema.js';
++import { buildRepairPrompt, parseAgyStream, repairFeedback } from './agy.js';
+ 
+ function check(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
+ const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+@@ -111,6 +112,81 @@ async function verifyExecution(record: Buffer, suite: 'public' | 'private', temp
+   if (execution.verdict !== 'infrastructure_error') check(execution.cases.length === bundle.cases.length, 'Execution omitted frozen cases');
+   return execution;
+ }
++// This verifies the trusted controller's CLI generation record. It does not
++// claim that a local stdout archive proves a remote provider's identity.
++export async function verifyLiveEvidence(dir: string, run: DemoRun, policyBytes: Buffer, imageDigest: string,
++  finalCandidate?: Buffer): Promise<void> {
++  if (run.mode === 'scripted') {
++    check(run.modelCalls === 0 && !run.model, 'Scripted run claims model generation');
++    return;
++  }
++  const model = run.model;
++  check(model && model.provider === 'agy-cli' && model.invocationSemantics === 'cli-generations' &&
++    model.attempts.length === run.modelCalls, 'Live generation count/provider mismatch');
++  check(model.reportedModel === null, 'Live run claims an unverified returned model identity');
++  const initialSource = (await readFile(join(fixtureDir(run.templateId), 'src/solution.py'))).toString('utf8');
++  const publicCases = (await readFile(join(fixtureDir(run.templateId), 'public-cases.json'))).toString('utf8');
++  let currentSource = initialSource; let feedback: unknown = null;
++  let finalAttemptCandidate: Buffer | null = null; let finalPublicRecord: Buffer | null = null;
++  for (const [index, attempt] of model.attempts.entries()) {
++    const base = `provider/attempts/${index + 1}`;
++    check(attempt.attempt === index + 1 && attempt.requestPath === `${base}/request.txt` &&
++      attempt.responsePath === `${base}/response.ndjson`, 'Live attempt request/response path mismatch');
++    check(attempt.finishedAt === null ? attempt.status === 'running' :
++      attempt.status !== 'running' && Date.parse(attempt.finishedAt) >= Date.parse(attempt.startedAt), 'Live attempt timing/status mismatch');
++    const request = await readRunFile(dir, attempt.requestPath, true);
++    check(request && request.length > 0 && sha256(request) === attempt.requestHash, 'Live request bytes/hash mismatch');
++    check(request.equals(Buffer.from(buildRepairPrompt(run.templateId, initialSource, currentSource, publicCases, feedback), 'utf8')),
++      'Live request differs from the frozen public task and prior test feedback');
++    const response = await readRunFile(dir, attempt.responsePath, attempt.responseHash !== null);
++    if (response) check(attempt.responseHash !== null && sha256(response) === attempt.responseHash, 'Live response bytes/hash mismatch');
++    else check(attempt.responseHash === null, 'Live attempt is missing its response');
++    const invocationRecord = await readRunFile(dir, `${base}/invocation.json`, attempt.responseHash !== null);
++    const invocation = invocationRecord ? z.object({ exitCode: z.number().int().nullable(), timedOut: z.boolean(), error: z.string().nullable(),
++      stderrBytes: z.number().int().nonnegative().max(65536), stdoutBytes: z.number().int().nonnegative() })
++      .parse(JSON.parse(invocationRecord.toString('utf8'))) : null;
++    if (invocation) check(response && invocation.stdoutBytes === response.byteLength, 'Live invocation stdout count differs from response');
++    const hasCandidate = attempt.candidatePath !== null || attempt.candidateHash !== null;
++    check((attempt.candidatePath === null) === (attempt.candidateHash === null), 'Live candidate path/hash mismatch');
++    check((attempt.publicReportPath === null) === (attempt.publicVerdict === null), 'Live public report path/verdict mismatch');
++    if (!hasCandidate) {
++      check(['running', 'model_error', 'infrastructure_error'].includes(attempt.status) && attempt.publicReportPath === null,
++        'Generated live attempt lacks a candidate');
++      check(attempt.usage === null, 'Unparsed model response cannot claim token usage');
++      continue;
++    }
++    check(invocation && invocation.exitCode === 0 && !invocation.timedOut && invocation.error === null,
++      'Generated live candidate contradicts CLI process outcome');
++    check(response && ['generated', 'pass', 'fail', 'infrastructure_error'].includes(attempt.status), 'Live candidate lacks successful CLI generation');
++    check(attempt.candidatePath === `${base}/solution.py`, 'Live candidate path mismatch');
++    const candidate = await readRunFile(dir, attempt.candidatePath, true, 262143);
++    const generation = parseAgyStream(response.toString('utf8'));
++    check(candidate && sha256(candidate) === attempt.candidateHash && candidate.equals(Buffer.from(generation.solution, 'utf8')),
++      'Live candidate differs from agy response bytes');
++    check(JSON.stringify(generation.usage) === JSON.stringify(attempt.usage), 'Live token usage differs from agy response');
++    currentSource = candidate.toString('utf8');
++    if (attempt.publicReportPath !== null) {
++      check(attempt.publicReportPath === `${base}/public-execution.json`, 'Live public report path mismatch');
++      const record = await readRunFile(dir, attempt.publicReportPath, true);
++      check(record, 'Live attempt has no public execution evidence');
++      const execution = await verifyExecution(record, 'public', run.templateId, candidate, policyBytes, imageDigest);
++      check(execution.verdict === attempt.publicVerdict && attempt.status ===
++        (execution.verdict === 'infrastructure_error' ? 'infrastructure_error' : execution.verdict), 'Live public verdict/status mismatch');
++      feedback = repairFeedback(execution);
++      finalAttemptCandidate = candidate; finalPublicRecord = record;
++    } else check(attempt.status === 'generated' || attempt.status === 'infrastructure_error', 'Finished live attempt lacks its public test report');
++  }
++  if (finalCandidate) {
++    const last = model.attempts.at(-1);
++    check(last && ['pass', 'fail'].includes(last.status) && finalAttemptCandidate && finalPublicRecord,
++      'Submitted live run lacks its last actual generated and tested candidate');
++    const providerCandidate = await readRunFile(dir, 'provider/src/solution.py', true, 262143);
++    const publicRecord = await readRunFile(dir, 'public-execution.json', true);
++    check(providerCandidate && providerCandidate.equals(finalCandidate) && finalCandidate.equals(finalAttemptCandidate),
++      'Final live candidate is not the last agy generated candidate');
++    check(publicRecord && publicRecord.equals(finalPublicRecord), 'Final public record differs from the last live attempt');
++  }
++}
+ export async function balancesAt(wallet: LocalWalletAdapter, abi: Abi, blockNumber: bigint): Promise<Record<string, string>> {
+   const roles = wallet.manifest.roles;
+   const entries = [...Object.entries(roles).filter(([role]) => role !== 'deployer'), ['escrow', wallet.manifest.escrowAddress]];
+@@ -146,6 +222,7 @@ export async function verifyScriptedRun(runId: string, options: { wallet?: Local
+     .parse(JSON.parse(await readFile(join(PROJECT_ROOT, 'versions.json'), 'utf8')));
+   check(keccak256(policyBytes) === task.evaluationPolicy.policyHash && task.runtimeImageDigest === versions.images.pythonSandbox,
+     'Task execution policy or pinned image changed');
++  await verifyLiveEvidence(dir, run, policyBytes, versions.images.pythonSandbox, bytes.get('candidate'));
+   const publicRecord = await readRunFile(dir, 'public-execution.json', run.status === 'PASS' || run.publicTests !== null || bytes.has('delivery'));
+   const privateRecord = await readRunFile(dir, 'evaluator/execution.json', run.status === 'PASS' || run.verification !== null || run.settlement !== null || bytes.has('report'));
+   let publicExecution: Execution | null = null; let privateExecution: Execution | null = null;
+@@ -162,6 +239,10 @@ export async function verifyScriptedRun(runId: string, options: { wallet?: Local
+   if (bytes.has('delivery')) {
+     const delivery = deliverySchema.parse(JSON.parse(bytes.get('delivery')!.toString('utf8')));
+     check(delivery.taskManifestCid === ref('task').cid && delivery.runId === runId && JSON.stringify(delivery.scope) === JSON.stringify(run.scope) && same(delivery.provider, job.provider), 'Delivery scope mismatch');
++    check(delivery.mode === run.mode && delivery.agentMetadata.modelCalls === run.modelCalls, 'Delivery mode/model call metadata differs from run');
++    if (run.mode === 'live') check(run.model && delivery.agentMetadata.controllerVersion === 'agy-cli.v1' &&
++      delivery.agentMetadata.modelLabel === run.model.label && delivery.agentMetadata.attempts === run.model.attempts.length,
++      'Delivery live controller/model/attempt metadata differs from generation evidence');
+     check(delivery.files[0].logicalPath === 'src/solution.py' && delivery.files[0].cid === ref('candidate').cid &&
+       delivery.files[0].contentHash === ref('candidate').contentHash && run.source.candidate === bytes.get('candidate')!.toString('utf8'), 'Candidate source/reference mismatch');
+     if (job.status >= 2) check(job.deliverable === ref('delivery').cidCommitment, 'Delivery is not bound to chain');
+@@ -251,18 +332,32 @@ export async function verifyScriptedRun(runId: string, options: { wallet?: Local
+   return { run, job, transactions: transactions.length, artifacts: run.artifacts.length };
+ }
+ 
++export function parseVerifyArgs(args: string[]): { target: string; mode?: 'live' | 'scripted' } {
++  const usage = 'Usage: verify-scripted all|RUN_UUID [--mode live|scripted]';
++  check((args.length === 1 || args.length === 3) &&
++    (args[0] === 'all' || /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(args[0])), usage);
++  if (args.length === 1) return { target: args[0] };
++  check(args[1] === '--mode' && (args[2] === 'live' || args[2] === 'scripted'), usage);
++  return { target: args[0], mode: args[2] };
++}
+ async function main() {
+-  const args = process.argv.slice(2);
+-  check(args.length === 1, 'Usage: verify-scripted all|RUN_UUID');
+-  const ids = args[0] === 'all' ? await readdir(RUNS_ROOT) : args;
++  const args = parseVerifyArgs(process.argv.slice(2));
++  const ids = args.target === 'all' ? await listRunIds() : [args.target];
+   const results = [];
+   for (const id of ids) {
+     const { run } = await loadRun(id);
+-    if (args[0] === 'all' && run.status !== 'PASS') continue;
++    if (args.mode && run.mode !== args.mode) {
++      check(args.target === 'all', `Selected run mode is ${run.mode}; requested mode is ${args.mode}`);
++      continue;
++    }
++    if (args.target === 'all' && run.status !== 'PASS') continue;
+     const result = await verifyScriptedRun(id, { kubo: true });
+-    results.push({ runId: id, jobId: result.run.scope!.jobId, transactions: result.transactions, artifacts: result.artifacts, status: 'PASS' });
++    results.push({ runId: id, jobId: result.run.scope!.jobId, mode: result.run.mode, modelCalls: result.run.modelCalls,
++      transactions: result.transactions, artifacts: result.artifacts, status: 'PASS' });
+   }
+-  check(results.length > 0, 'No completed scripted evidence exists');
+-  console.log(JSON.stringify({ ok: true, mode: 'scripted', modelCalls: 0, results }));
++  check(results.length > 0, 'No completed demo evidence exists');
++  const modes = [...new Set(results.map(result => result.mode))].sort();
++  console.log(JSON.stringify({ ok: true, mode: modes.length === 1 ? modes[0] : 'mixed', modes,
++    modelCalls: results.reduce((total, result) => total + result.modelCalls, 0), results }));
+ }
+ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(error => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1; });
+diff --git a/scripts/browser-demo-check.mjs b/scripts/browser-demo-check.mjs
+index c4f366f..bcfaba3 100644
+--- a/scripts/browser-demo-check.mjs
++++ b/scripts/browser-demo-check.mjs
+@@ -9,7 +9,11 @@ import { fileURLToPath } from 'node:url';
+ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+ const require = createRequire(resolve(root, 'plugin/package.json'));
+ const WebSocket = require('ws');
+-const evidence = resolve(root, 'evidence/m2-20261010-demo');
++const demoMode = process.env.BROWSER_DEMO_MODE ?? 'scripted';
++if (!['scripted', 'live'].includes(demoMode)) throw new Error('BROWSER_DEMO_MODE must be scripted or live');
++const evidence = resolve(root, process.env.AGENTBOUNTY_EVIDENCE_DIR ??
++  (demoMode === 'live' ? 'evidence/m3-20261010-agy' : 'evidence/m2-20261010-demo'));
++if (!evidence.startsWith(resolve(root, 'evidence') + '/')) throw new Error('Evidence must be inside the project evidence directory');
+ const shots = resolve(evidence, 'screenshots');
+ const profile = resolve(root, `.runtime/browser-demo-${process.pid}`);
+ const origin = 'http://127.0.0.1:3000';
+@@ -20,6 +24,7 @@ await Promise.all([mkdir(profile, { recursive: true }), mkdir(shots, { recursive
+ const report = {
+   schemaVersion: 'agentbounty.browser-checks.v1', startedAt: new Date().toISOString(),
+   browserBinary: chromium,
++  mode: demoMode,
+   scope: 'Actual local browser, real HTTP dashboard and RPC-backed records; explicitly marked client-only negative fixtures',
+   checks: [], screenshots: [], console: [], requests: [], responses: [], failures: [],
+ };
+@@ -128,19 +133,50 @@ try {
+     { status: response.status, chainId: dashboard.deployment.chainId, blockNumber: dashboard.chain.blockNumber, jobCount: dashboard.chain.jobCount,
+       cacheControl: response.headers.get('cache-control') });
+   check('no-store API header', response.headers.get('cache-control')?.includes('no-store'), response.headers.get('cache-control'));
+-  report.chainJobs = dashboard.jobs.map(job => ({ jobId: job.jobId, status: job.status, runId: job.run?.runId ?? null, verified: job.run?.verified ?? null }));
+-  const success = dashboard.jobs.find(job => job.status === 'Completed' && job.run?.verified);
+-  const rejected = dashboard.jobs.find(job => job.status === 'Rejected' && job.run?.verified);
+-  check('scripted success and reject evidence available', !!success && !!rejected, report.chainJobs);
++  report.chainJobs = dashboard.jobs.map(job => ({ jobId: job.jobId, status: job.status, runId: job.run?.runId ?? null,
++    mode: job.run?.mode ?? null, modelCalls: job.run?.modelCalls ?? null, verified: job.run?.verified ?? null }));
++  const success = dashboard.jobs.find(job => job.status === 'Completed' && job.run?.verified && job.run.mode === demoMode);
++  const rejected = dashboard.jobs.find(job => job.status === 'Rejected' && job.run?.verified && job.run.mode === 'scripted');
++  check(`${demoMode} success and real scripted reject evidence available`, !!success && !!rejected, report.chainJobs);
+   await chooseJob(success.jobId);
++  check('selected task mode matches API evidence', await evaluate(`document.querySelector('.local-notice').dataset.runMode === ${JSON.stringify(demoMode)} &&
++    document.querySelector('.local-run-summary [data-run-mode]').dataset.runMode === ${JSON.stringify(demoMode)}`),
++    { jobId: success.jobId, mode: success.run.mode, modelCalls: success.run.modelCalls });
++  if (demoMode === 'live') {
++    check('real agy generation metadata and attempts available', success.run.modelCalls > 0 &&
++      success.run.model?.provider === 'agy-cli' && success.run.model.invocationSemantics === 'cli-generations' &&
++      success.run.model.attempts.length > 0 && success.run.model.attempts.some(attempt => attempt.publicVerdict === 'pass'),
++      { jobId: success.jobId, modelCalls: success.run.modelCalls, modelLabel: success.run.model?.label,
++        attempts: success.run.model?.attempts.map(attempt => ({ attempt: attempt.attempt, status: attempt.status, publicVerdict: attempt.publicVerdict })) });
++    check('real model label and generation count rendered', await evaluate(`document.querySelector('.local-model-label').textContent === ${JSON.stringify(success.run.model.label)} &&
++      document.querySelector('.local-detail-heading').textContent.includes('agy CLI 生成 ${success.run.modelCalls} 次') &&
++      document.querySelector('.local-notice').textContent.includes('真实模型调用') &&
++      document.querySelector('.local-model-attempts').textContent.includes('公开测试通过')`),
++      { modelLabel: success.run.model.label, modelCalls: success.run.modelCalls, attempts: success.run.model.attempts.length });
++    await capture('live-timeline-1366x768.png', 1366, 768);
++    await capture('live-timeline-1920x1080.png', 1920, 1080);
++    const scripted = dashboard.jobs.find(job => job.run?.verified && job.run.mode === 'scripted');
++    check('scripted fallback record remains explicit', !!scripted && scripted.run.modelCalls === 0, { jobId: scripted?.jobId });
++    await chooseJob(scripted.jobId);
++    check('switching task updates scripted mode and clears live model detail', await evaluate(`document.querySelector('.local-notice').dataset.runMode === 'scripted' &&
++      document.querySelector('.local-notice').textContent.includes('预设 Python 修复产物') &&
++      document.querySelector('.local-detail-heading').textContent.includes('模型调用 0 次') && !document.querySelector('.local-model-label, .local-model-attempts')`),
++      { jobId: scripted.jobId, mode: scripted.run.mode, modelCalls: scripted.run.modelCalls });
++    await chooseJob(success.jobId);
++  } else {
++    check('scripted task explicitly marks preset repair and zero model calls', success.run.modelCalls === 0 &&
++      await evaluate(`document.querySelector('.local-notice').textContent.includes('预设 Python 修复产物') &&
++        document.querySelector('.local-detail-heading').textContent.includes('模型调用 0 次')`),
++      { jobId: success.jobId, mode: success.run.mode, modelCalls: success.run.modelCalls });
++  }
+   await click('#tab-source');
+   check('verified code matches actual API artifact', await evaluate(`document.querySelectorAll('.local-source-grid code')[1]?.textContent === ${JSON.stringify(success.run.source.candidate)}`),
+     { jobId: success.jobId, runId: success.run.runId });
+   await click('#tab-diff');
+   check('success task diff tab', await evaluate('!!document.querySelector(".local-diff .added") && !!document.querySelector(".local-diff .removed")'),
+     { jobId: success.jobId, chainState: success.status });
+-  await capture('success-diff-1366x768.png', 1366, 768);
+-  await capture('success-diff-1920x1080.png', 1920, 1080);
++  await capture(`${demoMode}-success-diff-1366x768.png`, 1366, 768);
++  await capture(`${demoMode}-success-diff-1920x1080.png`, 1920, 1080);
+   await cdp('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight' });
+   await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight' });
+   check('keyboard tab navigation', await evaluate('document.querySelector("#tab-report").getAttribute("aria-selected") === "true"'), 'ArrowRight moves from diff to independent report');
+@@ -156,6 +192,14 @@ try {
+   await click('#tab-timeline');
+   check('real logs and transactions visible', await evaluate(`document.querySelector('.local-timeline').textContent.includes(${JSON.stringify(success.run.logs[0].message)}) && document.querySelector('.local-transactions').textContent.includes(${JSON.stringify(success.run.transactions[0].hash)})`),
+     { jobId: success.jobId, logs: success.run.logs.length, transactions: success.run.transactions.length });
++  const historical = dashboard.jobs.find(job => !job.run && ['Completed', 'Rejected', 'Expired'].includes(job.status));
++  if (historical) {
++    await chooseJob(historical.jobId);
++    check('historical M1 task keeps absent execution evidence explicit', await evaluate(`document.querySelector('.local-tab-content').textContent.includes('早期 M1 合成链上演示') &&
++      document.querySelector('.local-notice').dataset.runMode === 'none' && !document.querySelector('.local-run-summary, .local-timeline, .local-model-attempts')`),
++      { jobId: historical.jobId, run: null });
++    await chooseJob(success.jobId);
++  }
+   check('no horizontal viewport overflow', await evaluate('document.documentElement.scrollWidth <= innerWidth'), '1920 desktop layout fits viewport');
+ 
+   await evaluate(`window.__walletRequests=[]; window.ethereum={request:async({method})=>{window.__walletRequests.push(method);throw new Error('user rejected');}};`);
+@@ -183,8 +227,11 @@ try {
+     'Script and img strings appear only as code text', 'client-only response fixture based on live dashboard; no stored artifact was modified');
+   await evaluate('window.__clientFixture="unverified"');
+   await refresh(); await chooseJob(success.jobId); await click('#tab-source');
+-  check('unverified run hides code and reports', await evaluate('document.querySelector(".local-tab-content").textContent.includes("核验失败") && !document.querySelector(".local-code, .local-artifacts, .local-settlement")'),
+-    'Code, report, CID and settlement content hidden', 'client-only unverified flag fixture; no persisted evidence changed');
++  check('unverified run hides code, reports and model claims', await evaluate(`document.querySelector('.local-tab-content').textContent.includes('核验失败') &&
++    !document.querySelector('.local-code, .local-artifacts, .local-settlement, .local-model-label, .local-model-attempts') &&
++    !document.querySelector('.local-detail-heading').textContent.includes('agy CLI 生成') &&
++    !document.querySelector('.local-detail-heading').textContent.includes('模型调用 0 次')`),
++    'Code, report, CID, settlement, model label and invocation claims hidden', 'client-only unverified flag fixture; no persisted evidence changed');
+   await evaluate('window.__clientFixture="503"');
+   await refresh();
+   check('HTTP failure clears previous success snapshot', await evaluate('!!document.querySelector("[role=alert]") && !document.querySelector(".local-job-card, .local-stats, .local-workspace")'),
+diff --git a/scripts/check-demo-delivery.mjs b/scripts/check-demo-delivery.mjs
+index f28a09a..df4e6be 100644
+--- a/scripts/check-demo-delivery.mjs
++++ b/scripts/check-demo-delivery.mjs
+@@ -1,14 +1,30 @@
+ #!/usr/bin/env node
+ import { createHash } from 'node:crypto';
+ import { createReadStream } from 'node:fs';
+-import { readdir, readFile, writeFile, lstat } from 'node:fs/promises';
++import { readdir, readFile, writeFile, lstat, mkdir, realpath } from 'node:fs/promises';
+ import { execFileSync } from 'node:child_process';
+ import { resolve, join, dirname, relative } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { localAccount } from '../plugin/dist/local/roles.js';
+ 
+ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+-const evidence = join(root, 'evidence/m2-20261010-demo');
++const evidenceRoot = await realpath(join(root, 'evidence'));
++const evidence = resolve(root, process.env.AGENTBOUNTY_EVIDENCE_DIR || 'evidence/m2-20261010-demo');
++const evidenceScope = relative(evidenceRoot, evidence);
++if (!evidenceScope || evidenceScope.startsWith('..') || evidenceScope.startsWith('/')) {
++  throw new Error('AGENTBOUNTY_EVIDENCE_DIR must stay inside this project\'s evidence/');
++}
++let existingParent = evidence;
++for (;;) {
++  try { await lstat(existingParent); break; }
++  catch (error) {
++    if (error.code !== 'ENOENT') throw error;
++    existingParent = dirname(existingParent);
++  }
++}
++if (await realpath(existingParent) !== existingParent) throw new Error('Evidence destination must not contain symlinks');
++await mkdir(evidence, { recursive: true });
++if (await realpath(evidence) !== evidence) throw new Error('Evidence destination must not contain symlinks');
+ const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+ const baseline = '6bf174a1fc45564ddc39551cb9225dd8abba0b81';
+ const unchanged = ['contracts/src/AgenticJobEscrow.sol', 'contracts/src/SigilGateHook.sol',
+@@ -38,12 +54,12 @@ async function scan(path) {
+     tail = text.slice(-128);
+   }
+ }
+-const scanPaths = ['frontend/.next/static', 'evidence/m1-20261010-chain', 'evidence/m2-20261010-demo', 'recovery', 'deployments', 'packages/shared/abi'];
++const scanPaths = ['frontend/.next/static', 'evidence/m1-20261010-chain', 'evidence/m2-20261010-demo', 'evidence/m3-20261010-agy', 'recovery', 'deployments', 'packages/shared/abi'];
+ for (const path of scanPaths) await scan(join(root, path));
+ const report = { schemaVersion: 'agentbounty.delivery-scan.v1', checkedAt: new Date().toISOString(),
+   baselineChecks, secretScan: { paths: scanPaths, files, bytes, knownDevelopmentKeys: 5, mnemonicChecked: true, hits, result: hits.length === 0 ? 'PASS' : 'FAIL' },
+   limitations: ['Only known public development private keys/mnemonic were scanned; this is not a general secret detector.',
+-    'Available frontend static assets, M1 and current run evidence/recovery, deployment and ABI were checked; host credentials were never read.'] };
++    'Available frontend static assets, M1/scripted/live evidence including public CLI probe files, recovery, deployment and ABI were checked; host credentials were never read.'] };
+ await writeFile(join(evidence, `delivery-check-${new Date().toISOString().replace(/[:.]/g, '-')}.json`), JSON.stringify(report, null, 2) + '\n');
+ console.log(JSON.stringify({ ok: hits.length === 0, baselineFiles: baselineChecks.length, scannedFiles: files, hits: hits.length }));
+ if (hits.length) process.exitCode = 1;
+diff --git a/scripts/record-demo-check.py b/scripts/record-demo-check.py
+index 3347120..f374327 100644
+--- a/scripts/record-demo-check.py
++++ b/scripts/record-demo-check.py
+@@ -2,6 +2,7 @@
+ """Capture real command output, exit status and duration without shell evaluation."""
+ import datetime
+ import json
++import os
+ from pathlib import Path
+ import re
+ import subprocess
+@@ -11,7 +12,10 @@ import time
+ root = Path(__file__).resolve().parents[1]
+ if len(sys.argv) < 4 or sys.argv[2] != "--" or not re.fullmatch(r"[a-z0-9-]+", sys.argv[1]):
+     raise SystemExit("Usage: record-demo-check.py LABEL -- COMMAND [ARGS...]")
+-target = root / "evidence/m2-20261010-demo"
++evidence_root = (root / "evidence").resolve()
++target = (root / os.environ.get("AGENTBOUNTY_EVIDENCE_DIR", "evidence/m2-20261010-demo")).resolve()
++if target == evidence_root or not target.is_relative_to(evidence_root):
++    raise SystemExit("AGENTBOUNTY_EVIDENCE_DIR must point to a directory inside this project's evidence/")
+ target.mkdir(parents=True, exist_ok=True)
+ label = sys.argv[1]
+ log = target / (label + ".log")

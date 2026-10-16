@@ -1,0 +1,215 @@
+I1010 22:07:21.204239       1 resolver.go:85] Model ID gemini-3.8-flash-low not in local config, defaulting to CCPA
+I1010 22:07:21.204300       1 resolver.go:111] Model resolved via default
+I1010 22:07:21.204456      37 server.go:1631] Starting language server process with pid 750440
+I1010 22:07:21.204741      37 server.go:1682] Language server version: 1.3.3
+I1010 22:07:21.204752      37 server.go:634] Language server will attempt to listen on host localhost
+I1010 22:07:21.205075      37 server.go:649] Language server listening on random port at 37897 for HTTPS (gRPC)
+I1010 22:07:21.205127      37 server.go:657] Language server listening on random port at 35975 for HTTP
+W1010 22:07:21.629314      74 cache.go:135] Cache(loadCodeAssistResponse): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.629479      74 errorreport.go:224] error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.630742      74 errorreport.go:224] Failed to poll ListExperiments: error getting token source: You are not logged into Antigravity.
+I1010 22:07:21.630868      74 model_configs.go:277] Auth mode is unspecified, skipping fetchAvailableModels and returning empty response
+I1010 22:07:21.630954      80 store_client.go:697] summary store: starting background reconciliation (trigger=startup)
+W1010 22:07:21.632365      37 cache.go:135] Cache(loadCodeAssistResponse): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.632418      37 errorreport.go:224] error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.632559      37 cache.go:135] Cache(userInfo): Singleflight refresh failed: failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.632586      37 errorreport.go:224] failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.633434      37 cache.go:135] Cache(loadCodeAssistResponse): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.633484      37 errorreport.go:224] error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.633569      37 cache.go:135] Cache(userInfo): Singleflight refresh failed: failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.633589      37 errorreport.go:224] failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.633701      37 cache.go:135] Cache(loadCodeAssistResponse): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.633729      37 errorreport.go:224] error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.633785      37 cache.go:135] Cache(userInfo): Singleflight refresh failed: failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.633802      37 errorreport.go:224] failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+I1010 22:07:21.634064      37 auth_store.go:136] Using file-based secret storage at /home/cd233/CODE/AgentBounty/.runtime/config/antigravity/plugin-secrets.json
+I1010 22:07:21.634086      37 auth_store.go:136] Using file-based secret storage at /home/cd233/CODE/AgentBounty/.runtime/config/antigravity/plugin-secrets.json
+W1010 22:07:21.634602      37 defaults.go:710] failed to get cs path: cs path /usr/bin/cs invalid
+I1010 22:07:21.634656      37 manager.go:108] Creating trajectory store manager with proto store and SQLite store
+W1010 22:07:21.637155      37 cache.go:135] Cache(loadCodeAssistResponse): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.637311      37 errorreport.go:224] error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.637569      37 cache.go:135] Cache(userInfo): Singleflight refresh failed: failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.637649      37 errorreport.go:224] failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+I1010 22:07:21.638778     145 manager.go:88] Migration [MIGRATION_ID_SIDECAR_USER_CONFIG_BYPASS] is disabled, skipping entirely
+I1010 22:07:21.638823     145 manager.go:91] Migration [MIGRATION_ID_SANITY_CHECK_PROJECT_URIS] is enabled
+I1010 22:07:21.638968     145 manager.go:100] Migration [MIGRATION_ID_SANITY_CHECK_PROJECT_URIS] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1010 22:07:21.638978     145 manager.go:91] Migration [MIGRATION_ID_PLUGIN_ENABLEMENT] is enabled
+I1010 22:07:21.639057     145 manager.go:100] Migration [MIGRATION_ID_PLUGIN_ENABLEMENT] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1010 22:07:21.639064     145 manager.go:91] Migration [MIGRATION_ID_BUILTIN_SIDECARS_TO_PLUGINS] is enabled
+I1010 22:07:21.639135     145 manager.go:100] Migration [MIGRATION_ID_BUILTIN_SIDECARS_TO_PLUGINS] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1010 22:07:21.639143     145 manager.go:88] Migration [MIGRATION_ID_LIN_BUILTIN_TO_MARKETPLACE] is disabled, skipping entirely
+I1010 22:07:21.639150     145 manager.go:88] Migration [MIGRATION_ID_ADOPT_BWG_INSTALLS] is disabled, skipping entirely
+I1010 22:07:21.655014      80 store_client.go:747] summary store: reconciliation complete, synced 101 records
+W1010 22:07:21.655355      80 cache.go:135] Cache(loadCodeAssistResponse): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.655431      80 errorreport.go:224] error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.655712      80 cache.go:135] Cache(userInfo): Singleflight refresh failed: failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.655773      80 errorreport.go:224] failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+I1010 22:07:21.665755      37 server.go:3206] Auth succeeded, refreshing features and managers
+W1010 22:07:21.665929      37 cache.go:135] Cache(loadCodeAssistResponse): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.666012      37 errorreport.go:224] error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.666313      37 errorreport.go:224] Failed to poll ListExperiments: error getting token source: You are not logged into Antigravity.
+I1010 22:07:21.666459      37 server.go:3213] State refresh took 0ms
+I1010 22:07:21.666478      37 server.go:3224] [RemoteControl] Subscription callback triggered.
+I1010 22:07:21.666744      37 server.go:3227] [RemoteControl] RemoteControlEnabled value: false
+I1010 22:07:21.666778      37 server.go:3969] [RemoteControl] Session toggle is off, staying disconnected
+I1010 22:07:21.666791      37 server.go:3676] [RemoteControl] Resolved proxyServerURL: ""
+I1010 22:07:21.666881      37 profiler.go:231] Continuous pprof profiling is disabled.
+I1010 22:07:21.667130     196 manager.go:88] Migration [MIGRATION_ID_SIDECAR_USER_CONFIG_BYPASS] is disabled, skipping entirely
+I1010 22:07:21.667206     196 manager.go:91] Migration [MIGRATION_ID_SANITY_CHECK_PROJECT_URIS] is enabled
+I1010 22:07:21.667476     196 manager.go:100] Migration [MIGRATION_ID_SANITY_CHECK_PROJECT_URIS] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1010 22:07:21.667500     196 manager.go:91] Migration [MIGRATION_ID_PLUGIN_ENABLEMENT] is enabled
+I1010 22:07:21.667500      37 server.go:2633] initialized server successfully in 463.003467ms
+I1010 22:07:21.667665     196 manager.go:100] Migration [MIGRATION_ID_PLUGIN_ENABLEMENT] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1010 22:07:21.667715     196 manager.go:91] Migration [MIGRATION_ID_BUILTIN_SIDECARS_TO_PLUGINS] is enabled
+I1010 22:07:21.667957     196 manager.go:100] Migration [MIGRATION_ID_BUILTIN_SIDECARS_TO_PLUGINS] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1010 22:07:21.667981     196 manager.go:88] Migration [MIGRATION_ID_LIN_BUILTIN_TO_MARKETPLACE] is disabled, skipping entirely
+I1010 22:07:21.667999     196 manager.go:88] Migration [MIGRATION_ID_ADOPT_BWG_INSTALLS] is disabled, skipping entirely
+I1010 22:07:21.667992       1 auto_updater.go:281] Last check was less than 15 minutes ago, skipping update (fast path)
+W1010 22:07:21.668013     199 cache.go:135] Cache(loadCodeAssistResponse): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+I1010 22:07:21.668074       1 common.go:156] Launching CLI mode
+E1010 22:07:21.668112     199 errorreport.go:224] error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.668112       1 launchsteps.go:84] Failed to resolve GeminiDir ".gemini": .gemini must be an absolute path: path is not absolute, falling back to default
+I1010 22:07:21.668150       1 common.go:178] CLI app data directory: /home/cd233/.gemini/antigravity-cli
+I1010 22:07:21.668175       1 server.go:334] Creating CLI server backend: product=antigravity workspaceDirs=[/home/cd233/CODE/AgentBounty/evidence/m3-20261010-agy-cli/probe-json-20261010T140721Z/empty-workspace] appDataDir=/home/cd233/.gemini/antigravity-cli cascadeManager=true codeAssist=true
+I1010 22:07:21.668275       1 composite_token_storage.go:123] Using file-based token storage because SSH session detected
+I1010 22:07:21.668312       1 auth_provider.go:952] [AuthProvider] SetEnableBusinessLogin called with enable: true
+I1010 22:07:21.668243      33 reconcile_summaries.go:94] [Summaries] reconcile checked 102 conversations, restored 0, cached 102, skipped 0, dropped 0, cancelled false in 1ms (resident: 0 -> 0)
+W1010 22:07:21.668404     199 cache.go:135] Cache(userInfo): Singleflight refresh failed: failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.668499     199 errorreport.go:224] failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.668978     243 cache.go:135] Cache(loadCodeAssistResponse): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.669071     243 errorreport.go:224] error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.669276     243 cache.go:135] Cache(userInfo): Singleflight refresh failed: failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.669323     243 errorreport.go:224] failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.670291     231 cache.go:135] Cache(loadCodeAssistResponse): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.670392     231 errorreport.go:224] error getting token source: You are not logged into Antigravity.
+I1010 22:07:21.670426       1 server.go:2240] Backend project ID updated dynamically to: default-cli-project
+I1010 22:07:21.670466       1 analytics.go:200] CLI startup completed (took 467.605191ms)
+I1010 22:07:21.670501       1 printmode.go:202] Print mode: starting (promptLength=338, model="gemini-3.8-flash-low", conversationID="")
+I1010 22:07:21.670529       1 manager.go:482] Initializing CLI store manager for workspace /home/cd233/CODE/AgentBounty/evidence/m3-20261010-agy-cli/probe-json-20261010T140721Z/empty-workspace
+W1010 22:07:21.670617     231 cache.go:135] Cache(userInfo): Singleflight refresh failed: failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.670739     231 errorreport.go:224] failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.670997     231 cache.go:135] Cache(loadCodeAssistResponse): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+I1010 22:07:21.671054       1 cli_setting_manager.go:156] applyUserSettings: no shared config permissions from /home/cd233/.gemini/config/config.json
+E1010 22:07:21.671075     231 errorreport.go:224] error getting token source: You are not logged into Antigravity.
+I1010 22:07:21.671103       1 cli_setting_manager.go:92] CLI settings initialized: permissions=<nil>, toolPermission=always-proceed
+I1010 22:07:21.671128       1 manager.go:1477] SetCycleMode called: accept-edits
+W1010 22:07:21.671203     231 cache.go:135] Cache(userInfo): Singleflight refresh failed: failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.671251     231 errorreport.go:224] failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.671454     231 cache.go:135] Cache(loadCodeAssistResponse): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.671508     231 errorreport.go:224] error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.671636     231 cache.go:135] Cache(userInfo): Singleflight refresh failed: failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.671717     231 errorreport.go:224] failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.671954     231 cache.go:135] Cache(loadCodeAssistResponse): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.672015     231 errorreport.go:224] error getting token source: You are not logged into Antigravity.
+I1010 22:07:21.672016       1 hooks_manager.go:53] loaded 1 named hooks from 1 hooks.json file(s)
+I1010 22:07:21.672071       1 manager.go:666] CLI store manager initialized successfully
+I1010 22:07:21.672119       1 session.go:86] Print mode: enabling terminal sandbox for this session
+W1010 22:07:21.672140     231 cache.go:135] Cache(userInfo): Singleflight refresh failed: failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.672184     231 errorreport.go:224] failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.673566      33 cache.go:135] Cache(loadCodeAssistResponse): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.673679      33 errorreport.go:224] error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.673953      33 cache.go:135] Cache(userInfo): Singleflight refresh failed: failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.674011      33 errorreport.go:224] failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.674298     244 cache.go:135] Cache(loadCodeAssistResponse): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.674397     244 errorreport.go:224] error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.674631     244 cache.go:135] Cache(userInfo): Singleflight refresh failed: failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.674712     244 errorreport.go:224] failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.677077     219 cache.go:135] Cache(loadCodeAssistResponse): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.677178     219 errorreport.go:224] error getting token source: You are not logged into Antigravity.
+W1010 22:07:21.677355     219 cache.go:135] Cache(userInfo): Singleflight refresh failed: failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+E1010 22:07:21.677425     219 errorreport.go:224] failed to get load code assist response: error getting token source: You are not logged into Antigravity.
+I1010 22:07:21.677965     224 manager.go:1429] Reloading system slash commands and skills
+I1010 22:07:21.678033     224 manager.go:1406] Reloading system slash commands
+I1010 22:07:21.678063     224 manager.go:1410] Slash commands unchanged, skipping update
+I1010 22:07:21.680026       1 hooks_manager.go:53] loaded 1 named hooks from 1 hooks.json file(s)
+I1010 22:07:21.680094       1 printmode.go:856] Print mode: applying agent mode plan
+I1010 22:07:21.680122       1 manager.go:1477] SetCycleMode called: plan
+I1010 22:07:21.680161       1 printmode.go:403] Print mode: not authenticated, trying silent auth
+I1010 22:07:21.680397     272 keyring.go:64] keyringAuth: loaded token, expiry=2026-10-10 23:06:28.576794087 +0800 CST expired=false
+I1010 22:07:21.680536       1 auth.go:157] ChainedAuth: authenticated via keyring (effective: keyring)
+I1010 22:07:21.680558       1 server_oauth.go:204] applyAuthResult: email=[REDACTED_EMAIL], authMethod=consumer, quotaProject=
+I1010 22:07:21.680576       1 server_oauth.go:209] OAuth: authenticated successfully as [REDACTED_EMAIL]
+I1010 22:07:21.680595       1 server_oauth.go:215] b.codeAssistClient.AuthProvider (0x166a50b400f0) is same as b.cliAuth (0x166a50b400f0)
+W1010 22:07:21.680739     406 cache.go:163] Failed to refresh cache in background: admin controls not applicable
+W1010 22:07:21.680769     337 cache.go:163] Failed to refresh cache in background: admin controls not applicable
+I1010 22:07:22.964503     405 http_helpers.go:315] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0xd5f0135d17d3fc70
+I1010 22:07:24.976561     333 http_helpers.go:315] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0x17e8106231a3c6ab
+I1010 22:07:24.999087       1 model_resolver.go:93] Resolving model gemini-3.8-flash-low
+I1010 22:07:24.999164       1 model_config_manager.go:328] Propagating selected model override to backend: label="Gemini 3.8 Flash (Low)"
+I1010 22:07:24.999236       1 printmode.go:405] Print mode: silent auth succeeded
+I1010 22:07:24.999255     258 quota_manager.go:45] doRefreshQuota: starting reload (force=true)
+I1010 22:07:24.999291     259 experiment_manager.go:66] Starting experiment refresh after login
+I1010 22:07:25.811499     259 remote_agent.go:164] Remote agent fastpush pin gate changed: false -> true
+I1010 22:07:25.812034     259 server.go:3969] [RemoteControl] Session toggle is off, staying disconnected
+I1010 22:07:25.812060     259 server.go:3676] [RemoteControl] Resolved proxyServerURL: ""
+I1010 22:07:25.812076     259 experiment_manager.go:70] Experiments refreshed after login
+I1010 22:07:25.812179     531 manager.go:1429] Reloading system slash commands and skills
+I1010 22:07:25.812193     531 manager.go:1406] Reloading system slash commands
+I1010 22:07:26.169763     401 http_helpers.go:315] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x70143cb5daabddc5
+I1010 22:07:26.688353     401 http_helpers.go:315] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x80d7931efe3bb44b
+I1010 22:07:26.788597     401 model_resolver.go:93] Resolving model gemini-3.8-flash-low
+I1010 22:07:26.788652     401 model_config_manager.go:328] Propagating selected model override to backend: label="Gemini 3.8 Flash (Low)"
+I1010 22:07:26.788734     259 experiment_manager.go:66] Starting experiment refresh after login
+I1010 22:07:26.788751     258 quota_manager.go:45] doRefreshQuota: starting reload (force=true)
+I1010 22:07:26.788962      61 model_resolver.go:93] Resolving model gemini-3.8-flash-low
+I1010 22:07:26.788998      61 model_config_manager.go:328] Propagating selected model override to backend: label="Gemini 3.8 Flash (Low)"
+I1010 22:07:26.799965       1 model_resolver.go:93] Resolving model gemini-3.8-flash-low
+I1010 22:07:26.800071       1 conversation_manager.go:575] Starting new conversation (agent=false)
+I1010 22:07:26.800103       1 server.go:1243] Creating new cascade trajectory (agentScript=false)
+I1010 22:07:26.800122       1 server.go:1246] Conversation using project ID: default-cli-project
+I1010 22:07:26.821729       1 server.go:1278] Created conversation 4eea9bda-9897-46b8-97e4-8e4c54ee1bea
+I1010 22:07:26.822796       1 server.go:3185] GetConversationDetail: found conversation 4eea9bda-9897-46b8-97e4-8e4c54ee1bea (active=true)
+I1010 22:07:26.825211       1 server.go:3185] GetConversationDetail: found conversation 4eea9bda-9897-46b8-97e4-8e4c54ee1bea (active=true)
+I1010 22:07:26.825358       1 conversation_manager.go:622] project: switching to conversation belonging to project ID: default-cli-project
+I1010 22:07:26.825458       1 server.go:2240] Backend project ID updated dynamically to: default-cli-project
+I1010 22:07:26.825478       1 cli_setting_manager.go:218] ApplyProjectPermissionGrants: no grants for project "CLI Project", cleared project permissions
+I1010 22:07:26.825495       1 conversation_manager.go:668] project: synced active project to "CLI Project" (id=default-cli-project) from conversation switch
+I1010 22:07:26.825518       1 conversation_manager.go:969] Streaming conversation 4eea9bda-9897-46b8-97e4-8e4c54ee1bea
+I1010 22:07:26.825552     706 manager.go:1429] Reloading system slash commands and skills
+I1010 22:07:26.825568     706 manager.go:1406] Reloading system slash commands
+I1010 22:07:26.825713       1 server.go:3185] GetConversationDetail: found conversation 4eea9bda-9897-46b8-97e4-8e4c54ee1bea (active=true)
+I1010 22:07:26.826785       1 server.go:1287] Starting conversation update stream for 4eea9bda-9897-46b8-97e4-8e4c54ee1bea
+I1010 22:07:26.826829       1 manager.go:1534] Successfully registered JSON schema on the backend: {"type":"object","properties":{"solution":{"type":"string"}},"required":["solution"],"additionalProperties":false}
+I1010 22:07:26.826846       1 session.go:192] Print mode: conversation=4eea9bda-9897-46b8-97e4-8e4c54ee1bea, sending message
+I1010 22:07:26.826858       1 printmode.go:894] Print mode: slash command expansion disabled
+I1010 22:07:26.827118       1 conversation_manager.go:779] Forwarding user message to conversation 4eea9bda-9897-46b8-97e4-8e4c54ee1bea (items=1, media=0)
+I1010 22:07:26.827138       1 server.go:1863] Sending user message to conversation 4eea9bda-9897-46b8-97e4-8e4c54ee1bea (items=1, media=0)
+I1010 22:07:26.827929     707 manager.go:578] Ignoring IDLE update at 0 steps; it predates the sent message (0 steps at send)
+I1010 22:07:26.830152       1 latency_breakdown.go:170] SEND_USER_CASCADE_MESSAGE_LATENCY latency breakdown: map[active_user_state_latency_ms:0 blocking:false cascade_id:4eea9bda-9897-46b8-97e4-8e4c54ee1bea cascade_send_latency_ms:1 hydrate_slash_commands_latency_ms:0 load_trajectory_latency_ms:0 media_count:0 media_summaries_latency_ms:0 message_origin:AGENT_MESSAGE_ORIGIN_UNSPECIFIED resolve_agent_config_latency_ms:1 save_media_latency_ms:0 saved_media_count:0 status:OK total_latency_ms:2 trajectory_id:fab02ea0-61d7-4314-9fd6-fc440c74789b]
+I1010 22:07:26.830454     706 manager.go:1410] Slash commands unchanged, skipping update
+I1010 22:07:26.868439     710 encoder_embed.go:85] Installing/updating embedded webm_encoder binary to /home/cd233/.gemini/antigravity-cli/bin/webm_encoder
+I1010 22:07:26.909354     710 monitor_config_manager_external.go:53] externalMonitorConfigManager: initialized with embedded config (3 monitors)
+I1010 22:07:26.909432     710 monitoring.go:401] [Sonar] Resolved active tags: [policy_guardian sonar_skip_tags] (detected surface: "")
+I1010 22:07:26.909465     710 monitoring.go:401] [Sonar] Resolved active tags: [policy_guardian sonar_skip_tags] (detected surface: "")
+W1010 22:07:26.909480     710 declarative_config_loader.go:280] skipping component during resolution: empty component: prompt section "mcp_servers"
+W1010 22:07:26.909504     710 declarative_config_loader.go:280] skipping component during resolution: empty component: prompt section "subagent_reminder"
+W1010 22:07:26.909526     710 declarative_config_loader.go:280] skipping component during resolution: empty component: pre-tool hook "command_assessor" is empty
+W1010 22:07:26.909538     710 declarative_config_loader.go:280] skipping component during resolution: empty component: post-tool hook "command_assessor" is empty
+I1010 22:07:27.240231     259 server.go:3969] [RemoteControl] Session toggle is off, staying disconnected
+I1010 22:07:27.240288     259 server.go:3676] [RemoteControl] Resolved proxyServerURL: ""
+I1010 22:07:27.240306     259 experiment_manager.go:70] Experiments refreshed after login
+I1010 22:07:27.240409     259 experiment_manager.go:66] Starting experiment refresh after login
+I1010 22:07:27.240488    1491 manager.go:1429] Reloading system slash commands and skills
+I1010 22:07:27.240525    1491 manager.go:1406] Reloading system slash commands
+I1010 22:07:27.249789    1491 manager.go:1410] Slash commands unchanged, skipping update
+I1010 22:07:27.810072     258 quota_manager.go:45] doRefreshQuota: starting reload (force=true)
+I1010 22:07:27.822194     259 server.go:3969] [RemoteControl] Session toggle is off, staying disconnected
+I1010 22:07:27.822249     259 server.go:3676] [RemoteControl] Resolved proxyServerURL: ""
+I1010 22:07:27.822266     259 experiment_manager.go:70] Experiments refreshed after login
+I1010 22:07:27.822368    1407 manager.go:1429] Reloading system slash commands and skills
+I1010 22:07:27.822383    1407 manager.go:1406] Reloading system slash commands
+I1010 22:07:27.831835    1407 manager.go:1410] Slash commands unchanged, skipping update
+I1010 22:07:27.994366      60 http_helpers.go:315] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x16ede7a0023ebd67
+I1010 22:07:28.165213     573 http_helpers.go:315] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse Trace: 0xf712a1f5bcc0a143 ResponseID: n0bKaoTnNNjWjuMPj6PzgA4
+I1010 22:07:29.338802    1477 http_helpers.go:315] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse Trace: 0xe19450718f895cde ResponseID: n0bKasmuL6qMjuMP-O-e2Qk
+I1010 22:07:29.597494     710 force_invocation.go:52] Hit 0th forced invocation for trajectory fab02ea0-61d7-4314-9fd6-fc440c74789b
+I1010 22:07:29.597569     710 force_invocation.go:53] Last step: type:CORTEX_STEP_TYPE_PLANNER_RESPONSE  status:CORTEX_STEP_STATUS_DONE  metadata:{created_at:{seconds:1791641246  nanos:946624501}  viewable_at:{seconds:1791641249  nanos:338805427}  finished_generating_at:{seconds:1791641249  nanos:592297838}  started_at:{seconds:1791641249  nanos:592297838}  completed_at:{seconds:1791641249  nanos:592297838}  source:CORTEX_STEP_SOURCE_MODEL  model_usage:{model:MODEL_PLACEHOLDER_M320  input_tokens:13401  output_tokens:14  response_output_tokens:14  api_provider:API_PROVIDER_GOOGLE_GEMINI  message_id:"bot-ea846b2e-2de1-41da-ad65-599e25fd7c47"  response_header:{key:"sessionID"  value:"-3750763034362895579"}  response_id:"n0bKasmuL6qMjuMP-O-e2Qk"}  generator_model:MODEL_PLACEHOLDER_M320  execution_id:"4a73e7e2-c48b-461a-a8ae-5c5816a38131"  source_trajectory_step_info:{trajectory_id:"fab02ea0-61d7-4314-9fd6-fc440c74789b"  step_index:1  cascade_id:"4eea9bda-9897-46b8-97e4-8e4c54ee1bea"}  internal_metadata:{status_transitions:{updated_status:CORTEX_STEP_STATUS_GENERATING  timestamp:{seconds:1791641249  nanos:338830361}}  status_transitions:{updated_status:CORTEX_STEP_STATUS_DONE  timestamp:{seconds:1791641249  nanos:592327171}}}}  planner_response:{response:"{\"solution\": \"def solve(payload):\\n    return payload\"}"  modified_response:"{\"solution\": \"def solve(payload):\\n    return payload\"}"  thinking_signature:"\x12j\nh\x01i\x14}\x13\xd8\xca%\xf5g\xb4\x92\xe7Fy\xef\xf4\xd86u\xbd?\x81\xbb\x92\xe8\\\xfe\x88\xe3\xf5X\rn\x12\xe2\\\x109\x04\x15\xb6\xdc\xe4Ʊ姦\x0f\xf0\xdc:X`\x7f\xec\x13\xe0\xbb\xdasO\x9a\x18\xa8Ai\\\x9c](\xcb\x18ij\xc2-\x7f\x97A\x9aLU\xc1\xb2\xf3\x0bƗb\xf9\x97\x90cu\xd7\xcatt\x8d\x0f\x0f\x97"  message_id:"bot-ea846b2e-2de1-41da-ad65-599e25fd7c47"  stop_reason:STOP_REASON_STOP_PATTERN}
+I1010 22:07:32.629993    1723 http_helpers.go:315] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse Trace: 0xe7055a994ac2abd0 ResponseID: okbKavanIe3ag8UPofvHgA4
+I1010 22:07:32.902237       1 manager.go:842] CLI store manager shutting down
+I1010 22:07:32.902855       1 conversation_manager.go:924] Stopping conversation stream
+I1010 22:07:32.903065     708 server.go:1340] Stream goroutine exited for 4eea9bda-9897-46b8-97e4-8e4c54ee1bea, sending completion signal
+I1010 22:07:32.903822    1687 server.go:3063] Language server shutting down
+I1010 22:07:32.903851    1687 server.go:3068] Waiting for migrations to complete to prevent partial migration state...
+E1010 22:07:32.910704    1799 telemetry.go:81] error recording trajectory segment analytics: Post "https://daily-cloudcode-pa.googleapis.com/v1internal:recordTrajectoryAnalytics": context canceled
+E1010 22:07:32.918787     162 file_watcher.go:194] skipping empty or temp file: 
+E1010 22:07:32.918822     162 file_watcher.go:194] skipping empty or temp file: 

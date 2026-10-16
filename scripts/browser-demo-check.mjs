@@ -9,7 +9,11 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(resolve(root, 'plugin/package.json'));
 const WebSocket = require('ws');
-const evidence = resolve(root, 'evidence/m2-20261010-demo');
+const demoMode = process.env.BROWSER_DEMO_MODE ?? 'scripted';
+if (!['scripted', 'live'].includes(demoMode)) throw new Error('BROWSER_DEMO_MODE must be scripted or live');
+const evidence = resolve(root, process.env.AGENTBOUNTY_EVIDENCE_DIR ??
+  (demoMode === 'live' ? 'evidence/m3-20261010-agy' : 'evidence/m2-20261010-demo'));
+if (!evidence.startsWith(resolve(root, 'evidence') + '/')) throw new Error('Evidence must be inside the project evidence directory');
 const shots = resolve(evidence, 'screenshots');
 const profile = resolve(root, `.runtime/browser-demo-${process.pid}`);
 const origin = 'http://127.0.0.1:3000';
@@ -20,6 +24,7 @@ await Promise.all([mkdir(profile, { recursive: true }), mkdir(shots, { recursive
 const report = {
   schemaVersion: 'agentbounty.browser-checks.v1', startedAt: new Date().toISOString(),
   browserBinary: chromium,
+  mode: demoMode,
   scope: 'Actual local browser, real HTTP dashboard and RPC-backed records; explicitly marked client-only negative fixtures',
   checks: [], screenshots: [], console: [], requests: [], responses: [], failures: [],
 };
@@ -128,19 +133,50 @@ try {
     { status: response.status, chainId: dashboard.deployment.chainId, blockNumber: dashboard.chain.blockNumber, jobCount: dashboard.chain.jobCount,
       cacheControl: response.headers.get('cache-control') });
   check('no-store API header', response.headers.get('cache-control')?.includes('no-store'), response.headers.get('cache-control'));
-  report.chainJobs = dashboard.jobs.map(job => ({ jobId: job.jobId, status: job.status, runId: job.run?.runId ?? null, verified: job.run?.verified ?? null }));
-  const success = dashboard.jobs.find(job => job.status === 'Completed' && job.run?.verified);
-  const rejected = dashboard.jobs.find(job => job.status === 'Rejected' && job.run?.verified);
-  check('scripted success and reject evidence available', !!success && !!rejected, report.chainJobs);
+  report.chainJobs = dashboard.jobs.map(job => ({ jobId: job.jobId, status: job.status, runId: job.run?.runId ?? null,
+    mode: job.run?.mode ?? null, modelCalls: job.run?.modelCalls ?? null, verified: job.run?.verified ?? null }));
+  const success = dashboard.jobs.find(job => job.status === 'Completed' && job.run?.verified && job.run.mode === demoMode);
+  const rejected = dashboard.jobs.find(job => job.status === 'Rejected' && job.run?.verified && job.run.mode === 'scripted');
+  check(`${demoMode} success and real scripted reject evidence available`, !!success && !!rejected, report.chainJobs);
   await chooseJob(success.jobId);
+  check('selected task mode matches API evidence', await evaluate(`document.querySelector('.local-notice').dataset.runMode === ${JSON.stringify(demoMode)} &&
+    document.querySelector('.local-run-summary [data-run-mode]').dataset.runMode === ${JSON.stringify(demoMode)}`),
+    { jobId: success.jobId, mode: success.run.mode, modelCalls: success.run.modelCalls });
+  if (demoMode === 'live') {
+    check('real agy generation metadata and attempts available', success.run.modelCalls > 0 &&
+      success.run.model?.provider === 'agy-cli' && success.run.model.invocationSemantics === 'cli-generations' &&
+      success.run.model.attempts.length > 0 && success.run.model.attempts.some(attempt => attempt.publicVerdict === 'pass'),
+      { jobId: success.jobId, modelCalls: success.run.modelCalls, modelLabel: success.run.model?.label,
+        attempts: success.run.model?.attempts.map(attempt => ({ attempt: attempt.attempt, status: attempt.status, publicVerdict: attempt.publicVerdict })) });
+    check('real model label and generation count rendered', await evaluate(`document.querySelector('.local-model-label').textContent === ${JSON.stringify(success.run.model.label)} &&
+      document.querySelector('.local-detail-heading').textContent.includes('agy CLI 生成 ${success.run.modelCalls} 次') &&
+      document.querySelector('.local-notice').textContent.includes('真实模型调用') &&
+      document.querySelector('.local-model-attempts').textContent.includes('公开测试通过')`),
+      { modelLabel: success.run.model.label, modelCalls: success.run.modelCalls, attempts: success.run.model.attempts.length });
+    await capture('live-timeline-1366x768.png', 1366, 768);
+    await capture('live-timeline-1920x1080.png', 1920, 1080);
+    const scripted = dashboard.jobs.find(job => job.run?.verified && job.run.mode === 'scripted');
+    check('scripted fallback record remains explicit', !!scripted && scripted.run.modelCalls === 0, { jobId: scripted?.jobId });
+    await chooseJob(scripted.jobId);
+    check('switching task updates scripted mode and clears live model detail', await evaluate(`document.querySelector('.local-notice').dataset.runMode === 'scripted' &&
+      document.querySelector('.local-notice').textContent.includes('预设 Python 修复产物') &&
+      document.querySelector('.local-detail-heading').textContent.includes('模型调用 0 次') && !document.querySelector('.local-model-label, .local-model-attempts')`),
+      { jobId: scripted.jobId, mode: scripted.run.mode, modelCalls: scripted.run.modelCalls });
+    await chooseJob(success.jobId);
+  } else {
+    check('scripted task explicitly marks preset repair and zero model calls', success.run.modelCalls === 0 &&
+      await evaluate(`document.querySelector('.local-notice').textContent.includes('预设 Python 修复产物') &&
+        document.querySelector('.local-detail-heading').textContent.includes('模型调用 0 次')`),
+      { jobId: success.jobId, mode: success.run.mode, modelCalls: success.run.modelCalls });
+  }
   await click('#tab-source');
   check('verified code matches actual API artifact', await evaluate(`document.querySelectorAll('.local-source-grid code')[1]?.textContent === ${JSON.stringify(success.run.source.candidate)}`),
     { jobId: success.jobId, runId: success.run.runId });
   await click('#tab-diff');
   check('success task diff tab', await evaluate('!!document.querySelector(".local-diff .added") && !!document.querySelector(".local-diff .removed")'),
     { jobId: success.jobId, chainState: success.status });
-  await capture('success-diff-1366x768.png', 1366, 768);
-  await capture('success-diff-1920x1080.png', 1920, 1080);
+  await capture(`${demoMode}-success-diff-1366x768.png`, 1366, 768);
+  await capture(`${demoMode}-success-diff-1920x1080.png`, 1920, 1080);
   await cdp('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight' });
   await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight' });
   check('keyboard tab navigation', await evaluate('document.querySelector("#tab-report").getAttribute("aria-selected") === "true"'), 'ArrowRight moves from diff to independent report');
@@ -156,6 +192,14 @@ try {
   await click('#tab-timeline');
   check('real logs and transactions visible', await evaluate(`document.querySelector('.local-timeline').textContent.includes(${JSON.stringify(success.run.logs[0].message)}) && document.querySelector('.local-transactions').textContent.includes(${JSON.stringify(success.run.transactions[0].hash)})`),
     { jobId: success.jobId, logs: success.run.logs.length, transactions: success.run.transactions.length });
+  const historical = dashboard.jobs.find(job => !job.run && ['Completed', 'Rejected', 'Expired'].includes(job.status));
+  if (historical) {
+    await chooseJob(historical.jobId);
+    check('historical M1 task keeps absent execution evidence explicit', await evaluate(`document.querySelector('.local-tab-content').textContent.includes('早期 M1 合成链上演示') &&
+      document.querySelector('.local-notice').dataset.runMode === 'none' && !document.querySelector('.local-run-summary, .local-timeline, .local-model-attempts')`),
+      { jobId: historical.jobId, run: null });
+    await chooseJob(success.jobId);
+  }
   check('no horizontal viewport overflow', await evaluate('document.documentElement.scrollWidth <= innerWidth'), '1920 desktop layout fits viewport');
 
   await evaluate(`window.__walletRequests=[]; window.ethereum={request:async({method})=>{window.__walletRequests.push(method);throw new Error('user rejected');}};`);
@@ -183,8 +227,11 @@ try {
     'Script and img strings appear only as code text', 'client-only response fixture based on live dashboard; no stored artifact was modified');
   await evaluate('window.__clientFixture="unverified"');
   await refresh(); await chooseJob(success.jobId); await click('#tab-source');
-  check('unverified run hides code and reports', await evaluate('document.querySelector(".local-tab-content").textContent.includes("核验失败") && !document.querySelector(".local-code, .local-artifacts, .local-settlement")'),
-    'Code, report, CID and settlement content hidden', 'client-only unverified flag fixture; no persisted evidence changed');
+  check('unverified run hides code, reports and model claims', await evaluate(`document.querySelector('.local-tab-content').textContent.includes('核验失败') &&
+    !document.querySelector('.local-code, .local-artifacts, .local-settlement, .local-model-label, .local-model-attempts') &&
+    !document.querySelector('.local-detail-heading').textContent.includes('agy CLI 生成') &&
+    !document.querySelector('.local-detail-heading').textContent.includes('模型调用 0 次')`),
+    'Code, report, CID, settlement, model label and invocation claims hidden', 'client-only unverified flag fixture; no persisted evidence changed');
   await evaluate('window.__clientFixture="503"');
   await refresh();
   check('HTTP failure clears previous success snapshot', await evaluate('!!document.querySelector("[role=alert]") && !document.querySelector(".local-job-card, .local-stats, .local-workspace")'),

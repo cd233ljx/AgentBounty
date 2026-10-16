@@ -1,0 +1,21 @@
+{"number": 1, "templateId": "dedupe-stable-v1", "jobId": "30", "runId": "1f1dddaf-51df-4907-84a2-d6cfb589694d", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 21.324}
+{"number": 2, "templateId": "merge-intervals-v1", "jobId": "31", "runId": "88cd3845-9ae9-4588-993b-a9cdb6dfe6b9", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 31.418}
+{"number": 3, "templateId": "dedupe-stable-v1", "jobId": "32", "runId": "368731e7-bf49-4ab6-9dc5-928cf0233bf4", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 28.004}
+{"number": 4, "templateId": "merge-intervals-v1", "jobId": "33", "runId": "e9176038-fd43-454a-add3-ca219040e5a0", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 28.533}
+{"number": 5, "templateId": "dedupe-stable-v1", "jobId": "34", "runId": "1b2e478d-78b9-4a53-bc7e-bbee18337bb4", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 21.183}
+{"number": 6, "templateId": "merge-intervals-v1", "jobId": "35", "runId": "2b9fe562-4ccc-42e4-88c0-85a3a18955b2", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 20.998}
+{"number": 7, "templateId": "dedupe-stable-v1", "jobId": "36", "runId": "819a7ac7-6d03-4d7c-9f40-1c227ba34715", "passed": false, "stage": "Fault", "modelCalls": 1, "businessSeconds": 92.679}
+{"number": 8, "templateId": "merge-intervals-v1", "jobId": "37", "runId": "c9d820dc-5001-44f2-973d-c8a42aa848f8", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 24.813}
+{"number": 9, "templateId": "dedupe-stable-v1", "jobId": "38", "runId": "b2599fea-1dbc-4ca1-a44b-0521dea43455", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 33.869}
+{"number": 10, "templateId": "merge-intervals-v1", "jobId": "39", "runId": "4cf97c2b-0f19-4803-9303-3a3970c58109", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 35.522}
+{"number": 11, "templateId": "dedupe-stable-v1", "jobId": "40", "runId": "62aa0df6-1040-4482-ba6f-8334b63d06e4", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 31.057}
+{"number": 12, "templateId": "merge-intervals-v1", "jobId": "41", "runId": "d19c0c8e-498b-48c8-aa78-15b521185e5c", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 21.106}
+{"number": 13, "templateId": "dedupe-stable-v1", "jobId": "42", "runId": "ec7a14cd-4c88-44ef-83c5-7256c51a5b9f", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 43.72}
+{"number": 14, "templateId": "merge-intervals-v1", "jobId": "43", "runId": "f9af8038-5a47-478f-b138-839a03ab8ce0", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 24.306}
+{"number": 15, "templateId": "dedupe-stable-v1", "jobId": "44", "runId": "9bf52ce4-75bb-484a-9a32-44937a8074ee", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 16.578}
+{"number": 16, "templateId": "merge-intervals-v1", "jobId": "45", "runId": "b2375e26-88db-4b44-ac20-bdf0cb2da2c1", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 20.963}
+{"number": 17, "templateId": "dedupe-stable-v1", "jobId": "46", "runId": "875a3780-c509-43c5-8f8a-b9b1df1b4f65", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 18.569}
+{"number": 18, "templateId": "merge-intervals-v1", "jobId": "47", "runId": "9cf54883-081e-446c-b183-c4914d55cdb8", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 23.014}
+{"number": 19, "templateId": "dedupe-stable-v1", "jobId": "48", "runId": "89c6c043-19e4-48a1-989d-c09c6558ff41", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 28.248}
+{"number": 20, "templateId": "merge-intervals-v1", "jobId": "49", "runId": "d0101c93-da5c-41e0-a2df-d6b79d49e17d", "passed": true, "stage": "Completed", "modelCalls": 1, "businessSeconds": 35.971}
+{"mode": "live", "passed": 19, "planned": 20, "summary": "evidence/m4-20261011-prototype/live-repetitions/summary.json"}

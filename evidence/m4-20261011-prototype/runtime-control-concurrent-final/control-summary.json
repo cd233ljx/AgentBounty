@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "agentbounty.runtime-control-check.v1",
+  "startedAt": "2026-10-11T10:26:35.557Z",
+  "finishedAt": "2026-10-11T10:26:48.748Z",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "same requestId returns the durable run and starts one worker",
+      "status": "PASS",
+      "at": "2026-10-11T10:26:38.467Z",
+      "runId": "43782154-3183-48db-9f4d-7e963784c917"
+    },
+    {
+      "name": "requestId cannot be reused with another mode or preparation",
+      "status": "PASS",
+      "at": "2026-10-11T10:26:38.769Z"
+    },
+    {
+      "name": "same active scope rejects a second worker",
+      "status": "PASS",
+      "at": "2026-10-11T10:26:38.977Z",
+      "jobId": "55"
+    },
+    {
+      "name": "wrong chain scope cannot start computation",
+      "status": "PASS",
+      "at": "2026-10-11T10:26:39.111Z"
+    },
+    {
+      "name": "evaluator cannot cancel provider computation",
+      "status": "PASS",
+      "at": "2026-10-11T10:26:39.165Z"
+    },
+    {
+      "name": "cancel stops the process and retains Funded escrow without refund or submit",
+      "status": "PASS",
+      "at": "2026-10-11T10:26:39.998Z",
+      "requestedAt": "2026-10-11T10:26:39.863Z",
+      "stageBefore": "Generating",
+      "jobStatus": 1,
+      "balances": {
+        "client": "5500000000",
+        "provider": "4320000000",
+        "evaluator": "240000000",
+        "treasury": "240000000",
+        "escrow": "200000000"
+      }
+    },
+    {
+      "name": "concurrent resume requests admit one original-run worker and reject the other",
+      "status": "PASS",
+      "at": "2026-10-11T10:26:40.137Z",
+      "outcomes": [
+        "fulfilled",
+        "rejected"
+      ]
+    },
+    {
+      "name": "resume completes the same funded job with six unique transactions",
+      "status": "PASS",
+      "at": "2026-10-11T10:26:48.475Z",
+      "transactionHashes": [
+        "0xf86a0201d17588403bb097235329b9767ed97585511c3c4f64b149d410253d70",
+        "0xfc003fa6389302db86678409af1cf89c8423df96a4e1347ee34e2fd889f32d66",
+        "0x7d0396438df6cbf1f3fce924ed8a7f632b36d7c32fac94c629bdd7ee46e405e9",
+        "0x795da23db1e653fd4ff4c540299f38b49fcae52a96bbb583531b47b9b01a93f7",
+        "0x54cc48777942a605391c348ea3ec16e63399c42c98b2907b1e4b128bae797a06",
+        "0x9f659a501af96ff5f632572c3009b9f5de836132a190a7081299e4faf876a92a"
+      ],
+      "source": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/runtime/43782154-3183-48db-9f4d-7e963784c917/evidence.json"
+    },
+    {
+      "name": "completed replay/resume/cancel do not restart or repeat settlement",
+      "status": "PASS",
+      "at": "2026-10-11T10:26:48.748Z"
+    },
+    {
+      "name": "persistent event sequence continues without duplicated cursor events",
+      "status": "PASS",
+      "at": "2026-10-11T10:26:48.748Z",
+      "beforeResumeSeq": 4,
+      "finalSeq": 12
+    }
+  ],
+  "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+  "runId": "43782154-3183-48db-9f4d-7e963784c917",
+  "jobId": "55"
+}

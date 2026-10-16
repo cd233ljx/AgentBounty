@@ -1,0 +1,16 @@
+{
+  "label": "mcp-write",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "plugin/dist/local/prototype/mcp-flow.js",
+    "--execute"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T09:24:32.269909+00:00",
+  "finishedAt": "2026-10-11T09:24:45.144609+00:00",
+  "exitCode": 1,
+  "status": "FAIL",
+  "log": "evidence/m4-20261011-prototype/commands/mcp-write-092432269871.log",
+  "logSha256": "524c49e401dd82aae2b72e5b159d52748686035dd59830ad41b0547767e3fc0f"
+}

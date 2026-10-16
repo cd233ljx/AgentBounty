@@ -1,0 +1,15 @@
+{
+  "label": "http-integration",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-http-check.mjs"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T09:14:23.739284+00:00",
+  "finishedAt": "2026-10-11T09:14:25.199237+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/http-integration-091423739246.log",
+  "logSha256": "c846eb3d64fad5e36f14fa4ae10b06293dc5c8bc96349f2c97094341dfda834b"
+}

@@ -1,0 +1,73 @@
+{
+  "startedAt": "2026-10-11T08:58:33.668779+00:00",
+  "finishedAt": "2026-10-11T08:58:36.273249+00:00",
+  "platform": "Linux-7.0.0-30-generic-x86_64-with-glibc2.43",
+  "cpuCount": 16,
+  "limits": {
+    "cpus": 1,
+    "memoryBytes": 536870912,
+    "pids": 64,
+    "tmpfsBytes": 33554432,
+    "fileBytes": 1048576,
+    "candidateBytes": 262144,
+    "inputBytes": 65536,
+    "stdoutBytes": 65536,
+    "stderrBytes": 32768,
+    "caseTimeoutMs": 3000
+  },
+  "tests": [
+    {
+      "test": "ram-exhaustion",
+      "passed": true,
+      "case": {
+        "caseId": "ram-exhaustion",
+        "result": "resource_limit",
+        "expectedOutputHash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "observedOutputHash": null,
+        "observedOutput": null,
+        "durationMs": 665,
+        "exitCode": 137,
+        "stdoutBytes": 0,
+        "stderrBytes": 0
+      }
+    },
+    {
+      "test": "pids-pressure",
+      "passed": true,
+      "case": {
+        "caseId": "pids-pressure",
+        "result": "pass",
+        "expectedOutputHash": "sha256:62864acf3d5420256fe70224d7dadc41a267672056086b420bdcd6c9990b0f3b",
+        "observedOutputHash": "sha256:62864acf3d5420256fe70224d7dadc41a267672056086b420bdcd6c9990b0f3b",
+        "observedOutput": {
+          "denied": true,
+          "errno": 11,
+          "pidsMax": "64"
+        },
+        "durationMs": 1480,
+        "exitCode": 0,
+        "stdoutBytes": 42,
+        "stderrBytes": 0
+      }
+    },
+    {
+      "test": "tmpfs-pressure",
+      "passed": true,
+      "case": {
+        "caseId": "tmpfs-pressure",
+        "result": "pass",
+        "expectedOutputHash": "sha256:c3595b3e262a8bdf4e02b799c348ad50376973ce01ae79be091537e28661d1b8",
+        "observedOutputHash": "sha256:c3595b3e262a8bdf4e02b799c348ad50376973ce01ae79be091537e28661d1b8",
+        "observedOutput": {
+          "denied": true,
+          "errno": 28
+        },
+        "durationMs": 457,
+        "exitCode": 0,
+        "stdoutBytes": 27,
+        "stderrBytes": 0
+      }
+    }
+  ],
+  "passed": true
+}

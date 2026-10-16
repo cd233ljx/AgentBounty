@@ -1,0 +1,16 @@
+{
+  "label": "demo-startup-frontend-build",
+  "command": [
+    "../scripts/with-env.sh",
+    "npm",
+    "run",
+    "build"
+  ],
+  "cwd": "frontend",
+  "startedAt": "2026-10-15T06:16:41.479704+00:00",
+  "finishedAt": "2026-10-15T06:16:55.678026+00:00",
+  "exitCode": 1,
+  "status": "FAIL",
+  "log": "evidence/m4-20261011-prototype/commands/demo-startup-frontend-build-061641479647.log",
+  "logSha256": "35b506b2375414fabe88140206a08c3b7aa72c4183f23fe329a07f54918f9b2b"
+}

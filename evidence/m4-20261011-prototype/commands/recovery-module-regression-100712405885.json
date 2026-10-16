@@ -1,0 +1,18 @@
+{
+  "label": "recovery-module-regression",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "--test",
+    "plugin/dist/local/live-evidence.test.js",
+    "plugin/dist/local/prototype/runtime-control.test.js",
+    "plugin/dist/local/prototype/execution-cache.test.js"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:07:12.405918+00:00",
+  "finishedAt": "2026-10-11T10:07:13.326421+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/recovery-module-regression-100712405885.log",
+  "logSha256": "42799cf50cff364d52c90f9cf3fdfef0a2ded158c44fb702c89bc0b29c677d1c"
+}

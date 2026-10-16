@@ -1,0 +1,179 @@
+{
+  "candidateHash": "sha256:7d05b8cb372349096caacfc9860cc5fca558f8b89dc7c70f65b0e7be3ebad54c",
+  "cases": [
+    {
+      "caseId": "nested",
+      "durationMs": 399,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:1425c5e9b346891218e3ef82838e0cf29163135538ccbce00dc9a19bea047e36",
+      "observedOutput": [
+        [
+          1,
+          10
+        ]
+      ],
+      "observedOutputHash": "sha256:1425c5e9b346891218e3ef82838e0cf29163135538ccbce00dc9a19bea047e36",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 9
+    },
+    {
+      "caseId": "duplicates",
+      "durationMs": 488,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:420646e904a74bde4bed6739d5e28ed172620bda16ae9856fe294f1a0bbd7e4a",
+      "observedOutput": [
+        [
+          4,
+          6
+        ]
+      ],
+      "observedOutputHash": "sha256:420646e904a74bde4bed6739d5e28ed172620bda16ae9856fe294f1a0bbd7e4a",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 8
+    },
+    {
+      "caseId": "negative-and-points",
+      "durationMs": 420,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:9e8658c1193a038cfc7c459e0be89dbf29375281dca3013454b3c44f11620b53",
+      "observedOutput": [
+        [
+          -5,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "observedOutputHash": "sha256:9e8658c1193a038cfc7c459e0be89dbf29375281dca3013454b3c44f11620b53",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 15
+    },
+    {
+      "caseId": "positive-gap",
+      "durationMs": 412,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:03a4cc702aa6e4f169ff34dd055714141eae3d2d7c50f6f053150cc72ef12638",
+      "observedOutput": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "observedOutputHash": "sha256:03a4cc702aa6e4f169ff34dd055714141eae3d2d7c50f6f053150cc72ef12638",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 14
+    },
+    {
+      "caseId": "bridge",
+      "durationMs": 377,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:9976d5b5fdc94815f14a667ba215f31f219d1d550d67e95346ffa5c4cabe2df2",
+      "observedOutput": [
+        [
+          1,
+          9
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "observedOutputHash": "sha256:9976d5b5fdc94815f14a667ba215f31f219d1d550d67e95346ffa5c4cabe2df2",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 16
+    },
+    {
+      "caseId": "same-start",
+      "durationMs": 405,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:bcb0d9bf802f6a65ad486f3fddbb6e76a4a12a6847e36ae6e6c46741246e992f",
+      "observedOutput": [
+        [
+          2,
+          10
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "observedOutputHash": "sha256:bcb0d9bf802f6a65ad486f3fddbb6e76a4a12a6847e36ae6e6c46741246e992f",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 17
+    }
+  ],
+  "finishedAt": "2026-10-11T09:22:36.481Z",
+  "hashAlgorithm": "sha256",
+  "imageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "policyHash": "sha256:2a216d58b70b240a7157056a368d6539227515daef92edc1c0c15b49ff83f8de",
+  "sandbox": {
+    "capDrop": [
+      "ALL"
+    ],
+    "environmentNames": [
+      "GPG_KEY",
+      "LANG",
+      "PATH",
+      "PYTHON_SHA256",
+      "PYTHON_VERSION"
+    ],
+    "memoryBytes": 536870912,
+    "memorySwapBytes": 536870912,
+    "mounts": [
+      {
+        "destination": "/candidate/solution.py",
+        "readOnly": true,
+        "type": "bind"
+      }
+    ],
+    "nanoCpus": 1000000000,
+    "network": "none",
+    "pids": 64,
+    "privileged": false,
+    "readOnlyRoot": true,
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=33554432,mode=1777"
+    },
+    "ulimits": [
+      {
+        "Hard": 1048576,
+        "Name": "fsize",
+        "Soft": 1048576
+      },
+      {
+        "Hard": 128,
+        "Name": "nofile",
+        "Soft": 128
+      }
+    ],
+    "user": "65534:65534"
+  },
+  "schemaVersion": "agentbounty.executor-report.v1",
+  "startedAt": "2026-10-11T09:22:33.890Z",
+  "suite": "private",
+  "summary": {
+    "failed": 0,
+    "infrastructureErrors": 0,
+    "passed": 6,
+    "timedOut": 0,
+    "total": 6
+  },
+  "templateId": "merge-intervals-v1",
+  "verdict": "pass",
+  "verifierVersion": "agentbounty.executor.v1"
+}

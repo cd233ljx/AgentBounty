@@ -1,0 +1,13 @@
+{
+  "command": [
+    "sha256sum",
+    "--check",
+    "evidence/m3-20261010-agy/SOURCE_SHA256SUMS"
+  ],
+  "startedAt": "2026-10-10T14:32:26.200011+00:00",
+  "finishedAt": "2026-10-10T14:32:26.218131+00:00",
+  "durationSeconds": 0.018,
+  "exitCode": 0,
+  "result": "PASS",
+  "log": "source-hashes-check.log"
+}

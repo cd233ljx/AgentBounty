@@ -1,0 +1,315 @@
+{
+  "schemaVersion": "agentbounty.agy-live-closeout.v1",
+  "generatedAt": "2026-10-10T14:30:31.556640+00:00",
+  "branch": "codex/agy-live-demo",
+  "implementationBaselineCommit": "297b2a9a0f6cdf83c7c2fa4afdcc62fd4a193f11",
+  "scope": "本地课设演示：真实 agy CLI 两模板生成、公开测试、Kubo、独立私有验收、真实结算与中文只读工作台",
+  "fullM3P0Complete": false,
+  "checks": [
+    {
+      "name": "plugin-build-final",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "./scripts/with-env.sh",
+        "npm",
+        "--prefix",
+        "plugin",
+        "run",
+        "build"
+      ],
+      "metadata": "evidence/m3-20261010-agy/plugin-build-final.json",
+      "log": "evidence/m3-20261010-agy/plugin-build-final.log"
+    },
+    {
+      "name": "adapter-tests-final",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "--test",
+        "plugin/dist/local/agy.test.js",
+        "plugin/dist/local/live-evidence.test.js",
+        "plugin/dist/local/storage.test.js"
+      ],
+      "metadata": "evidence/m3-20261010-agy/adapter-tests-final.json",
+      "log": "evidence/m3-20261010-agy/adapter-tests-final.log"
+    },
+    {
+      "name": "live-verify-final",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "make",
+        "verify-live"
+      ],
+      "metadata": "evidence/m3-20261010-agy/live-verify-final.json",
+      "log": "evidence/m3-20261010-agy/live-verify-final.log"
+    },
+    {
+      "name": "historical-and-live-verify",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/verify-scripted.js",
+        "all"
+      ],
+      "metadata": "evidence/m3-20261010-agy/historical-and-live-verify.json",
+      "log": "evidence/m3-20261010-agy/historical-and-live-verify.log"
+    },
+    {
+      "name": "scripted-refund-regression",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "make",
+        "demo-reject",
+        "MODE=scripted"
+      ],
+      "metadata": "evidence/m3-20261010-agy/scripted-refund-regression.json",
+      "log": "evidence/m3-20261010-agy/scripted-refund-regression.log"
+    },
+    {
+      "name": "frontend-types-unverified-model",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "./scripts/with-env.sh",
+        "frontend/node_modules/.bin/tsc",
+        "--project",
+        "frontend/tsconfig.json",
+        "--noEmit"
+      ],
+      "metadata": "evidence/m3-20261010-agy/frontend-types-unverified-model.json",
+      "log": "evidence/m3-20261010-agy/frontend-types-unverified-model.log"
+    },
+    {
+      "name": "frontend-lint-unverified-model",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "./scripts/with-env.sh",
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "lint"
+      ],
+      "metadata": "evidence/m3-20261010-agy/frontend-lint-unverified-model.json",
+      "log": "evidence/m3-20261010-agy/frontend-lint-unverified-model.log"
+    },
+    {
+      "name": "frontend-build-verified-model-final",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "./scripts/with-env.sh",
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "build"
+      ],
+      "metadata": "evidence/m3-20261010-agy/frontend-build-verified-model-final.json",
+      "log": "evidence/m3-20261010-agy/frontend-build-verified-model-final.log"
+    },
+    {
+      "name": "browser-live-final",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "scripts/browser-demo-check.mjs"
+      ],
+      "metadata": "evidence/m3-20261010-agy/browser-live-final.json",
+      "log": "evidence/m3-20261010-agy/browser-live-final.log"
+    },
+    {
+      "name": "delivery-scan-final",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "scripts/check-demo-delivery.mjs"
+      ],
+      "metadata": "evidence/m3-20261010-agy/delivery-scan-final.json",
+      "log": "evidence/m3-20261010-agy/delivery-scan-final.log"
+    },
+    {
+      "name": "final-stop",
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "make",
+        "stop"
+      ],
+      "metadata": "evidence/m3-20261010-agy/final-stop.json",
+      "log": "evidence/m3-20261010-agy/final-stop.log"
+    }
+  ],
+  "runs": [
+    {
+      "runId": "c20d5816-fef4-46e1-9547-aedf44c6604b",
+      "jobId": "7",
+      "templateId": "dedupe-stable-v1",
+      "mode": "live",
+      "modelCalls": 1,
+      "callSemantics": "cli-generations",
+      "requestedModel": "gemini-3.8-flash-low",
+      "reportedModel": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "pass",
+          "usage": {
+            "inputTokens": 14505,
+            "outputTokens": 684
+          }
+        }
+      ],
+      "publicTests": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "artifactReferences": 6,
+      "balanceBeforeBlock": "45",
+      "balanceAfterBlock": "51",
+      "balanceChangesBaseUnits": {
+        "client": "-100000000",
+        "provider": "90000000",
+        "evaluator": "5000000",
+        "treasury": "5000000",
+        "escrow": "0"
+      },
+      "settlementTransactionHash": "0xabd217bec8b0e99a830b33953ab0699d4688d5b5f4d1d5518cc5278923a7618a",
+      "evidencePath": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/evidence.json"
+    },
+    {
+      "runId": "d9bf0c2d-71d6-4b88-89db-005cca987d87",
+      "jobId": "8",
+      "templateId": "merge-intervals-v1",
+      "mode": "live",
+      "modelCalls": 1,
+      "callSemantics": "cli-generations",
+      "requestedModel": "gemini-3.8-flash-low",
+      "reportedModel": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "pass",
+          "usage": {
+            "inputTokens": 14704,
+            "outputTokens": 1629
+          }
+        }
+      ],
+      "publicTests": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "artifactReferences": 6,
+      "balanceBeforeBlock": "51",
+      "balanceAfterBlock": "57",
+      "balanceChangesBaseUnits": {
+        "client": "-100000000",
+        "provider": "90000000",
+        "evaluator": "5000000",
+        "treasury": "5000000",
+        "escrow": "0"
+      },
+      "settlementTransactionHash": "0x0e5e0d16cdfa34f33bdad467bcc10d94ca2afd96605cdc066ea99bbb2790e6a4",
+      "evidencePath": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/evidence.json"
+    }
+  ],
+  "totals": {
+    "liveRuns": 2,
+    "cliGenerations": 2,
+    "transactions": 12,
+    "artifactReferences": 12
+  },
+  "adapterTests": {
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browserChecks": {
+    "passed": 25,
+    "screenshots": 6,
+    "clientFixturesExplicitlyLabeled": true
+  },
+  "acceptanceSummary": {
+    "pass": 27,
+    "fail": 0,
+    "notRun": 13
+  },
+  "scriptedRefundRegression": {
+    "jobId": "9",
+    "runId": "d0830c6e-f2ab-4441-ab73-c258757eff93",
+    "mode": "scripted",
+    "modelCalls": 0,
+    "evidencePath": "evidence/m2-20261010-demo/runs/d0830c6e-f2ab-4441-ab73-c258757eff93/evidence.json"
+  },
+  "retainedFailures": [
+    "evidence/m3-20261010-agy/plugin-build-initial-failure.log",
+    "evidence/m3-20261010-agy/live-e2e-first.json",
+    "evidence/m3-20261010-agy/live-e2e-first.log",
+    "evidence/m3-20261010-agy/browser-live.json",
+    "evidence/m3-20261010-agy/browser-live.log"
+  ],
+  "firstLiveE2ECommand": {
+    "exitCode": 2,
+    "reason": "两次模型生成与结算均成功；最后 verifier 未接纳 --mode 参数。修复后独立 make verify-live PASS，没有重发模型或已确认交易。"
+  },
+  "services": [
+    {
+      "Service": "anvil",
+      "State": "exited",
+      "ExitCode": 0
+    },
+    {
+      "Service": "kubo",
+      "State": "exited",
+      "ExitCode": 0
+    }
+  ],
+  "web": {
+    "state": "stopped",
+    "method": "Ctrl+C on owned terminal session",
+    "exitCode": 130
+  },
+  "dataRetained": true,
+  "sourceHashes": "evidence/m3-20261010-agy/SOURCE_SHA256SUMS",
+  "evidenceHashes": "evidence/m3-20261010-agy/EVIDENCE_SHA256SUMS",
+  "limitations": [
+    "CLI plan/sandbox 不是禁止宿主工具的强隔离；仅监控并拒绝工具/未知事件，本轮实际生成仅观察到 user_input/agent_response。",
+    "modelCalls 为控制器 CLI 生成次数，非 CLI 内部 API 调用数；reportedModel null，显示配置请求的模型。",
+    "源码生成/CPU执行依赖本地可信驱动与记录，不是密码学证明。",
+    "两个真实模板各一次成功，无连续十次稳定性或 live 多轮重试实际证据。",
+    "无自动pending恢复、完整Relay/Indexer/MCP或浏览器签名交易。",
+    "既有4个lint warning、Privy构建warning、字体网络依赖和依赖告警保留。",
+    "已知开发密钥扫描不是通用秘密检测；未读取或修改宿主凭据。"
+  ]
+}

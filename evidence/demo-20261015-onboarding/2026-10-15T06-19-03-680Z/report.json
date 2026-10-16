@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-10-15T06:19:03.683Z",
+  "wallet": "none",
+  "checks": [
+    {
+      "path": "/demo",
+      "status": "PASS"
+    },
+    {
+      "path": "/jobs",
+      "status": "PASS"
+    },
+    {
+      "path": "/jobs/55",
+      "status": "PASS"
+    },
+    {
+      "path": "/evidence/jobs/55",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "requestsOutsideWeb": [],
+  "status": "PASS"
+}

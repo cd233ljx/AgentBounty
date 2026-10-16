@@ -1,0 +1,1875 @@
+{
+  "schemaVersion": "agentbounty.thesis-evidence-snapshot.v1",
+  "createdAtUtc": "2026-10-10T14:29:25.546022+00:00",
+  "scope": "Only local sources used by thesis citations, bibliography metadata, experiment data and selected archived raw evidence; excludes chapter drafts, figures, Word/PDF outputs, secrets and unrelated worktree files",
+  "auditMethod": "Read-only file hashing; no services, RPC query, model calls, transactions or acceptance mutations",
+  "hashAlgorithm": "sha256",
+  "frozenM2Acceptance": {
+    "sourcePath": "evidence/m2-20261010-demo/final-summary.json",
+    "sourceSha256": "5b646b10f94d8e1e2eeb8b0ec29220915876029ffb4118290dc1e5401b77965f",
+    "pass": 26,
+    "fail": 0,
+    "notRun": 14,
+    "cases": [
+      {
+        "id": "AC-01",
+        "status": "PASS",
+        "scenario": "干净环境构建"
+      },
+      {
+        "id": "AC-02",
+        "status": "PASS",
+        "scenario": "网络与部署检查"
+      },
+      {
+        "id": "AC-03",
+        "status": "PASS",
+        "scenario": "无 provider 资助"
+      },
+      {
+        "id": "AC-04",
+        "status": "PASS",
+        "scenario": "approve 中断恢复"
+      },
+      {
+        "id": "AC-05",
+        "status": "PASS",
+        "scenario": "预算被更改"
+      },
+      {
+        "id": "AC-06",
+        "status": "PASS",
+        "scenario": "完成并分账"
+      },
+      {
+        "id": "AC-07",
+        "status": "PASS",
+        "scenario": "任务拒绝"
+      },
+      {
+        "id": "AC-08",
+        "status": "PASS",
+        "scenario": "重复结算 / 退款"
+      },
+      {
+        "id": "AC-09",
+        "status": "PASS",
+        "scenario": "非 Provider 提交"
+      },
+      {
+        "id": "AC-10",
+        "status": "PASS",
+        "scenario": "非 Evaluator 完成"
+      },
+      {
+        "id": "AC-11",
+        "status": "PASS",
+        "scenario": "Client 资助后单方拒绝"
+      },
+      {
+        "id": "AC-12",
+        "status": "PASS",
+        "scenario": "Funded 未提交时 evaluator 拒绝"
+      },
+      {
+        "id": "AC-13",
+        "status": "PASS",
+        "scenario": "Open 取消"
+      },
+      {
+        "id": "AC-14",
+        "status": "PASS",
+        "scenario": "到期退款"
+      },
+      {
+        "id": "AC-15",
+        "status": "PASS",
+        "scenario": "截止时间相等"
+      },
+      {
+        "id": "AC-16",
+        "status": "PASS",
+        "scenario": "上游迟到 fund / submit"
+      },
+      {
+        "id": "AC-17",
+        "status": "PASS",
+        "scenario": "正式实例权限冻结"
+      },
+      {
+        "id": "AC-18",
+        "status": "PASS",
+        "scenario": "工件篡改"
+      },
+      {
+        "id": "AC-19",
+        "status": "NOT_RUN",
+        "scenario": "伪造 Relay 完成事件"
+      },
+      {
+        "id": "AC-20",
+        "status": "PASS",
+        "scenario": "验收报告绑定"
+      },
+      {
+        "id": "AC-21",
+        "status": "NOT_RUN",
+        "scenario": "真实 Agent 成功"
+      },
+      {
+        "id": "AC-22",
+        "status": "NOT_RUN",
+        "scenario": "scripted 重复演示"
+      },
+      {
+        "id": "AC-23",
+        "status": "NOT_RUN",
+        "scenario": "修改测试或路径越界"
+      },
+      {
+        "id": "AC-24",
+        "status": "PASS",
+        "scenario": "stdout 伪造“测试成功”"
+      },
+      {
+        "id": "AC-25",
+        "status": "PASS",
+        "scenario": "资源和网络约束"
+      },
+      {
+        "id": "AC-26",
+        "status": "NOT_RUN",
+        "scenario": "密钥泄漏检查"
+      },
+      {
+        "id": "AC-27",
+        "status": "NOT_RUN",
+        "scenario": "发送交易后崩溃"
+      },
+      {
+        "id": "AC-28",
+        "status": "NOT_RUN",
+        "scenario": "重复事件 / 通知"
+      },
+      {
+        "id": "AC-29",
+        "status": "NOT_RUN",
+        "scenario": "索引重建"
+      },
+      {
+        "id": "AC-30",
+        "status": "NOT_RUN",
+        "scenario": "Web / Relay 退出"
+      },
+      {
+        "id": "AC-31",
+        "status": "PASS",
+        "scenario": "已知错误交付"
+      },
+      {
+        "id": "AC-32",
+        "status": "NOT_RUN",
+        "scenario": "取消 Agent 运行"
+      },
+      {
+        "id": "AC-33",
+        "status": "PASS",
+        "scenario": "主网与错误地址阻断"
+      },
+      {
+        "id": "AC-34",
+        "status": "NOT_RUN",
+        "scenario": "本地重置"
+      },
+      {
+        "id": "AC-35",
+        "status": "PASS",
+        "scenario": "资金守恒与舍入"
+      },
+      {
+        "id": "AC-36",
+        "status": "NOT_RUN",
+        "scenario": "基础设施错误"
+      },
+      {
+        "id": "AC-37",
+        "status": "NOT_RUN",
+        "scenario": "验收者离线与恢复"
+      },
+      {
+        "id": "AC-38",
+        "status": "PASS",
+        "scenario": "不可信内容展示"
+      },
+      {
+        "id": "AC-39",
+        "status": "NOT_RUN",
+        "scenario": "交易未确定 / 钱包拒签"
+      },
+      {
+        "id": "AC-40",
+        "status": "PASS",
+        "scenario": "非法 jobId 读取"
+      }
+    ],
+    "meaning": "M2 historical acceptance matrix only; not current product completion, model accuracy or a synthesized M3 acceptance verdict"
+  },
+  "selectedM3": {
+    "jobIds": [
+      7,
+      8
+    ],
+    "runs": 2,
+    "controllerCliCalls": 2,
+    "artifactReferences": 12,
+    "archivedReceiptCount": 12,
+    "observation": "Two actual CLI-generated candidates, public and independent verification and completed settlement, each observed once per template",
+    "actualModelReported": [
+      null,
+      null
+    ],
+    "currentRpcIndependentlyQueried": false,
+    "generalizedModelSuccessRate": null,
+    "fullM3CloseoutInferred": false
+  },
+  "remoteBibliography": {
+    "recordCount": 31,
+    "metadataFile": "docs/thesis/references.json",
+    "note": "URLs and reviewed-source details are preserved in bibliographic metadata; this snapshot does not claim to hash remote page or PDF bytes",
+    "records": [
+      {
+        "id": "thesis-xiao",
+        "title": "Blockchain-based Crowdsourcing Platform for Computing Services",
+        "url": "https://repository.hkust.edu.hk/ir/bitstream/1783.1-150364/1/991013106343903412.pdf",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "thesis-moudaa",
+        "title": "A Blockchain Based Crowdsourcing Framework for Last Mile Delivery",
+        "url": "https://khazna.ku.ac.ae/en/studentTheses/a-blockchain-based-crowdsourcing-framework-for-last-mile-delivery-2/",
+        "fulltextUrl": "https://khazna.ku.ac.ae/ws/portalfiles/portal/6813201/file",
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "thesis-kostamis",
+        "title": "Data Storage and Retrieval in Ethereum DApps: Cost and Performance",
+        "url": "https://repo.lib.duth.gr/jspui/handle/123456789/16821",
+        "fulltextUrl": "https://repo.lib.duth.gr/jspui/bitstream/123456789/16821/1/KostamisP_2023.pdf",
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "thesis-frauenthaler",
+        "title": "A Framework for Blockchain Interoperability and Runtime Selection",
+        "url": "https://dsg.tuwien.ac.at/team/sschulte/theses/Thesis_3378_Thesis-Full-PDF.pdf",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "thesis-yang",
+        "title": "基于区块链技术的政务审批数据可信方法研究及系统实现",
+        "url": "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=cabc78a2821336e782ee7583aeb2df30&objid=51_56_55_50_53",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "ethereum",
+        "title": "A Next-Generation Smart Contract and Decentralized Application Platform",
+        "url": "https://ethereum.org/whitepaper/",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "yellowpaper",
+        "title": "Ethereum: A Secure Decentralised Generalised Transaction Ledger",
+        "url": "https://ethereum.github.io/yellowpaper/paper.pdf",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "ipfs",
+        "title": "IPFS - Content Addressed, Versioned, P2P File System",
+        "url": "https://arxiv.org/abs/1407.3561",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "react",
+        "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "url": "https://arxiv.org/abs/2210.03629",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world GitHub Issues?",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/edac78c3e300629acfe6cbe9ca88fb84-Abstract-Conference.html",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "url": "https://papers.nips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "crowdsourcing",
+        "title": "CrowdBC: A Blockchain-Based Decentralized Framework for Crowdsourcing",
+        "url": "https://doi.org/10.1109/TPDS.2018.2881735",
+        "fulltextUrl": "https://eprint.iacr.org/2017/444.pdf",
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "oyente",
+        "title": "Making Smart Contracts Smarter",
+        "url": "https://eprint.iacr.org/2016/633",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "smartcontract-attacks",
+        "title": "A Survey of Attacks on Ethereum Smart Contracts (SoK)",
+        "url": "https://doi.org/10.1007/978-3-662-54455-6_8",
+        "fulltextUrl": "https://eprint.iacr.org/2016/1007.pdf",
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "agentless",
+        "title": "Demystifying LLM-based Software Engineering Agents",
+        "url": "https://conf.researchr.org/details/fse-2025/fse-2025-research-papers/85/Demystifying-LLM-based-Software-Engineering-Agents",
+        "fulltextUrl": "https://arxiv.org/abs/2407.01489",
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "design-science",
+        "title": "Design Science in Information Systems Research",
+        "url": "https://aisel.aisnet.org/misq/vol28/iss1/6/",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "bitcoin",
+        "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+        "url": "https://bitcoin.org/bitcoin.pdf",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "erc20",
+        "title": "ERC-20: Token Standard",
+        "url": "https://eips.ethereum.org/EIPS/eip-20",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "erc8183",
+        "title": "ERC-8183: Agentic Commerce",
+        "url": "https://eips.ethereum.org/EIPS/eip-8183",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "erc8004",
+        "title": "ERC-8004: Trustless Agents",
+        "url": "https://eips.ethereum.org/EIPS/eip-8004",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "docker-security",
+        "title": "Docker Engine Security",
+        "url": "https://docs.docker.com/engine/security/",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "docker-run",
+        "title": "Running Containers",
+        "url": "https://docs.docker.com/engine/containers/run/",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "kubo-rpc",
+        "title": "Kubo RPC API v0 Reference",
+        "url": "https://docs.ipfs.tech/reference/kubo/rpc/",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "anvil",
+        "title": "Anvil",
+        "url": "https://www.getfoundry.sh/anvil/index.html",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "mcp",
+        "title": "Model Context Protocol Specification (2025-11-25)",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "ethereum-rpc",
+        "title": "JSON-RPC API",
+        "url": "https://ethereum.org/developers/docs/apis/json-rpc/",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "ipfs-cid",
+        "title": "Content Identifiers (CIDs)",
+        "url": "https://docs.ipfs.tech/concepts/content-addressing/",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "solidity-abi",
+        "title": "Contract ABI Specification — Solidity 0.8.28 Documentation",
+        "url": "https://docs.soliditylang.org/en/v0.8.28/abi-spec.html",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "openzeppelin",
+        "title": "Access Control — OpenZeppelin Contracts 5.x",
+        "url": "https://docs.openzeppelin.com/contracts/5.x/access-control",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "souq",
+        "title": "Souq Source Repository, Commit 6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+        "url": "https://github.com/s0nderlabs/souq/tree/6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      },
+      {
+        "id": "souq-escrow",
+        "title": "AgenticJobEscrow.sol, Souq Commit 6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+        "url": "https://github.com/s0nderlabs/souq/blob/6bf174a1fc45564ddc39551cb9225dd8abba0b81/contracts/src/AgenticJobEscrow.sol",
+        "fulltextUrl": null,
+        "accessedAt": "2026-10-10",
+        "verifiedMetadata": true
+      }
+    ]
+  },
+  "entryCount": 123,
+  "entries": [
+    {
+      "path": "Makefile",
+      "sha256": "a6f6540ac713ae6831946bd1c15b1f73e3aa303aa2f93c58b080ed423edd6c5c",
+      "byteLength": 4210,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/08-appendices.md"
+      ]
+    },
+    {
+      "path": "contracts/src/AgenticJobEscrow.sol",
+      "sha256": "8e2f405821273dd193455bbf765e94358ac1897319791af9a1db3d9c745d4e7e",
+      "byteLength": 15741,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/03-requirements.md",
+        "docs/thesis/chapters/04-design.md"
+      ]
+    },
+    {
+      "path": "contracts/src/MockBounty.sol",
+      "sha256": "474139d284867b74a4b8a59f268330ef39713870b9f9da812ee0e6282e93738c",
+      "byteLength": 497,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "contracts/test/CourseLocal.t.sol",
+      "sha256": "ba34208de565553537597c738dff3b045dee676450ddd7e8344a2efc2166b723",
+      "byteLength": 19106,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "deployments/course-local.json",
+      "sha256": "3fbedcb4da640d1e282ab442e61ceea0cc105fafe3582954be7b6722f18f1b06",
+      "byteLength": 2104,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "docs/ACCEPTANCE_STATUS.json",
+      "sha256": "911850716f1c3e1b840e1d1d54ec10944fb1a8b01797c8d9ad2166b52a73bd04",
+      "byteLength": 38813,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/03-requirements.md",
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "docs/INTERFACE_MAP.md",
+      "sha256": "68d9c96a4e67b9dcb374dd3a7968c679e95df94c474441d744250ce393d1305e",
+      "byteLength": 24711,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/05-implementation.md",
+        "docs/thesis/chapters/08-appendices.md"
+      ]
+    },
+    {
+      "path": "docs/M0_CLOSEOUT.md",
+      "sha256": "0834b5077d78d2fa50226f0f3bca4c692d9522c3b3ea3ab70438c7222b1038ef",
+      "byteLength": 6160,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/08-appendices.md"
+      ]
+    },
+    {
+      "path": "docs/SCRIPTED_DEMO.md",
+      "sha256": "8cb37fd51e74c6cd022929c341f9926d0b2bbf343155a83bc8ac1d675afe8ecd",
+      "byteLength": 10591,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/08-appendices.md"
+      ]
+    },
+    {
+      "path": "docs/SPEC.md",
+      "sha256": "8d2723d872e27806de93e960e1859c6607aa81a95f4e7a89b431e8aa50c00408",
+      "byteLength": 84639,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/03-requirements.md",
+        "docs/thesis/chapters/05-implementation.md",
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "docs/TASKS.md",
+      "sha256": "af391663f022424bed8e4ff11ccc65089a735cd4147619151e6bbdb9f1abbd5f",
+      "byteLength": 21614,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/03-requirements.md",
+        "docs/thesis/chapters/06-experiments.md"
+      ],
+      "postSnapshotObservation": {
+        "currentSha256": "342c000bd44fafbaa9e4a3097a4f27eee89c996b2209690188002c2b679179c1",
+        "currentByteLength": 22582,
+        "observedAtUtc": "2026-10-10T14:50:30.369190+00:00",
+        "status": "CHANGED_POST_SNAPSHOT",
+        "originalSnapshotHashPreserved": true,
+        "reason": "Concurrent M3 task updated its closing documentation after the thesis source snapshot; original business document hash remains preserved"
+      }
+    },
+    {
+      "path": "docs/UPSTREAM_DIFF.md",
+      "sha256": "10587db97a4d2158c7539f9a269bf9e8409977fb9d19c03a774ec7c1ed14faf2",
+      "byteLength": 20359,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/03-requirements.md",
+        "docs/thesis/chapters/05-implementation.md",
+        "docs/thesis/chapters/06-experiments.md"
+      ],
+      "postSnapshotObservation": {
+        "currentSha256": "028d27b582e749e5a8b7790a64f87f52d04ffae4e941db0ae28ebe9347fffb6d",
+        "currentByteLength": 21065,
+        "observedAtUtc": "2026-10-10T14:50:30.369190+00:00",
+        "status": "CHANGED_POST_SNAPSHOT",
+        "originalSnapshotHashPreserved": true,
+        "reason": "Concurrent M3 task updated its closing documentation after the thesis source snapshot; original business document hash remains preserved"
+      }
+    },
+    {
+      "path": "docs/adr/0001-course-local-demo.md",
+      "sha256": "cd73c42f67998307c51d6cc37a14711cf9cf6dc071028c8b370414c57c47f91b",
+      "byteLength": 2349,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/03-requirements.md"
+      ]
+    },
+    {
+      "path": "docs/adr/0002-scripted-python-demo.md",
+      "sha256": "f50dd3328f4aeb8bb6de8b106356c95d906b88abe91d538e19dd0d6b05d8d9a7",
+      "byteLength": 2798,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/03-requirements.md",
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "docs/adr/0003-agy-cli-live-demo.md",
+      "sha256": "de1c949389a731f77b541e95f576399106214133ed8e43afc0f49747c528d183",
+      "byteLength": 2716,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/03-requirements.md",
+        "docs/thesis/chapters/05-implementation.md",
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "docs/thesis/evidence-audit.md",
+      "sha256": "0aacbe2cb0bf08ee89ed76fce5e4ab1f6cc5c19f82a460b4e7a4fc9794ebc61f",
+      "byteLength": 9388,
+      "reasons": [
+        "referenced-local-source",
+        "thesis-experiment-material"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "docs/thesis/experiment-data.json",
+      "sha256": "f668b31f84151eb46c852d135ec854488cd5033777a79b01536cd725090d9776",
+      "byteLength": 56905,
+      "reasons": [
+        "referenced-local-source",
+        "thesis-experiment-material"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ],
+      "previousMetadataHashes": [
+        {
+          "sha256": "05e06f2adc455bf604110bc0ec47b260d3121180937a3201ba6bd463a5d2e563",
+          "byteLength": 56174,
+          "snapshotCreatedAtUtc": "2026-10-10T14:29:25.546022+00:00",
+          "reason": "Authorized thesis-only metadata timestamp correction"
+        }
+      ],
+      "metadataRefreshedAtUtc": "2026-10-10T14:50:30.369190+00:00"
+    },
+    {
+      "path": "docs/thesis/m3-offline-audit.json",
+      "sha256": "07598837e7de57377fac024ae03d894b26e8f1407edc30a806b2c1a0537679de",
+      "byteLength": 3784,
+      "reasons": [
+        "referenced-local-source",
+        "thesis-experiment-material"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "docs/thesis/references.json",
+      "sha256": "0a414238dd7661c9703ba84a257531ed4179a46565b47ca4f1a9dd108ee79073",
+      "byteLength": 20860,
+      "reasons": [
+        "bibliography-metadata"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m0-20261009-environment/application-results.json",
+      "sha256": "5bb549bceec9bfbead261ef32c95172080d7c47b9e7d16dd0629c93788a4d3ff",
+      "byteLength": 15049,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m1-20261010-chain/contract-regression-summary.json",
+      "sha256": "e7f1290dd78d67d28b86502f28663dbf8755226c969cb96c829c1a60a45a241f",
+      "byteLength": 5619,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m1-20261010-chain/contracts-full.log",
+      "sha256": "be67e2fe0f6d47cb8705496a99d83d99ab3c95dc8f73162a625191c9ef36042f",
+      "byteLength": 7943,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json",
+      "sha256": "9b5f5701f8b9e65141d8849186b9d4d56f50ef36130d4e6b4c2e609cd3f20579",
+      "byteLength": 212240,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/api-offline.json",
+      "sha256": "b99001341af0ed0bdd1acabb91f603ca1c903977c3c35693371b83e402276f3c",
+      "byteLength": 717,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/browser-checks.json",
+      "sha256": "85dd154548f265e2f54db36ade75d6564e31e49dab04543398a20925de2a2526",
+      "byteLength": 23391,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/delivery-check-2026-10-10T13-31-43-201Z.json",
+      "sha256": "a3184ae7574163aa4ef0789ba9a93484b9e689c2870d493d97666c3be7289c30",
+      "byteLength": 1734,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/executor-candidate-exit-125.json",
+      "sha256": "1e8b79937efa6beef44ac889d5af2c13ebde3b9520ffb9a523ec5e60cbaeff3f",
+      "byteLength": 1296,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/executor-docker-start-failure.json",
+      "sha256": "724874c0ad6ad353038c1a5e5fae29382fbd3d2da4f2ca1ee9e4182ff3c004b5",
+      "byteLength": 1677,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/executor-entry-final.log",
+      "sha256": "8f90ef95bd5ecb4aeae5562b5ae90ce05234d3e116bb7d42e3d902e8e43588b4",
+      "byteLength": 1657,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/executor-runtime-boundaries.json",
+      "sha256": "86fa24b336e3dab1837858d4fe902043059a41204643b63d8950cbb98496e7c2",
+      "byteLength": 1714,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/executor-spoofed-success.json",
+      "sha256": "37d2246ba611092abfb371503f375e9b3d73c0e70b45b483c6edd1a06dc3be15",
+      "byteLength": 1291,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/executor-stdout-cap.json",
+      "sha256": "f04e3ef0983ee5941f6caa76308a68cc622800b14509f5f37bf52476c3ce8245",
+      "byteLength": 1290,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/executor-timeout.json",
+      "sha256": "bf49758c15dd78f83d810c93dd0d5ae32eabf82c1a08d02a7ecb41e126e366fc",
+      "byteLength": 1279,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/final-summary.json",
+      "sha256": "5b646b10f94d8e1e2eeb8b0ec29220915876029ffb4118290dc1e5401b77965f",
+      "byteLength": 8605,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/frontend-build.log",
+      "sha256": "effa53fff10f11321e0b57af5482191551e35a0377630236e03cd713a82dde5e",
+      "byteLength": 1701,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/frontend-typecheck-first.log",
+      "sha256": "d33b02ebe32095fa99f146a2a3712def1f66aa38290fdb8a7950831fa2f279cf",
+      "byteLength": 1051,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/artifacts/bafkreicfj74e5grdjqjtu2tlnlrkdhbws2wg63wj2lgkqw6pehegqeyuf4",
+      "sha256": "454ff84e9a234c133a6a6b6ae2a19c3696ac6f6ec9d2cca85bcf21c86813142f",
+      "byteLength": 2878,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/artifacts/bafkreicuzuyjdjnjapydm4hqcalcywa3iimj4y5qgtqwtun3b4mdlwzj7i",
+      "sha256": "54cd3091a5a903f03670f010162c581b42189e63b034e169d1bb0f1835db29fa",
+      "byteLength": 1099,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/artifacts/bafkreid2s2f3khmgbvilrbfqr45pncrklu3tzln777ybfwo4bvg5u6xbge",
+      "sha256": "7a968bb51d860d50b884b08f3af68a2a5d373cadbffff012d9dc0d4dda7ae131",
+      "byteLength": 255,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/artifacts/bafkreie4ptchhqig5wd7xltvzbdaewnwspa3fnov6jwjtwifdnque7n3bm",
+      "sha256": "9c7cc473c106ed87fbae75c8460259b693c1b2b5d5f26c99d9051b61427dbb0b",
+      "byteLength": 2752,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/artifacts/bafkreieaun2ozxgftuqodagyqdpiwa67gddxb5ugyq7d7l67kpnw3j3q4e",
+      "sha256": "80a374ecdcc59d20e180d880de8b03df30c770f686c43e3fafdf53db6da770e1",
+      "byteLength": 414,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/artifacts/bafkreihby4inzyftaoufbeglzkghxdrht2z7mw3j7ik5bwrgmeyenyzgri",
+      "sha256": "e1c710dce0b303a85090cbca8c7b8e279eb3f65b69fa15d0da26613046e3268a",
+      "byteLength": 142,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evaluator/execution.json",
+      "sha256": "9e79a9efbf33c6ea78ecad773f5aaf4c8a066acd53777b061fb4fc8dfb6c2994",
+      "byteLength": 4219,
+      "reasons": [
+        "frozen-m2-execution-report",
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evidence.json",
+      "sha256": "d6ab66b79113f77ab2ff38ed5a85e0f867d2bed6d065422d0958a35d4ae75dd6",
+      "byteLength": 32991,
+      "reasons": [
+        "frozen-m2-run"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/public-execution.json",
+      "sha256": "5d2e284dd6957c0136e09829065499ae23c3e4f56512a7dedafdfd7e027fa6b9",
+      "byteLength": 3291,
+      "reasons": [
+        "frozen-m2-execution-report"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/artifacts/bafkreibgn5xed636io67n6ezgvjpanb4jvb6l2wegvbw7tecm46og5nrqa",
+      "sha256": "266f6e41fb7e43bdf6f8993552f0343c4d43e5eac435436fcc82673ce375b180",
+      "byteLength": 2768,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/artifacts/bafkreibjebou34mscsut6nahj5jj4jgontbwngmdvfvbvr7zxsmibb3zxy",
+      "sha256": "29205d4df19214a93f34074f529e24ce6cc3669983a96a1ac7f9bc98808779be",
+      "byteLength": 2878,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/artifacts/bafkreieaun2ozxgftuqodagyqdpiwa67gddxb5ugyq7d7l67kpnw3j3q4e",
+      "sha256": "80a374ecdcc59d20e180d880de8b03df30c770f686c43e3fafdf53db6da770e1",
+      "byteLength": 414,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/artifacts/bafkreiguqsu2ugyr7yy3ehmym2wc7dg5rr5ev23ciiopqx4ape2uj42aa4",
+      "sha256": "d484a9aa1b11fe31b21d9866ac2f8cdd8c7a4aeb62421cf85f80793544f34007",
+      "byteLength": 1099,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/artifacts/bafkreihby4inzyftaoufbeglzkghxdrht2z7mw3j7ik5bwrgmeyenyzgri",
+      "sha256": "e1c710dce0b303a85090cbca8c7b8e279eb3f65b69fa15d0da26613046e3268a",
+      "byteLength": 142,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evaluator/execution.json",
+      "sha256": "79fc04effe4d7732875dfb6507da6b55d9448d4f63a091fd3836115b43437fef",
+      "byteLength": 4235,
+      "reasons": [
+        "frozen-m2-execution-report"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json",
+      "sha256": "feaec55ef8b7835017f48eeb2777da4a8c323f954bb8e9707dd66b526b14127c",
+      "byteLength": 31179,
+      "reasons": [
+        "frozen-m2-run",
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/public-execution.json",
+      "sha256": "9c0db57060b1f90b8120bbf26d41d353fd4a3d913072642a0dab4942f04ced4c",
+      "byteLength": 3298,
+      "reasons": [
+        "frozen-m2-execution-report"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/artifacts/bafkreibngthsa32s4frt27ozabnfa5pdiqqw6ol3nq3ai7w2p2qxkqh36m",
+      "sha256": "2d34cf206f52e1633d7dd9005a5075e344216f397b6c36047eda7ea17540fbf3",
+      "byteLength": 2888,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/artifacts/bafkreibqcdocd7tnd4mwzh2lmmf4hsm5mvo3pawqgvjtpffqdaehgt5nfq",
+      "sha256": "3010dc21fe6d1f196c9f4b630bc3c99d655db782d035533794b01808734fad2c",
+      "byteLength": 2747,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/artifacts/bafkreic6fmhl24cz4pgpqdc4jljlc5cqwza2zcu747w73mtsbj5g7t55yi",
+      "sha256": "5e2b0ebd7059e3ccf80c5c4ad2b17450b641ac8a9fe7edfdb2720a7a6fcfbdc2",
+      "byteLength": 1099,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/artifacts/bafkreid5aw4mwnzdjeewzkwpzgdazrp4uvmproe5y7dq6znq467d5owvjq",
+      "sha256": "7d05b8cb372349096caacfc9860cc5fca558f8b89dc7c70f65b0e7be3ebad54c",
+      "byteLength": 320,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/artifacts/bafkreieajbl37jzklx5rmte43o73r7u6xtkxkdsadqgk4animvu5mxmgqq",
+      "sha256": "804857bfa72a5dfb164c9cdbbfb8fe9ebcd5750e401c0cae01a86569d65d8684",
+      "byteLength": 421,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/artifacts/bafkreieoexmqmu2yfsa4cqicfpe6latv7svq3xyoswfdwvavnypy2r2tte",
+      "sha256": "8e25d90653582c81c141022bc9e58275fcab0ddf0e958a3b54156e1f8d475399",
+      "byteLength": 298,
+      "reasons": [
+        "frozen-m2-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evaluator/execution.json",
+      "sha256": "7c1f6ba89c8634f61d76871e37764a7fc89c84d5334740f6b87ec40c9381400e",
+      "byteLength": 4457,
+      "reasons": [
+        "frozen-m2-execution-report"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evidence.json",
+      "sha256": "4759f8b04d313f5893caa661d54a284d4c999a42d8a1bccf0b81ac50bb9b3c50",
+      "byteLength": 33223,
+      "reasons": [
+        "frozen-m2-run",
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/public-execution.json",
+      "sha256": "3db99c846c5bda0682c65fd95d5a50e9c1903922a953c4d8778a18b1c7b3bc03",
+      "byteLength": 3398,
+      "reasons": [
+        "frozen-m2-execution-report"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m2-20261010-demo/scripted-e2e-final.log",
+      "sha256": "415d4df7e38356ec76a57df4bbbc7a0030d702bc2113bb179607dd8fb22ec37a",
+      "byteLength": 15910,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m2-20261010-demo/scripted-e2e.log",
+      "sha256": "222bd05622c7d9941237fbe05db22c7cfa3ac478bb42a5d25b21326d10ae0602",
+      "byteLength": 13688,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m3-20261010-agy/cli-probe-stream/probe-analysis.json",
+      "sha256": "046481a7790d236a96f77157352935d9bb83179347a24ba97a4dfcd628be0eb3",
+      "byteLength": 3134,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m3-20261010-agy/live-e2e-first.json",
+      "sha256": "2166807ff622d78f8968efbe361e2f6a5cedbeb0f78d507fd76adb5350fa43bd",
+      "byteLength": 285,
+      "reasons": [
+        "referenced-local-source",
+        "selected-m3-failure-and-resolution"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m3-20261010-agy/live-e2e-first.log",
+      "sha256": "1f07971852ee5ba7274bf73543c4c81ae67d7ac1a142bbfacd622fa870aa5348",
+      "byteLength": 16404,
+      "reasons": [
+        "selected-m3-failure-and-resolution"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/live-verify-final.json",
+      "sha256": "46839dc8119df79c8ca1c2bd0106154e8425316107da68b93a78c2c6e939d9d5",
+      "byteLength": 255,
+      "reasons": [
+        "referenced-local-source",
+        "selected-m3-failure-and-resolution"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m3-20261010-agy/live-verify-final.log",
+      "sha256": "4d718b279782d98185776f40d8bb5c05c13ed3aafbbfe50b3421efe2548c8725",
+      "byteLength": 10005,
+      "reasons": [
+        "selected-m3-failure-and-resolution"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/artifacts/bafkreieaun2ozxgftuqodagyqdpiwa67gddxb5ugyq7d7l67kpnw3j3q4e",
+      "sha256": "80a374ecdcc59d20e180d880de8b03df30c770f686c43e3fafdf53db6da770e1",
+      "byteLength": 414,
+      "reasons": [
+        "selected-m3-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/artifacts/bafkreifapqco5fgav2sxhqleb7idtay7yljtm5zwm6oapaep6rjbjt5jw4",
+      "sha256": "a07c04ee94c0aea573c1640fd039831fc2d3367736679c07808ff45214cfa9b7",
+      "byteLength": 2752,
+      "reasons": [
+        "selected-m3-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/artifacts/bafkreigl3dpxqebkgybdkakrasfchgljdwqctccli7e736fjdmhfqmdx74",
+      "sha256": "cbd8df78102a3602350151048a2399691da029884b47c9fdf8a91b0e583077ff",
+      "byteLength": 1097,
+      "reasons": [
+        "selected-m3-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/artifacts/bafkreigsa5mbraevugrwys55uethj3iacahp7cgmpl5arn3gdi3n3f63a4",
+      "sha256": "d20758188095a1a36c4bbda12674ed00100eff88cc7afa08b7661a36dd97db07",
+      "byteLength": 150,
+      "reasons": [
+        "selected-m3-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/artifacts/bafkreih3d4j7wxejqw4vdr2djcormk6vnao7nithrschkxkenwe2oesj4m",
+      "sha256": "fb1f13fb5c8985b951c743489d162bd5681df6a2678c84755d446d89a71249e3",
+      "byteLength": 2878,
+      "reasons": [
+        "selected-m3-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/artifacts/bafkreihby4inzyftaoufbeglzkghxdrht2z7mw3j7ik5bwrgmeyenyzgri",
+      "sha256": "e1c710dce0b303a85090cbca8c7b8e279eb3f65b69fa15d0da26613046e3268a",
+      "byteLength": 142,
+      "reasons": [
+        "selected-m3-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/evaluator/execution.json",
+      "sha256": "2fa087d2e46434d713a0b6016ba983e4cec06289630eb257c8f8af33ee31ece4",
+      "byteLength": 4219,
+      "reasons": [
+        "selected-m3-execution-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/evaluator/solution.py",
+      "sha256": "d20758188095a1a36c4bbda12674ed00100eff88cc7afa08b7661a36dd97db07",
+      "byteLength": 150,
+      "reasons": [
+        "selected-m3-execution-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/evidence.json",
+      "sha256": "023b8ad4e39d08b83bce42570691db25223fb13b3a475d2359301c26cafcd957",
+      "byteLength": 34240,
+      "reasons": [
+        "referenced-local-source",
+        "selected-m3-live-run"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/provider/attempts/1/invocation.json",
+      "sha256": "668dc32aed15c5376e50f050eae04403cb5ed6e921dd253f2df3ecc50cb190b7",
+      "byteLength": 101,
+      "reasons": [
+        "selected-m3-cli-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/provider/attempts/1/public-execution.json",
+      "sha256": "b317ef6ad0c0d6f18b2a0cdfdd7dfc7bc94269ec11aa3983e783910ef8647cf7",
+      "byteLength": 3290,
+      "reasons": [
+        "selected-m3-cli-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/provider/attempts/1/request.txt",
+      "sha256": "571afcb43df5c9b198d2055586e5221ae64e52f1edb5476952aad3ebdd57915a",
+      "byteLength": 2024,
+      "reasons": [
+        "selected-m3-cli-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/provider/attempts/1/response.ndjson",
+      "sha256": "f8c1bfdd83a1b598615e9845c7741041aed5b9a215bb20fdbafa14520d9a2610",
+      "byteLength": 3157,
+      "reasons": [
+        "selected-m3-cli-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/provider/attempts/1/solution.py",
+      "sha256": "d20758188095a1a36c4bbda12674ed00100eff88cc7afa08b7661a36dd97db07",
+      "byteLength": 150,
+      "reasons": [
+        "selected-m3-cli-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/provider/src/solution.py",
+      "sha256": "d20758188095a1a36c4bbda12674ed00100eff88cc7afa08b7661a36dd97db07",
+      "byteLength": 150,
+      "reasons": [
+        "selected-m3-execution-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/public-execution.json",
+      "sha256": "b317ef6ad0c0d6f18b2a0cdfdd7dfc7bc94269ec11aa3983e783910ef8647cf7",
+      "byteLength": 3290,
+      "reasons": [
+        "selected-m3-execution-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/artifacts/bafkreiavprepigfmh5iyveziedo73x3jmmzbp2et2a4ipm4ryv35bnaq2y",
+      "sha256": "157c48f418ac3f518a932820ddfddf69633217e893d03887b391c577d0b410d6",
+      "byteLength": 417,
+      "reasons": [
+        "selected-m3-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/artifacts/bafkreicd5rl5oqadodxqotwsfvlufbtjh3hiilqorjgfm4g65pikrko2cy",
+      "sha256": "43ec57d7400370ef074ed22d574286693ece842e0e8a4c5670deebd0a8a9da16",
+      "byteLength": 2747,
+      "reasons": [
+        "selected-m3-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/artifacts/bafkreieajbl37jzklx5rmte43o73r7u6xtkxkdsadqgk4animvu5mxmgqq",
+      "sha256": "804857bfa72a5dfb164c9cdbbfb8fe9ebcd5750e401c0cae01a86569d65d8684",
+      "byteLength": 421,
+      "reasons": [
+        "selected-m3-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/artifacts/bafkreieoexmqmu2yfsa4cqicfpe6latv7svq3xyoswfdwvavnypy2r2tte",
+      "sha256": "8e25d90653582c81c141022bc9e58275fcab0ddf0e958a3b54156e1f8d475399",
+      "byteLength": 298,
+      "reasons": [
+        "selected-m3-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/artifacts/bafkreigjooxttmh6imjq5rea7e2stgd7aolyplerhwackequci3t4edjim",
+      "sha256": "c973af39b0fe43130ec480f93529987f039787ac913d8025121412373e106943",
+      "byteLength": 2888,
+      "reasons": [
+        "selected-m3-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/artifacts/bafkreihnwrkjydd7ioqwipv6egguefiresnzq5rt4ioazzyeesz72dgzey",
+      "sha256": "edb4549c0c7f43a1643ebe218d421511249b987633e21c0ce70424b3fd0cd926",
+      "byteLength": 1097,
+      "reasons": [
+        "selected-m3-raw-artifact"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/evaluator/execution.json",
+      "sha256": "26a69bef2b053013134a604e5d11a734e7a8de7429ae6e64351a07842ae97657",
+      "byteLength": 4457,
+      "reasons": [
+        "selected-m3-execution-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/evaluator/solution.py",
+      "sha256": "157c48f418ac3f518a932820ddfddf69633217e893d03887b391c577d0b410d6",
+      "byteLength": 417,
+      "reasons": [
+        "selected-m3-execution-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/evidence.json",
+      "sha256": "d0135b1a2e2d52ca668998e5bf29512ab2239618e82103250f4865b25a3b2014",
+      "byteLength": 34681,
+      "reasons": [
+        "referenced-local-source",
+        "selected-m3-live-run"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/provider/attempts/1/invocation.json",
+      "sha256": "79635e7b11c8649aef23645ef65bd28a7ac9afdab03cb506333634137e6bae03",
+      "byteLength": 101,
+      "reasons": [
+        "selected-m3-cli-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/provider/attempts/1/public-execution.json",
+      "sha256": "77a67f410dba23060eeef051673b5d3d7b2fb49d0ca7cb361d80238ccc91cc47",
+      "byteLength": 3398,
+      "reasons": [
+        "selected-m3-cli-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/provider/attempts/1/request.txt",
+      "sha256": "ecc3ef54278f547bda71a469ff5d45156a48c15e735218dd1b70296595c23a3a",
+      "byteLength": 2853,
+      "reasons": [
+        "selected-m3-cli-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/provider/attempts/1/response.ndjson",
+      "sha256": "c71d8c43c673cde5fa269ad2f25e6ba557b7ad2f1e42c410db4475bd2d8cec26",
+      "byteLength": 6179,
+      "reasons": [
+        "selected-m3-cli-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/provider/attempts/1/solution.py",
+      "sha256": "157c48f418ac3f518a932820ddfddf69633217e893d03887b391c577d0b410d6",
+      "byteLength": 417,
+      "reasons": [
+        "selected-m3-cli-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/provider/src/solution.py",
+      "sha256": "157c48f418ac3f518a932820ddfddf69633217e893d03887b391c577d0b410d6",
+      "byteLength": 417,
+      "reasons": [
+        "selected-m3-execution-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/public-execution.json",
+      "sha256": "77a67f410dba23060eeef051673b5d3d7b2fb49d0ca7cb361d80238ccc91cc47",
+      "byteLength": 3398,
+      "reasons": [
+        "selected-m3-execution-material"
+      ],
+      "citedBy": []
+    },
+    {
+      "path": "fixtures/python-function-repair/dedupe-stable-v1/README.md",
+      "sha256": "73889b0690a96016bb86e167053f91b02f71777036ac81b27a944710c1862da6",
+      "byteLength": 939,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/03-requirements.md"
+      ]
+    },
+    {
+      "path": "fixtures/python-function-repair/dedupe-stable-v1/policy.json",
+      "sha256": "7e80385912775b2f683a8569e1a40f572273628b9d2ad62b02f1ac6a298328e0",
+      "byteLength": 1094,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "fixtures/python-function-repair/merge-intervals-v1/README.md",
+      "sha256": "d2112e8a282eb8c7dab7885e152901c7b9497c496285055ac23e0b33b09ba55b",
+      "byteLength": 1056,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "frontend/src/app/api/local-demo/route.ts",
+      "sha256": "ef6e8b452753b35f11e4889a7ca0118c0b9ba287b813a9e96a81ebfd3993dae2",
+      "byteLength": 1921,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "frontend/src/components/local-workbench.tsx",
+      "sha256": "6659c180745fd66689427ee9dae810439a5b735261fc5e2430d5fe73190526fb",
+      "byteLength": 23655,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "frontend/src/lib/local-demo.ts",
+      "sha256": "72895577e1942ab430a9813f268268f129de796594d72a67d6c403e3d2e55b50",
+      "byteLength": 4171,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "infra/compose.local.yaml",
+      "sha256": "6957b51497bded1c1281af2c804640bc350f16c3f11e0ab9d6e59e32375bd52a",
+      "byteLength": 1275,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "plugin/src/local/cli.ts",
+      "sha256": "bc21fc4a5d68250721fdccf45390e6d40f65d11eb966ac6ded98bdaa0dbf2298",
+      "byteLength": 6142,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "plugin/src/local/dashboard.ts",
+      "sha256": "4d9cc4d1249b41f65437d98bcf4473c22288fcc66d466e733b4f2064cc83d522",
+      "byteLength": 3459,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/03-requirements.md",
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "plugin/src/local/demo-schema.ts",
+      "sha256": "03f7bcd53b5d57e4e38309b90cfd8dbc83ebbdd3725cbaac50682b8e98c43f45",
+      "byteLength": 7818,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/03-requirements.md",
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "plugin/src/local/deploy.ts",
+      "sha256": "4e08f8b7924d80769ab0161dfdffeda1148dec468999d51574890b4a6c491041",
+      "byteLength": 10425,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/04-design.md",
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "plugin/src/local/evaluate.ts",
+      "sha256": "8cad87eb55e2188ba9f74e41044e799588dbe3af6f90254059aff59c733a2ad1",
+      "byteLength": 12716,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/04-design.md",
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "plugin/src/local/manifest.ts",
+      "sha256": "2e3bdfd774bdc7e1299060a48b76908f5c64c45f6530a8e60995383018629f92",
+      "byteLength": 5027,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/04-design.md",
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "plugin/src/local/scripted.ts",
+      "sha256": "94b06496bedca0f2d786e68ba3ad491cef9cf19473b9c884658d50022cb70be0",
+      "byteLength": 20976,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "plugin/src/local/storage.test.ts",
+      "sha256": "28849021158bec3137f081db9c790821b16f1d628cadfc3c411d770d0be03d0b",
+      "byteLength": 16753,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "plugin/src/local/storage.ts",
+      "sha256": "c6a0547b0d60b50c1709b159d8bc95e498059deab6b12ba9149b3035b84a6ab1",
+      "byteLength": 4349,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/04-design.md",
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "plugin/src/local/verify-scripted.ts",
+      "sha256": "1cc99618d8cfd663dfbae39365201138969382a1fa923641d4c73d118b6bb1f4",
+      "byteLength": 30263,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/04-design.md",
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "plugin/src/local/wallet.ts",
+      "sha256": "9dfd924cb582f778cdd5eff4b0f679a05963b910f11547a144599e69fee8a28e",
+      "byteLength": 15097,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/03-requirements.md",
+        "docs/thesis/chapters/04-design.md",
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "scripts/with-env.sh",
+      "sha256": "35596cc1ed247d1828167f14fe61e020ad5313e2a8bc4c5f2304ea12a5cfbd5f",
+      "byteLength": 922,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/05-implementation.md"
+      ]
+    },
+    {
+      "path": "services/executor/runner.py",
+      "sha256": "527048e44f3c18ea6a22fced319609520de14ab17feca1345e501d4a20798e73",
+      "byteLength": 16924,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/03-requirements.md",
+        "docs/thesis/chapters/04-design.md",
+        "docs/thesis/chapters/05-implementation.md",
+        "docs/thesis/chapters/06-experiments.md"
+      ]
+    },
+    {
+      "path": "services/executor/wrapper.py",
+      "sha256": "0a29ce2d93fe44516beb9b963301e0859be443dfa8828d6cb1c0afff639bc8b0",
+      "byteLength": 670,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/04-design.md"
+      ]
+    },
+    {
+      "path": "versions.json",
+      "sha256": "a1a17ab58f1ac422d2653fddc199978b47c1cb63698a7bb92e88e538fdd4a1e0",
+      "byteLength": 3294,
+      "reasons": [
+        "referenced-local-source"
+      ],
+      "citedBy": [
+        "docs/thesis/chapters/03-requirements.md",
+        "docs/thesis/chapters/05-implementation.md",
+        "docs/thesis/chapters/06-experiments.md",
+        "docs/thesis/chapters/08-appendices.md"
+      ]
+    }
+  ],
+  "missingReferencedFiles": [],
+  "excluded": [
+    "Complete repository inventory",
+    "Author authentication, model credentials, wallet secrets or OAuth material",
+    "Unrelated M3 tests and browser runs not used in this chapter",
+    "Figures and editable chapter drafts",
+    "New stage success inferred merely from file presence"
+  ],
+  "limitations": [
+    "SHA256 binds the recorded local file bytes, not future edits.",
+    "A transaction receipt in an archive is not a new independent current RPC query.",
+    "Content and source hashes do not provide cryptographic proof of CPU execution.",
+    "Fixed 26 PASS / 14 NOT_RUN cannot be promoted to a product completion percentage.",
+    "New M3 sample observations cannot be combined with scripted samples to infer LLM success rate."
+  ],
+  "refreshedAtUtc": "2026-10-10T14:50:30.369190+00:00",
+  "refreshHistory": [
+    {
+      "refreshedAtUtc": "2026-10-10T14:50:30.369190+00:00",
+      "originalSnapshotCreatedAtUtc": "2026-10-10T14:29:25.546022+00:00",
+      "snapshotSha256BeforeRefresh": "9c9a29328e3d25a7eb99c0f0fe1732797856f886a430367e3459a5f158435147",
+      "reason": "Final read-only drift audit; preserve external document snapshot hashes and annotate concurrent M3 changes. Refresh only thesis dataset metadata hash after correcting its assembly timestamp.",
+      "thesisMetadataRefresh": {
+        "path": "docs/thesis/experiment-data.json",
+        "sha256BeforeRefresh": "05e06f2adc455bf604110bc0ec47b260d3121180937a3201ba6bd463a5d2e563",
+        "sha256AfterRefresh": "f668b31f84151eb46c852d135ec854488cd5033777a79b01536cd725090d9776",
+        "generatedAtUtcBefore": "2026-10-10T14:14:35.567943+00:00",
+        "generatedAtUtcAfter": "2026-10-10T14:50:30.369190+00:00"
+      },
+      "businessSourceRebaselined": false
+    }
+  ],
+  "postSnapshotBusinessDocumentChanges": [
+    {
+      "path": "docs/TASKS.md",
+      "snapshotSha256": "af391663f022424bed8e4ff11ccc65089a735cd4147619151e6bbdb9f1abbd5f",
+      "currentSha256": "342c000bd44fafbaa9e4a3097a4f27eee89c996b2209690188002c2b679179c1",
+      "snapshotByteLength": 21614,
+      "currentByteLength": 22582,
+      "observedAtUtc": "2026-10-10T14:50:30.369190+00:00",
+      "reason": "Concurrent M3 task updated its closing documentation after the thesis source snapshot; original business document hash remains preserved",
+      "citedBy": [
+        "docs/thesis/chapters/03-requirements.md",
+        "docs/thesis/chapters/06-experiments.md"
+      ],
+      "impact": "Updates current-stage completion wording and current acceptance to 27 PASS / 13 NOT_RUN. It does not change the frozen M2 26 / 14 matrix or archived job 7 / 8 values; M2 and M3 raw evidence hashes remain unchanged."
+    },
+    {
+      "path": "docs/UPSTREAM_DIFF.md",
+      "snapshotSha256": "10587db97a4d2158c7539f9a269bf9e8409977fb9d19c03a774ec7c1ed14faf2",
+      "currentSha256": "028d27b582e749e5a8b7790a64f87f52d04ffae4e941db0ae28ebe9347fffb6d",
+      "snapshotByteLength": 20359,
+      "currentByteLength": 21065,
+      "observedAtUtc": "2026-10-10T14:50:30.369190+00:00",
+      "reason": "Concurrent M3 task updated its closing documentation after the thesis source snapshot; original business document hash remains preserved",
+      "citedBy": [
+        "docs/thesis/chapters/03-requirements.md",
+        "docs/thesis/chapters/05-implementation.md",
+        "docs/thesis/chapters/06-experiments.md"
+      ],
+      "impact": "Updates current-stage completion wording and current acceptance to 27 PASS / 13 NOT_RUN. It does not change the frozen M2 26 / 14 matrix or archived job 7 / 8 values; M2 and M3 raw evidence hashes remain unchanged."
+    }
+  ],
+  "latestVerification": {
+    "checkedAtUtc": "2026-10-10T14:50:30.369190+00:00",
+    "entryCount": 123,
+    "matchedPrimaryHashes": 121,
+    "declaredPostSnapshotBusinessChanges": 2,
+    "missingFiles": 0,
+    "thesisMetadataEntriesRefreshed": 1,
+    "archivedM2AndM3EvidenceDrift": false,
+    "currentProjectAcceptanceObserved": {
+      "pass": 27,
+      "fail": 0,
+      "notRun": 13,
+      "sourcePath": "docs/ACCEPTANCE_STATUS.json",
+      "meaning": "Current project state from the parallel task, kept separate from frozenM2Acceptance"
+    },
+    "thesisAssemblyTimestampAfterIncludedRuns": true
+  }
+}

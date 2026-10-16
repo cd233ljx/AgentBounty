@@ -1,0 +1,42 @@
+{
+  "checkedAtUtc": "2026-10-11T03:08:00.318968+00:00",
+  "pdfSha256": "d3e5bea1c729db0f6aac2d7cc2d3a78568e38548d079b1c26914ce5816460b58",
+  "status": "PASS",
+  "scope": "第6章物理89～109页；19表及7图。全部页面缩略图检查，92/97/101/103/105大表及94/104/108统计图放大检查。",
+  "checks": {
+    "tableTextNotClipped": true,
+    "repeatedHeadersOnContinuedTables": true,
+    "figuresAndCaptionsOnSamePage": true,
+    "statisticLabelsReadable": true,
+    "latencyTwoPanelsMatchSourceData": true,
+    "coverageSnapshots26_14_and27_13": true,
+    "suiteCounts120_9_11_24_25": true,
+    "noOverlappingTextOrImages": true
+  },
+  "optionalLayoutImprovement": {
+    "page": 104,
+    "table": "表6-15",
+    "finding": "103页六行操作，104页续表仅任务合计一行；数据完整、表头重复，但建议将合计与上一行保持同页或略收紧表间距。"
+  },
+  "sourceFilesModified": false,
+  "previewPdfStillSameAtFinalCheck": false,
+  "subsequentPdfComparison": {
+    "pdfSha256": "eaa914028b48e4c37c8575e1594acd39387f59f9df9bd6a37454a007950d782a",
+    "pages": 127,
+    "comparedPhysicalPages": [
+      89,
+      109
+    ],
+    "differentRenderedPages": [
+      99,
+      104
+    ],
+    "comparisonMethod": "同1.4倍渲染PNG字节逐页比较",
+    "changedPagesVisuallyReviewed": [
+      99,
+      104
+    ],
+    "changedPagesResult": "PASS；版面和数值未发现遮挡或截断"
+  },
+  "reviewedLatestPdfSha256": "eaa914028b48e4c37c8575e1594acd39387f59f9df9bd6a37454a007950d782a"
+}

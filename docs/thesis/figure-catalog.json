@@ -1,0 +1,898 @@
+[
+  {
+    "file": "fig1-1-route.png",
+    "description": "系统开发过程与章节对应关系",
+    "source": "作者依据系统设计绘制",
+    "caption": "图1-1 系统开发过程与章节对应关系",
+    "displayOrder": 1,
+    "chapterSource": "docs/thesis/chapters/01-introduction.md",
+    "sha256": "a514cb1d44f93da714efe91173b7cca64b19a078c51178fefe7c42074fabb601",
+    "pixelSize": [
+      1890,
+      1275
+    ]
+  },
+  {
+    "file": "fig2-1-transaction.png",
+    "description": "合约调用与交易确认过程",
+    "source": "作者依据系统设计绘制",
+    "caption": "图2-1 合约调用与交易确认过程",
+    "displayOrder": 2,
+    "chapterSource": "docs/thesis/chapters/02-related-work.md",
+    "sha256": "69b322d2d095883fd424fc5f224158abe4758019a6590ca23db9f1bf9681840a",
+    "pixelSize": [
+      1890,
+      1340
+    ]
+  },
+  {
+    "file": "fig2-2-technology.png",
+    "description": "系统技术组成与职责对应",
+    "source": "作者依据系统设计绘制",
+    "caption": "图2-2 系统技术组成与职责对应",
+    "displayOrder": 3,
+    "chapterSource": "docs/thesis/chapters/02-related-work.md",
+    "sha256": "279b0746296cd47a07cc297879c10294854b5d54ec66b8900a6f8df0c06cbd3a",
+    "pixelSize": [
+      1890,
+      1102
+    ]
+  },
+  {
+    "file": "fig3-1-usecases.png",
+    "description": "系统角色与主要业务用例",
+    "source": "作者依据系统设计绘制",
+    "caption": "图3-1 系统角色与主要业务用例",
+    "displayOrder": 4,
+    "chapterSource": "docs/thesis/chapters/03-requirements.md",
+    "sha256": "8168a5f47f14fa1ea31178f12d9092029bf06cca8e1be6b2f4f8ab041050b163",
+    "pixelSize": [
+      1890,
+      1124
+    ]
+  },
+  {
+    "file": "fig3-2-trust.png",
+    "description": "系统信任边界与业务信息流",
+    "source": "作者依据系统设计绘制",
+    "caption": "图3-2 系统信任边界与业务信息流",
+    "displayOrder": 5,
+    "chapterSource": "docs/thesis/chapters/03-requirements.md",
+    "sha256": "5c43354c7c5a27e48a0db222554e1925bbb41ce1400b7d3bf0f16111805bc5c6",
+    "pixelSize": [
+      1890,
+      1210
+    ]
+  },
+  {
+    "file": "fig3-3-business.png",
+    "description": "任务创建、执行、验收与资金处理业务流程",
+    "source": "作者依据系统设计绘制",
+    "caption": "图3-3 任务创建、执行、验收与资金处理业务流程",
+    "displayOrder": 6,
+    "chapterSource": "docs/thesis/chapters/03-requirements.md",
+    "sha256": "23069f39e1ad4259713ee3f0196610277a25a6e0519bebae9103095701ecff95",
+    "pixelSize": [
+      1890,
+      1943
+    ]
+  },
+  {
+    "file": "fig3-4-functions.png",
+    "description": "系统功能模块及子功能划分",
+    "source": "作者依据系统设计绘制",
+    "caption": "图3-4 系统功能模块及子功能划分",
+    "displayOrder": 7,
+    "chapterSource": "docs/thesis/chapters/03-requirements.md",
+    "sha256": "09ddba0f3329cf4dced20230ddba6806fca6ecbf25738bb7e8c3be81fbce5643",
+    "pixelSize": [
+      1890,
+      1512
+    ]
+  },
+  {
+    "file": "fig3-5-usecase-detail.png",
+    "description": "关键用例的前置条件、操作与后置核验",
+    "source": "作者依据系统设计绘制",
+    "caption": "图3-5 关键用例的前置条件、操作与后置核验",
+    "displayOrder": 8,
+    "chapterSource": "docs/thesis/chapters/03-requirements.md",
+    "sha256": "0a05827b8ad6bd3e089eadfeca49f1bb5738896c5cf9ef04033130426c9c953a",
+    "pixelSize": [
+      1890,
+      1296
+    ]
+  },
+  {
+    "file": "fig4-1-architecture.png",
+    "description": "AgentBounty分层架构与服务边界",
+    "source": "作者依据本地完整原型绘制",
+    "caption": "图4-1 AgentBounty分层架构与服务边界",
+    "displayOrder": 9,
+    "chapterSource": "docs/thesis/chapters/04-design.md",
+    "sha256": "4b235c3854440be99e77f7f350eec57eb9bdf0a3ad94d5f30f83f60eca287eb8",
+    "pixelSize": [
+      2019,
+      1914
+    ]
+  },
+  {
+    "file": "fig4-2-state.png",
+    "description": "任务合约状态、角色权限与到期分支",
+    "source": "作者依据系统设计绘制",
+    "caption": "图4-2 任务合约状态、角色权限与到期分支",
+    "displayOrder": 10,
+    "chapterSource": "docs/thesis/chapters/04-design.md",
+    "sha256": "766aa4c8d204070520725be36f7f640ace7592951fcee01c170dd7091eff8d86",
+    "pixelSize": [
+      1890,
+      1189
+    ]
+  },
+  {
+    "file": "fig4-9-prototype-deployment.png",
+    "description": "完整原型的进程部署与执行边界",
+    "source": "作者依据本地完整原型绘制",
+    "caption": "图4-3 完整原型的进程部署与执行边界",
+    "displayOrder": 11,
+    "chapterSource": "docs/thesis/chapters/04-design.md",
+    "sha256": "dac4658612f6535b12098c4c5584aeaee9ff8d418c3d4cbabcbcede54aca7501",
+    "pixelSize": [
+      2019,
+      1776
+    ]
+  },
+  {
+    "file": "fig4-3-sequence.png",
+    "description": "创建、授权、托管、交付与结算协作时序",
+    "source": "作者依据系统设计绘制",
+    "caption": "图4-4 创建、授权、托管、交付与结算协作时序",
+    "displayOrder": 12,
+    "chapterSource": "docs/thesis/chapters/04-design.md",
+    "sha256": "cd3932f43e88c3124564009f4a2ed6814fe0529d43efdf1b7a52bbc4f68b8e28",
+    "pixelSize": [
+      1890,
+      1555
+    ]
+  },
+  {
+    "file": "fig4-4-commitments.png",
+    "description": "原始工件、内容地址、内容哈希与链上承诺",
+    "source": "作者依据系统设计绘制",
+    "caption": "图4-5 原始工件、内容地址、内容哈希与链上承诺",
+    "displayOrder": 13,
+    "chapterSource": "docs/thesis/chapters/04-design.md",
+    "sha256": "9cec27b9ab1d5ea2b384f65871636dda62eaed73a3dc9880cf63f97998ed3856",
+    "pixelSize": [
+      1890,
+      1016
+    ]
+  },
+  {
+    "file": "fig4-5-data.png",
+    "description": "任务、交付、验收、运行与恢复数据关系",
+    "source": "作者依据系统设计绘制",
+    "caption": "图4-6 任务、交付、验收、运行与恢复数据关系",
+    "displayOrder": 14,
+    "chapterSource": "docs/thesis/chapters/04-design.md",
+    "sha256": "3f0b213f993052bb8da18cbfea88476380f36499977e44ef4c36dd60d5215681",
+    "pixelSize": [
+      1890,
+      1534
+    ]
+  },
+  {
+    "file": "fig4-6-modules.png",
+    "description": "功能模块依赖与主要接口调用",
+    "source": "作者依据本地完整原型绘制",
+    "caption": "图4-7 功能模块依赖与主要接口调用",
+    "displayOrder": 15,
+    "chapterSource": "docs/thesis/chapters/04-design.md",
+    "sha256": "f0507f147f941634f2f07909a72bdede24c973b9804e7406b4b621cc14a914cf",
+    "pixelSize": [
+      2019,
+      1730
+    ]
+  },
+  {
+    "file": "fig4-7-pages.png",
+    "description": "页面信息架构与任务导航关系",
+    "source": "作者依据系统设计绘制",
+    "caption": "图4-8 页面信息架构与任务导航关系",
+    "displayOrder": 16,
+    "chapterSource": "docs/thesis/chapters/04-design.md",
+    "sha256": "6ba7856e6a8ebd7b0cef82aa74b0d94df4709bfbe0149cd9cc2a9a9165a16b09",
+    "pixelSize": [
+      1890,
+      1340
+    ]
+  },
+  {
+    "file": "fig4-8-recovery.png",
+    "description": "环境、交易、工件与任务状态驱动的恢复流程",
+    "source": "作者依据系统设计绘制",
+    "caption": "图4-9 环境、交易、工件与任务状态驱动的恢复流程",
+    "displayOrder": 17,
+    "chapterSource": "docs/thesis/chapters/04-design.md",
+    "sha256": "1e830692cee5eb1b38721ea470d6118da82a4d95bfef68fcdf0348d3ef5d20ef",
+    "pixelSize": [
+      1890,
+      1749
+    ]
+  },
+  {
+    "file": "fig5-1-deployment.png",
+    "description": "系统本地部署与服务调用关系",
+    "source": "作者依据系统设计绘制",
+    "caption": "图5-1 系统本地部署与服务调用关系",
+    "displayOrder": 18,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "170867039e21c6465e78266b1bd65347c502181393e506b993fa2c966075470c",
+    "pixelSize": [
+      1890,
+      1253
+    ]
+  },
+  {
+    "file": "fig5-4-publish.png",
+    "description": "任务发布与预算托管处理流程",
+    "source": "作者依据系统设计绘制",
+    "caption": "图5-2 任务发布与预算托管处理流程",
+    "displayOrder": 19,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "6c3270ce3447c05cf094b484312d92b43cc40e86456fd26e115af9b75814e5bc",
+    "pixelSize": [
+      1890,
+      1340
+    ]
+  },
+  {
+    "file": "fig5-12-wallet.png",
+    "description": "浏览器创建、定价、授权与资助的分步确认",
+    "source": "作者依据本地完整原型绘制",
+    "caption": "图5-3 浏览器创建、定价、授权与资助的分步确认",
+    "displayOrder": 20,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "af54fcc24a25bcaeaaeb4f00a3c0649098a9ec4db7cbdbfdd0392d746327a793",
+    "pixelSize": [
+      2019,
+      1730
+    ]
+  },
+  {
+    "file": "fig5-19-create.png",
+    "caption": "图5-4 实际创建页面与四步资助确认",
+    "description": "实际创建页面与四步资助确认",
+    "displayOrder": 21,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "39b1ca8ab519fb608d0d56536bfc927d5193ef3d269e616f415cc6a26ff5ba10",
+    "pixelSize": [
+      1440,
+      1000
+    ],
+    "source": "evidence/m4-20261011-prototype/browser/2026-10-11T09-39-30-439Z/screenshots/03-create-funded-receipts.png",
+    "capture": {
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-39-30-439Z/screenshots/03-create-funded-receipts.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-39-30-439Z/browser-report.json",
+      "url": "http://127.0.0.1:3000/create",
+      "at": "2026-10-11T09:39:33.339Z",
+      "jobId": "19",
+      "unchangedNativeScreenshot": true
+    }
+  },
+  {
+    "file": "region-create-confirmed-receipts.png",
+    "caption": "图5-5 创建任务的四步真实确认记录",
+    "description": "创建任务的四步真实确认记录",
+    "displayOrder": 22,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "032b7df38c1878a12105b1c03ffe7583f26961bc341ec9c7693a0cb2830d99c1",
+    "pixelSize": [
+      542,
+      817
+    ],
+    "source": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-create-confirmed-receipts.png",
+    "capture": {
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-create-confirmed-receipts.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/region-report.json",
+      "url": "http://127.0.0.1:3000/create",
+      "at": "2026-10-11T10:16:59.201Z",
+      "scope": {
+        "jobId": "19",
+        "sourceJournal": "evidence/m4-20261011-prototype/browser/2026-10-11T09-39-30-439Z/creation-journals.json"
+      },
+      "unchangedNativeElementScreenshot": true
+    }
+  },
+  {
+    "file": "fig5-5-storage.png",
+    "description": "工件上传、取回与归档校验流程",
+    "source": "作者依据系统设计绘制",
+    "caption": "图5-6 工件上传、取回与归档校验流程",
+    "displayOrder": 23,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "e621593ad61428d6dcc5e0a523d23d945b2bda08624e0a137d1b844cece2856d",
+    "pixelSize": [
+      1890,
+      1318
+    ]
+  },
+  {
+    "file": "fig5-6-generation.png",
+    "description": "智能体生成、公开测试与交付流程",
+    "source": "作者依据系统设计绘制",
+    "caption": "图5-7 智能体生成、公开测试与交付流程",
+    "displayOrder": 24,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "e703316b9effdecafff3cc60d64d14226717570a460c05621cfa5ce27454be6c",
+    "pixelSize": [
+      1890,
+      1426
+    ]
+  },
+  {
+    "file": "fig5-10-live.png",
+    "description": "M3阶段真实生成任务的轮次与时间线",
+    "source": "evidence/m3-20261010-agy/screenshots/2026-10-10T14-24-11-924Z-live-timeline-1920x1080.png",
+    "caption": "图5-8 M3阶段真实生成任务的轮次与时间线",
+    "displayOrder": 25,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "b3f60a31632bc394663abce1d1fe6c70edc6a27274fa080f6b06f7e2c4ebc6ed",
+    "pixelSize": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "fig5-2-execution.png",
+    "description": "容器外比较与逐案例受控执行",
+    "source": "作者依据系统设计绘制",
+    "caption": "图5-9 容器外比较与逐案例受控执行",
+    "displayOrder": 26,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "0c8d8fcb4fd9968c866f772f10ad683333f252964710e963ad87ec8443d8ffdf",
+    "pixelSize": [
+      1890,
+      1146
+    ]
+  },
+  {
+    "file": "fig5-7-evaluation.png",
+    "description": "独立验收与链上结算调用时序",
+    "source": "作者依据系统设计绘制",
+    "caption": "图5-10 独立验收与链上结算调用时序",
+    "displayOrder": 27,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "e851f7bf0a958cd391c9c346ed22dfef3a3d407eb71d421fbd875fbfb9ad1a5c",
+    "pixelSize": [
+      1890,
+      1620
+    ]
+  },
+  {
+    "file": "fig5-11-reject.png",
+    "description": "M2阶段已知错误交付的验收与退款页面",
+    "source": "evidence/m3-20261010-agy/screenshots/2026-10-10T14-24-11-924Z-rejected-report-1920x1080.png",
+    "caption": "图5-11 M2阶段已知错误交付的验收与退款页面",
+    "displayOrder": 28,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "3e90e0d859c4caea9f7c4abadfd778004617ef52fc771f6498329b19e0745596",
+    "pixelSize": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "fig5-18-market.png",
+    "caption": "图5-12 任务市场、状态筛选与同步信息实拍",
+    "description": "任务市场、状态筛选与同步信息实拍",
+    "displayOrder": 29,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "92be3a7aef3114445a5acb3313887eb38fdca8d114baa3ed3dd09ac7e9b18646",
+    "pixelSize": [
+      1440,
+      1000
+    ],
+    "source": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/01-marketplace.png",
+    "capture": {
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/01-marketplace.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/browser-report.json",
+      "url": "http://127.0.0.1:3000/jobs",
+      "at": "2026-10-11T09:54:28.536Z",
+      "unchangedNativeScreenshot": true
+    }
+  },
+  {
+    "file": "fig5-20-detail.png",
+    "caption": "图5-13 任务详情、真实候选代码与验收概要",
+    "description": "任务详情、真实候选代码与验收概要",
+    "displayOrder": 30,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "baabb35d8935ad1e8a6fd2d4cb94e89a5053f405c85993a07e49a2bec6882f3f",
+    "pixelSize": [
+      1440,
+      1000
+    ],
+    "source": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/05-task-candidate-source.png",
+    "capture": {
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/05-task-candidate-source.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/browser-report.json",
+      "url": "http://127.0.0.1:3000/jobs/19",
+      "at": "2026-10-11T09:54:30.403Z",
+      "jobId": "19",
+      "runId": "ab7f2ab9-d608-48e3-9362-0623a54089f8",
+      "unchangedNativeScreenshot": true
+    }
+  },
+  {
+    "file": "region-job-candidate-source.png",
+    "caption": "图5-14 任务19的实际候选源码区域",
+    "description": "任务19的实际候选源码区域",
+    "displayOrder": 31,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "12d8149f6771ffc24350d3151fc12a76881a5ac81ca5d239ec1e0365fe62c97f",
+    "pixelSize": [
+      633,
+      435
+    ],
+    "source": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-job-candidate-source.png",
+    "capture": {
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-job-candidate-source.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/region-report.json",
+      "url": "http://127.0.0.1:3000/jobs/19",
+      "at": "2026-10-11T10:16:59.837Z",
+      "scope": {
+        "jobId": "19",
+        "mode": "scripted"
+      },
+      "unchangedNativeElementScreenshot": true
+    }
+  },
+  {
+    "file": "fig5-21-agents.png",
+    "caption": "图5-15 本地角色目录与已有任务历史",
+    "description": "本地角色目录与已有任务历史",
+    "displayOrder": 32,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "a633a52a4fbc000dfae5c6055ad8afbc6e3fa73a4e49a128cfc08c2eb85fc703",
+    "pixelSize": [
+      1440,
+      1000
+    ],
+    "source": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/08-agent-directory.png",
+    "capture": {
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/08-agent-directory.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/browser-report.json",
+      "url": "http://127.0.0.1:3000/agents",
+      "at": "2026-10-11T09:54:33.960Z",
+      "unchangedNativeScreenshot": true
+    }
+  },
+  {
+    "file": "fig5-24-demo.png",
+    "caption": "图5-16 运行模式与端到端业务说明页面",
+    "description": "运行模式与端到端业务说明页面",
+    "displayOrder": 33,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "e5a8cd6086419d040d9e6a5a21b450bbf90e52ac8594b103b3419fb5f0efaf29",
+    "pixelSize": [
+      1440,
+      1000
+    ],
+    "source": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/09-demo-mode-navigation.png",
+    "capture": {
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/09-demo-mode-navigation.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/browser-report.json",
+      "url": "http://127.0.0.1:3000/demo",
+      "at": "2026-10-11T09:54:35.740Z",
+      "unchangedNativeScreenshot": true
+    }
+  },
+  {
+    "file": "fig5-25-responsive.png",
+    "caption": "图5-17 窄屏页面的导航与内容布局",
+    "description": "窄屏页面的导航与内容布局",
+    "displayOrder": 34,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "09c29c93636e39288780f871c18c627934a75a9e4106f36d94b3e85858715920",
+    "pixelSize": [
+      390,
+      844
+    ],
+    "source": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/10-responsive-marketplace.png",
+    "capture": {
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/10-responsive-marketplace.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/browser-report.json",
+      "url": "http://127.0.0.1:3000/jobs",
+      "at": "2026-10-11T09:54:36.366Z",
+      "unchangedNativeScreenshot": true
+    }
+  },
+  {
+    "file": "fig5-8-components.png",
+    "description": "早期中文工作台组件与展示数据关系",
+    "source": "作者依据系统设计绘制",
+    "caption": "图5-18 早期中文工作台组件与展示数据关系",
+    "displayOrder": 35,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "e1a83b0f3e4ea9b3ab38069036470e0534321584a8fb0c33ccc67f3aaee29fc1",
+    "pixelSize": [
+      1890,
+      1340
+    ]
+  },
+  {
+    "file": "fig5-3-workbench.png",
+    "description": "M2阶段任务、代码差异与证据工作台",
+    "source": "evidence/m2-20261010-demo/screenshots/2026-10-10T13-38-51-921Z-success-diff-1920x1080.png",
+    "caption": "图5-19 M2阶段任务、代码差异与证据工作台",
+    "displayOrder": 36,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "77b33cda5ecf1482e9f17027cb98fb0e5c77602d0a30bc0e40663e475c4fa613",
+    "pixelSize": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "fig5-9-query.png",
+    "description": "早期工作台查询、记录关联与降级流程",
+    "source": "作者依据系统设计绘制",
+    "caption": "图5-20 早期工作台查询、记录关联与降级流程",
+    "displayOrder": 37,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "49f1e323fdf939183fa1258ee32fc1897adf181018b81dca42db3da5569ff6b5",
+    "pixelSize": [
+      1890,
+      1404
+    ]
+  },
+  {
+    "file": "fig5-13-auth.png",
+    "description": "业务签名挑战、一次性请求与幂等处理",
+    "source": "作者依据本地完整原型绘制",
+    "caption": "图5-21 业务签名挑战、一次性请求与幂等处理",
+    "displayOrder": 38,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "00a78b84fea96f1de82ba63951c1e4fc912933e3d6bebbfa30801c392ae93562",
+    "pixelSize": [
+      2019,
+      1730
+    ]
+  },
+  {
+    "file": "fig5-14-indexer.png",
+    "description": "RPC日志去重、规范块检查与索引重建",
+    "source": "作者依据本地完整原型绘制",
+    "caption": "图5-22 RPC日志去重、规范块检查与索引重建",
+    "displayOrder": 39,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "de789467a2c782372a74ba3699616aeffeb7000f2448effa48b0249c69f2f8a9",
+    "pixelSize": [
+      2019,
+      1730
+    ]
+  },
+  {
+    "file": "fig5-15-runtime.png",
+    "description": "持久Worker、独立验收与运行管理流程",
+    "source": "作者依据本地完整原型绘制",
+    "caption": "图5-23 持久Worker、独立验收与运行管理流程",
+    "displayOrder": 40,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "fa11f435e17d2d4e8d2aed7cea1d7e166edbe535f88f8087293b085e9e9e4c39",
+    "pixelSize": [
+      2019,
+      1730
+    ]
+  },
+  {
+    "file": "fig5-22-run.png",
+    "caption": "图5-24 实际运行时间线、模式与测试反馈",
+    "description": "实际运行时间线、模式与测试反馈",
+    "displayOrder": 41,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "686393bb25bee61aea0db7e79e560419ce2013b1d8e4837fc0e210f8e14ea087",
+    "pixelSize": [
+      1440,
+      1150
+    ],
+    "source": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/screenshots/04-existing-run-timeline.png",
+    "capture": {
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/screenshots/04-existing-run-timeline.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/browser-report.json",
+      "url": "http://127.0.0.1:3000/runs/9bf52ce4-75bb-484a-9a32-44937a8074ee",
+      "at": "2026-10-11T09:54:59.124Z",
+      "jobId": "44",
+      "runId": "9bf52ce4-75bb-484a-9a32-44937a8074ee",
+      "unchangedNativeScreenshot": true
+    }
+  },
+  {
+    "file": "region-live-run-events.png",
+    "caption": "图5-25 任务44的真实运行事件局部",
+    "description": "任务44的真实运行事件局部",
+    "displayOrder": 42,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "ea0de0c69650bad08c4c7275cba0b93c758615d47e2f5d603e408d299a364075",
+    "pixelSize": [
+      633,
+      876
+    ],
+    "source": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-live-run-events.png",
+    "capture": {
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-live-run-events.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/region-report.json",
+      "url": "http://127.0.0.1:3000/runs/9bf52ce4-75bb-484a-9a32-44937a8074ee",
+      "at": "2026-10-11T10:17:00.883Z",
+      "scope": {
+        "jobId": "44",
+        "runId": "9bf52ce4-75bb-484a-9a32-44937a8074ee",
+        "mode": "live",
+        "modelCalls": 1
+      },
+      "unchangedNativeElementScreenshot": true
+    }
+  },
+  {
+    "file": "fig5-16-journal.png",
+    "description": "广播前交易预记录与原交易恢复",
+    "source": "作者依据本地完整原型绘制",
+    "caption": "图5-26 广播前交易预记录与原交易恢复",
+    "displayOrder": 43,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "eb007c9376aa37291bc05b2525787afe691c24dbf1514823c72e5a8efc88ff45",
+    "pixelSize": [
+      2019,
+      1730
+    ]
+  },
+  {
+    "file": "fig5-17-export.png",
+    "description": "公共证据汇集、核验与缺失说明",
+    "source": "作者依据本地完整原型绘制",
+    "caption": "图5-27 公共证据汇集、核验与缺失说明",
+    "displayOrder": 44,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "cb947ae0c428b1962d210160a130fc81a2b4895d64e5b99c34aff6e37472a0da",
+    "pixelSize": [
+      2019,
+      1730
+    ]
+  },
+  {
+    "file": "fig5-23-evidence.png",
+    "caption": "图5-28 实际报告、内容承诺、回执与资金证据页面",
+    "description": "实际报告、内容承诺、回执与资金证据页面",
+    "displayOrder": 45,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "caa7c55bfaf6faba1486162569a0f1de6ee4aab0df45f662b827e5218dbfad14",
+    "pixelSize": [
+      1440,
+      1000
+    ],
+    "source": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-57-268Z/screenshots/06-independent-evidence-settlement.png",
+    "capture": {
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-57-268Z/screenshots/06-independent-evidence-settlement.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-57-268Z/browser-report.json",
+      "url": "http://127.0.0.1:3000/evidence/jobs/19",
+      "at": "2026-10-11T10:17:03.170Z",
+      "jobId": "19",
+      "unchangedNativeScreenshot": true
+    }
+  },
+  {
+    "file": "region-independent-report.png",
+    "caption": "图5-29 独立验收结果的实际页面局部",
+    "description": "独立验收结果的实际页面局部",
+    "displayOrder": 46,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "e60250f6a38095725d15f6967e58848b96c27319b5f3161f8d1edb6e1be4f5bd",
+    "pixelSize": [
+      542,
+      572
+    ],
+    "source": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-independent-report.png",
+    "capture": {
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-independent-report.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/region-report.json",
+      "url": "http://127.0.0.1:3000/evidence/jobs/19",
+      "at": "2026-10-11T10:17:01.949Z",
+      "scope": {
+        "jobId": "19",
+        "mode": "scripted",
+        "verified": true
+      },
+      "unchangedNativeElementScreenshot": true
+    }
+  },
+  {
+    "file": "region-actual-balances.png",
+    "caption": "图5-30 本任务资金归属的实际页面局部",
+    "description": "本任务资金归属的实际页面局部",
+    "displayOrder": 47,
+    "chapterSource": "docs/thesis/chapters/05-implementation.md",
+    "sha256": "1406362f0eb21e798df0186db6168016814ef8bcc075a962646f71b9b79d1aed",
+    "pixelSize": [
+      542,
+      677
+    ],
+    "source": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-actual-balances.png",
+    "capture": {
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-actual-balances.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/region-report.json",
+      "url": "http://127.0.0.1:3000/evidence/jobs/19",
+      "at": "2026-10-11T10:17:02.140Z",
+      "scope": {
+        "jobId": "19",
+        "mode": "scripted",
+        "verified": true,
+        "jobAttributedDelta": {
+          "client": "-100000000",
+          "provider": "90000000",
+          "evaluator": "5000000",
+          "treasury": "5000000",
+          "escrow": "0"
+        },
+        "windowContainsOtherActivity": false
+      },
+      "unchangedNativeElementScreenshot": true
+    }
+  },
+  {
+    "file": "fig6-2-tests.png",
+    "description": "三次脚本化任务的公开与私有案例结果",
+    "source": "归档 M2 公共及私有执行记录",
+    "caption": "图6-1 三次脚本化任务的公开与私有案例结果",
+    "displayOrder": 48,
+    "chapterSource": "docs/thesis/chapters/06-experiments.md",
+    "sha256": "0f660e14d7f5b0d3e8075e869fafea8d387bd45503a4fabfe3bbe23acf41c5ac",
+    "pixelSize": [
+      2330,
+      1099
+    ]
+  },
+  {
+    "file": "fig6-3-live.png",
+    "description": "两次真实生成任务的操作与验收结果",
+    "source": "M3 两次 live 运行的生成、测试、交易及余额记录",
+    "caption": "图6-2 两次真实生成任务的操作与验收结果",
+    "displayOrder": 49,
+    "chapterSource": "docs/thesis/chapters/06-experiments.md",
+    "sha256": "b6f832e629c3bc32a7e945b17c1bf3703499dcf55a9431655e69bac197cfa44e",
+    "pixelSize": [
+      1890,
+      1059
+    ]
+  },
+  {
+    "file": "fig6-10-pressure.png",
+    "description": "三类真实资源压力的观测结果",
+    "source": "evidence/m4-20261011-prototype/pressure/summary.json",
+    "caption": "图6-3 三类真实资源压力的观测结果",
+    "displayOrder": 50,
+    "chapterSource": "docs/thesis/chapters/06-experiments.md",
+    "sha256": "4069a0299782c3fbfe44d5b5adf4d30b5ecc3091810408b6998c3b25c3805c56",
+    "pixelSize": [
+      2227,
+      1365
+    ]
+  },
+  {
+    "file": "fig6-9-recovery.png",
+    "description": "六个交易中断点的实际恢复耗时",
+    "source": "evidence/m4-20261011-prototype/recovery-final/recovery-summary.json",
+    "caption": "图6-4 六个交易中断点的实际恢复耗时",
+    "displayOrder": 51,
+    "chapterSource": "docs/thesis/chapters/06-experiments.md",
+    "sha256": "f4782b70466f0cd5c895d7f429b3fc4e16e6b8c58e72803e1f0fb0a8d27f61f3",
+    "pixelSize": [
+      2214,
+      1386
+    ]
+  },
+  {
+    "file": "fig6-1-funds.png",
+    "description": "完成与拒绝分支中的预算资金去向",
+    "source": "归档 M2 runs 及历史余额",
+    "caption": "图6-5 完成与拒绝分支中的预算资金去向",
+    "displayOrder": 52,
+    "chapterSource": "docs/thesis/chapters/06-experiments.md",
+    "sha256": "f6f4a79d8fa1982f2da9a65d244b487ba855a322d759ff3d6a1ab46cfa5a72e2",
+    "pixelSize": [
+      2330,
+      1064
+    ]
+  },
+  {
+    "file": "fig6-4-gas.png",
+    "description": "三次任务按业务操作分解的Gas消耗",
+    "source": "各交易归档 receipt.gasUsed",
+    "caption": "图6-6 三次任务按业务操作分解的Gas消耗",
+    "displayOrder": 53,
+    "chapterSource": "docs/thesis/chapters/06-experiments.md",
+    "sha256": "07ee8dab5d4ee94445c8b68205284d66369310564f5f93bbf51e61f3afebccea",
+    "pixelSize": [
+      2329,
+      1157
+    ]
+  },
+  {
+    "file": "fig6-6-latency.png",
+    "description": "五次任务的全流程与私有验收耗时",
+    "source": "各运行 evidence.json 及 evaluator/execution.json 起止时间",
+    "caption": "图6-7 五次任务的全流程与私有验收耗时",
+    "displayOrder": 54,
+    "chapterSource": "docs/thesis/chapters/06-experiments.md",
+    "sha256": "27730c988a9861b5a4f509cec70b6976a9cdaf2a69e98fb1abc644e409940f24",
+    "pixelSize": [
+      2330,
+      1156
+    ]
+  },
+  {
+    "file": "fig6-8-repeats.png",
+    "description": "三十次独立任务的运行区间与命令总耗时",
+    "source": "docs/thesis/prototype-experiment-data.json；scripted-repetitions与live-repetitions",
+    "caption": "图6-8 三十次独立任务的运行区间与命令总耗时",
+    "displayOrder": 55,
+    "chapterSource": "docs/thesis/chapters/06-experiments.md",
+    "sha256": "74e08cea591068ac281e247e9bf828981d6d89ce6b5e710481324cae788e58e2",
+    "pixelSize": [
+      2465,
+      2105
+    ]
+  },
+  {
+    "file": "fig6-12-generations.png",
+    "description": "二十次真实生成的CLI调用与已报告Token",
+    "source": "docs/thesis/prototype-experiment-data.json；live-repetitions",
+    "caption": "图6-9 二十次真实生成的CLI调用与已报告Token",
+    "displayOrder": 56,
+    "chapterSource": "docs/thesis/chapters/06-experiments.md",
+    "sha256": "281dfeada63bf9f8e8490fe0014bc5bbd9822ccd6637e3a4b3a698db45732510",
+    "pixelSize": [
+      2481,
+      1936
+    ]
+  },
+  {
+    "file": "fig6-11-http.png",
+    "description": "四类只读HTTP路由的中位数与P95",
+    "source": "evidence/m4-20261011-prototype/performance-final/summary.json",
+    "caption": "图6-10 四类只读HTTP路由的中位数与P95",
+    "displayOrder": 57,
+    "chapterSource": "docs/thesis/chapters/06-experiments.md",
+    "sha256": "9124a1c760bf688f6762ad57493285278bfd852b248dc36a3956aa662f19e3db",
+    "pixelSize": [
+      2481,
+      2009
+    ]
+  },
+  {
+    "file": "fig6-5-coverage.png",
+    "description": "M2与M3两次冻结验收状态",
+    "source": "evidence/m2-20261010-demo/final-summary.json；evidence/m3-20261010-agy/final-summary.json",
+    "caption": "图6-11 M2与M3两次冻结验收状态",
+    "displayOrder": 58,
+    "chapterSource": "docs/thesis/chapters/06-experiments.md",
+    "sha256": "7ea7d1f40e391dff68e3ef32c4a72335ac1afdb6722708a8971e31b36dc697d7",
+    "pixelSize": [
+      2329,
+      903
+    ]
+  },
+  {
+    "file": "fig6-7-validation.png",
+    "description": "各模块检查通过数量与统计口径",
+    "source": "合约、M2 存储执行器记录与 M3 final-summary",
+    "caption": "图6-12 各模块检查通过数量与统计口径",
+    "displayOrder": 59,
+    "chapterSource": "docs/thesis/chapters/06-experiments.md",
+    "sha256": "5e631fece807f9630910a0fdf63d6ddb0c34d4118e79a304bed9421f3e317cd0",
+    "pixelSize": [
+      2329,
+      1099
+    ]
+  }
+]

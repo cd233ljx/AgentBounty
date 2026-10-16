@@ -1,0 +1,723 @@
+{
+  "schemaVersion": "agentbounty.browser-checks.v1",
+  "startedAt": "2026-10-10T14:24:11.925Z",
+  "browserBinary": "/home/cd233/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell",
+  "mode": "live",
+  "scope": "Actual local browser, real HTTP dashboard and RPC-backed records; explicitly marked client-only negative fixtures",
+  "checks": [
+    {
+      "name": "local homepage redirect",
+      "status": "PASS",
+      "detail": "Root routes to /local without cloud login",
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "real dashboard HTTP and deployment",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "chainId": 31337,
+        "blockNumber": "63",
+        "jobCount": "9",
+        "cacheControl": "no-store, max-age=0"
+      },
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "no-store API header",
+      "status": "PASS",
+      "detail": "no-store, max-age=0",
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "live success and real scripted reject evidence available",
+      "status": "PASS",
+      "detail": [
+        {
+          "jobId": "9",
+          "status": "Submitted",
+          "runId": "d0830c6e-f2ab-4441-ab73-c258757eff93",
+          "mode": "scripted",
+          "modelCalls": 0,
+          "verified": true
+        },
+        {
+          "jobId": "8",
+          "status": "Completed",
+          "runId": "d9bf0c2d-71d6-4b88-89db-005cca987d87",
+          "mode": "live",
+          "modelCalls": 1,
+          "verified": true
+        },
+        {
+          "jobId": "7",
+          "status": "Completed",
+          "runId": "c20d5816-fef4-46e1-9547-aedf44c6604b",
+          "mode": "live",
+          "modelCalls": 1,
+          "verified": true
+        },
+        {
+          "jobId": "6",
+          "status": "Rejected",
+          "runId": "a6ce4f5b-f3df-49dd-b402-f25ace103f2e",
+          "mode": "scripted",
+          "modelCalls": 0,
+          "verified": true
+        },
+        {
+          "jobId": "5",
+          "status": "Completed",
+          "runId": "c7e3fef0-4835-4b21-a188-056ed0a7d5fa",
+          "mode": "scripted",
+          "modelCalls": 0,
+          "verified": true
+        },
+        {
+          "jobId": "4",
+          "status": "Completed",
+          "runId": "6782f362-a64d-4cf6-9a35-4fe17a2eaa76",
+          "mode": "scripted",
+          "modelCalls": 0,
+          "verified": true
+        },
+        {
+          "jobId": "3",
+          "status": "Expired",
+          "runId": null,
+          "mode": null,
+          "modelCalls": null,
+          "verified": null
+        },
+        {
+          "jobId": "2",
+          "status": "Rejected",
+          "runId": null,
+          "mode": null,
+          "modelCalls": null,
+          "verified": null
+        },
+        {
+          "jobId": "1",
+          "status": "Completed",
+          "runId": null,
+          "mode": null,
+          "modelCalls": null,
+          "verified": null
+        }
+      ],
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "selected task mode matches API evidence",
+      "status": "PASS",
+      "detail": {
+        "jobId": "8",
+        "mode": "live",
+        "modelCalls": 1
+      },
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "real agy generation metadata and attempts available",
+      "status": "PASS",
+      "detail": {
+        "jobId": "8",
+        "modelCalls": 1,
+        "modelLabel": "agy / gemini-3.8-flash-low",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "pass",
+            "publicVerdict": "pass"
+          }
+        ]
+      },
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "real model label and generation count rendered",
+      "status": "PASS",
+      "detail": {
+        "modelLabel": "agy / gemini-3.8-flash-low",
+        "modelCalls": 1,
+        "attempts": 1
+      },
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "scripted fallback record remains explicit",
+      "status": "PASS",
+      "detail": {
+        "jobId": "9"
+      },
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "switching task updates scripted mode and clears live model detail",
+      "status": "PASS",
+      "detail": {
+        "jobId": "9",
+        "mode": "scripted",
+        "modelCalls": 0
+      },
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "verified code matches actual API artifact",
+      "status": "PASS",
+      "detail": {
+        "jobId": "8",
+        "runId": "d9bf0c2d-71d6-4b88-89db-005cca987d87"
+      },
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "success task diff tab",
+      "status": "PASS",
+      "detail": {
+        "jobId": "8",
+        "chainState": "Completed"
+      },
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "keyboard tab navigation",
+      "status": "PASS",
+      "detail": "ArrowRight moves from diff to independent report",
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "independent rejection report rendered",
+      "status": "PASS",
+      "detail": {
+        "jobId": "6",
+        "verdict": "fail",
+        "summary": {
+          "total": 6,
+          "passed": 2,
+          "failed": 4,
+          "timedOut": 0
+        }
+      },
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "report bound to actual settlement CID and calldata",
+      "status": "PASS",
+      "detail": {
+        "reportCid": "bafkreibgn5xed636io67n6ezgvjpanb4jvb6l2wegvbw7tecm46og5nrqa",
+        "transactionHash": "0x1f99b95c625eb5f18bc938d07cd598d76a9490c5d035e0b04361f8d82a0096e5"
+      },
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "real logs and transactions visible",
+      "status": "PASS",
+      "detail": {
+        "jobId": "8",
+        "logs": 8,
+        "transactions": 6
+      },
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "historical M1 task keeps absent execution evidence explicit",
+      "status": "PASS",
+      "detail": {
+        "jobId": "3",
+        "run": null
+      },
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "no horizontal viewport overflow",
+      "status": "PASS",
+      "detail": "1920 desktop layout fits viewport",
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "wallet permission rejection stays usable",
+      "status": "PASS",
+      "detail": "Injected provider rejects connection; no signing method called",
+      "source": "client-only injected wallet fixture; no wallet extension installed"
+    },
+    {
+      "name": "wrong wallet chain only produces a hint",
+      "status": "PASS",
+      "detail": "Chain ID 1 shown; no switch, signing or transaction request",
+      "source": "client-only injected wallet fixture; no real mainnet operation"
+    },
+    {
+      "name": "untrusted code rendered as escaped text",
+      "status": "PASS",
+      "detail": "Script and img strings appear only as code text",
+      "source": "client-only response fixture based on live dashboard; no stored artifact was modified"
+    },
+    {
+      "name": "unverified run hides code, reports and model claims",
+      "status": "PASS",
+      "detail": "Code, report, CID, settlement, model label and invocation claims hidden",
+      "source": "client-only unverified flag fixture; no persisted evidence changed"
+    },
+    {
+      "name": "HTTP failure clears previous success snapshot",
+      "status": "PASS",
+      "detail": "Previous jobs, balances and state cards are removed",
+      "source": "client-only HTTP 503 fixture; live Anvil remained running"
+    },
+    {
+      "name": "page recovers to real data after error",
+      "status": "PASS",
+      "detail": "Real API snapshot restored after fixture removal",
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "browser requests remain local",
+      "status": "PASS",
+      "detail": {
+        "totalRequests": 24,
+        "external": []
+      },
+      "source": "real browser and live local API"
+    },
+    {
+      "name": "no browser exceptions or console errors",
+      "status": "PASS",
+      "detail": [],
+      "source": "real browser and live local API"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "screenshots/2026-10-10T14-24-11-924Z-live-timeline-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "source": "verified real chain job; no simulated content"
+    },
+    {
+      "path": "screenshots/2026-10-10T14-24-11-924Z-live-timeline-1920x1080.png",
+      "width": 1920,
+      "height": 1080,
+      "source": "verified real chain job; no simulated content"
+    },
+    {
+      "path": "screenshots/2026-10-10T14-24-11-924Z-live-success-diff-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "source": "verified real chain job; no simulated content"
+    },
+    {
+      "path": "screenshots/2026-10-10T14-24-11-924Z-live-success-diff-1920x1080.png",
+      "width": 1920,
+      "height": 1080,
+      "source": "verified real chain job; no simulated content"
+    },
+    {
+      "path": "screenshots/2026-10-10T14-24-11-924Z-rejected-report-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "source": "verified real chain job; no simulated content"
+    },
+    {
+      "path": "screenshots/2026-10-10T14-24-11-924Z-rejected-report-1920x1080.png",
+      "width": 1920,
+      "height": 1080,
+      "source": "verified real chain job; no simulated content"
+    }
+  ],
+  "console": [],
+  "requests": [
+    {
+      "requestId": "7923C93C2CA15B257767A367B2FD541C",
+      "url": "http://127.0.0.1:3000/",
+      "method": "GET",
+      "type": "Document"
+    },
+    {
+      "requestId": "7923C93C2CA15B257767A367B2FD541C",
+      "url": "http://127.0.0.1:3000/local",
+      "method": "GET",
+      "type": "Document"
+    },
+    {
+      "requestId": "769570.2",
+      "url": "http://127.0.0.1:3000/_next/static/media/68d403cf9f2c68c5-s.p.00d1o87t2t-bn.woff2",
+      "method": "GET",
+      "type": "Font"
+    },
+    {
+      "requestId": "769570.3",
+      "url": "http://127.0.0.1:3000/_next/static/media/7ebf22b5a21034f8-s.p.10_7676vm7pyy.woff2",
+      "method": "GET",
+      "type": "Font"
+    },
+    {
+      "requestId": "769570.4",
+      "url": "http://127.0.0.1:3000/_next/static/media/IoskeleyMono_Medium-s.p.0.wkm3ju4o_x0.woff2",
+      "method": "GET",
+      "type": "Font"
+    },
+    {
+      "requestId": "769570.5",
+      "url": "http://127.0.0.1:3000/_next/static/media/IoskeleyMono_Regular-s.p.0vw0-ybntf9t7.woff2",
+      "method": "GET",
+      "type": "Font"
+    },
+    {
+      "requestId": "769570.6",
+      "url": "http://127.0.0.1:3000/_next/static/media/IoskeleyMono_SemiBold-s.p.0f0wpna_2l19d.woff2",
+      "method": "GET",
+      "type": "Font"
+    },
+    {
+      "requestId": "769570.7",
+      "url": "http://127.0.0.1:3000/_next/static/media/e41d5df559864f9e-s.p.0gq7fw9.sy_5..woff2",
+      "method": "GET",
+      "type": "Font"
+    },
+    {
+      "requestId": "769570.8",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/04_uftefd-uvs.css",
+      "method": "GET",
+      "type": "Stylesheet"
+    },
+    {
+      "requestId": "769570.9",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/0yzjqlkdfm-a~.css",
+      "method": "GET",
+      "type": "Stylesheet"
+    },
+    {
+      "requestId": "769570.10",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/10x2.rf1jy8ib.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "769570.11",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/0mhmkkzwkexbi.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "769570.12",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/00bl-f7vg8yr8.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "769570.13",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/0tfxau8c~fd3q.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "769570.14",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-0x7yv0wybd~5t.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "769570.15",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/0ot5qpjgi.ba4.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "769570.16",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/0h8ea52.j.8fg.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "769570.17",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/0dyho0oggm8h..js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "requestId": "769570.61",
+      "url": "data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E",
+      "method": "GET",
+      "type": "Image"
+    },
+    {
+      "requestId": "769570.62",
+      "url": "http://127.0.0.1:3000/api/local-demo",
+      "method": "GET",
+      "type": "Fetch"
+    },
+    {
+      "requestId": "769570.63",
+      "url": "http://127.0.0.1:3000/api/local-demo",
+      "method": "GET",
+      "type": "Fetch"
+    },
+    {
+      "requestId": "769570.64",
+      "url": "http://127.0.0.1:3000/api/local-demo",
+      "method": "GET",
+      "type": "Fetch"
+    },
+    {
+      "requestId": "769570.65",
+      "url": "http://127.0.0.1:3000/api/local-demo",
+      "method": "GET",
+      "type": "Fetch"
+    },
+    {
+      "requestId": "769570.66",
+      "url": "http://127.0.0.1:3000/api/local-demo",
+      "method": "GET",
+      "type": "Fetch"
+    }
+  ],
+  "responses": [
+    {
+      "requestId": "7923C93C2CA15B257767A367B2FD541C",
+      "url": "http://127.0.0.1:3000/local",
+      "status": 200,
+      "mimeType": "text/html",
+      "type": "Document"
+    },
+    {
+      "requestId": "769570.9",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/0yzjqlkdfm-a~.css",
+      "status": 200,
+      "mimeType": "text/css",
+      "type": "Stylesheet"
+    },
+    {
+      "requestId": "769570.8",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/04_uftefd-uvs.css",
+      "status": 200,
+      "mimeType": "text/css",
+      "type": "Stylesheet"
+    },
+    {
+      "requestId": "769570.61",
+      "url": "data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E",
+      "status": 200,
+      "mimeType": "image/svg+xml",
+      "type": "Image"
+    },
+    {
+      "requestId": "769570.3",
+      "url": "http://127.0.0.1:3000/_next/static/media/7ebf22b5a21034f8-s.p.10_7676vm7pyy.woff2",
+      "status": 200,
+      "mimeType": "font/woff2",
+      "type": "Font"
+    },
+    {
+      "requestId": "769570.2",
+      "url": "http://127.0.0.1:3000/_next/static/media/68d403cf9f2c68c5-s.p.00d1o87t2t-bn.woff2",
+      "status": 200,
+      "mimeType": "font/woff2",
+      "type": "Font"
+    },
+    {
+      "requestId": "769570.7",
+      "url": "http://127.0.0.1:3000/_next/static/media/e41d5df559864f9e-s.p.0gq7fw9.sy_5..woff2",
+      "status": 200,
+      "mimeType": "font/woff2",
+      "type": "Font"
+    },
+    {
+      "requestId": "769570.10",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/10x2.rf1jy8ib.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "769570.11",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/0mhmkkzwkexbi.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "769570.14",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-0x7yv0wybd~5t.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "769570.15",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/0ot5qpjgi.ba4.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "769570.17",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/0dyho0oggm8h..js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "769570.16",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/0h8ea52.j.8fg.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "769570.12",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/00bl-f7vg8yr8.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "769570.13",
+      "url": "http://127.0.0.1:3000/_next/static/chunks/0tfxau8c~fd3q.js",
+      "status": 200,
+      "mimeType": "application/javascript",
+      "type": "Script"
+    },
+    {
+      "requestId": "769570.5",
+      "url": "http://127.0.0.1:3000/_next/static/media/IoskeleyMono_Regular-s.p.0vw0-ybntf9t7.woff2",
+      "status": 200,
+      "mimeType": "font/woff2",
+      "type": "Font"
+    },
+    {
+      "requestId": "769570.6",
+      "url": "http://127.0.0.1:3000/_next/static/media/IoskeleyMono_SemiBold-s.p.0f0wpna_2l19d.woff2",
+      "status": 200,
+      "mimeType": "font/woff2",
+      "type": "Font"
+    },
+    {
+      "requestId": "769570.4",
+      "url": "http://127.0.0.1:3000/_next/static/media/IoskeleyMono_Medium-s.p.0.wkm3ju4o_x0.woff2",
+      "status": 200,
+      "mimeType": "font/woff2",
+      "type": "Font"
+    },
+    {
+      "requestId": "769570.62",
+      "url": "http://127.0.0.1:3000/api/local-demo",
+      "status": 200,
+      "mimeType": "application/json",
+      "type": "Fetch"
+    },
+    {
+      "requestId": "769570.63",
+      "url": "http://127.0.0.1:3000/api/local-demo",
+      "status": 200,
+      "mimeType": "application/json",
+      "type": "Fetch"
+    },
+    {
+      "requestId": "769570.64",
+      "url": "http://127.0.0.1:3000/api/local-demo",
+      "status": 200,
+      "mimeType": "application/json",
+      "type": "Fetch"
+    },
+    {
+      "requestId": "769570.65",
+      "url": "http://127.0.0.1:3000/api/local-demo",
+      "status": 200,
+      "mimeType": "application/json",
+      "type": "Fetch"
+    },
+    {
+      "requestId": "769570.66",
+      "url": "http://127.0.0.1:3000/api/local-demo",
+      "status": 200,
+      "mimeType": "application/json",
+      "type": "Fetch"
+    }
+  ],
+  "failures": [
+    {
+      "requestId": "769570.65",
+      "error": "net::ERR_ABORTED",
+      "cancelled": true,
+      "type": "Fetch"
+    }
+  ],
+  "chainJobs": [
+    {
+      "jobId": "9",
+      "status": "Submitted",
+      "runId": "d0830c6e-f2ab-4441-ab73-c258757eff93",
+      "mode": "scripted",
+      "modelCalls": 0,
+      "verified": true
+    },
+    {
+      "jobId": "8",
+      "status": "Completed",
+      "runId": "d9bf0c2d-71d6-4b88-89db-005cca987d87",
+      "mode": "live",
+      "modelCalls": 1,
+      "verified": true
+    },
+    {
+      "jobId": "7",
+      "status": "Completed",
+      "runId": "c20d5816-fef4-46e1-9547-aedf44c6604b",
+      "mode": "live",
+      "modelCalls": 1,
+      "verified": true
+    },
+    {
+      "jobId": "6",
+      "status": "Rejected",
+      "runId": "a6ce4f5b-f3df-49dd-b402-f25ace103f2e",
+      "mode": "scripted",
+      "modelCalls": 0,
+      "verified": true
+    },
+    {
+      "jobId": "5",
+      "status": "Completed",
+      "runId": "c7e3fef0-4835-4b21-a188-056ed0a7d5fa",
+      "mode": "scripted",
+      "modelCalls": 0,
+      "verified": true
+    },
+    {
+      "jobId": "4",
+      "status": "Completed",
+      "runId": "6782f362-a64d-4cf6-9a35-4fe17a2eaa76",
+      "mode": "scripted",
+      "modelCalls": 0,
+      "verified": true
+    },
+    {
+      "jobId": "3",
+      "status": "Expired",
+      "runId": null,
+      "mode": null,
+      "modelCalls": null,
+      "verified": null
+    },
+    {
+      "jobId": "2",
+      "status": "Rejected",
+      "runId": null,
+      "mode": null,
+      "modelCalls": null,
+      "verified": null
+    },
+    {
+      "jobId": "1",
+      "status": "Completed",
+      "runId": null,
+      "mode": null,
+      "modelCalls": null,
+      "verified": null
+    }
+  ],
+  "status": "PASS",
+  "finishedAt": "2026-10-10T14:24:24.628Z"
+}

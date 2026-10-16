@@ -1,0 +1,16 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "npm",
+    "--prefix",
+    "plugin",
+    "run",
+    "build"
+  ],
+  "startedAt": "2026-10-11T09:11:44.426910+00:00",
+  "finishedAt": "2026-10-11T09:11:51.546185+00:00",
+  "durationSeconds": 7.119,
+  "exitCode": 2,
+  "result": "FAIL",
+  "log": "runtime-build-attempt1.log"
+}

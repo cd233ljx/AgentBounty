@@ -1,0 +1,553 @@
+[
+  {
+    "id": "thesis-xiao",
+    "title": "Blockchain-based Crowdsourcing Platform for Computing Services",
+    "authors": [
+      "Tianfang Xiao"
+    ],
+    "year": 2022,
+    "url": "https://repository.hkust.edu.hk/ir/bitstream/1783.1-150364/1/991013106343903412.pdf",
+    "type": "master-thesis",
+    "institution": "The Hong Kong University of Science and Technology",
+    "qualification": "Master of Philosophy in Individualized Interdisciplinary Program",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "大学机构库 PDF，94 页。实际阅读封面、目录、图表目录、摘要和第 1 章部分正文；未逐页通读后续各章。目录显示绪论、市场分析、平台关键技术、商业计划、结论。未核实获奖或优秀论文认定。"
+  },
+  {
+    "id": "thesis-moudaa",
+    "title": "A Blockchain Based Crowdsourcing Framework for Last Mile Delivery",
+    "authors": [
+      "Soufiane El Moudaa"
+    ],
+    "year": 2022,
+    "url": "https://khazna.ku.ac.ae/en/studentTheses/a-blockchain-based-crowdsourcing-framework-for-last-mile-delivery-2/",
+    "fulltext_url": "https://khazna.ku.ac.ae/ws/portalfiles/portal/6813201/file",
+    "type": "master-thesis",
+    "institution": "Khalifa University of Science and Technology",
+    "qualification": "Master of Science in Electrical and Computer Engineering",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "机构库记录和 84 页 PDF 双重核实，封面 July 2022。实际阅读目录、摘要、3.2 角色与框架、3.3 模块入口、4.1 实验配置、4.2 指标及结果开头；未逐页通读。基于 Substrate 的方案，不能写成 AgentBounty 使用了该论文的拍卖算法或共识。未核实获奖。"
+  },
+  {
+    "id": "thesis-kostamis",
+    "title": "Data Storage and Retrieval in Ethereum DApps: Cost and Performance",
+    "authors": [
+      "Periklis Kostamis"
+    ],
+    "year": 2023,
+    "url": "https://repo.lib.duth.gr/jspui/handle/123456789/16821",
+    "fulltext_url": "https://repo.lib.duth.gr/jspui/bitstream/123456789/16821/1/KostamisP_2023.pdf",
+    "type": "master-thesis",
+    "institution": "Democritus University of Thrace",
+    "qualification": "Master in Electrical and Computer Engineering",
+    "doi": "10.26257/heal.duth.15555",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "机构库、英文封面与 89 页 PDF 核实；July 2023。实际阅读目录、摘要、绪论、3.2 混合存储、4.1 配置、4.2 指标、4.5.2 本地上传取回性能；未逐页通读。参考其指标组织和缓存/分块解释，不移用它的性能数据。未核实获奖。"
+  },
+  {
+    "id": "thesis-frauenthaler",
+    "title": "A Framework for Blockchain Interoperability and Runtime Selection",
+    "authors": [
+      "Philipp Frauenthaler"
+    ],
+    "year": 2018,
+    "url": "https://dsg.tuwien.ac.at/team/sschulte/theses/Thesis_3378_Thesis-Full-PDF.pdf",
+    "type": "master-thesis",
+    "institution": "TU Wien",
+    "qualification": "Diplom-Ingenieur in Software Engineering & Internet Computing",
+    "award": "2019 OCG Incentive Award",
+    "award_sources": [
+      "https://informatics.tuwien.ac.at/news/1685",
+      "https://www.ocg.at/en/fp"
+    ],
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "大学导师目录提供 138 页全文，封面日期 2018-11-05。TU Wien 官方新闻和 OCG 官方获奖名录双重核实 2019 年获奖；该 diploma degree 为硕士层级，不能误写成博士。实际阅读摘要、目录、研究问题与方法、第 5 章和第 6 章关键段；未逐页通读。2019 年同题三作者 arXiv 论文是另一项出版物，不混写作者或年份。"
+  },
+  {
+    "id": "thesis-yang",
+    "title": "基于区块链技术的政务审批数据可信方法研究及系统实现",
+    "authors": [
+      "杨景雯"
+    ],
+    "year": 2025,
+    "url": "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=cabc78a2821336e782ee7583aeb2df30&objid=51_56_55_50_53",
+    "type": "master-thesis",
+    "institution": "石河子大学",
+    "qualification": "电子信息专业硕士（计算机技术研究领域）",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "大学公开学位论文服务器的 85 页 PDF；封面与英文扉页核实作者、学校、2025 年 6 月及 Master of Engineering。实际阅读摘要、目录、绪论研究述评和第 5 章角色、分层架构、环境配置及测试正文，未逐页通读。仅借鉴中文系统论文组织；不移用其 PBFT 方法、性能数据或可信性结论。未核实获奖。"
+  },
+  {
+    "id": "ethereum",
+    "title": "A Next-Generation Smart Contract and Decentralized Application Platform",
+    "authors": [
+      "Vitalik Buterin"
+    ],
+    "year": 2014,
+    "url": "https://ethereum.org/whitepaper/",
+    "type": "whitepaper",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "ethereum.org 官方保留的 Ethereum Whitepaper；官方说明首次发表于 2014 年。用于说明可编程状态转换的基本思想；白皮书涉及的历史共识叙述不可直接作为当前以太坊共识状态。"
+  },
+  {
+    "id": "yellowpaper",
+    "title": "Ethereum: A Secure Decentralised Generalised Transaction Ledger",
+    "authors": [
+      "Gavin Wood"
+    ],
+    "year": 2025,
+    "url": "https://ethereum.github.io/yellowpaper/paper.pdf",
+    "type": "technical-report",
+    "version": "Shanghai version efc5f9a, 2025-02-04",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "实际打开官方 42 页 PDF，当前文件封面版本为 Shanghai efc5f9a—2025-02-04；此处年份对应本次读取版本。用于交易执行、世界状态与 Gas 的形式化背景，不能声称该版本覆盖之后全部硬分叉。"
+  },
+  {
+    "id": "ipfs",
+    "title": "IPFS - Content Addressed, Versioned, P2P File System",
+    "authors": [
+      "Juan Benet"
+    ],
+    "year": 2014,
+    "url": "https://arxiv.org/abs/1407.3561",
+    "type": "preprint",
+    "doi": "10.48550/arXiv.1407.3561",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "arXiv 作者、题名、2014-07-14 提交日期和摘要核实。内容寻址/Merkle DAG 的原始文献；当前 Kubo 命令与参数另引官方 RPC 文档，原文不能证明本项目已有永久可用性。"
+  },
+  {
+    "id": "react",
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "authors": [
+      "Shunyu Yao",
+      "Jeffrey Zhao",
+      "Dian Yu",
+      "Nan Du",
+      "Izhak Shafran",
+      "Karthik Narasimhan",
+      "Yuan Cao"
+    ],
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2210.03629",
+    "type": "conference-paper",
+    "venue": "The Eleventh International Conference on Learning Representations (ICLR 2023)",
+    "doi": "10.48550/arXiv.2210.03629",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "原作者 arXiv 核实全部作者；v3 说明为 ICLR camera-ready，2023-03-10 修订。借鉴工具动作与环境反馈的交替组织；不复制内部思维链，不把 scripted 补丁称为 ReAct 实验。DOI 为 arXiv 版本标识。"
+  },
+  {
+    "id": "swebench",
+    "title": "SWE-bench: Can Language Models Resolve Real-world GitHub Issues?",
+    "authors": [
+      "Carlos E. Jimenez",
+      "John Yang",
+      "Alexander Wettig",
+      "Shunyu Yao",
+      "Kexin Pei",
+      "Ofir Press",
+      "Karthik Narasimhan"
+    ],
+    "year": 2024,
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/edac78c3e300629acfe6cbe9ca88fb84-Abstract-Conference.html",
+    "type": "conference-paper",
+    "venue": "The Twelfth International Conference on Learning Representations (ICLR 2024)",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "官方会议论文页核实作者、年份和摘要。其软件修复任务通过测试评价；本项目两个人工冻结的函数模板不是 SWE-bench，不应进行同尺度成功率比较。"
+  },
+  {
+    "id": "sweagent",
+    "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+    "authors": [
+      "John Yang",
+      "Carlos E. Jimenez",
+      "Alexander Wettig",
+      "Kilian Lieret",
+      "Shunyu Yao",
+      "Karthik Narasimhan",
+      "Ofir Press"
+    ],
+    "year": 2024,
+    "url": "https://papers.nips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html",
+    "type": "conference-paper",
+    "venue": "Advances in Neural Information Processing Systems 37 (NeurIPS 2024)",
+    "doi": "10.52202/079017-1601",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "NeurIPS 官方论文页核实作者、年份、DOI 与摘要。可作为受控文件工具、运行测试和代理接口设计的背景；本项目未复现其基准结果。"
+  },
+  {
+    "id": "crowdsourcing",
+    "title": "CrowdBC: A Blockchain-Based Decentralized Framework for Crowdsourcing",
+    "authors": [
+      "Ming Li",
+      "Jian Weng",
+      "Anjia Yang",
+      "Wei Lu",
+      "Yue Zhang",
+      "Lin Hou",
+      "Jia-Nan Liu",
+      "Yang Xiang",
+      "Robert H. Deng"
+    ],
+    "year": 2019,
+    "url": "https://doi.org/10.1109/TPDS.2018.2881735",
+    "fulltext_url": "https://eprint.iacr.org/2017/444.pdf",
+    "type": "journal-paper",
+    "venue": "IEEE Transactions on Parallel and Distributed Systems, 30(6)",
+    "pages": "1251-1266",
+    "doi": "10.1109/TPDS.2018.2881735",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "SMU 作者机构研究门户核实 2019-06-01 正式发表、卷期页码与 DOI；IACR 原作者预印本核实作者和摘要。预印本提交 2017 年，正式期刊年份为 2019 年，二者不可混写。"
+  },
+  {
+    "id": "oyente",
+    "title": "Making Smart Contracts Smarter",
+    "authors": [
+      "Loi Luu",
+      "Duc-Hiep Chu",
+      "Hrishi Olickel",
+      "Prateek Saxena",
+      "Aquinas Hobor"
+    ],
+    "year": 2016,
+    "url": "https://eprint.iacr.org/2016/633",
+    "type": "conference-paper",
+    "venue": "Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security (CCS 2016)",
+    "doi": "10.1145/2976749.2978309",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "IACR 原作者页面核实题名、五位作者、2016 年及正式 DOI。讨论以太坊合约执行中的安全问题，为负向权限与状态测试提供背景；不宣称项目使用 Oyente 扫描。"
+  },
+  {
+    "id": "smartcontract-attacks",
+    "title": "A Survey of Attacks on Ethereum Smart Contracts (SoK)",
+    "authors": [
+      "Nicola Atzei",
+      "Massimo Bartoletti",
+      "Tiziana Cimoli"
+    ],
+    "year": 2017,
+    "url": "https://doi.org/10.1007/978-3-662-54455-6_8",
+    "fulltext_url": "https://eprint.iacr.org/2016/1007.pdf",
+    "type": "conference-paper",
+    "venue": "Principles of Security and Trust (POST 2017), Lecture Notes in Computer Science 10204",
+    "doi": "10.1007/978-3-662-54455-6_8",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "Springer 正式出版页及作者机构库核实 2017 年、作者与 DOI；IACR 预印本为 2016 年。用于说明执行正确不等于业务安全，原文依赖早期 Solidity，不能把历史攻击版本当成当前工程已存在漏洞。"
+  },
+  {
+    "id": "agentless",
+    "title": "Demystifying LLM-based Software Engineering Agents",
+    "authors": [
+      "Chunqiu Steven Xia",
+      "Yinlin Deng",
+      "Soren Dunn",
+      "Lingming Zhang"
+    ],
+    "year": 2025,
+    "url": "https://conf.researchr.org/details/fse-2025/fse-2025-research-papers/85/Demystifying-LLM-based-Software-Engineering-Agents",
+    "fulltext_url": "https://arxiv.org/abs/2407.01489",
+    "type": "conference-paper",
+    "venue": "FSE 2025 Research Papers",
+    "doi": "10.1145/3715754",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "FSE 官方会程页核实正式题名、作者、2025 年、DOI。2024 年 arXiv 预印本题名带 Agentless 前缀；两个版本摘要数值不同，本文仅引用定位—修复—补丁验证这一方法结构，不混用版本数值。"
+  },
+  {
+    "id": "design-science",
+    "title": "Design Science in Information Systems Research",
+    "authors": [
+      "Alan R. Hevner",
+      "Salvatore T. March",
+      "Jinsoo Park",
+      "Sudha Ram"
+    ],
+    "year": 2004,
+    "url": "https://aisel.aisnet.org/misq/vol28/iss1/6/",
+    "type": "journal-paper",
+    "venue": "MIS Quarterly, 28(1)",
+    "doi": "10.2307/25148625",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "AIS 官方期刊目录与 MIS Quarterly 出版页核实题名、作者、2004 年、卷期与 DOI。只读摘要和书目信息；可支撑工程制品的构建与评价相结合的方法，不声称已完整采用全部指南。来源页码存在 75-105/75-106 差异，故不填页码。"
+  },
+  {
+    "id": "bitcoin",
+    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+    "authors": [
+      "Satoshi Nakamoto"
+    ],
+    "year": 2008,
+    "url": "https://bitcoin.org/bitcoin.pdf",
+    "type": "whitepaper",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "bitcoin.org 官方白皮书 PDF 核实题名、作者与 9 页内容，2008 年原始白皮书。只用于历史背景及哈希链思想，AgentBounty 不复现其共识网络。"
+  },
+  {
+    "id": "erc20",
+    "title": "ERC-20: Token Standard",
+    "authors": [
+      "Fabian Vogelsteller",
+      "Vitalik Buterin"
+    ],
+    "year": 2015,
+    "url": "https://eips.ethereum.org/EIPS/eip-20",
+    "type": "standard",
+    "status": "Final",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "官方 ERC 页面核实作者、2015-11-19 创建日期、Final 状态以及 approve/allowance/transferFrom 语义。"
+  },
+  {
+    "id": "erc8183",
+    "title": "ERC-8183: Agentic Commerce",
+    "authors": [
+      "Davide Crapis",
+      "Bryan Lim",
+      "Tay Weixiong",
+      "Chooi Zuhwa"
+    ],
+    "year": 2026,
+    "url": "https://eips.ethereum.org/EIPS/eip-8183",
+    "type": "standard-draft",
+    "status": "Draft",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "官方页面本次核实时仍为 Draft，创建日期 2026-02-25。三角色、托管与六态背景；规范描述的 description 为 string，允许 evaluator=client，与本项目冻结 Souq 合约有差异，具体接口以编译 ABI 为准。"
+  },
+  {
+    "id": "erc8004",
+    "title": "ERC-8004: Trustless Agents",
+    "authors": [
+      "Marco De Rossi",
+      "Davide Crapis",
+      "Jordan Ellis",
+      "Erik Reppel"
+    ],
+    "year": 2025,
+    "url": "https://eips.ethereum.org/EIPS/eip-8004",
+    "type": "standard-draft",
+    "status": "Draft",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "官方页面核实作者、2025-08-13 创建日期和本次 Draft 状态。身份、信誉与验证注册表属于扩展背景，本项目当前主线未完成注册表实现。"
+  },
+  {
+    "id": "docker-security",
+    "title": "Docker Engine Security",
+    "authors": [
+      "Docker Inc."
+    ],
+    "year": null,
+    "url": "https://docs.docker.com/engine/security/",
+    "type": "official-documentation",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "官方文档实际阅读 namespace、cgroup、daemon 攻击面和 capabilities；页面无单独出版日期。宿主共享内核与 Docker 管理接口仍在信任边界内，容器配置不等于生产级任意代码安全证明。"
+  },
+  {
+    "id": "docker-run",
+    "title": "Running Containers",
+    "authors": [
+      "Docker Inc."
+    ],
+    "year": null,
+    "url": "https://docs.docker.com/engine/containers/run/",
+    "type": "official-documentation",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "官方运行参考核实资源、网络、用户、文件系统及 capability 配置入口；无单独出版日期。项目实际参数与是否生效还需引用固定命令和 inspect 证据。"
+  },
+  {
+    "id": "kubo-rpc",
+    "title": "Kubo RPC API v0 Reference",
+    "authors": [
+      "IPFS Documentation Contributors"
+    ],
+    "year": 2026,
+    "url": "https://docs.ipfs.tech/reference/kubo/rpc/",
+    "type": "official-documentation",
+    "version": "Generated 2026-09-15 from Kubo v0.43.1",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "页面明确生成日期及来源 Kubo v0.43.1；核实 add/cat/CID 转换 API 入口。此动态文档版本不自动等于项目锁定 Kubo 版本，项目运行版本需另引 versions.json。"
+  },
+  {
+    "id": "anvil",
+    "title": "Anvil",
+    "authors": [
+      "Foundry Contributors"
+    ],
+    "year": null,
+    "url": "https://www.getfoundry.sh/anvil/index.html",
+    "type": "official-documentation",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "Foundry 官方文档核实本地以太坊节点、即时挖块、状态保存与载入、时间控制等能力；页面无单独出版日期。单 Anvil 节点实验不能作为多节点共识性能证据。"
+  },
+  {
+    "id": "mcp",
+    "title": "Model Context Protocol Specification (2025-11-25)",
+    "authors": [
+      "Model Context Protocol Contributors"
+    ],
+    "year": 2025,
+    "url": "https://modelcontextprotocol.io/specification/2025-11-25",
+    "type": "specification",
+    "version": "2025-11-25",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "官方带日期版本路径已实际打开，涉及 clients/servers、tools/resources/prompts 的协议边界。只用于未来工具接口设计背景；未实现的本地 MCP 适配不写成已验证。"
+  },
+  {
+    "id": "ethereum-rpc",
+    "title": "JSON-RPC API",
+    "authors": [
+      "Ethereum.org Contributors"
+    ],
+    "year": null,
+    "url": "https://ethereum.org/developers/docs/apis/json-rpc/",
+    "type": "official-documentation",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "官方 RPC 文档已打开，作为交易、回执、日志及指定区块查询背景；没有独立出版年份。项目证据以真实 receipt、blockHash、calldata 和余额为依据。"
+  },
+  {
+    "id": "ipfs-cid",
+    "title": "Content Identifiers (CIDs)",
+    "authors": [
+      "IPFS Documentation Contributors"
+    ],
+    "year": null,
+    "url": "https://docs.ipfs.tech/concepts/content-addressing/",
+    "type": "official-documentation",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "官方 CID 文档核实标识与编码概念；无独立出版日期。CID、原始文件内容哈希及对 CID 字符串的 keccak256 承诺应分别定义。"
+  },
+  {
+    "id": "solidity-abi",
+    "title": "Contract ABI Specification — Solidity 0.8.28 Documentation",
+    "authors": [
+      "Solidity Contributors"
+    ],
+    "year": null,
+    "url": "https://docs.soliditylang.org/en/v0.8.28/abi-spec.html",
+    "type": "official-documentation",
+    "version": "0.8.28",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "官方固定版本 ABI 文档已打开；无独立出版日期。用于解释函数选择器、参数和事件编码，项目 ABI 应来自实际编译产物。"
+  },
+  {
+    "id": "openzeppelin",
+    "title": "Access Control — OpenZeppelin Contracts 5.x",
+    "authors": [
+      "OpenZeppelin"
+    ],
+    "year": null,
+    "url": "https://docs.openzeppelin.com/contracts/5.x/access-control",
+    "type": "official-documentation",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "实际阅读 Ownable 与 renounceOwnership；官方说明放弃 owner 后 onlyOwner 管理调用不可再执行。页面无单独出版日期；5.x 文档不替代项目固定依赖提交和实测。"
+  },
+  {
+    "id": "souq",
+    "title": "Souq Source Repository, Commit 6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+    "authors": [
+      "s0nderlabs / Souq Contributors"
+    ],
+    "year": 2026,
+    "url": "https://github.com/s0nderlabs/souq/tree/6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+    "source_url": "https://raw.githubusercontent.com/s0nderlabs/souq/6bf174a1fc45564ddc39551cb9225dd8abba0b81/README.md",
+    "type": "source-code",
+    "version": "6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "固定提交 README 原始文本已通过 web 实际读取，并与本地规格冻结版本相符；GitHub HTML 抓取失败不影响已读取 raw 固定文件。项目复用来源，不能把上游功能或协议包装成本项目独创。"
+  },
+  {
+    "id": "souq-escrow",
+    "title": "AgenticJobEscrow.sol, Souq Commit 6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+    "authors": [
+      "s0nderlabs / Souq Contributors"
+    ],
+    "year": 2026,
+    "url": "https://github.com/s0nderlabs/souq/blob/6bf174a1fc45564ddc39551cb9225dd8abba0b81/contracts/src/AgenticJobEscrow.sol",
+    "source_url": "https://raw.githubusercontent.com/s0nderlabs/souq/6bf174a1fc45564ddc39551cb9225dd8abba0b81/contracts/src/AgenticJobEscrow.sol",
+    "type": "source-code",
+    "version": "6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+    "verified": true,
+    "accessed_at": "2026-10-10",
+    "notes": "固定原始 Solidity 文件已实际读取；六态、三角色、Evaluator 授权、到期判断、全局手续费和报告承诺语义应引用此实现。报告绑定 complete 的 reason 参数需看交易输入，不能假定 JobCompleted 事件含 reason。"
+  },
+  {
+    "id": "next-components",
+    "title": "Server and Client Components — Next.js Documentation",
+    "authors": [
+      "Vercel"
+    ],
+    "year": null,
+    "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "type": "official-documentation",
+    "verified": true,
+    "accessed_at": "2026-10-11",
+    "notes": "实际读取官方服务器和客户端组件说明，引用组件职责而非在线最新版号；项目版本以锁文件为准。"
+  },
+  {
+    "id": "react-components",
+    "title": "Your First Component — React Documentation",
+    "authors": [
+      "React Contributors"
+    ],
+    "year": null,
+    "url": "https://react.dev/learn/your-first-component",
+    "type": "official-documentation",
+    "verified": true,
+    "accessed_at": "2026-10-11",
+    "notes": "实际阅读官方组件及复用说明，仅引用一般组件职责，不据此替代项目实现。"
+  },
+  {
+    "id": "thesis-wang-2026",
+    "title": "棉花机械化采收质量溯源系统的设计与实现",
+    "authors": [
+      "王嘉炜"
+    ],
+    "year": 2026,
+    "institution": "石河子大学",
+    "url": "https://lwtj.shzu.edu.cn/openfile?dbid=72&objid=55_56_54_57_53&lwsing=5595daeec45627aee91a206a93360630",
+    "type": "master-thesis",
+    "verified": true,
+    "accessed_at": "2026-10-11",
+    "notes": "机械专业硕士；官方全文111页，实读目录及需求、架构、平台实现和测试关键页，阅读记录见system-thesis-research.md；无独立获奖验证。"
+  },
+  {
+    "id": "thesis-li-2023",
+    "title": "基于区块链与物联网的冬枣产品溯源系统设计与实现",
+    "authors": [
+      "李超群"
+    ],
+    "year": 2023,
+    "institution": "石河子大学",
+    "url": "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=f53a72f12c41e9be86e4cdc1b70875ef&objid=50_52_53_54_50",
+    "type": "master-thesis",
+    "verified": true,
+    "accessed_at": "2026-10-11",
+    "notes": "电子信息专业硕士；官方全文89页，实读需求、架构、数据、合约、业务实现和测试；独立路由方法章未套入本论文，无获奖验证。"
+  }
+]

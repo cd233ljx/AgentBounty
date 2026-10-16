@@ -1,0 +1,185 @@
+{
+  "checkedAt": "2026-10-15T06:30:10.549Z",
+  "runId": "c6bc42c9-6d60-485b-bf3a-e98da727edf4",
+  "jobId": "56",
+  "mode": "live",
+  "status": "PASS",
+  "stage": "Completed",
+  "chainStatus": "Completed",
+  "modelCalls": 1,
+  "publicTests": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "timedOut": 0
+  },
+  "independentTests": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "timedOut": 0
+  },
+  "source": {
+    "initial": "def solve(value):\n    \"\"\"Repair me: remove duplicate integers while preserving their first-occurrence order.\"\"\"\n    return sorted(set(value))\n",
+    "candidate": "def solve(value):\n    \"\"\"Repair me: remove duplicate integers while preserving their first-occurrence order.\"\"\"\n    return list(dict.fromkeys(value))\n"
+  },
+  "transactions": [
+    {
+      "role": "client",
+      "command": "create",
+      "hash": "0x0a68ffef1b933c097a0678e419a273f6ef95e7e56468591bcf9eb5b8a9cb7212",
+      "blockNumber": "340"
+    },
+    {
+      "role": "client",
+      "command": "set-budget",
+      "hash": "0x4495aea7eaeb26d3b6383829a32a9e6df2dcc67817ab95008fd367343f25f660",
+      "blockNumber": "341"
+    },
+    {
+      "role": "client",
+      "command": "approve",
+      "hash": "0x997817eac2bea8dfe47011c16a94ba624e071704389d9e2de0dec4f15b4e44fe",
+      "blockNumber": "342"
+    },
+    {
+      "role": "client",
+      "command": "fund",
+      "hash": "0xb72abf243cc821cea4ce0efeb71dd2aacd0556362baf64d73d631010c50364fc",
+      "blockNumber": "343"
+    },
+    {
+      "role": "provider",
+      "command": "submit",
+      "hash": "0xa6af55e74f56c6b89d77b378aff427ea5fa5990c3c5759f47fbca1579dee9e13",
+      "blockNumber": "344"
+    },
+    {
+      "role": "evaluator",
+      "command": "complete",
+      "hash": "0x4a2c405356d3895d877f33344cd8ef46636fbb98d56dfa5e5dde73d2bc545b24",
+      "blockNumber": "345"
+    }
+  ],
+  "settlement": {
+    "reportCid": "bafkreiaavmwgfc3njk6g4u2vtkorgd7s62wufn6kua35yohglqjdqyfzbm",
+    "reason": "0x2feb2fcfcd53158fc70d87e921c8c7d9598b2979feeef48a668251fb69cb2bae",
+    "decodedReason": "0x2feb2fcfcd53158fc70d87e921c8c7d9598b2979feeef48a668251fb69cb2bae",
+    "transactionHash": "0x4a2c405356d3895d877f33344cd8ef46636fbb98d56dfa5e5dde73d2bc545b24",
+    "verified": true
+  },
+  "balances": {
+    "before": {
+      "client": "5500000000",
+      "provider": "4410000000",
+      "evaluator": "245000000",
+      "treasury": "245000000",
+      "escrow": "100000000"
+    },
+    "after": {
+      "client": "5400000000",
+      "provider": "4500000000",
+      "evaluator": "250000000",
+      "treasury": "250000000",
+      "escrow": "100000000"
+    },
+    "beforeBlock": "339",
+    "afterBlock": "345",
+    "jobAttributedDelta": {
+      "client": "-100000000",
+      "provider": "90000000",
+      "evaluator": "5000000",
+      "treasury": "5000000",
+      "escrow": "0"
+    },
+    "windowDelta": {
+      "client": "-100000000",
+      "provider": "90000000",
+      "evaluator": "5000000",
+      "treasury": "5000000",
+      "escrow": "0"
+    },
+    "otherActivityDelta": {
+      "client": "0",
+      "provider": "0",
+      "evaluator": "0",
+      "treasury": "0",
+      "escrow": "0"
+    },
+    "windowContainsOtherActivity": false,
+    "attribution": {
+      "schemaVersion": "agentbounty.fund-attribution.v1",
+      "verified": true,
+      "jobId": "56",
+      "fundTransactionHash": "0xb72abf243cc821cea4ce0efeb71dd2aacd0556362baf64d73d631010c50364fc",
+      "settlementTransactionHash": "0x4a2c405356d3895d877f33344cd8ef46636fbb98d56dfa5e5dde73d2bc545b24",
+      "transfers": [
+        {
+          "phase": "fund",
+          "transactionHash": "0xb72abf243cc821cea4ce0efeb71dd2aacd0556362baf64d73d631010c50364fc",
+          "blockNumber": "343",
+          "logIndex": 0,
+          "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "to": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+          "valueBaseUnits": "100000000"
+        },
+        {
+          "phase": "complete",
+          "transactionHash": "0x4a2c405356d3895d877f33344cd8ef46636fbb98d56dfa5e5dde73d2bc545b24",
+          "blockNumber": "345",
+          "logIndex": 0,
+          "from": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+          "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "valueBaseUnits": "5000000"
+        },
+        {
+          "phase": "complete",
+          "transactionHash": "0x4a2c405356d3895d877f33344cd8ef46636fbb98d56dfa5e5dde73d2bc545b24",
+          "blockNumber": "345",
+          "logIndex": 1,
+          "from": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+          "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "valueBaseUnits": "5000000"
+        },
+        {
+          "phase": "complete",
+          "transactionHash": "0x4a2c405356d3895d877f33344cd8ef46636fbb98d56dfa5e5dde73d2bc545b24",
+          "blockNumber": "345",
+          "logIndex": 2,
+          "from": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+          "to": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "valueBaseUnits": "90000000"
+        }
+      ],
+      "jobAttributedDelta": {
+        "client": "-100000000",
+        "provider": "90000000",
+        "evaluator": "5000000",
+        "treasury": "5000000",
+        "escrow": "0"
+      },
+      "windowDelta": {
+        "client": "-100000000",
+        "provider": "90000000",
+        "evaluator": "5000000",
+        "treasury": "5000000",
+        "escrow": "0"
+      },
+      "otherActivityDelta": {
+        "client": "0",
+        "provider": "0",
+        "evaluator": "0",
+        "treasury": "0",
+        "escrow": "0"
+      },
+      "windowContainsOtherActivity": false,
+      "escrowLiability": {
+        "fundedBaseUnits": "100000000",
+        "releasedBaseUnits": "100000000",
+        "remainingBaseUnits": "0"
+      }
+    }
+  },
+  "verified": true,
+  "pageErrors": []
+}

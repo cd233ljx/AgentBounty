@@ -1,0 +1,16 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "npm",
+    "--prefix",
+    "frontend",
+    "run",
+    "build"
+  ],
+  "startedAt": "2026-10-10T14:17:57.037955+00:00",
+  "finishedAt": "2026-10-10T14:18:17.833868+00:00",
+  "durationSeconds": 20.796,
+  "exitCode": 0,
+  "result": "PASS",
+  "log": "frontend-build-live.log"
+}

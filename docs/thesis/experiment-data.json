@@ -1,0 +1,1481 @@
+{
+  "schemaVersion": "agentbounty.thesis-experiment-data.v1",
+  "evidenceCutoff": "Frozen M2 closeout plus newly archived M3 live job 7 / 8 read-only audit; no new services, transactions or model calls performed by thesis preparation",
+  "generatedAtUtc": "2026-10-10T14:50:30.369190+00:00",
+  "primarySource": "evidence/m2-20261010-demo/final-summary.json",
+  "tokenDecimals": 6,
+  "environment": {
+    "profile": "course-local",
+    "schemaVersion": "agentbounty.deployment.v1",
+    "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+    "chainId": 31337,
+    "genesisHash": "0xb51407d04dfa66ca9a0d68f25cafd09826ccd0eb14596f1b67e5c953601c6dc8",
+    "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+    "tokenAddress": "0xbdEd0D2bf404bdcBa897a74E6657f1f12e5C6fb6",
+    "tokenSymbol": "BOUNTY",
+    "tokenDecimals": 6,
+    "deployBlock": "2",
+    "deployBlockHash": "0xa2828f51e0b11aa9123f358f141e42bb361e1cea6803a9a54d31a53c26662b3b",
+    "deployTxHash": "0x584d96a803fdbaf4da6b7fceb3e51e97b3f1b4ad3d821f20bed1c86fe5d06354",
+    "escrowRuntimeCodeHash": "0x082fcf256ed82bf3ccc2fea5fdaaaef876847141358b25213a2393d784d76104",
+    "tokenRuntimeCodeHash": "0xc9adc3cbd9e8e6a728035cb575ed3a09ad7f0eb0f53dbe2841c3b5345e5606da",
+    "platformFeeBP": 500,
+    "evaluatorFeeBP": 500,
+    "treasuryAddress": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "ownerAddress": "0x0000000000000000000000000000000000000000",
+    "roles": {
+      "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "treasury": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "deployer": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+    },
+    "abiFileHash": {
+      "escrow": "e3ff9868169a41ffeecd7451003ad4487a8234b5f760d82db9ea086e21e98c06",
+      "token": "251c2cbdec5249fc89e8bd7f4f5202feeb0271ce801b2d2886a7aab11db74bbf"
+    },
+    "upstreamCommit": "6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+    "projectCommit": "6989a2e6b61f12540eb4e8cd9feb82f3a36b9c75",
+    "rpcPublicUrl": "http://127.0.0.1:8545",
+    "relayPublicUrl": "http://127.0.0.1:8787",
+    "storageGatewayUrl": "http://127.0.0.1:18081",
+    "ownerFreezeTxHash": "0x58beeea05e2cdd2ab5a003fba18e17f4cb7022eb31dd991b60d76bcbcd6742b6",
+    "tokenDeployTxHash": "0xb43612e7e6acfb442dddbdf2d34ae0665067de3202550d669046e9a9f88cde13",
+    "generatedAt": "2026-10-10T13:00:03.270Z",
+    "note": "Valueless local chain demonstration; Web/Relay/AI/evaluator services are not started."
+  },
+  "toolchain": {
+    "node": "22.23.2",
+    "npm": "10.9.8",
+    "pythonUtilities": "3.11.15",
+    "pythonSandbox": "3.11.16",
+    "foundry": "1.8.5",
+    "solc": "0.8.28+commit.7893614a",
+    "evm": "cancun",
+    "kubo": "0.43.1",
+    "wrangler": "4.73.0",
+    "git": "git version 2.53.0",
+    "dockerEngine": "29.6.1",
+    "dockerCompose": "5.2.0",
+    "uv": "uv 0.12.1 (x86_64-unknown-linux-gnu)"
+  },
+  "testSuites": [
+    {
+      "name": "Foundry",
+      "passed": 120,
+      "failed": 0,
+      "skipped": 0,
+      "upstreamTests": 101,
+      "localTests": 19,
+      "fuzzTrialsWithinOneTest": 256,
+      "sourcePath": "evidence/m1-20261010-chain/contracts-full.log"
+    },
+    {
+      "name": "Storage",
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "sourcePath": "evidence/m2-20261010-demo/scripted-e2e-final.log"
+    },
+    {
+      "name": "Executor",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "sourcePath": "evidence/m2-20261010-demo/executor-entry-final.log"
+    },
+    {
+      "name": "Browser",
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "checks",
+      "sourcePath": "evidence/m2-20261010-demo/browser-checks.json"
+    }
+  ],
+  "historicalExecutorSkipCount": 6,
+  "acceptance": {
+    "pass": 26,
+    "fail": 0,
+    "notRun": 14,
+    "sourcePath": "docs/ACCEPTANCE_STATUS.json",
+    "cases": [
+      {
+        "id": "AC-01",
+        "status": "PASS",
+        "scenario": "干净环境构建"
+      },
+      {
+        "id": "AC-02",
+        "status": "PASS",
+        "scenario": "网络与部署检查"
+      },
+      {
+        "id": "AC-03",
+        "status": "PASS",
+        "scenario": "无 provider 资助"
+      },
+      {
+        "id": "AC-04",
+        "status": "PASS",
+        "scenario": "approve 中断恢复"
+      },
+      {
+        "id": "AC-05",
+        "status": "PASS",
+        "scenario": "预算被更改"
+      },
+      {
+        "id": "AC-06",
+        "status": "PASS",
+        "scenario": "完成并分账"
+      },
+      {
+        "id": "AC-07",
+        "status": "PASS",
+        "scenario": "任务拒绝"
+      },
+      {
+        "id": "AC-08",
+        "status": "PASS",
+        "scenario": "重复结算 / 退款"
+      },
+      {
+        "id": "AC-09",
+        "status": "PASS",
+        "scenario": "非 Provider 提交"
+      },
+      {
+        "id": "AC-10",
+        "status": "PASS",
+        "scenario": "非 Evaluator 完成"
+      },
+      {
+        "id": "AC-11",
+        "status": "PASS",
+        "scenario": "Client 资助后单方拒绝"
+      },
+      {
+        "id": "AC-12",
+        "status": "PASS",
+        "scenario": "Funded 未提交时 evaluator 拒绝"
+      },
+      {
+        "id": "AC-13",
+        "status": "PASS",
+        "scenario": "Open 取消"
+      },
+      {
+        "id": "AC-14",
+        "status": "PASS",
+        "scenario": "到期退款"
+      },
+      {
+        "id": "AC-15",
+        "status": "PASS",
+        "scenario": "截止时间相等"
+      },
+      {
+        "id": "AC-16",
+        "status": "PASS",
+        "scenario": "上游迟到 fund / submit"
+      },
+      {
+        "id": "AC-17",
+        "status": "PASS",
+        "scenario": "正式实例权限冻结"
+      },
+      {
+        "id": "AC-18",
+        "status": "PASS",
+        "scenario": "工件篡改"
+      },
+      {
+        "id": "AC-19",
+        "status": "NOT_RUN",
+        "scenario": "伪造 Relay 完成事件"
+      },
+      {
+        "id": "AC-20",
+        "status": "PASS",
+        "scenario": "验收报告绑定"
+      },
+      {
+        "id": "AC-21",
+        "status": "NOT_RUN",
+        "scenario": "真实 Agent 成功"
+      },
+      {
+        "id": "AC-22",
+        "status": "NOT_RUN",
+        "scenario": "scripted 重复演示"
+      },
+      {
+        "id": "AC-23",
+        "status": "NOT_RUN",
+        "scenario": "修改测试或路径越界"
+      },
+      {
+        "id": "AC-24",
+        "status": "PASS",
+        "scenario": "stdout 伪造“测试成功”"
+      },
+      {
+        "id": "AC-25",
+        "status": "PASS",
+        "scenario": "资源和网络约束"
+      },
+      {
+        "id": "AC-26",
+        "status": "NOT_RUN",
+        "scenario": "密钥泄漏检查"
+      },
+      {
+        "id": "AC-27",
+        "status": "NOT_RUN",
+        "scenario": "发送交易后崩溃"
+      },
+      {
+        "id": "AC-28",
+        "status": "NOT_RUN",
+        "scenario": "重复事件 / 通知"
+      },
+      {
+        "id": "AC-29",
+        "status": "NOT_RUN",
+        "scenario": "索引重建"
+      },
+      {
+        "id": "AC-30",
+        "status": "NOT_RUN",
+        "scenario": "Web / Relay 退出"
+      },
+      {
+        "id": "AC-31",
+        "status": "PASS",
+        "scenario": "已知错误交付"
+      },
+      {
+        "id": "AC-32",
+        "status": "NOT_RUN",
+        "scenario": "取消 Agent 运行"
+      },
+      {
+        "id": "AC-33",
+        "status": "PASS",
+        "scenario": "主网与错误地址阻断"
+      },
+      {
+        "id": "AC-34",
+        "status": "NOT_RUN",
+        "scenario": "本地重置"
+      },
+      {
+        "id": "AC-35",
+        "status": "PASS",
+        "scenario": "资金守恒与舍入"
+      },
+      {
+        "id": "AC-36",
+        "status": "NOT_RUN",
+        "scenario": "基础设施错误"
+      },
+      {
+        "id": "AC-37",
+        "status": "NOT_RUN",
+        "scenario": "验收者离线与恢复"
+      },
+      {
+        "id": "AC-38",
+        "status": "PASS",
+        "scenario": "不可信内容展示"
+      },
+      {
+        "id": "AC-39",
+        "status": "NOT_RUN",
+        "scenario": "交易未确定 / 钱包拒签"
+      },
+      {
+        "id": "AC-40",
+        "status": "PASS",
+        "scenario": "非法 jobId 读取"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "jobId": 4,
+      "runId": "6782f362-a64d-4cf6-9a35-4fe17a2eaa76",
+      "templateId": "dedupe-stable-v1",
+      "scenario": "success",
+      "mode": "scripted",
+      "modelCalls": 0,
+      "status": "Completed",
+      "verdict": "pass",
+      "publicTests": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "budgetBounty": 100,
+      "fundsBounty": {
+        "provider": 90,
+        "evaluator": 5,
+        "treasury": 5,
+        "refundToClient": 0
+      },
+      "balanceBeforeBaseUnits": {
+        "client": "10000000000",
+        "provider": "90000000",
+        "evaluator": "5000000",
+        "treasury": "5000000",
+        "escrow": "0"
+      },
+      "balanceAfterBaseUnits": {
+        "client": "9900000000",
+        "provider": "180000000",
+        "evaluator": "10000000",
+        "treasury": "10000000",
+        "escrow": "0"
+      },
+      "balanceChangesBaseUnits": {
+        "client": "-100000000",
+        "provider": "90000000",
+        "evaluator": "5000000",
+        "treasury": "5000000",
+        "escrow": "0"
+      },
+      "balanceBeforeBlock": 26,
+      "balanceAfterBlock": 32,
+      "operations": [
+        {
+          "operation": "create",
+          "role": "client",
+          "hash": "0x05ad8e9f0bbdbb35d1939ab4c57aeecbedf74fb44d5bc379ed6124fa00b39863",
+          "blockNumber": 27,
+          "gasUsed": 151809,
+          "effectiveGasPriceWei": 1028154757,
+          "receiptStatus": "success",
+          "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "to": "0x2910e325cf29dd912e3476b61ef12f49cb931096",
+          "chainTimestamp": 1791556136,
+          "sourcePath": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evidence.json"
+        },
+        {
+          "operation": "set-budget",
+          "role": "client",
+          "hash": "0xe11cd209d270c45523546e497a866efae3c8e1f59207a860ce4c4a92ebdccec9",
+          "blockNumber": 28,
+          "gasUsed": 55447,
+          "effectiveGasPriceWei": 1024671031,
+          "receiptStatus": "success",
+          "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "to": "0x2910e325cf29dd912e3476b61ef12f49cb931096",
+          "chainTimestamp": 1791556141,
+          "sourcePath": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evidence.json"
+        },
+        {
+          "operation": "approve",
+          "role": "client",
+          "hash": "0x4e6d96ee47007513ed0848b79da7dbf925c8d96a87dfcabd0b46a03098554e7a",
+          "blockNumber": 29,
+          "gasUsed": 45921,
+          "effectiveGasPriceWei": 1021598552,
+          "receiptStatus": "success",
+          "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "to": "0xbded0d2bf404bdcba897a74e6657f1f12e5c6fb6",
+          "chainTimestamp": 1791556146,
+          "sourcePath": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evidence.json"
+        },
+        {
+          "operation": "fund",
+          "role": "client",
+          "hash": "0x5f1b0958c69337c771c05b69cb388f0392f97179ff6f3e95aca31e6834b3cf8e",
+          "blockNumber": 30,
+          "gasUsed": 93107,
+          "effectiveGasPriceWei": 1018906999,
+          "receiptStatus": "success",
+          "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "to": "0x2910e325cf29dd912e3476b61ef12f49cb931096",
+          "chainTimestamp": 1791556151,
+          "sourcePath": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evidence.json"
+        },
+        {
+          "operation": "submit",
+          "role": "provider",
+          "hash": "0x988f7b87eac453df5b232668f43b34abd15f04f6a2f6f645779364836bbd90e1",
+          "blockNumber": 31,
+          "gasUsed": 58766,
+          "effectiveGasPriceWei": 1016558294,
+          "receiptStatus": "success",
+          "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "to": "0x2910e325cf29dd912e3476b61ef12f49cb931096",
+          "chainTimestamp": 1791556159,
+          "sourcePath": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evidence.json"
+        },
+        {
+          "operation": "complete",
+          "role": "evaluator",
+          "hash": "0xa93d0ceb1449a33257aa82f9601f60b9dfbef588b9512b5ca075e07b52dcdb25",
+          "blockNumber": 32,
+          "gasUsed": 77633,
+          "effectiveGasPriceWei": 1014496617,
+          "receiptStatus": "success",
+          "from": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "to": "0x2910e325cf29dd912e3476b61ef12f49cb931096",
+          "chainTimestamp": 1791556167,
+          "sourcePath": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evidence.json"
+        }
+      ],
+      "totalGasUsed": 482683,
+      "startedAt": "2026-10-10T13:27:22.331Z",
+      "finishedAt": "2026-10-10T13:27:58.460Z",
+      "elapsedWallSeconds": 36.129,
+      "publicExecution": {
+        "startedAt": "2026-10-10T13:27:42.678Z",
+        "finishedAt": "2026-10-10T13:27:45.018Z",
+        "elapsedWallSeconds": 2.34,
+        "sourcePath": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/public-execution.json"
+      },
+      "privateExecution": {
+        "startedAt": "2026-10-10T13:27:51.104Z",
+        "finishedAt": "2026-10-10T13:27:53.405Z",
+        "elapsedWallSeconds": 2.301,
+        "caseDurationMs": [
+          347,
+          392,
+          356,
+          374,
+          400,
+          374
+        ],
+        "caseResults": [
+          {
+            "caseId": "single",
+            "result": "pass",
+            "durationMs": 347
+          },
+          {
+            "caseId": "all-identical",
+            "result": "pass",
+            "durationMs": 392
+          },
+          {
+            "caseId": "descending",
+            "result": "pass",
+            "durationMs": 356
+          },
+          {
+            "caseId": "interleaved",
+            "result": "pass",
+            "durationMs": 374
+          },
+          {
+            "caseId": "large-integers",
+            "result": "pass",
+            "durationMs": 400
+          },
+          {
+            "caseId": "negative-first",
+            "result": "pass",
+            "durationMs": 374
+          }
+        ],
+        "sourcePath": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evaluator/execution.json"
+      },
+      "artifacts": [
+        {
+          "cid": "bafkreihby4inzyftaoufbeglzkghxdrht2z7mw3j7ik5bwrgmeyenyzgri",
+          "contentHash": "0x225eeaecab04753363b127320a6ef98bf4169fc224c64e354f4bc5bef103d664",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 142,
+          "mediaType": "text/x-python",
+          "logicalPath": "src/solution.py",
+          "kind": "input",
+          "cidCommitment": "0x9d9ad3d3f5a263ec7c60e17d21776d3e6d4820d65c2caa17e008f0d5d4ae8069",
+          "archivePath": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/artifacts/bafkreihby4inzyftaoufbeglzkghxdrht2z7mw3j7ik5bwrgmeyenyzgri",
+          "sha256": "e1c710dce0b303a85090cbca8c7b8e279eb3f65b69fa15d0da26613046e3268a",
+          "offlineCidSha256AndSizeVerified": true
+        },
+        {
+          "cid": "bafkreieaun2ozxgftuqodagyqdpiwa67gddxb5ugyq7d7l67kpnw3j3q4e",
+          "contentHash": "0xf5621c835c8c77699f7857d6e72324ee96ce3e5e923c9a6848fc10dd0a0f689b",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 414,
+          "mediaType": "application/json",
+          "logicalPath": "tests/public-cases.json",
+          "kind": "public-cases",
+          "cidCommitment": "0x7a13b5e1dfc1eba80a0d76de8f01d27c52efae6aac9a56f390f0fcce9f4ef53c",
+          "archivePath": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/artifacts/bafkreieaun2ozxgftuqodagyqdpiwa67gddxb5ugyq7d7l67kpnw3j3q4e",
+          "sha256": "80a374ecdcc59d20e180d880de8b03df30c770f686c43e3fafdf53db6da770e1",
+          "offlineCidSha256AndSizeVerified": true
+        },
+        {
+          "cid": "bafkreicfj74e5grdjqjtu2tlnlrkdhbws2wg63wj2lgkqw6pehegqeyuf4",
+          "contentHash": "0x11f36242b0be268e23e605e8e6771dfa1ffa9fa6dcffbdce53aed008a302f690",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 2878,
+          "mediaType": "application/json",
+          "logicalPath": "manifests/task.json",
+          "kind": "task",
+          "cidCommitment": "0xba8829c9392486cbf4fad9e381c66d2a2bdbbe035a2ae2d2e1b34345d7bb1a79",
+          "archivePath": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/artifacts/bafkreicfj74e5grdjqjtu2tlnlrkdhbws2wg63wj2lgkqw6pehegqeyuf4",
+          "sha256": "454ff84e9a234c133a6a6b6ae2a19c3696ac6f6ec9d2cca85bcf21c86813142f",
+          "offlineCidSha256AndSizeVerified": true
+        },
+        {
+          "cid": "bafkreid2s2f3khmgbvilrbfqr45pncrklu3tzln777ybfwo4bvg5u6xbge",
+          "contentHash": "0x04123122500fe1f3c2b86bb072ba6adc845ee6dcea4a8f7e775dce5a6aec6d40",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 255,
+          "mediaType": "text/x-python",
+          "logicalPath": "src/solution.py",
+          "kind": "candidate",
+          "cidCommitment": "0x7c9fb6051b6fa99f40534df337fb3238fd8ea3c416f4a27341f110a8f04c4214",
+          "archivePath": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/artifacts/bafkreid2s2f3khmgbvilrbfqr45pncrklu3tzln777ybfwo4bvg5u6xbge",
+          "sha256": "7a968bb51d860d50b884b08f3af68a2a5d373cadbffff012d9dc0d4dda7ae131",
+          "offlineCidSha256AndSizeVerified": true
+        },
+        {
+          "cid": "bafkreicuzuyjdjnjapydm4hqcalcywa3iimj4y5qgtqwtun3b4mdlwzj7i",
+          "contentHash": "0xace633409ed97c4c36fd2b356d41bb1b65abc249c263d264ceba7c063538614e",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 1099,
+          "mediaType": "application/json",
+          "logicalPath": "manifests/delivery.json",
+          "kind": "delivery",
+          "cidCommitment": "0xed740f510b888036ee57fd6ead9e0fae021d4a8ba1120966b46fda6f0f41db2b",
+          "archivePath": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/artifacts/bafkreicuzuyjdjnjapydm4hqcalcywa3iimj4y5qgtqwtun3b4mdlwzj7i",
+          "sha256": "54cd3091a5a903f03670f010162c581b42189e63b034e169d1bb0f1835db29fa",
+          "offlineCidSha256AndSizeVerified": true
+        },
+        {
+          "cid": "bafkreie4ptchhqig5wd7xltvzbdaewnwspa3fnov6jwjtwifdnque7n3bm",
+          "contentHash": "0x53336dcc38f7aaceb55f454a1c56057d4d72962ac52f9ab164ecc550fc044309",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 2752,
+          "mediaType": "application/json",
+          "logicalPath": "reports/verification.json",
+          "kind": "report",
+          "cidCommitment": "0x2f2497062d7a1627757ba6758397ec9b8742a4290d70d343f5de294a7479f68e",
+          "archivePath": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/artifacts/bafkreie4ptchhqig5wd7xltvzbdaewnwspa3fnov6jwjtwifdnque7n3bm",
+          "sha256": "9c7cc473c106ed87fbae75c8460259b693c1b2b5d5f26c99d9051b61427dbb0b",
+          "offlineCidSha256AndSizeVerified": true
+        }
+      ],
+      "settlement": {
+        "reportCid": "bafkreie4ptchhqig5wd7xltvzbdaewnwspa3fnov6jwjtwifdnque7n3bm",
+        "reason": "0x2f2497062d7a1627757ba6758397ec9b8742a4290d70d343f5de294a7479f68e",
+        "decodedReason": "0x2f2497062d7a1627757ba6758397ec9b8742a4290d70d343f5de294a7479f68e",
+        "transactionHash": "0xa93d0ceb1449a33257aa82f9601f60b9dfbef588b9512b5ca075e07b52dcdb25",
+        "verified": true
+      },
+      "sourcePath": "evidence/m2-20261010-demo/runs/6782f362-a64d-4cf6-9a35-4fe17a2eaa76/evidence.json",
+      "sourceSha256": "d6ab66b79113f77ab2ff38ed5a85e0f867d2bed6d065422d0958a35d4ae75dd6"
+    },
+    {
+      "jobId": 5,
+      "runId": "c7e3fef0-4835-4b21-a188-056ed0a7d5fa",
+      "templateId": "merge-intervals-v1",
+      "scenario": "success",
+      "mode": "scripted",
+      "modelCalls": 0,
+      "status": "Completed",
+      "verdict": "pass",
+      "publicTests": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "budgetBounty": 100,
+      "fundsBounty": {
+        "provider": 90,
+        "evaluator": 5,
+        "treasury": 5,
+        "refundToClient": 0
+      },
+      "balanceBeforeBaseUnits": {
+        "client": "9900000000",
+        "provider": "180000000",
+        "evaluator": "10000000",
+        "treasury": "10000000",
+        "escrow": "0"
+      },
+      "balanceAfterBaseUnits": {
+        "client": "9800000000",
+        "provider": "270000000",
+        "evaluator": "15000000",
+        "treasury": "15000000",
+        "escrow": "0"
+      },
+      "balanceChangesBaseUnits": {
+        "client": "-100000000",
+        "provider": "90000000",
+        "evaluator": "5000000",
+        "treasury": "5000000",
+        "escrow": "0"
+      },
+      "balanceBeforeBlock": 32,
+      "balanceAfterBlock": 38,
+      "operations": [
+        {
+          "operation": "create",
+          "role": "client",
+          "hash": "0x2d859a550d682294cf725d3b4b38e96e8a1bd04c4de8b92c249ef1d1952de15d",
+          "blockNumber": 33,
+          "gasUsed": 151809,
+          "effectiveGasPriceWei": 1012693919,
+          "receiptStatus": "success",
+          "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "to": "0x2910e325cf29dd912e3476b61ef12f49cb931096",
+          "chainTimestamp": 1791556172,
+          "sourcePath": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evidence.json"
+        },
+        {
+          "operation": "set-budget",
+          "role": "client",
+          "hash": "0xf7ca14e295f0fcec7ca59f0a15d9aa880e7dfa2d527fab33f1bf23d0270d3b00",
+          "blockNumber": 34,
+          "gasUsed": 55447,
+          "effectiveGasPriceWei": 1011123238,
+          "receiptStatus": "success",
+          "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "to": "0x2910e325cf29dd912e3476b61ef12f49cb931096",
+          "chainTimestamp": 1791556177,
+          "sourcePath": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evidence.json"
+        },
+        {
+          "operation": "approve",
+          "role": "client",
+          "hash": "0x7713e918824bf297f7294d031136e5001c3ff04669606dccfa4a376468217ab6",
+          "blockNumber": 35,
+          "gasUsed": 45921,
+          "effectiveGasPriceWei": 1009737973,
+          "receiptStatus": "success",
+          "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "to": "0xbded0d2bf404bdcba897a74e6657f1f12e5c6fb6",
+          "chainTimestamp": 1791556182,
+          "sourcePath": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evidence.json"
+        },
+        {
+          "operation": "fund",
+          "role": "client",
+          "hash": "0x316fab9bb5caa6b9ebd4c8d6c21aee18163e6b39efd1b138ff3d7999eeb00548",
+          "blockNumber": 36,
+          "gasUsed": 93107,
+          "effectiveGasPriceWei": 1008524453,
+          "receiptStatus": "success",
+          "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "to": "0x2910e325cf29dd912e3476b61ef12f49cb931096",
+          "chainTimestamp": 1791556187,
+          "sourcePath": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evidence.json"
+        },
+        {
+          "operation": "submit",
+          "role": "provider",
+          "hash": "0x323fd59b042bb8e39725a7d32664fa17547a40abecbf22171b554281cc66a45c",
+          "blockNumber": 37,
+          "gasUsed": 58766,
+          "effectiveGasPriceWei": 1007465511,
+          "receiptStatus": "success",
+          "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "to": "0x2910e325cf29dd912e3476b61ef12f49cb931096",
+          "chainTimestamp": 1791556194,
+          "sourcePath": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evidence.json"
+        },
+        {
+          "operation": "complete",
+          "role": "evaluator",
+          "hash": "0xfa26e7a577f099fb833778b3cdcb047d6f920ba336a2da6b93e4d3c10743f0c0",
+          "blockNumber": 38,
+          "gasUsed": 77633,
+          "effectiveGasPriceWei": 1006535979,
+          "receiptStatus": "success",
+          "from": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "to": "0x2910e325cf29dd912e3476b61ef12f49cb931096",
+          "chainTimestamp": 1791556203,
+          "sourcePath": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evidence.json"
+        }
+      ],
+      "totalGasUsed": 482683,
+      "startedAt": "2026-10-10T13:27:58.706Z",
+      "finishedAt": "2026-10-10T13:28:34.235Z",
+      "elapsedWallSeconds": 35.529,
+      "publicExecution": {
+        "startedAt": "2026-10-10T13:28:18.930Z",
+        "finishedAt": "2026-10-10T13:28:20.611Z",
+        "elapsedWallSeconds": 1.681,
+        "sourcePath": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/public-execution.json"
+      },
+      "privateExecution": {
+        "startedAt": "2026-10-10T13:28:26.686Z",
+        "finishedAt": "2026-10-10T13:28:29.104Z",
+        "elapsedWallSeconds": 2.418,
+        "caseDurationMs": [
+          377,
+          365,
+          372,
+          390,
+          425,
+          398
+        ],
+        "caseResults": [
+          {
+            "caseId": "nested",
+            "result": "pass",
+            "durationMs": 377
+          },
+          {
+            "caseId": "duplicates",
+            "result": "pass",
+            "durationMs": 365
+          },
+          {
+            "caseId": "negative-and-points",
+            "result": "pass",
+            "durationMs": 372
+          },
+          {
+            "caseId": "positive-gap",
+            "result": "pass",
+            "durationMs": 390
+          },
+          {
+            "caseId": "bridge",
+            "result": "pass",
+            "durationMs": 425
+          },
+          {
+            "caseId": "same-start",
+            "result": "pass",
+            "durationMs": 398
+          }
+        ],
+        "sourcePath": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evaluator/execution.json"
+      },
+      "artifacts": [
+        {
+          "cid": "bafkreieoexmqmu2yfsa4cqicfpe6latv7svq3xyoswfdwvavnypy2r2tte",
+          "contentHash": "0xc86cb07584b857abdd32777b1a160c796761dae94bddb41eec877835ff2fb3c2",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 298,
+          "mediaType": "text/x-python",
+          "logicalPath": "src/solution.py",
+          "kind": "input",
+          "cidCommitment": "0xc557c8c888bc51676c8d9f1e0095c70464be3b9dc7b2fc0427a03ec80a42434e",
+          "archivePath": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/artifacts/bafkreieoexmqmu2yfsa4cqicfpe6latv7svq3xyoswfdwvavnypy2r2tte",
+          "sha256": "8e25d90653582c81c141022bc9e58275fcab0ddf0e958a3b54156e1f8d475399",
+          "offlineCidSha256AndSizeVerified": true
+        },
+        {
+          "cid": "bafkreieajbl37jzklx5rmte43o73r7u6xtkxkdsadqgk4animvu5mxmgqq",
+          "contentHash": "0xeacdbfadbef40c07992d9bf1a8f37680dfa9ef19d8cbf558e6709ec5e3f94947",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 421,
+          "mediaType": "application/json",
+          "logicalPath": "tests/public-cases.json",
+          "kind": "public-cases",
+          "cidCommitment": "0x30712e53073caab97b399de8a517ff67e00541a0a9b3728b20c360f4ab3ee0cd",
+          "archivePath": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/artifacts/bafkreieajbl37jzklx5rmte43o73r7u6xtkxkdsadqgk4animvu5mxmgqq",
+          "sha256": "804857bfa72a5dfb164c9cdbbfb8fe9ebcd5750e401c0cae01a86569d65d8684",
+          "offlineCidSha256AndSizeVerified": true
+        },
+        {
+          "cid": "bafkreibngthsa32s4frt27ozabnfa5pdiqqw6ol3nq3ai7w2p2qxkqh36m",
+          "contentHash": "0x2d39424222db24d4607279a2a2415dd41420db7615c501fccc142ad6d5b0c190",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 2888,
+          "mediaType": "application/json",
+          "logicalPath": "manifests/task.json",
+          "kind": "task",
+          "cidCommitment": "0xa20c4c65952f291f418453e41d3a65553f492744d41269d90944aeda0c962151",
+          "archivePath": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/artifacts/bafkreibngthsa32s4frt27ozabnfa5pdiqqw6ol3nq3ai7w2p2qxkqh36m",
+          "sha256": "2d34cf206f52e1633d7dd9005a5075e344216f397b6c36047eda7ea17540fbf3",
+          "offlineCidSha256AndSizeVerified": true
+        },
+        {
+          "cid": "bafkreid5aw4mwnzdjeewzkwpzgdazrp4uvmproe5y7dq6znq467d5owvjq",
+          "contentHash": "0x3f2803e80d46fcf7c10254a2e0ef379e01bd3061eb8974dc1564a62486024b90",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 320,
+          "mediaType": "text/x-python",
+          "logicalPath": "src/solution.py",
+          "kind": "candidate",
+          "cidCommitment": "0x1f8e11545dd0cd059b140307f50311e85d94e81980f0623e1748f6f613a2d32c",
+          "archivePath": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/artifacts/bafkreid5aw4mwnzdjeewzkwpzgdazrp4uvmproe5y7dq6znq467d5owvjq",
+          "sha256": "7d05b8cb372349096caacfc9860cc5fca558f8b89dc7c70f65b0e7be3ebad54c",
+          "offlineCidSha256AndSizeVerified": true
+        },
+        {
+          "cid": "bafkreic6fmhl24cz4pgpqdc4jljlc5cqwza2zcu747w73mtsbj5g7t55yi",
+          "contentHash": "0xe5135eab810939da44dc283f2820a90bac0d3dab8a7e5d25d4d0702768a0acce",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 1099,
+          "mediaType": "application/json",
+          "logicalPath": "manifests/delivery.json",
+          "kind": "delivery",
+          "cidCommitment": "0x076d6f9a7be1dceb8b52a1c918ee122880604ea22ba7939c3d7f95cc6fbe6c65",
+          "archivePath": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/artifacts/bafkreic6fmhl24cz4pgpqdc4jljlc5cqwza2zcu747w73mtsbj5g7t55yi",
+          "sha256": "5e2b0ebd7059e3ccf80c5c4ad2b17450b641ac8a9fe7edfdb2720a7a6fcfbdc2",
+          "offlineCidSha256AndSizeVerified": true
+        },
+        {
+          "cid": "bafkreibqcdocd7tnd4mwzh2lmmf4hsm5mvo3pawqgvjtpffqdaehgt5nfq",
+          "contentHash": "0xe4d64ce261e6141913e11c456b5ccf2fe1d848a737f3fee43953fe5e0b945d0b",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 2747,
+          "mediaType": "application/json",
+          "logicalPath": "reports/verification.json",
+          "kind": "report",
+          "cidCommitment": "0x44b4213f7f0c24b570c590ab40417b848ec9df2f348f76b19772a7220fe13ff1",
+          "archivePath": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/artifacts/bafkreibqcdocd7tnd4mwzh2lmmf4hsm5mvo3pawqgvjtpffqdaehgt5nfq",
+          "sha256": "3010dc21fe6d1f196c9f4b630bc3c99d655db782d035533794b01808734fad2c",
+          "offlineCidSha256AndSizeVerified": true
+        }
+      ],
+      "settlement": {
+        "reportCid": "bafkreibqcdocd7tnd4mwzh2lmmf4hsm5mvo3pawqgvjtpffqdaehgt5nfq",
+        "reason": "0x44b4213f7f0c24b570c590ab40417b848ec9df2f348f76b19772a7220fe13ff1",
+        "decodedReason": "0x44b4213f7f0c24b570c590ab40417b848ec9df2f348f76b19772a7220fe13ff1",
+        "transactionHash": "0xfa26e7a577f099fb833778b3cdcb047d6f920ba336a2da6b93e4d3c10743f0c0",
+        "verified": true
+      },
+      "sourcePath": "evidence/m2-20261010-demo/runs/c7e3fef0-4835-4b21-a188-056ed0a7d5fa/evidence.json",
+      "sourceSha256": "4759f8b04d313f5893caa661d54a284d4c999a42d8a1bccf0b81ac50bb9b3c50"
+    },
+    {
+      "jobId": 6,
+      "runId": "a6ce4f5b-f3df-49dd-b402-f25ace103f2e",
+      "templateId": "dedupe-stable-v1",
+      "scenario": "reject",
+      "mode": "scripted",
+      "modelCalls": 0,
+      "status": "Rejected",
+      "verdict": "fail",
+      "publicTests": {
+        "total": 4,
+        "passed": 2,
+        "failed": 2,
+        "timedOut": 0
+      },
+      "privateTests": {
+        "total": 6,
+        "passed": 2,
+        "failed": 4,
+        "timedOut": 0
+      },
+      "budgetBounty": 100,
+      "fundsBounty": {
+        "provider": 0,
+        "evaluator": 0,
+        "treasury": 0,
+        "refundToClient": 100
+      },
+      "balanceBeforeBaseUnits": {
+        "client": "9800000000",
+        "provider": "270000000",
+        "evaluator": "15000000",
+        "treasury": "15000000",
+        "escrow": "0"
+      },
+      "balanceAfterBaseUnits": {
+        "client": "9800000000",
+        "provider": "270000000",
+        "evaluator": "15000000",
+        "treasury": "15000000",
+        "escrow": "0"
+      },
+      "balanceChangesBaseUnits": {
+        "client": "0",
+        "provider": "0",
+        "evaluator": "0",
+        "treasury": "0",
+        "escrow": "0"
+      },
+      "balanceBeforeBlock": 38,
+      "balanceAfterBlock": 44,
+      "operations": [
+        {
+          "operation": "create",
+          "role": "client",
+          "hash": "0x8b24bf8f31f730bf1d231d5740c5dbd869b1e0aa1287fff8dc25564ab8ca05b4",
+          "blockNumber": 39,
+          "gasUsed": 151809,
+          "effectiveGasPriceWei": 1005723211,
+          "receiptStatus": "success",
+          "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "to": "0x2910e325cf29dd912e3476b61ef12f49cb931096",
+          "chainTimestamp": 1791556208,
+          "sourcePath": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json"
+        },
+        {
+          "operation": "set-budget",
+          "role": "client",
+          "hash": "0x69b0961eaffdb4afc41b630c4ad9c8d87facf51dcd3249bc78647cb2301ac622",
+          "blockNumber": 40,
+          "gasUsed": 55447,
+          "effectiveGasPriceWei": 1005015050,
+          "receiptStatus": "success",
+          "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "to": "0x2910e325cf29dd912e3476b61ef12f49cb931096",
+          "chainTimestamp": 1791556213,
+          "sourcePath": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json"
+        },
+        {
+          "operation": "approve",
+          "role": "client",
+          "hash": "0x66249317e722a5df16c3931847eb6b0b2cf1366e84d1ca1f16e85089dd4018df",
+          "blockNumber": 41,
+          "gasUsed": 45921,
+          "effectiveGasPriceWei": 1004390486,
+          "receiptStatus": "success",
+          "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "to": "0xbded0d2bf404bdcba897a74e6657f1f12e5c6fb6",
+          "chainTimestamp": 1791556218,
+          "sourcePath": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json"
+        },
+        {
+          "operation": "fund",
+          "role": "client",
+          "hash": "0x593c28869faac5395b4f73917d27a58340f07a31c54c817ca783770b7316f471",
+          "blockNumber": 42,
+          "gasUsed": 93107,
+          "effectiveGasPriceWei": 1003843356,
+          "receiptStatus": "success",
+          "from": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "to": "0x2910e325cf29dd912e3476b61ef12f49cb931096",
+          "chainTimestamp": 1791556223,
+          "sourcePath": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json"
+        },
+        {
+          "operation": "submit",
+          "role": "provider",
+          "hash": "0x502d66b0bca760e3bc2f9ea69f44e8cfa2b015cf5e79a230ec63f281cc5bb347",
+          "blockNumber": 43,
+          "gasUsed": 58766,
+          "effectiveGasPriceWei": 1003365919,
+          "receiptStatus": "success",
+          "from": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "to": "0x2910e325cf29dd912e3476b61ef12f49cb931096",
+          "chainTimestamp": 1791556230,
+          "sourcePath": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json"
+        },
+        {
+          "operation": "reject",
+          "role": "evaluator",
+          "hash": "0x1f99b95c625eb5f18bc938d07cd598d76a9490c5d035e0b04361f8d82a0096e5",
+          "blockNumber": 44,
+          "gasUsed": 54108,
+          "effectiveGasPriceWei": 1002946828,
+          "receiptStatus": "success",
+          "from": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+          "to": "0x2910e325cf29dd912e3476b61ef12f49cb931096",
+          "chainTimestamp": 1791556238,
+          "sourcePath": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json"
+        }
+      ],
+      "totalGasUsed": 459158,
+      "startedAt": "2026-10-10T13:28:34.450Z",
+      "finishedAt": "2026-10-10T13:29:09.823Z",
+      "elapsedWallSeconds": 35.373,
+      "publicExecution": {
+        "startedAt": "2026-10-10T13:28:54.709Z",
+        "finishedAt": "2026-10-10T13:28:56.343Z",
+        "elapsedWallSeconds": 1.634,
+        "sourcePath": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/public-execution.json"
+      },
+      "privateExecution": {
+        "startedAt": "2026-10-10T13:29:02.413Z",
+        "finishedAt": "2026-10-10T13:29:04.702Z",
+        "elapsedWallSeconds": 2.289,
+        "caseDurationMs": [
+          370,
+          363,
+          386,
+          361,
+          384,
+          344
+        ],
+        "caseResults": [
+          {
+            "caseId": "single",
+            "result": "pass",
+            "durationMs": 370
+          },
+          {
+            "caseId": "all-identical",
+            "result": "pass",
+            "durationMs": 363
+          },
+          {
+            "caseId": "descending",
+            "result": "mismatch",
+            "durationMs": 386
+          },
+          {
+            "caseId": "interleaved",
+            "result": "mismatch",
+            "durationMs": 361
+          },
+          {
+            "caseId": "large-integers",
+            "result": "mismatch",
+            "durationMs": 384
+          },
+          {
+            "caseId": "negative-first",
+            "result": "mismatch",
+            "durationMs": 344
+          }
+        ],
+        "sourcePath": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evaluator/execution.json"
+      },
+      "artifacts": [
+        {
+          "cid": "bafkreihby4inzyftaoufbeglzkghxdrht2z7mw3j7ik5bwrgmeyenyzgri",
+          "contentHash": "0x225eeaecab04753363b127320a6ef98bf4169fc224c64e354f4bc5bef103d664",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 142,
+          "mediaType": "text/x-python",
+          "logicalPath": "src/solution.py",
+          "kind": "input",
+          "cidCommitment": "0x9d9ad3d3f5a263ec7c60e17d21776d3e6d4820d65c2caa17e008f0d5d4ae8069",
+          "archivePath": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/artifacts/bafkreihby4inzyftaoufbeglzkghxdrht2z7mw3j7ik5bwrgmeyenyzgri",
+          "sha256": "e1c710dce0b303a85090cbca8c7b8e279eb3f65b69fa15d0da26613046e3268a",
+          "offlineCidSha256AndSizeVerified": true
+        },
+        {
+          "cid": "bafkreieaun2ozxgftuqodagyqdpiwa67gddxb5ugyq7d7l67kpnw3j3q4e",
+          "contentHash": "0xf5621c835c8c77699f7857d6e72324ee96ce3e5e923c9a6848fc10dd0a0f689b",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 414,
+          "mediaType": "application/json",
+          "logicalPath": "tests/public-cases.json",
+          "kind": "public-cases",
+          "cidCommitment": "0x7a13b5e1dfc1eba80a0d76de8f01d27c52efae6aac9a56f390f0fcce9f4ef53c",
+          "archivePath": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/artifacts/bafkreieaun2ozxgftuqodagyqdpiwa67gddxb5ugyq7d7l67kpnw3j3q4e",
+          "sha256": "80a374ecdcc59d20e180d880de8b03df30c770f686c43e3fafdf53db6da770e1",
+          "offlineCidSha256AndSizeVerified": true
+        },
+        {
+          "cid": "bafkreibjebou34mscsut6nahj5jj4jgontbwngmdvfvbvr7zxsmibb3zxy",
+          "contentHash": "0xc7b0ce6142ea929f696af4e82ab5ba19a612b72666e5dc5efbdd9209e1c0dea7",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 2878,
+          "mediaType": "application/json",
+          "logicalPath": "manifests/task.json",
+          "kind": "task",
+          "cidCommitment": "0xb575d7e9e658fd6b3e9a60969e4bc4b8910be5795fe97f3f1b1ae4485a5081d4",
+          "archivePath": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/artifacts/bafkreibjebou34mscsut6nahj5jj4jgontbwngmdvfvbvr7zxsmibb3zxy",
+          "sha256": "29205d4df19214a93f34074f529e24ce6cc3669983a96a1ac7f9bc98808779be",
+          "offlineCidSha256AndSizeVerified": true
+        },
+        {
+          "cid": "bafkreihby4inzyftaoufbeglzkghxdrht2z7mw3j7ik5bwrgmeyenyzgri",
+          "contentHash": "0x225eeaecab04753363b127320a6ef98bf4169fc224c64e354f4bc5bef103d664",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 142,
+          "mediaType": "text/x-python",
+          "logicalPath": "src/solution.py",
+          "kind": "candidate",
+          "cidCommitment": "0x9d9ad3d3f5a263ec7c60e17d21776d3e6d4820d65c2caa17e008f0d5d4ae8069",
+          "archivePath": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/artifacts/bafkreihby4inzyftaoufbeglzkghxdrht2z7mw3j7ik5bwrgmeyenyzgri",
+          "sha256": "e1c710dce0b303a85090cbca8c7b8e279eb3f65b69fa15d0da26613046e3268a",
+          "offlineCidSha256AndSizeVerified": true
+        },
+        {
+          "cid": "bafkreiguqsu2ugyr7yy3ehmym2wc7dg5rr5ev23ciiopqx4ape2uj42aa4",
+          "contentHash": "0x83fd74d5ff8f049b8d8fc8aff8bc551f5c7a1417c1fe6b5afde09d760437258f",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 1099,
+          "mediaType": "application/json",
+          "logicalPath": "manifests/delivery.json",
+          "kind": "delivery",
+          "cidCommitment": "0x86a266d3c829209ed14183f8da43bc016bef3e4fc93145362ccd8908845ddb98",
+          "archivePath": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/artifacts/bafkreiguqsu2ugyr7yy3ehmym2wc7dg5rr5ev23ciiopqx4ape2uj42aa4",
+          "sha256": "d484a9aa1b11fe31b21d9866ac2f8cdd8c7a4aeb62421cf85f80793544f34007",
+          "offlineCidSha256AndSizeVerified": true
+        },
+        {
+          "cid": "bafkreibgn5xed636io67n6ezgvjpanb4jvb6l2wegvbw7tecm46og5nrqa",
+          "contentHash": "0x7e6737d0d3c9f0f477fbff64b010c4ceb734e8755a43a539e413f056668dc1d8",
+          "hashAlgorithm": "keccak256",
+          "byteLength": 2768,
+          "mediaType": "application/json",
+          "logicalPath": "reports/verification.json",
+          "kind": "report",
+          "cidCommitment": "0x3e37bcda46345a03143d304f0a5a5bcf640e1ab7db4705409afb72f7a65e314c",
+          "archivePath": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/artifacts/bafkreibgn5xed636io67n6ezgvjpanb4jvb6l2wegvbw7tecm46og5nrqa",
+          "sha256": "266f6e41fb7e43bdf6f8993552f0343c4d43e5eac435436fcc82673ce375b180",
+          "offlineCidSha256AndSizeVerified": true
+        }
+      ],
+      "settlement": {
+        "reportCid": "bafkreibgn5xed636io67n6ezgvjpanb4jvb6l2wegvbw7tecm46og5nrqa",
+        "reason": "0x3e37bcda46345a03143d304f0a5a5bcf640e1ab7db4705409afb72f7a65e314c",
+        "decodedReason": "0x3e37bcda46345a03143d304f0a5a5bcf640e1ab7db4705409afb72f7a65e314c",
+        "transactionHash": "0x1f99b95c625eb5f18bc938d07cd598d76a9490c5d035e0b04361f8d82a0096e5",
+        "verified": true
+      },
+      "sourcePath": "evidence/m2-20261010-demo/runs/a6ce4f5b-f3df-49dd-b402-f25ace103f2e/evidence.json",
+      "sourceSha256": "feaec55ef8b7835017f48eeb2777da4a8c323f954bb8e9707dd66b526b14127c"
+    }
+  ],
+  "totals": {
+    "businessScenarios": 3,
+    "confirmedTransactions": 18,
+    "artifactReferences": 18,
+    "uniqueArtifactCids": 15,
+    "controllerModelCalls": 0
+  },
+  "offlineAudit": {
+    "evidenceManifestChecks": [
+      {
+        "sourcePath": "evidence/m2-20261010-demo/EVIDENCE_SHA256SUMS",
+        "entries": 132,
+        "result": "PASS",
+        "method": "Offline SHA256 comparison only; no business rerun"
+      },
+      {
+        "sourcePath": "evidence/m2-20261010-demo/EVIDENCE_SHA256SUMS-initial",
+        "entries": 117,
+        "result": "PASS",
+        "method": "Offline SHA256 comparison only; no business rerun"
+      }
+    ],
+    "artifactReferencesCidSha256Size": 18,
+    "archiveOnly": true,
+    "chainQueried": false,
+    "reasonCalldataAudit": "Additional fixed-toolchain offline viem decoding verified all three archived complete/reject job IDs and report commitments; see evidence-audit.md"
+  },
+  "m3Probes": [
+    {
+      "probe": "cli-probe",
+      "exitCode": 0,
+      "startedAt": "2026-10-10T14:07:21.095494+00:00",
+      "finishedAt": "2026-10-10T14:07:33.265331+00:00",
+      "elapsedWallSeconds": 12.17,
+      "actualModelIdReported": null,
+      "observedToolCalls": null,
+      "usage": {
+        "input_tokens": 26913,
+        "output_tokens": 58,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 0,
+        "total_tokens": 26971
+      },
+      "sourcePath": "evidence/m3-20261010-agy/cli-probe/probe-analysis.json",
+      "businessEvidenceComplete": false
+    },
+    {
+      "probe": "cli-probe-stream",
+      "exitCode": 0,
+      "startedAt": "2026-10-10T14:09:34.331322+00:00",
+      "finishedAt": "2026-10-10T14:10:07.741280+00:00",
+      "elapsedWallSeconds": 33.41,
+      "actualModelIdReported": null,
+      "observedToolCalls": 0,
+      "usage": {
+        "input_tokens": 13977,
+        "output_tokens": 2632,
+        "thinking_tokens": 2618,
+        "cache_read_tokens": 0,
+        "total_tokens": 16609
+      },
+      "sourcePath": "evidence/m3-20261010-agy/cli-probe-stream/probe-analysis.json",
+      "businessEvidenceComplete": false
+    }
+  ],
+  "limitations": [
+    "Three scripted scenarios are coverage demonstrations, not independent LLM repair samples.",
+    "Local wall-clock intervals include CLI, Kubo, Docker and polling; not public-network or LLM performance.",
+    "Chain timestamps are recorded for provenance and cannot be interpreted as execution latency.",
+    "No new business validation was run when compiling this dataset.",
+    "26 PASS / 14 NOT_RUN is a frozen 40-case acceptance matrix with different scopes; not product completion percentage."
+  ],
+  "m3LiveRuns": [
+    {
+      "jobId": 7,
+      "runId": "c20d5816-fef4-46e1-9547-aedf44c6604b",
+      "templateId": "dedupe-stable-v1",
+      "mode": "live",
+      "controllerCliCalls": 1,
+      "modelRequested": "gemini-3.8-flash-low",
+      "modelReported": null,
+      "publicTests": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "stage": "Completed",
+      "startedAt": "2026-10-10T14:18:40.064Z",
+      "finishedAt": "2026-10-10T14:19:32.434Z",
+      "elapsedWallSeconds": 52.37,
+      "modelCallElapsedWallSeconds": 12.232,
+      "usage": {
+        "input_tokens": 14505,
+        "output_tokens": 684,
+        "thinking_tokens": 640,
+        "cache_read_tokens": 0,
+        "total_tokens": 15189
+      },
+      "observedToolSteps": 0,
+      "operations": [
+        {
+          "operation": "create",
+          "role": "client",
+          "hash": "0xb5b64fbefb52703f6ddca9e54fd13969eadf8da2ac8aeadf9aa27b451dd61bb4",
+          "blockNumber": 46,
+          "gasUsed": 151809,
+          "effectiveGasPriceWei": 1002258057,
+          "receiptStatus": "success",
+          "sourcePath": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/evidence.json"
+        },
+        {
+          "operation": "set-budget",
+          "role": "client",
+          "hash": "0xfe5a6856d148708fdef02eb7c1c2fb942a16d547b2b5c118974e53729c8baa97",
+          "blockNumber": 47,
+          "gasUsed": 55447,
+          "effectiveGasPriceWei": 1001978657,
+          "receiptStatus": "success",
+          "sourcePath": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/evidence.json"
+        },
+        {
+          "operation": "approve",
+          "role": "client",
+          "hash": "0xb1932df0c554eedda6696331138b659d31d25c2cccc061ce2d4919f19c9b70c0",
+          "blockNumber": 48,
+          "gasUsed": 45921,
+          "effectiveGasPriceWei": 1001732240,
+          "receiptStatus": "success",
+          "sourcePath": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/evidence.json"
+        },
+        {
+          "operation": "fund",
+          "role": "client",
+          "hash": "0x34865f032818e85dd8a05ff7de1ad6a6876b26354d9a846727542b4b27b9d93e",
+          "blockNumber": 49,
+          "gasUsed": 93107,
+          "effectiveGasPriceWei": 1001516373,
+          "receiptStatus": "success",
+          "sourcePath": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/evidence.json"
+        },
+        {
+          "operation": "submit",
+          "role": "provider",
+          "hash": "0x11468f7b33a1c2c7033003013fcd68783105496c3a16c6cd0b4943bdc794bb25",
+          "blockNumber": 50,
+          "gasUsed": 58766,
+          "effectiveGasPriceWei": 1001328003,
+          "receiptStatus": "success",
+          "sourcePath": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/evidence.json"
+        },
+        {
+          "operation": "complete",
+          "role": "evaluator",
+          "hash": "0xabd217bec8b0e99a830b33953ab0699d4688d5b5f4d1d5518cc5278923a7618a",
+          "blockNumber": 51,
+          "gasUsed": 77633,
+          "effectiveGasPriceWei": 1001162653,
+          "receiptStatus": "success",
+          "sourcePath": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/evidence.json"
+        }
+      ],
+      "totalGasUsed": 482683,
+      "balanceBeforeBlock": 45,
+      "balanceAfterBlock": 51,
+      "balanceBeforeBaseUnits": {
+        "client": "10000000000",
+        "provider": "270000000",
+        "evaluator": "15000000",
+        "treasury": "15000000",
+        "escrow": "0"
+      },
+      "balanceAfterBaseUnits": {
+        "client": "9900000000",
+        "provider": "360000000",
+        "evaluator": "20000000",
+        "treasury": "20000000",
+        "escrow": "0"
+      },
+      "settlement": {
+        "reportCid": "bafkreifapqco5fgav2sxhqleb7idtay7yljtm5zwm6oapaep6rjbjt5jw4",
+        "reason": "0xe61b2260daf22d31426f01c2b808cf276450c8c9454cde479e0b21c9c6635ca7",
+        "decodedReason": "0xe61b2260daf22d31426f01c2b808cf276450c8c9454cde479e0b21c9c6635ca7",
+        "transactionHash": "0xabd217bec8b0e99a830b33953ab0699d4688d5b5f4d1d5518cc5278923a7618a",
+        "verified": true
+      },
+      "sourcePath": "evidence/m3-20261010-agy/runs/c20d5816-fef4-46e1-9547-aedf44c6604b/evidence.json",
+      "sourceSha256": "023b8ad4e39d08b83bce42570691db25223fb13b3a475d2359301c26cafcd957",
+      "offlineAuditPath": "docs/thesis/m3-offline-audit.json",
+      "businessEvidenceCompleteInArchive": true,
+      "independentCurrentRpcQuery": false,
+      "notAStatisticalModelBenchmark": true
+    },
+    {
+      "jobId": 8,
+      "runId": "d9bf0c2d-71d6-4b88-89db-005cca987d87",
+      "templateId": "merge-intervals-v1",
+      "mode": "live",
+      "controllerCliCalls": 1,
+      "modelRequested": "gemini-3.8-flash-low",
+      "modelReported": null,
+      "publicTests": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "stage": "Completed",
+      "startedAt": "2026-10-10T14:19:32.690Z",
+      "finishedAt": "2026-10-10T14:20:24.539Z",
+      "elapsedWallSeconds": 51.849,
+      "modelCallElapsedWallSeconds": 15.962,
+      "usage": {
+        "input_tokens": 14704,
+        "output_tokens": 1629,
+        "thinking_tokens": 1496,
+        "cache_read_tokens": 0,
+        "total_tokens": 16333
+      },
+      "observedToolSteps": 0,
+      "operations": [
+        {
+          "operation": "create",
+          "role": "client",
+          "hash": "0x3aa6d20213b04c3d3512754fb7a33fab73a048b47fb5b438e4fad5ba30c06a78",
+          "blockNumber": 52,
+          "gasUsed": 151809,
+          "effectiveGasPriceWei": 1001018074,
+          "receiptStatus": "success",
+          "sourcePath": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/evidence.json"
+        },
+        {
+          "operation": "set-budget",
+          "role": "client",
+          "hash": "0xf54f9bef7321ff50d40a31d3d432810c268624fd36558ac48c1b0e7440248844",
+          "blockNumber": 53,
+          "gasUsed": 55447,
+          "effectiveGasPriceWei": 1000892103,
+          "receiptStatus": "success",
+          "sourcePath": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/evidence.json"
+        },
+        {
+          "operation": "approve",
+          "role": "client",
+          "hash": "0x9bcb19a16b42ead6c5876d2e878f5ee84c21873094dba1e5d361f42423fc9ec9",
+          "blockNumber": 54,
+          "gasUsed": 45921,
+          "effectiveGasPriceWei": 1000781003,
+          "receiptStatus": "success",
+          "sourcePath": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/evidence.json"
+        },
+        {
+          "operation": "fund",
+          "role": "client",
+          "hash": "0xc9107cbe098443d992f8efc8878877dbeadce605391e738f09d722c5fc1cc954",
+          "blockNumber": 55,
+          "gasUsed": 93107,
+          "effectiveGasPriceWei": 1000683677,
+          "receiptStatus": "success",
+          "sourcePath": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/evidence.json"
+        },
+        {
+          "operation": "submit",
+          "role": "provider",
+          "hash": "0x1bfd186c41b15fbccf9d480f396ea3e618aeec1f7e3a9b443fa646adb8f9dd43",
+          "blockNumber": 56,
+          "gasUsed": 58766,
+          "effectiveGasPriceWei": 1000598748,
+          "receiptStatus": "success",
+          "sourcePath": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/evidence.json"
+        },
+        {
+          "operation": "complete",
+          "role": "evaluator",
+          "hash": "0x0e5e0d16cdfa34f33bdad467bcc10d94ca2afd96605cdc066ea99bbb2790e6a4",
+          "blockNumber": 57,
+          "gasUsed": 77633,
+          "effectiveGasPriceWei": 1000524198,
+          "receiptStatus": "success",
+          "sourcePath": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/evidence.json"
+        }
+      ],
+      "totalGasUsed": 482683,
+      "balanceBeforeBlock": 51,
+      "balanceAfterBlock": 57,
+      "balanceBeforeBaseUnits": {
+        "client": "9900000000",
+        "provider": "360000000",
+        "evaluator": "20000000",
+        "treasury": "20000000",
+        "escrow": "0"
+      },
+      "balanceAfterBaseUnits": {
+        "client": "9800000000",
+        "provider": "450000000",
+        "evaluator": "25000000",
+        "treasury": "25000000",
+        "escrow": "0"
+      },
+      "settlement": {
+        "reportCid": "bafkreicd5rl5oqadodxqotwsfvlufbtjh3hiilqorjgfm4g65pikrko2cy",
+        "reason": "0x207bc2b22adacfff96a9337f4de77670a1ab74302072b16e4ac7af6927774c34",
+        "decodedReason": "0x207bc2b22adacfff96a9337f4de77670a1ab74302072b16e4ac7af6927774c34",
+        "transactionHash": "0x0e5e0d16cdfa34f33bdad467bcc10d94ca2afd96605cdc066ea99bbb2790e6a4",
+        "verified": true
+      },
+      "sourcePath": "evidence/m3-20261010-agy/runs/d9bf0c2d-71d6-4b88-89db-005cca987d87/evidence.json",
+      "sourceSha256": "d0135b1a2e2d52ca668998e5bf29512ab2239618e82103250f4865b25a3b2014",
+      "offlineAuditPath": "docs/thesis/m3-offline-audit.json",
+      "businessEvidenceCompleteInArchive": true,
+      "independentCurrentRpcQuery": false,
+      "notAStatisticalModelBenchmark": true
+    }
+  ],
+  "m3LiveTotals": {
+    "runs": 2,
+    "confirmedTransactionsInArchive": 12,
+    "controllerCliCalls": 2
+  },
+  "initialGeneratedAtUtc": "2026-10-10T14:14:35.567943+00:00",
+  "metadataRevisionHistory": [
+    {
+      "revisedAtUtc": "2026-10-10T14:50:30.369190+00:00",
+      "previousGeneratedAtUtc": "2026-10-10T14:14:35.567943+00:00",
+      "newGeneratedAtUtc": "2026-10-10T14:50:30.369190+00:00",
+      "previousDataSha256": "05e06f2adc455bf604110bc0ec47b260d3121180937a3201ba6bd463a5d2e563",
+      "reason": "Initial timestamp was retained when M3 live observations were later appended. This refresh corrects only the dataset assembly timestamp and records the original; no measured values or business evidence were changed.",
+      "latestIncludedRunFinishedAt": "2026-10-10T14:20:24.539Z",
+      "measuredDataChanged": false
+    }
+  ]
+}

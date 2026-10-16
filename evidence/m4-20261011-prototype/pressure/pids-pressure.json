@@ -1,0 +1,66 @@
+{
+  "test": "pids-pressure",
+  "passed": true,
+  "case": {
+    "caseId": "pids-pressure",
+    "result": "pass",
+    "expectedOutputHash": "sha256:62864acf3d5420256fe70224d7dadc41a267672056086b420bdcd6c9990b0f3b",
+    "observedOutputHash": "sha256:62864acf3d5420256fe70224d7dadc41a267672056086b420bdcd6c9990b0f3b",
+    "observedOutput": {
+      "denied": true,
+      "errno": 11,
+      "pidsMax": "64"
+    },
+    "durationMs": 1480,
+    "exitCode": 0,
+    "stdoutBytes": 42,
+    "stderrBytes": 0
+  },
+  "sandbox": {
+    "network": "none",
+    "user": "65534:65534",
+    "readOnlyRoot": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "nanoCpus": 1000000000,
+    "memoryBytes": 536870912,
+    "memorySwapBytes": 536870912,
+    "pids": 64,
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=33554432,mode=1777"
+    },
+    "ulimits": [
+      {
+        "Name": "fsize",
+        "Hard": 1048576,
+        "Soft": 1048576
+      },
+      {
+        "Name": "nofile",
+        "Hard": 128,
+        "Soft": 128
+      }
+    ],
+    "privileged": false,
+    "environmentNames": [
+      "GPG_KEY",
+      "LANG",
+      "PATH",
+      "PYTHON_SHA256",
+      "PYTHON_VERSION"
+    ],
+    "mounts": [
+      {
+        "destination": "/candidate/solution.py",
+        "readOnly": true,
+        "type": "bind"
+      }
+    ]
+  },
+  "imageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "sourceSha256": "sha256:ea557aed4484f13c79c590814f8ac14a9616313345932cd1dca4b864ea063485"
+}

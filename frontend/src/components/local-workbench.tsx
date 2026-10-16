@@ -14,7 +14,8 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "diff", label: "代码差异" }, { id: "report", label: "独立验收" },
 ];
 const PHASE_LABELS: Record<string, string> = {
-  Preparing: "准备任务", Generating: "准备交付", Testing: "公开测试", Packaging: "归档工件",
+  Queued: "等待执行", Preparing: "准备任务", Generating: "生成修复", Testing: "公开测试", Packaging: "归档工件",
+  AwaitingSubmission: "等待提交", Failed: "运行失败", Cancelled: "运行取消",
   Submitted: "等待验收", Evaluating: "独立验收", Completed: "完成分账", Rejected: "拒绝退款",
 };
 const ARTIFACT_LABELS: Record<string, string> = {
@@ -44,6 +45,42 @@ function roleLabel(role: string): string {
 }
 function StatusBadge({ state }: { state: JobState }) {
   return <span className={`local-badge state-${state}`}>{STATE_LABELS[state]} · {state}</span>;
+}
+function phaseLabel(phase: string, mode: LocalRun["mode"]): string {
+  if (phase === "Generating") return mode === "live" ? "模型生成修复" : "应用预设修复";
+  return PHASE_LABELS[phase] ?? phase;
+}
+function RunModeBadge({ run }: { run: LocalRun }) {
+  const label = run.mode === "scripted" ? "SCRIPTED · 预设修复" :
+    !run.verified ? "LIVE · 执行证据待核验" :
+      run.modelCalls > 0 ? "LIVE · 真实模型调用" : "LIVE · 等待模型调用";
+  return <span className={`local-badge ${run.mode}`} data-run-mode={run.mode}>{label}</span>;
+}
+function RunNotice({ run }: { run: LocalRun | null }) {
+  return <div className={`local-notice ${run?.mode === "live" ? "live" : ""}`} data-run-mode={run?.mode ?? "none"}>
+    {run ? <RunModeBadge run={run} /> : <span className="local-badge">只读证据工作台</span>}
+    <p>{!run ? "选中任务后查看实际执行模式与记录。页面只读，链上交易由本地 CLI 发起。" :
+      !run.verified ? "本任务执行证据尚未通过核验，代码与报告暂不可展示。页面只读。" :
+        run.mode === "live" ? `本任务 agy CLI 实际生成 ${run.modelCalls} 次。模型产物、公开测试与独立验收按实际记录展示；链上交易由本地 CLI 发起，页面只读。` :
+          "本任务使用预设 Python 修复产物，模型调用为 0；公开测试、独立验收与链上交易真实。页面只读。"}</p>
+  </div>;
+}
+function ModelAttempts({ run }: { run: LocalRun }) {
+  if (!run.verified || run.mode !== "live" || !run.model || run.model.attempts.length === 0) return null;
+  const labels = {
+    running: "生成中", generated: "已生成", pass: "公开测试通过", fail: "公开测试未通过",
+    model_error: "模型调用失败", infrastructure_error: "基础设施故障",
+  };
+  return <section className="local-model-attempts" aria-label="真实生成与公开测试轮次">
+    <h3>真实生成与公开测试轮次</h3>
+    <ol>{run.model.attempts.map(attempt => <li key={attempt.attempt}>
+      <span>第 {attempt.attempt} 轮</span><strong className={attempt.publicVerdict === "pass" ? "local-positive" :
+        attempt.publicVerdict || ["fail", "model_error", "infrastructure_error"].includes(attempt.status) ? "local-negative" : ""}>
+        {attempt.publicVerdict === "pass" ? "公开测试通过" : attempt.publicVerdict === "fail" ? "公开测试未通过" :
+          attempt.publicVerdict === "infrastructure_error" ? "公开测试基础设施故障" : labels[attempt.status]}</strong>
+      <time dateTime={attempt.startedAt}>{dateTime(attempt.startedAt)}</time>
+    </li>)}</ol>
+  </section>;
 }
 function TestResult({ title, summary }: { title: string; summary: TestSummary }) {
   return <div className="local-test-summary">
@@ -142,14 +179,14 @@ function RunContent({ run, tab }: { run: LocalRun | null; tab: Tab }) {
       </table>
     </> : <div className="local-empty">尚无独立验收报告。</div>}
   </>;
-  return <ol className="local-timeline">
+  return <><ModelAttempts run={run} /><ol className="local-timeline">
     {run.logs.map((log, index) => <li key={`${log.at}-${index}`}>
-      <span className="local-timeline-dot" /><div><span className="local-phase">{PHASE_LABELS[log.phase] ?? log.phase} · {log.phase}</span>
+      <span className="local-timeline-dot" /><div><span className="local-phase">{phaseLabel(log.phase, run.mode)} · {log.phase}</span>
         <time dateTime={log.at}>{dateTime(log.at)}</time><p>{log.message}</p>
       </div>
     </li>)}
     {run.logs.length === 0 && <li>本次运行尚无执行日志。</li>}
-  </ol>;
+  </ol></>;
 }
 function JobEvidence({ job }: { job: LocalJob }) {
   const run = job.run;
@@ -240,8 +277,7 @@ export function LocalWorkbench() {
     <section className="local-intro"><div><p className="local-eyebrow">LOCAL / ON-CHAIN EVIDENCE</p>
       <h1>让交付与资金，都有迹可循。</h1><p>需求方托管预算，服务方交付代码，独立验收者裁定。这里展示真实链上状态与本次执行证据。</p>
     </div><button className="local-button" onClick={() => void refresh()} disabled={loading}>{loading ? "读取链上证据…" : "刷新链上证据 ↻"}</button></section>
-    <div className="local-notice"><span className="local-badge scripted">SCRIPTED · 明确演练</span>
-      <p>本轮使用固定 Python 修复产物与真实独立测试；模型调用为 0。交易由本地 CLI 发起，页面只读。</p></div>
+    <RunNotice run={selected?.run ?? null} />
     {error && <div className="local-alert" role="alert">{error}</div>}
     {data ? <>
       <section className="local-stats" aria-label="真实链上概览">
@@ -259,18 +295,27 @@ export function LocalWorkbench() {
             onClick={() => { setSelectedId(job.jobId); setTab("timeline"); }} aria-pressed={selected?.jobId === job.jobId}>
             <span className="local-job-id">JOB #{job.jobId}<span>{formatBounty(job.budgetBaseUnits)} BOUNTY</span></span>
             <strong>{job.run?.title ?? "未附执行证据的链上任务"}</strong><StatusBadge state={job.status} />
-            <small>{job.run ? `${job.run.templateId} · scripted` : "早期链上演示 / 无运行记录"}</small>
+            {job.run && <RunModeBadge run={job.run} />}
+            <small>{job.run ? `${job.run.templateId} · ${job.run.mode}` : "早期链上演示 / 无运行记录"}</small>
           </button>)}</div>
           {jobs.length === 0 && <p className="local-empty">当前筛选下没有链上任务。</p>}
-          <div className="local-cli"><h3>运行一次真实演练</h3><p>在项目终端执行，完成后刷新。</p>
-            <code>make demo-success MODE=scripted</code><code>make demo-reject MODE=scripted</code>
+          <div className="local-cli"><h3>运行课程演示</h3><p>在项目终端执行，完成后刷新。live 调用真实模型，scripted 使用预设修复。</p>
+            <code>make demo-success MODE=live</code><code>make demo-success MODE=scripted</code><code>make demo-reject MODE=scripted</code>
           </div>
         </aside>
         <section className="local-panel local-execution" aria-label="所选任务执行详情">
           {selected ? <>
             <div className="local-detail-heading"><p className="local-eyebrow">JOB #{selected.jobId} / {selected.run?.templateId ?? "ON-CHAIN"}</p>
               <h2>{selected.run?.title ?? "链上任务"}</h2><StatusBadge state={selected.status} />
-              {selected.run && <p className="local-muted">运行 {selected.run.runId} · 模型调用 {selected.run.modelCalls} 次 · 链下阶段 {PHASE_LABELS[selected.run.stage] ?? selected.run.stage}</p>}
+              {selected.run && <>
+                <div className="local-run-summary"><RunModeBadge run={selected.run} />
+                  {selected.run.verified && selected.run.mode === "live" && <span className="local-model-label">{selected.run.model?.label ?? "agy CLI · 模型标识待核实"}</span>}
+                </div>
+                <p className="local-muted">运行 {selected.run.runId}
+                  {selected.run.verified && <>{` · ${selected.run.mode === "live" ? "agy CLI 生成" : "模型调用"} ${selected.run.modelCalls} 次`}
+                    {selected.run.mode === "live" && selected.run.model && ` · 修复 ${selected.run.model.attempts.length} 轮`}</>}
+                  {` · 链下阶段 ${phaseLabel(selected.run.stage, selected.run.mode)}`}</p>
+              </>}
             </div>
             <div className="local-state-legend" aria-label="Souq 六种真实链上状态">{JOB_STATES.map(state => <span key={state} className={selected.status === state ? "active" : ""}>{STATE_LABELS[state]}</span>)}</div>
             <div className="local-tabs" role="tablist" aria-label="任务证据视图">{TABS.map(item => <button key={item.id} role="tab" id={`tab-${item.id}`}

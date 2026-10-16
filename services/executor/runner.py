@@ -11,6 +11,7 @@ import math
 import os
 from pathlib import Path
 import selectors
+import signal
 import stat
 import subprocess
 import sys
@@ -378,4 +379,11 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    def cancel_execution(_signal, _frame):
+        # Unwind bounded_run/run_case finally blocks so only this run's container is removed.
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGTERM, cancel_execution)
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        sys.exit(130)

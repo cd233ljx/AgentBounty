@@ -1,0 +1,11 @@
+{"name":"real marketplace and state filter","status":"PASS"}
+{"name":"recover original job and pending nonce without recreating","status":"PASS"}
+{"name":"four real wallet transactions and reload recovery","status":"PASS"}
+{"name":"signed provider starts actual scripted worker","status":"PASS"}
+{"name":"actual candidate source and job history","status":"PASS"}
+{"name":"actual independent evidence, settlement, and JSON export","status":"PASS"}
+{"name":"actual rejected evidence and refund","status":"PASS"}
+{"name":"actual participant directory and task history","status":"PASS"}
+{"name":"actual mode navigation and responsive marketplace","status":"PASS"}
+{"name":"safe source rendering and local-only requests","status":"PASS"}
+{"evidenceDir":"/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-39-30-439Z","summary":{"passed":10,"failed":0,"notRun":0}}

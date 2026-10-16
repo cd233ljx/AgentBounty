@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-10-11T09:44:59.468037+00:00",
+  "checks": [
+    {
+      "check": "typecheck",
+      "command": [
+        "npx",
+        "tsc",
+        "--noEmit"
+      ],
+      "cwd": "frontend",
+      "exitCode": 0,
+      "durationSeconds": 4.876,
+      "status": "PASS",
+      "log": "evidence/m4-20261011-prototype/frontend/20261011T094426Z/typecheck.log"
+    },
+    {
+      "check": "lint-all",
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "frontend",
+      "exitCode": 0,
+      "durationSeconds": 4.071,
+      "status": "PASS",
+      "log": "evidence/m4-20261011-prototype/frontend/20261011T094426Z/lint-all.log"
+    },
+    {
+      "check": "build",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "frontend",
+      "exitCode": 0,
+      "durationSeconds": 24.449,
+      "status": "PASS",
+      "log": "evidence/m4-20261011-prototype/frontend/20261011T094426Z/build.log"
+    }
+  ]
+}

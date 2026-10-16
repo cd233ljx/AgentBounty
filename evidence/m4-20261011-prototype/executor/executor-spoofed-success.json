@@ -1,0 +1,59 @@
+{
+  "case": {
+    "caseId": "spoofed-success",
+    "result": "invalid_json",
+    "expectedOutputHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "observedOutputHash": null,
+    "observedOutput": null,
+    "durationMs": 435,
+    "exitCode": 0,
+    "stdoutBytes": 20,
+    "stderrBytes": 0
+  },
+  "sandbox": {
+    "network": "none",
+    "user": "65534:65534",
+    "readOnlyRoot": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "nanoCpus": 1000000000,
+    "memoryBytes": 536870912,
+    "memorySwapBytes": 536870912,
+    "pids": 64,
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=33554432,mode=1777"
+    },
+    "ulimits": [
+      {
+        "Name": "fsize",
+        "Hard": 1048576,
+        "Soft": 1048576
+      },
+      {
+        "Name": "nofile",
+        "Hard": 128,
+        "Soft": 128
+      }
+    ],
+    "privileged": false,
+    "environmentNames": [
+      "GPG_KEY",
+      "LANG",
+      "PATH",
+      "PYTHON_SHA256",
+      "PYTHON_VERSION"
+    ],
+    "mounts": [
+      {
+        "destination": "/candidate/solution.py",
+        "readOnly": true,
+        "type": "bind"
+      }
+    ]
+  },
+  "imageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7"
+}

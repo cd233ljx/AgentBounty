@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: one job is attributed to its actual token transfers and clears only its own liability
+ok 1 - one job is attributed to its actual token transfers and clears only its own liability
+  ---
+  duration_ms: 17.461595
+  type: 'test'
+  ...
+# Subtest: another funded job stays in the real balance window without invalidating this settlement
+ok 2 - another funded job stays in the real balance window without invalidating this settlement
+  ---
+  duration_ms: 2.916377
+  type: 'test'
+  ...
+# Subtest: other completed jobs in the window do not become this job provider or evaluator income
+ok 3 - other completed jobs in the window do not become this job provider or evaluator income
+  ---
+  duration_ms: 2.458635
+  type: 'test'
+  ...
+# Subtest: funded rejection attributes a full refund even when another job pays out in the same window
+ok 4 - funded rejection attributes a full refund even when another job pays out in the same window
+  ---
+  duration_ms: 2.793107
+  type: 'test'
+  ...
+# Subtest: job scope, actual token address, transfer recipients and quantities are required
+ok 5 - job scope, actual token address, transfer recipients and quantities are required
+  ---
+  duration_ms: 13.145801
+  type: 'test'
+  ...
+# Subtest: zero fees follow the actual contract conditional transfers and integer payout formula
+ok 6 - zero fees follow the actual contract conditional transfers and integer payout formula
+  ---
+  duration_ms: 2.171866
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 910.46969

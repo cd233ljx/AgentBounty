@@ -166,7 +166,7 @@ M0 的构建与依赖基础已通过；完整 M0 收尾尚未完成。M1—M4 �
 
 边界：合成任务 / 交付 / 报告、没有模型或 Python 验收执行、工件本地保存而非上传 IPFS；没有完整 pending 恢复与多进程 nonce 锁。Web 与默认上游 MCP 仍未适配，不能作为本轮本地产品入口。下一步只按演示需要接入中文页面和最小受控任务 / Agent，不展开完整平台工程。
 
-## 2026-10-10 scripted 中文工作台交接（最新状态）
+## 2026-10-10 scripted 中文工作台交接（历史状态）
 
 延续用户的演示范围，依据 [ADR-0002](adr/0002-scripted-python-demo.md) 接入两个受控 Python 模板、Kubo 工件、独立容器验收与中文只读工作台。用户确认模型暂缓，后续接本机 agy；本轮所有运行均为 `mode=scripted`、`modelCalls=0`。以上 M1 交接保留为该轮历史，不将当前演示子集计为完整 M2、M3 或 P0 完成。
 
@@ -197,3 +197,60 @@ M0 的构建与依赖基础已通过；完整 M0 收尾尚未完成。M1—M4 �
 历史失败和验证范围保留：首次 `scripted-e2e.log` 在 Storage fixture 缺失新增余额区块字段时失败，尚未进入新 Python / 链上场景；修正后 `scripted-e2e-final.log` 中的 Python 测试当时仍有 6 项 Docker skip。随后 Makefile 显式设置 `RUN_EXECUTOR_DOCKER_TESTS=1`，按 `executor-entry-final.json` 中实际命令单独复跑，11 项全部 PASS / 0 skip，没有改写前述日志。首次 TypeScript、执行器与浏览器失败日志也均保留；`frontend-checks.json` 中尚未运行的历史 build / browser 行，由后续独立文件记录实际结果。
 
 限制：执行日志复核绑定的是本地可信驱动器记录、候选字节及冻结规则，不是 CPU 执行的密码学证明；JSON 二次哈希比较覆盖当前两个整数数组模板。上游静态路由的 Privy 构建 warning、Google 字体构建网络依赖与既有依赖告警仍在。无 live 模型、pending 恢复、RPC Indexer、Relay / MCP 本地适配或连续十次稳定性；未运行的完整验收项继续保持 NOT_RUN。下一步按演示需要接本机 agy，保留 scripted 备用路径。
+
+## 2026-10-10 真实本机 agy CLI 接入（本轮演示子集完成）
+
+用户本轮要求的真实 CLI 演示子集已完成；完整平台与课设报告不作为本轮实施前置条件。复用现有三角色、受控 Python 模板、Kubo、独立 Evaluator 和资金语义，保留原 scripted 备用路径；具体命令、实测与限制见 [LIVE_DEMO.md](LIVE_DEMO.md)。完整 M3 / P0 仍未完成。
+
+| 任务 / 范围 | 当前状态 | 已知结果与未运行项 |
+|---|---|---|
+| T-018 live 演示子集 | 子集完成，完整任务 IN_PROGRESS | 两个模板各一轮真实 agy 生成成功，原始请求/响应、usage、候选和公开测试已保存；完整原规格工具面仍不概括为完成 |
+| T-019—T-021 live 集成子集 | 子集完成，完整任务 IN_PROGRESS | job 7 / 8 各公开 4/4、独立私有 6/6 通过；各六笔交易、90/5/5 分账，经独立 RPC/Kubo 复核；25 项浏览器检查通过 |
+| 命令和证据入口 | 本轮子集完成 | `MODE=live`、`test-live`、`verify-live` 与独立 m3 目录已接入；首次 test-live 最后 verifier 参数失败、整体 exit 2 保留；修复后 `make verify-live` PASS，不重复模型或交易 |
+| AC-21 真实 Agent 成功 | PASS | 两个完整真实任务、实际候选来源与独立复核齐备；验收表现为 27 PASS / 0 FAIL / 13 NOT_RUN |
+| 完整 M3 / M4 / P0 与 P1 | 保持原状态 | 不将单次 CLI 或演示子集概括为原规格全部完成 |
+
+真实 CLI 探测记录在 `evidence/m3-20261010-agy/cli-probe/` 与 `cli-probe-stream/`。公开帮助显示 plan / sandbox 不能禁止全部工具；实际任务响应没有工具 step，未返回模型身份时 `reportedModel=null`，请求标签与实际身份分开。内部 CLI 原日志已保存到 gitignored `.runtime/agy-probe-private/` 且权限 0600，当前适配器的 raw stderr 私下保存到 `.runtime/agy-diagnostics/`；公开记录只含脱敏副本或状态/计数。未读取、复制或修改宿主认证、token、MCP 凭据，不升级 CLI 或修改全局工具配置，不覆盖历史日志。
+
+最终证据在 `evidence/m3-20261010-agy/`：`plugin-build-final` PASS，`adapter-tests-final` 24 PASS / 0 skip，最终前端类型/lint/生产 build PASS，`live-verify-final` PASS，`browser-live-final` 25 PASS / 0 console error，六张真实截图；`delivery-scan-final` 七个冻结基线与指定已知开发密钥扫描 PASS。真实任务 run 为 `c20d5816-fef4-46e1-9547-aedf44c6604b`（job 7）和 `d9bf0c2d-71d6-4b88-89db-005cca987d87`（job 8），各 CLI 生成一次，共十二笔交易/十二个工件引用。`historical-and-live-verify` 复核 scripted jobs 4 / 5 / 6 / 9 与 live jobs 7 / 8 全部通过。
+
+scripted 退款回归新建 job 9、run `d0830c6e-f2ab-4441-ab73-c258757eff93`，独立验收失败并真实全额退回 100 BOUNTY；原件保存在既有 m2 runs 根目录，不混入 live 统计。首次入口 `live-e2e-first` exit 2、首次浏览器筛选失败及 plugin 初次 TypeScript 失败日志均保留；本轮各次前端类型检查均 PASS。修复后独立分步验证，没有为修复末尾入口重发模型或已确认交易。Web 最终 Ctrl+C exit 130，`final-stop` 的 `make stop` exit 0，保留链、Kubo 卷、恢复材料及全部历史证据，源码与公开证据按 SOURCE/EVIDENCE 哈希清单归档。完整 Relay/Indexer/MCP、pending 恢复、连续十次稳定性、平台退出及重置/导出仍未完成，本轮不启动完整课设报告或其它未授权范围。
+
+## 2026-10-11 M4 完整轻量本地原型（最终收尾）
+
+用户随后明确要求补齐待实现功能并实测，同时限定“完整原型即可，不用太复杂”。本轮按 [ADR-0004](adr/0004-complete-local-prototype.md) 完成本地 Node Relay、RPC 索引、角色 MCP、浏览器钱包创建资助、独立执行验收、原任务恢复及证据导出；使用项目内文件原子保存状态，不引入 SQL、云平台或生产账户体系。核心合约、状态、权限和资金规则保持上游语义。上文各阶段状态是历史快照；下表为最新状态，DONE 指本轮授权的本地原型交付范围，原规格的未完成验收另列。
+
+| 任务 | 当前状态 | M4 已交付范围与边界 |
+| --- | --- | --- |
+| T-001—T-009 | DONE | 保留 M0/M1 部署与角色证据；本轮完整合约测试复跑 120 项通过，冻结上游基线核对通过 |
+| T-010—T-011 | DONE | 公共部署清单、编译 ABI 与工件 Schema 共用；实际 Kubo 上传取回校验，离线后按原工件恢复验收 |
+| T-012—T-013 | DONE | ADR-0004 以 Node 本地协调服务承接原型 Relay 职责；RPC 规范日志去重、checkpoint、回退重建和游标续读已实测。未声称新增了 Wrangler/Durable Objects 生产业务实现；完整跨环境重置仍见 AC-34 |
+| T-014—T-016 | DONE | 浏览器真实 create/budget/approve/fund、任务详情、报告与证据下载；两个冻结模板保持，CID 与内容哈希分别核对 |
+| T-017 | IN_PROGRESS | 原型 Docker 隔离与 RAM/pids/tmpfs 压力已验证；原规格完整路径/测试篡改与密钥泄漏验收 AC-23/26 尚未运行，历史演示 DONE 不等于这些完整验收完成 |
+| T-018—T-021 | DONE | 受控 scripted/live Provider、独立 Evaluator、按角色 MCP、市场/目录/运行页、取消与原 run 恢复完成；生成失败保持原候选/attempt 档案，取消只停止计算，不自动退款 |
+| T-022 | IN_PROGRESS | 原规格验收表为 37 PASS / 0 FAIL / 3 NOT_RUN；不得概括为全部验收完成 |
+| T-023 | DONE | Web/Relay 真实退出后，独立 CLI 仍以 RPC/Kubo 完成原已提交任务 |
+| T-024—T-026 | IN_PROGRESS | 原型负向控制、六交易恢复、证据导出、十次 scripted 与复现文档已交付；AC-23/26/34 及完整 P0 完成定义仍有缺口，没有执行删卷或完整新环境 reset |
+| X-001—X-005 | NOT_STARTED | P1 开放竞价、注册表、加密、公网等扩展不在本轮轻量原型范围 |
+
+最终入口为 [`final-summary.json`](../evidence/m4-20261011-prototype/final-summary.json)，启动与检查命令见 [PROTOTYPE.md](PROTOTYPE.md)。下表的路径均相对 `evidence/m4-20261011-prototype/`；不同检查入口可能覆盖同一行为，不相加为独立业务任务数。
+
+| 实际验证 | 最终结果 | 证据路径 |
+| --- | --- | --- |
+| 模块与控制单测、adapter/wallet、UI 控制 | 分别 34、29、7 项 PASS | `commands/modules-controls-final-102911116921.json`、`commands/adapter-wallet-controls-102636375572.json`、`commands/frontend-control-state-102224814493.json` |
+| 合约与实际 Docker 执行器 | 120、11 项 PASS；Docker 0 skip | `contracts-test.log`、`executor-test.log` |
+| HTTP 功能、运行控制 | 14、10 项 PASS | `http-controls-final/summary.json`、`runtime-control-concurrent-final/control-summary.json` |
+| RPC 索引与资源压力 | 4 项实际索引检查、3 项 RAM/pids/tmpfs 压力 PASS | `indexer/summary.json`、`pressure/summary.json` |
+| 六个广播中断点恢复 | create/budget/approve/fund/submit/complete 共 6 项 PASS；真实 SIGKILL 后核对原 hash/nonce | `recovery-final/recovery-summary.json` |
+| 连续 scripted 与真实 CLI | scripted jobs20—29：10/10；live jobs30—49：19/20，成功率 95% | `scripted-repetitions/summary.json`、`live-repetitions/summary.json` |
+| 浏览器实际闭环 | 10 项 PASS；沿用原 job19 恢复，不重新创建替代任务 | `browser/2026-10-11T09-39-30-439Z/browser-report.json` |
+| 工件离线恢复、平台退出 | 原候选恢复与独立 CLI 结算 PASS | `storage-recovery-final/summary.json`、`platform-exit/2026-10-11T10-08-17-128Z/summary.json` |
+| 交错任务资金、重复通知与拒绝退款 | jobs52/53 按本任务 Transfer 归因；job54 重复通知不启动验收，原 run 一次私验后全退 100；伪造 job36 完成消息不改变 Funded | `fund-attribution/summary.json`、`relay-refund-2026-10-11T10-21-46-357Z/summary.json` |
+| 最终 HTTP 响应样本 | 800/800 成功、0 错误，另 40 次预热；8 组中 7 组 P95 小于 1 秒，运行查询 5 并发 P95=1078.089740 ms，目标未全部达到 | `performance-final/summary.json`；前轮 `performance/summary.json` 另存，不合并择优 |
+| 构建与交付核对 | plugin build、前端 type/lint/build exit 0；基线与指定已知开发密钥扫描通过 | `commands/plugin-build-final-controls-102558650672.json`、`commands/frontend-typecheck-final-101412421497.json`、`commands/frontend-lint-controls-102223658518.json`、`commands/frontend-build-final-controls-101946869624.json`、`delivery-check-2026-10-11T10-33-21-190Z.json` |
+
+live 失败样本 job36 / run `819a7ac7-6d03-4d7c-9f40-1c227ba34715` 因实际 CLI 90 秒 watchdog 超时而未得到有效候选，保留原 FAIL、`usage=null`、链上 Funded 和 100 BOUNTY 托管，未结算。该样本不得为本批统计再恢复、重新生成或用新任务替换。`modelCalls` 是 CLI 生成次数；没有返回的模型身份、底层请求数与费用不补造。job54 首次检查遇到暂未取得回执而 FAIL，原件 `relay-refund-2026-10-11T10-18-29-634Z/summary.json` 保留，续检确认原交易后完成同一任务。
+
+完整原规格仍保留 AC-23（全面测试篡改/越界负向验收）、AC-26（完整角色及模型密钥泄漏验收）、AC-34（新环境 reset 后旧缓存/nonce/run/恢复材料隔离）为 NOT_RUN。当前路径限制、容器环境、已知开发密钥扫描和真实索引回退是各自已运行的检查，不能代替上述完整验收。以 [ACCEPTANCE_STATUS.json](ACCEPTANCE_STATUS.json) 为逐项状态来源；完整轻量原型完成不等于生产完成或原 SPEC 全部通过。
+
+本任务 Web/Relay 已分别退出，监听停止记录见 `application-stop.json`；`commands/final-stop-103406321855.json` 记录 `make stop` exit 0，只停止 Anvil/Kubo。未删容器数据卷、备份、认证或历史证据；部署清单、job36 未结算余额与恢复材料继续保留。

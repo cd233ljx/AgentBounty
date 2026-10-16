@@ -1,0 +1,16 @@
+{
+  "label": "frontend-lint-final",
+  "command": [
+    "../scripts/with-env.sh",
+    "npm",
+    "run",
+    "lint"
+  ],
+  "cwd": "frontend",
+  "startedAt": "2026-10-11T10:14:12.426076+00:00",
+  "finishedAt": "2026-10-11T10:14:16.849475+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/frontend-lint-final-101412426043.log",
+  "logSha256": "02bad4d694b18fc4e09f7b8c6b2109ad874486712e0a88ece59421baa1698e4a"
+}

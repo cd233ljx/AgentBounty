@@ -1,0 +1,5 @@
+{"stage":"RoleDenials","permissions":[{"role":"provider","tool":"complete_job","denied":true},{"role":"provider","tool":"reject_job","denied":true},{"role":"client","tool":"submit_work","denied":true},{"role":"evaluator","tool":"create_job","denied":true}]}
+{"stage":"Created","jobId":"17","transactionHash":"0xa656dd012363cf8f0d2e6575571c335bf014b9e7efa139dc40a2915105295e9f"}
+{"stage":"Funded","jobId":"17"}
+{"stage":"WorkerStarted","jobId":"17","runId":"67cbe4ce-0e67-47af-86b2-fbd1307fd3e7"}
+{"status":"FAIL","message":"independent worker must finish successfully\n\n'FAIL' !== 'PASS'\n"}

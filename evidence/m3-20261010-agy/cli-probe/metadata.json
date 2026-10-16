@@ -1,0 +1,35 @@
+{
+  "startedAt": "2026-10-10T14:07:21.095494+00:00",
+  "finishedAt": "2026-10-10T14:07:33.265331+00:00",
+  "durationSeconds": 12.17,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutBytes": 694,
+  "stderrBytes": 78,
+  "evidencePath": "/home/cd233/CODE/AgentBounty/evidence/m3-20261010-agy/cli-probe",
+  "workspaceFiles": [],
+  "stdoutTopLevelType": "dict",
+  "stdoutKeys": [
+    "conversation_id",
+    "status",
+    "response",
+    "duration_seconds",
+    "num_turns",
+    "structured_output",
+    "json_schema",
+    "usage"
+  ],
+  "usage": {
+    "input_tokens": 26913,
+    "output_tokens": 58,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 0,
+    "total_tokens": 26971
+  },
+  "num_turns": 2,
+  "structured_output": {
+    "solution": "{\"solution\": \"def solve(payload):\\n    return payload\"}"
+  },
+  "originalEvidencePath": "/home/cd233/CODE/AgentBounty/evidence/m3-20261010-agy-cli/probe-json-20261010T140721Z",
+  "archivedWorkspacePath": "/home/cd233/CODE/AgentBounty/evidence/m3-20261010-agy/cli-probe/empty-workspace"
+}

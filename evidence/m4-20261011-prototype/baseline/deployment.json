@@ -1,0 +1,40 @@
+{
+  "profile": "course-local",
+  "schemaVersion": "agentbounty.deployment.v1",
+  "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+  "chainId": 31337,
+  "genesisHash": "0xb51407d04dfa66ca9a0d68f25cafd09826ccd0eb14596f1b67e5c953601c6dc8",
+  "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+  "tokenAddress": "0xbdEd0D2bf404bdcBa897a74E6657f1f12e5C6fb6",
+  "tokenSymbol": "BOUNTY",
+  "tokenDecimals": 6,
+  "deployBlock": "2",
+  "deployBlockHash": "0xa2828f51e0b11aa9123f358f141e42bb361e1cea6803a9a54d31a53c26662b3b",
+  "deployTxHash": "0x584d96a803fdbaf4da6b7fceb3e51e97b3f1b4ad3d821f20bed1c86fe5d06354",
+  "escrowRuntimeCodeHash": "0x082fcf256ed82bf3ccc2fea5fdaaaef876847141358b25213a2393d784d76104",
+  "tokenRuntimeCodeHash": "0xc9adc3cbd9e8e6a728035cb575ed3a09ad7f0eb0f53dbe2841c3b5345e5606da",
+  "platformFeeBP": 500,
+  "evaluatorFeeBP": 500,
+  "treasuryAddress": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+  "ownerAddress": "0x0000000000000000000000000000000000000000",
+  "roles": {
+    "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "treasury": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "deployer": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+  },
+  "abiFileHash": {
+    "escrow": "e3ff9868169a41ffeecd7451003ad4487a8234b5f760d82db9ea086e21e98c06",
+    "token": "251c2cbdec5249fc89e8bd7f4f5202feeb0271ce801b2d2886a7aab11db74bbf"
+  },
+  "upstreamCommit": "6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+  "projectCommit": "6989a2e6b61f12540eb4e8cd9feb82f3a36b9c75",
+  "rpcPublicUrl": "http://127.0.0.1:8545",
+  "relayPublicUrl": "http://127.0.0.1:8787",
+  "storageGatewayUrl": "http://127.0.0.1:18081",
+  "ownerFreezeTxHash": "0x58beeea05e2cdd2ab5a003fba18e17f4cb7022eb31dd991b60d76bcbcd6742b6",
+  "tokenDeployTxHash": "0xb43612e7e6acfb442dddbdf2d34ae0665067de3202550d669046e9a9f88cde13",
+  "generatedAt": "2026-10-10T13:00:03.270Z",
+  "note": "Valueless local chain demonstration; Web/Relay/AI/evaluator services are not started."
+}

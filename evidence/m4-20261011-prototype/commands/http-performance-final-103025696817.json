@@ -1,0 +1,23 @@
+{
+  "label": "http-performance-final",
+  "command": [
+    "./scripts/with-env.sh",
+    "python",
+    "scripts/prototype-measure.py",
+    "--job-id",
+    "51",
+    "--run-id",
+    "cacbc94c-22c3-484a-82c7-0bac351cafe6",
+    "--samples",
+    "100",
+    "--output",
+    "evidence/m4-20261011-prototype/performance-final"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:30:25.696852+00:00",
+  "finishedAt": "2026-10-11T10:32:28.528257+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/http-performance-final-103025696817.log",
+  "logSha256": "8e25e5afa380bd764aadd77e23469dcf7885e643f4a3cc1eb1edfd5ccc5133e6"
+}

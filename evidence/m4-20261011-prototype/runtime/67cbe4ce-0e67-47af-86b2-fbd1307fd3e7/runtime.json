@@ -1,0 +1,10 @@
+{
+  "preparationId": "1dc10d4b-9627-4620-a8c1-0ea9af64ddb8",
+  "bootstrap": false,
+  "requestId": "mcp-flow-c95d8f63-b551-434c-8922-4e54f98fda7d",
+  "workerPid": null,
+  "cancelled": false,
+  "startedWorkers": 1,
+  "externalFunding": true,
+  "lastError": "Evaluator stopped without a confirmed result"
+}

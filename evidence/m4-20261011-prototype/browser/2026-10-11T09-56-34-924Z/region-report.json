@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "agentbounty.prototype.screenshot-regions.v1",
+  "mode": "read-only-native-elements",
+  "journalSource": "evidence/m4-20261011-prototype/browser/2026-10-11T09-39-30-439Z/creation-journals.json",
+  "startedAt": "2026-10-11T09:56:34.925Z",
+  "screenshots": [
+    {
+      "name": "region-create-confirmed-receipts",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/screenshots/region-create-confirmed-receipts.png",
+      "url": "http://127.0.0.1:3000/create",
+      "at": "2026-10-11T09:56:36.071Z",
+      "viewport": {
+        "width": 1150,
+        "height": 1400
+      },
+      "nativeElementBounds": {
+        "x": 586,
+        "y": 390.796875,
+        "width": 542,
+        "height": 815.78125
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "scope": {
+        "jobId": "19",
+        "sourceJournal": "evidence/m4-20261011-prototype/browser/2026-10-11T09-39-30-439Z/creation-journals.json"
+      },
+      "fixture": "public development account read-only EIP1193 fixture; archived confirmed journal restored"
+    },
+    {
+      "name": "region-job-candidate-source",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/screenshots/region-job-candidate-source.png",
+      "url": "http://127.0.0.1:3000/jobs/19",
+      "at": "2026-10-11T09:56:36.682Z",
+      "viewport": {
+        "width": 1150,
+        "height": 1400
+      },
+      "nativeElementBounds": {
+        "x": 22,
+        "y": 564.671875,
+        "width": 632.328125,
+        "height": 433.734375
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "scope": {
+        "jobId": "19",
+        "mode": "scripted"
+      },
+      "fixture": "public development account read-only EIP1193 fixture; archived confirmed journal restored"
+    },
+    {
+      "name": "region-live-run-events",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/screenshots/region-live-run-events.png",
+      "url": "http://127.0.0.1:3000/runs/9bf52ce4-75bb-484a-9a32-44937a8074ee",
+      "at": "2026-10-11T09:56:37.772Z",
+      "viewport": {
+        "width": 1150,
+        "height": 1400
+      },
+      "nativeElementBounds": {
+        "x": 22,
+        "y": 547.625,
+        "width": 632.328125,
+        "height": 875.1875
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "scope": {
+        "jobId": "44",
+        "runId": "9bf52ce4-75bb-484a-9a32-44937a8074ee",
+        "mode": "live",
+        "modelCalls": 1
+      },
+      "fixture": "public development account read-only EIP1193 fixture; archived confirmed journal restored"
+    },
+    {
+      "name": "region-independent-report",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/screenshots/region-independent-report.png",
+      "url": "http://127.0.0.1:3000/evidence/jobs/19",
+      "at": "2026-10-11T09:56:38.293Z",
+      "viewport": {
+        "width": 1150,
+        "height": 1400
+      },
+      "nativeElementBounds": {
+        "x": 22,
+        "y": 441.9375,
+        "width": 542,
+        "height": 570.625
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "scope": {
+        "jobId": "19",
+        "mode": "scripted",
+        "verified": true
+      },
+      "fixture": "public development account read-only EIP1193 fixture; archived confirmed journal restored"
+    },
+    {
+      "name": "region-actual-balances",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/screenshots/region-actual-balances.png",
+      "url": "http://127.0.0.1:3000/evidence/jobs/19",
+      "at": "2026-10-11T09:56:38.463Z",
+      "viewport": {
+        "width": 1150,
+        "height": 1400
+      },
+      "nativeElementBounds": {
+        "x": 586,
+        "y": 441.9375,
+        "width": 542,
+        "height": 636.078125
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "scope": {
+        "jobId": "19",
+        "mode": "scripted",
+        "verified": true
+      },
+      "fixture": "public development account read-only EIP1193 fixture; archived confirmed journal restored"
+    }
+  ],
+  "receipts": [
+    {
+      "step": "create",
+      "hash": "0x79f3e5d3ac0f4299e36137266f087533d7b8f9ea9904983cfe8ea1ad8516644c",
+      "blockNumber": "120"
+    },
+    {
+      "step": "budget",
+      "hash": "0x1dca06f4b6174f9b06b3288fe6d5b2dc9de833b9ffa476b1e763b0e16d580aa9",
+      "blockNumber": "121"
+    },
+    {
+      "step": "approve",
+      "hash": "0x49ee3c95cf95a0b540a8377515417af2495f6669606a081b8e23020de46acfa5",
+      "blockNumber": "122"
+    },
+    {
+      "step": "fund",
+      "hash": "0xfb95ff210b492aee1ec194d2544185aa817ee4a706ffbb1c920f262b887e1dda",
+      "blockNumber": "123"
+    }
+  ],
+  "errors": [],
+  "status": "PASS",
+  "finishedAt": "2026-10-11T09:56:38.464Z"
+}

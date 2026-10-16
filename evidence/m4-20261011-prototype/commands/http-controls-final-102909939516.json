@@ -1,0 +1,15 @@
+{
+  "label": "http-controls-final",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-http-check.mjs"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:29:09.939550+00:00",
+  "finishedAt": "2026-10-11T10:29:14.683155+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/http-controls-final-102909939516.log",
+  "logSha256": "76eee71d666b059f1792e4f780b93d27b9ad9e95a76c4a1441d7e13784ee7cfa"
+}

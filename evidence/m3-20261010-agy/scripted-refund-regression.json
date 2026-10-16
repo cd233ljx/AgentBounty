@@ -1,0 +1,13 @@
+{
+  "command": [
+    "make",
+    "demo-reject",
+    "MODE=scripted"
+  ],
+  "startedAt": "2026-10-10T14:23:33.220662+00:00",
+  "finishedAt": "2026-10-10T14:24:22.384823+00:00",
+  "durationSeconds": 49.164,
+  "exitCode": 0,
+  "result": "PASS",
+  "log": "scripted-refund-regression.log"
+}

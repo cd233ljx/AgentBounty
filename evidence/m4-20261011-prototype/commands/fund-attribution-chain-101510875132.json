@@ -1,0 +1,16 @@
+{
+  "label": "fund-attribution-chain",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-fund-attribution-check.mjs",
+    "--execute"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:15:10.875168+00:00",
+  "finishedAt": "2026-10-11T10:15:31.674618+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/fund-attribution-chain-101510875132.log",
+  "logSha256": "cddc52aa7710bf9bac7e6957c642f86acfb8667746f096e42363f2cf7238b7fe"
+}

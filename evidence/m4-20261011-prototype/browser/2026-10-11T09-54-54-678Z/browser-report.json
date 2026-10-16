@@ -1,0 +1,371 @@
+{
+  "schemaVersion": "agentbounty.prototype.browser.v1",
+  "startedAt": "2026-10-11T09:54:54.678Z",
+  "mode": "read-only",
+  "wallet": {
+    "kind": "Node-side public-development-account EIP1193 fixture",
+    "keysInBrowser": false,
+    "extensionVerified": false
+  },
+  "checks": [
+    {
+      "name": "real marketplace and state filter",
+      "status": "PASS",
+      "detail": {
+        "jobs": 24,
+        "sync": {
+          "blockNumber": "303",
+          "blockHash": "0x9fa9f07a1044665376c397b4ed720678124dd51d8b2f82ecc9c96d70378ecaa1",
+          "updatedAt": "2026-10-11T09:54:56.247Z",
+          "rebuilt": false,
+          "epoch": 1
+        }
+      }
+    },
+    {
+      "name": "wrong-chain wallet blocks preparation",
+      "status": "PASS",
+      "detail": {
+        "faultInjection": "eth_chainId=1; chain remains actual Anvil 31337"
+      }
+    },
+    {
+      "name": "EIP191 signature rejection",
+      "status": "NOT_RUN",
+      "reason": "PROTOTYPE_BROWSER_TRANSACTIONS is not enabled"
+    },
+    {
+      "name": "transaction rejection",
+      "status": "NOT_RUN",
+      "reason": "PROTOTYPE_BROWSER_TRANSACTIONS is not enabled"
+    },
+    {
+      "name": "four wallet transactions",
+      "status": "NOT_RUN",
+      "reason": "PROTOTYPE_BROWSER_TRANSACTIONS is not enabled"
+    },
+    {
+      "name": "provider scripted worker",
+      "status": "NOT_RUN",
+      "reason": "PROTOTYPE_BROWSER_TRANSACTIONS is not enabled"
+    },
+    {
+      "name": "actual candidate source and job history",
+      "status": "PASS",
+      "detail": {
+        "jobId": "44",
+        "runId": "9bf52ce4-75bb-484a-9a32-44937a8074ee"
+      }
+    },
+    {
+      "name": "actual independent evidence, settlement, and JSON export",
+      "status": "PASS",
+      "detail": {
+        "jobId": "44",
+        "exportPath": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/agentbounty-job-44-evidence.json",
+        "cases": {
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "timedOut": 0
+        },
+        "missing": []
+      }
+    },
+    {
+      "name": "actual rejected evidence and refund",
+      "status": "PASS",
+      "detail": {
+        "jobId": "9",
+        "cases": {
+          "total": 6,
+          "passed": 2,
+          "failed": 4,
+          "timedOut": 0
+        }
+      }
+    },
+    {
+      "name": "actual participant directory and task history",
+      "status": "PASS",
+      "detail": {
+        "jobs": 49
+      }
+    },
+    {
+      "name": "actual mode navigation and responsive marketplace",
+      "status": "PASS",
+      "detail": {
+        "width": {
+          "body": 390,
+          "viewport": 390
+        }
+      }
+    },
+    {
+      "name": "safe source rendering and local-only requests",
+      "status": "PASS",
+      "detail": {
+        "pageErrors": 0,
+        "externalRequests": 0,
+        "fixtureWalletOnly": true
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01-marketplace",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/screenshots/01-marketplace.png",
+      "url": "http://127.0.0.1:3000/jobs",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-10-11T09:54:56.178Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet"
+    },
+    {
+      "name": "05-task-candidate-source",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/screenshots/05-task-candidate-source.png",
+      "url": "http://127.0.0.1:3000/jobs/44",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-10-11T09:54:58.197Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet",
+      "jobId": "44",
+      "runId": "9bf52ce4-75bb-484a-9a32-44937a8074ee",
+      "mode": "live"
+    },
+    {
+      "name": "04-existing-run-timeline",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/screenshots/04-existing-run-timeline.png",
+      "url": "http://127.0.0.1:3000/runs/9bf52ce4-75bb-484a-9a32-44937a8074ee",
+      "viewport": {
+        "width": 1440,
+        "height": 1150
+      },
+      "at": "2026-10-11T09:54:59.124Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet",
+      "jobId": "44",
+      "runId": "9bf52ce4-75bb-484a-9a32-44937a8074ee",
+      "mode": "live"
+    },
+    {
+      "name": "06-independent-evidence-settlement",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/screenshots/06-independent-evidence-settlement.png",
+      "url": "http://127.0.0.1:3000/evidence/jobs/44",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-10-11T09:54:59.836Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet",
+      "jobId": "44",
+      "verified": true
+    },
+    {
+      "name": "07-rejected-evidence-refund",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/screenshots/07-rejected-evidence-refund.png",
+      "url": "http://127.0.0.1:3000/evidence/jobs/9",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-10-11T09:55:00.816Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet",
+      "jobId": "9",
+      "mode": "scripted",
+      "verified": true
+    },
+    {
+      "name": "08-agent-directory",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/screenshots/08-agent-directory.png",
+      "url": "http://127.0.0.1:3000/agents",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-10-11T09:55:01.666Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet"
+    },
+    {
+      "name": "08-provider-task-history",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/screenshots/08-provider-task-history.png",
+      "url": "http://127.0.0.1:3000/agents/0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-10-11T09:55:02.960Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet",
+      "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "jobs": 49
+    },
+    {
+      "name": "09-demo-mode-navigation",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/screenshots/09-demo-mode-navigation.png",
+      "url": "http://127.0.0.1:3000/demo",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-10-11T09:55:03.472Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet"
+    },
+    {
+      "name": "10-responsive-marketplace",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/screenshots/10-responsive-marketplace.png",
+      "url": "http://127.0.0.1:3000/jobs",
+      "at": "2026-10-11T09:55:04.064Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "blockedExternal": [],
+  "walletRequests": [
+    {
+      "at": "2026-10-11T09:54:55.530Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:54:55.556Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:54:56.665Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:54:56.677Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:54:56.914Z",
+      "method": "eth_requestAccounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:54:56.927Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:54:56.958Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:54:56.970Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:54:57.629Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:54:57.642Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:54:58.366Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:54:58.381Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:54:59.276Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:54:59.290Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:55:00.217Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:55:00.228Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:55:00.982Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:55:00.996Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:55:01.806Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:55:01.817Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:55:03.122Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:55:03.135Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:55:03.636Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:55:03.649Z",
+      "method": "eth_chainId",
+      "role": "client"
+    }
+  ],
+  "creationJournalPath": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/creation-journals.json",
+  "transactionHashes": [],
+  "finishedAt": "2026-10-11T09:55:04.111Z",
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "notRun": 4
+  }
+}

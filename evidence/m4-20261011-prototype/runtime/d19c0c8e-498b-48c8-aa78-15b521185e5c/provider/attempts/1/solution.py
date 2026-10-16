@@ -1,0 +1,11 @@
+def solve(value):
+    if not value:
+        return []
+    sorted_intervals = sorted(value, key=lambda x: (x[0], x[1]))
+    result = []
+    for start, end in sorted_intervals:
+        if result and start <= result[-1][1]:
+            result[-1][1] = max(result[-1][1], end)
+        else:
+            result.append([start, end])
+    return result

@@ -1,0 +1,15 @@
+{
+  "label": "ui-native-regions",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-screenshot-regions.mjs"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T09:56:34.880558+00:00",
+  "finishedAt": "2026-10-11T09:56:38.567163+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/ui-native-regions-095634880516.log",
+  "logSha256": "00a0d9f51aafdeeac80e9d5491ddcda75c9d7e891489c14b702e546e0ba427e4"
+}

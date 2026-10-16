@@ -1,0 +1,9 @@
+{
+  "preparationId": "83f537fd-1a99-4922-9656-679de721bd4b",
+  "bootstrap": true,
+  "requestId": "c754acfd-2474-4d43-a3c2-7ec00ecfe30c",
+  "workerPid": null,
+  "cancelled": false,
+  "startedWorkers": 0,
+  "externalFunding": false
+}

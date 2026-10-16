@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/cd233/.nvm/versions/node/v22.23.2/bin/node",
+    "/home/cd233/CODE/AgentBounty/plugin/dist/local/prototype/runtime.js",
+    "resume",
+    "f85be01b-24b1-4f50-9cd9-81aba2880317"
+  ],
+  "code": 0,
+  "signal": null,
+  "pid": 1222891
+}

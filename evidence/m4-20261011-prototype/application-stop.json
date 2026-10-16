@@ -1,0 +1,42 @@
+{
+  "startedAt": "2026-10-11 10:34:06 UTC",
+  "finishedAt": "2026-10-11 10:34:06 UTC",
+  "before": {
+    "chunk_id": "cb5a4a",
+    "wall_time_seconds": 0.000025213,
+    "exit_code": 0,
+    "original_token_count": 78,
+    "output": "State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                       \nLISTEN 0      511        127.0.0.1:3000      0.0.0.0:*    users:((\"next-server (v1\",pid=1221708,fd=21))\nLISTEN 0      511        127.0.0.1:8787      0.0.0.0:*    users:((\"node\",pid=1229527,fd=29))           \n"
+  },
+  "stopped": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "b48030",
+        "wall_time_seconds": 0.048374416,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "0eb520",
+        "wall_time_seconds": 0.047159729,
+        "exit_code": 130,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  ],
+  "after": {
+    "chunk_id": "e50ee5",
+    "wall_time_seconds": 0.000025282,
+    "exit_code": 0,
+    "original_token_count": 16,
+    "output": "State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\n"
+  },
+  "method": "Ctrl+C only to this task's own verified Web and Relay sessions",
+  "retains": "No Compose down; chain/storage data retained"
+}

@@ -1,0 +1,18 @@
+{
+  "label": "mcp-original-verification",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "plugin/dist/local/prototype/mcp-flow.js",
+    "--inspect-existing",
+    "17",
+    "67cbe4ce-0e67-47af-86b2-fbd1307fd3e7"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T09:33:55.718629+00:00",
+  "finishedAt": "2026-10-11T09:33:58.908040+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/mcp-original-verification-093355718571.log",
+  "logSha256": "b8f5db9a8318ab966bc4f2d75b1578fab0bd76236e660f26292c6a19049b9de1"
+}

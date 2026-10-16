@@ -1,0 +1,16 @@
+{
+  "label": "plugin-build-recovery-funds",
+  "command": [
+    "../scripts/with-env.sh",
+    "npm",
+    "run",
+    "build"
+  ],
+  "cwd": "plugin",
+  "startedAt": "2026-10-11T10:06:55.352665+00:00",
+  "finishedAt": "2026-10-11T10:07:02.607729+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/plugin-build-recovery-funds-100655352632.log",
+  "logSha256": "c3109f3a8085c2e108f078396344d07de5e7f533eab7fa71f303d627abeed5c7"
+}

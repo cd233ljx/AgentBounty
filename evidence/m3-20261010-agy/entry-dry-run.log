@@ -1,0 +1,7 @@
+cd contracts && ../scripts/with-env.sh forge build --offline
+cd plugin && ../scripts/with-env.sh npm run build
+./scripts/with-env.sh node plugin/dist/local/deploy.js
+./scripts/with-env.sh node plugin/dist/local/deploy.js --seed
+./scripts/with-env.sh node --test plugin/dist/local/agy.test.js plugin/dist/local/live-schema.test.js
+./scripts/with-env.sh node plugin/dist/local/live.js all
+./scripts/with-env.sh node plugin/dist/local/verify-scripted.js all --mode live

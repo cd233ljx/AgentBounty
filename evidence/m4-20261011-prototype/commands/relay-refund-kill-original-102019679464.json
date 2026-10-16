@@ -1,0 +1,17 @@
+{
+  "label": "relay-refund-kill-original",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "--input-type=module",
+    "-e",
+    "import assert from \"node:assert/strict\"; import {readFile} from \"node:fs/promises\"; import {LocalWalletAdapter} from \"./plugin/dist/local/wallet.js\"; const pid=1217643; const args=await readFile(\"/proc/\"+pid+\"/cmdline\",\"utf8\"); assert(args.includes(\"/plugin/dist/local/prototype/runtime.js\") && args.includes(\"run-new\") && args.includes(\"reject\")); const wallet=await LocalWalletAdapter.fromManifest({role:\"client\"}); const receipt=await wallet.publicClient.waitForTransactionReceipt({hash:\"0x7820f369efad093b7a57c482ceb74abb801670a8da9135b92c37d6ada604bded\",timeout:20000,pollingInterval:250}); assert.equal(receipt.status,\"success\"); process.kill(-pid,\"SIGKILL\"); console.log(JSON.stringify({pid,signal:\"SIGKILL\",transactionHash:receipt.transactionHash,blockNumber:String(receipt.blockNumber),status:receipt.status}));"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:20:19.679515+00:00",
+  "finishedAt": "2026-10-11T10:20:20.410608+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/relay-refund-kill-original-102019679464.log",
+  "logSha256": "defe2f8be524aae4136faf9dadc9eb80edbcac559a471c1f2c189ecc4bd7f8d1"
+}

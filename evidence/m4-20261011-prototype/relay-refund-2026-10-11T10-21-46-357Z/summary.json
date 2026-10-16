@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "agentbounty.relay-refund-check.v1",
+  "startedAt": "2026-10-11T10:21:46.360Z",
+  "finishedAt": "2026-10-11T10:22:01.336Z",
+  "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+  "mode": "scripted",
+  "modelCalls": 0,
+  "observations": [
+    {
+      "name": "AC-28 repeated actual submit notifications are idempotent and do not launch evaluation",
+      "passed": true,
+      "scope": "Explicit Runtime controls evaluation; Relay notices have no automatic dispatcher",
+      "jobId": "54",
+      "runId": "f85be01b-24b1-4f50-9cd9-81aba2880317",
+      "submitHash": "0x7820f369efad093b7a57c482ceb74abb801670a8da9135b92c37d6ada604bded",
+      "eventLogIndex": 0,
+      "original": {
+        "status": 200,
+        "body": {
+          "id": "signed:fd6589ee-22df-45b7-bc96-f0eb30e3969e",
+          "type": "job:submitted",
+          "jobId": "54",
+          "address": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "data": {
+            "message": "",
+            "verifiedChainClaim": true
+          },
+          "transactionHash": "0x7820f369efad093b7a57c482ceb74abb801670a8da9135b92c37d6ada604bded",
+          "logIndex": 0,
+          "blockNumber": "332",
+          "blockHash": "0xd931f687bc2fb74666553d7d29623e6cd19b40c5fee7bb39b0110845a09d3249",
+          "seq": 271,
+          "source": "signed",
+          "at": "2026-10-11T10:21:46.867Z"
+        }
+      },
+      "duplicate": {
+        "status": 200,
+        "body": {
+          "id": "signed:fd6589ee-22df-45b7-bc96-f0eb30e3969e",
+          "type": "job:submitted",
+          "jobId": "54",
+          "address": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "data": {
+            "message": "",
+            "verifiedChainClaim": true
+          },
+          "transactionHash": "0x7820f369efad093b7a57c482ceb74abb801670a8da9135b92c37d6ada604bded",
+          "logIndex": 0,
+          "blockNumber": "332",
+          "blockHash": "0xd931f687bc2fb74666553d7d29623e6cd19b40c5fee7bb39b0110845a09d3249",
+          "seq": 271,
+          "source": "signed",
+          "at": "2026-10-11T10:21:46.867Z"
+        }
+      },
+      "repeatedClaim": {
+        "status": 200,
+        "body": {
+          "id": "signed:e9c8be5c-b82e-4cea-958b-d87d6ae16e11",
+          "type": "job:submitted",
+          "jobId": "54",
+          "address": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "data": {
+            "message": "",
+            "verifiedChainClaim": true
+          },
+          "transactionHash": "0x7820f369efad093b7a57c482ceb74abb801670a8da9135b92c37d6ada604bded",
+          "logIndex": 0,
+          "blockNumber": "332",
+          "blockHash": "0xd931f687bc2fb74666553d7d29623e6cd19b40c5fee7bb39b0110845a09d3249",
+          "seq": 272,
+          "source": "signed",
+          "at": "2026-10-11T10:21:46.933Z"
+        }
+      },
+      "paused": {
+        "at": "2026-10-11T10:21:46.770Z",
+        "blockNumber": "332",
+        "nonces": {
+          "client": 219,
+          "provider": 53,
+          "evaluator": 51
+        },
+        "balances": {
+          "client": "5500000000",
+          "provider": "4320000000",
+          "evaluator": "240000000",
+          "treasury": "240000000",
+          "escrow": "200000000"
+        }
+      },
+      "afterNotices": {
+        "at": "2026-10-11T10:21:49.449Z",
+        "blockNumber": "332",
+        "nonces": {
+          "client": 219,
+          "provider": 53,
+          "evaluator": 51
+        },
+        "balances": {
+          "client": "5500000000",
+          "provider": "4320000000",
+          "evaluator": "240000000",
+          "treasury": "240000000",
+          "escrow": "200000000"
+        }
+      },
+      "privateExecutionAbsent": true
+    },
+    {
+      "name": "M4 known wrong candidate resumes the same run once and independently rejects with full refund",
+      "passed": true,
+      "jobId": "54",
+      "runId": "f85be01b-24b1-4f50-9cd9-81aba2880317",
+      "before": {
+        "at": "2026-10-11T10:21:46.739Z",
+        "blockNumber": "327",
+        "nonces": {
+          "client": 215,
+          "provider": 52,
+          "evaluator": 51
+        },
+        "balances": {
+          "client": "5600000000",
+          "provider": "4320000000",
+          "evaluator": "240000000",
+          "treasury": "240000000",
+          "escrow": "100000000"
+        }
+      },
+      "after": {
+        "at": "2026-10-11T10:22:00.523Z",
+        "blockNumber": "333",
+        "nonces": {
+          "client": 219,
+          "provider": 53,
+          "evaluator": 52
+        },
+        "balances": {
+          "client": "5600000000",
+          "provider": "4320000000",
+          "evaluator": "240000000",
+          "treasury": "240000000",
+          "escrow": "100000000"
+        }
+      },
+      "nonces4_1_1": true,
+      "uniqueTransactionHashes": 6,
+      "evaluationCount": 1,
+      "originalSubmitHash": "0x7820f369efad093b7a57c482ceb74abb801670a8da9135b92c37d6ada604bded",
+      "rejectHash": "0x15588b4214ff7ad9cc4bda8e7256274df494d4c0c5ad334ec4a0fb1dcbf18d5b",
+      "privateSummary": {
+        "total": 6,
+        "passed": 2,
+        "failed": 4,
+        "timedOut": 0
+      },
+      "fundAttribution": {
+        "schemaVersion": "agentbounty.fund-attribution.v1",
+        "verified": true,
+        "jobId": "54",
+        "fundTransactionHash": "0x102f712dc90f9b04c7c4572bea22599cb57ff4e701e2849e5a45c136f3da0abe",
+        "settlementTransactionHash": "0x15588b4214ff7ad9cc4bda8e7256274df494d4c0c5ad334ec4a0fb1dcbf18d5b",
+        "transfers": [
+          {
+            "phase": "fund",
+            "transactionHash": "0x102f712dc90f9b04c7c4572bea22599cb57ff4e701e2849e5a45c136f3da0abe",
+            "blockNumber": "331",
+            "logIndex": 0,
+            "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "to": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+            "valueBaseUnits": "100000000"
+          },
+          {
+            "phase": "reject",
+            "transactionHash": "0x15588b4214ff7ad9cc4bda8e7256274df494d4c0c5ad334ec4a0fb1dcbf18d5b",
+            "blockNumber": "333",
+            "logIndex": 0,
+            "from": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+            "to": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "valueBaseUnits": "100000000"
+          }
+        ],
+        "jobAttributedDelta": {
+          "client": "0",
+          "provider": "0",
+          "evaluator": "0",
+          "treasury": "0",
+          "escrow": "0"
+        },
+        "windowDelta": {
+          "client": "0",
+          "provider": "0",
+          "evaluator": "0",
+          "treasury": "0",
+          "escrow": "0"
+        },
+        "otherActivityDelta": {
+          "client": "0",
+          "provider": "0",
+          "evaluator": "0",
+          "treasury": "0",
+          "escrow": "0"
+        },
+        "windowContainsOtherActivity": false,
+        "escrowLiability": {
+          "fundedBaseUnits": "100000000",
+          "releasedBaseUnits": "100000000",
+          "remainingBaseUnits": "0"
+        }
+      },
+      "publicEvidenceVerified": true
+    },
+    {
+      "name": "AC-19 forged completed claims are rejected while the original failed live job stays Funded",
+      "passed": true,
+      "jobId": "36",
+      "runId": "819a7ac7-6d03-4d7c-9f40-1c227ba34715",
+      "beforeStatus": "Funded",
+      "afterStatus": "Funded",
+      "attempts": [
+        {
+          "transactionHash": "0x7820f369efad093b7a57c482ceb74abb801670a8da9135b92c37d6ada604bded",
+          "status": 409,
+          "error": {
+            "code": "CHAIN_STATE_MISMATCH",
+            "message": "事件类型或任务编号不一致。",
+            "retryable": false,
+            "requestId": "8f3bf67a-28ea-4d72-a63e-1c3d650c8aa5"
+          }
+        },
+        {
+          "transactionHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "status": 503,
+          "error": {
+            "code": "INTERNAL_ERROR",
+            "message": "本地服务暂时不可用，请检查服务状态和原请求记录。",
+            "retryable": true,
+            "requestId": "5f850a7b-36b4-4a24-98fc-9f38ebb761e0"
+          }
+        }
+      ],
+      "settlement": null,
+      "originalFailureArchiveSha256": "cd83d90bda4b075fe2d24c9b176eef646a3f0bc52c8cac284ed76776114a0808",
+      "originalFailureArchiveUnchanged": true
+    }
+  ],
+  "status": "PASS",
+  "continuation": {
+    "runId": "f85be01b-24b1-4f50-9cd9-81aba2880317",
+    "sameOriginalSubmitHash": "0x7820f369efad093b7a57c482ceb74abb801670a8da9135b92c37d6ada604bded",
+    "beforeSnapshotSource": "Independent historical RPC read at the original archived balanceBeforeBlock; no replacement task is created"
+  },
+  "runId": "f85be01b-24b1-4f50-9cd9-81aba2880317",
+  "jobId": "54"
+}

@@ -1,0 +1,19 @@
+{
+  "label": "platform-exit",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-platform-exit.mjs",
+    "--relay-pid",
+    "1197518",
+    "--web-pid",
+    "1197329"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:08:16.772078+00:00",
+  "finishedAt": "2026-10-11T10:08:34.350348+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/platform-exit-100816772045.log",
+  "logSha256": "e95351d03c74635877a66f7a61b51bc0c5c6fb2b01969c31ca272ba7e6f48d6a"
+}

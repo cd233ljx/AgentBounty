@@ -1,0 +1,15 @@
+{
+  "label": "plugin-typecheck",
+  "command": [
+    "../scripts/with-env.sh",
+    "./node_modules/.bin/tsc",
+    "--noEmit"
+  ],
+  "cwd": "plugin",
+  "startedAt": "2026-10-11T09:44:05.907209+00:00",
+  "finishedAt": "2026-10-11T09:44:12.698639+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/plugin-typecheck-094405907173.log",
+  "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

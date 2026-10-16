@@ -1,0 +1,25 @@
+{
+  "label": "final-module-checks",
+  "command": [
+    "./scripts/with-env.sh",
+    "env",
+    "RUN_PROTOTYPE_MCP_READONLY=1",
+    "node",
+    "--test",
+    "plugin/dist/local/prototype/auth.test.js",
+    "plugin/dist/local/prototype/execution-cache.test.js",
+    "plugin/dist/local/prototype/indexer.test.js",
+    "plugin/dist/local/prototype/journal.test.js",
+    "plugin/dist/local/prototype/mcp.stdio.test.js",
+    "plugin/dist/local/prototype/runtime-control.test.js",
+    "plugin/dist/local/prototype/server.test.js",
+    "plugin/dist/local/fund-attribution.test.js"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:14:30.369425+00:00",
+  "finishedAt": "2026-10-11T10:14:34.819800+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/final-module-checks-101430369391.log",
+  "logSha256": "29206ced0524a4bcec01e4bdebcefcf72a9e769de3c22977a53b3fe87d3a6b5a"
+}

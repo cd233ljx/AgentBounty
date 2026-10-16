@@ -1,0 +1,240 @@
+{
+  "schemaVersion": "agentbounty.prototype.browser.v1",
+  "startedAt": "2026-10-11T09:35:37.690Z",
+  "mode": "real-local-transactions-and-scripted",
+  "wallet": {
+    "kind": "Node-side public-development-account EIP1193 fixture",
+    "keysInBrowser": false,
+    "extensionVerified": false
+  },
+  "checks": [
+    {
+      "name": "real marketplace and state filter",
+      "status": "PASS",
+      "detail": {
+        "jobs": 14,
+        "sync": {
+          "blockNumber": "119",
+          "blockHash": "0x1e9a9efa039c51f8945e175f35630abc6b6168c1740d557e17fd47a78e6cf581",
+          "updatedAt": "2026-10-11T09:35:39.349Z",
+          "rebuilt": false,
+          "epoch": 1
+        }
+      }
+    },
+    {
+      "name": "wrong-chain wallet blocks preparation",
+      "status": "PASS",
+      "detail": {
+        "faultInjection": "eth_chainId=1; chain remains actual Anvil 31337"
+      }
+    },
+    {
+      "name": "EIP191 signature rejection preserves creation state",
+      "status": "PASS",
+      "detail": {
+        "faultInjection": "personal_sign rejection",
+        "sentTransactions": 0
+      }
+    },
+    {
+      "name": "prepare actual template without model calls",
+      "status": "PASS",
+      "detail": {
+        "templateId": "dedupe-stable-v1"
+      }
+    },
+    {
+      "name": "transaction rejection allows retry without broadcast",
+      "status": "PASS",
+      "detail": {
+        "faultInjection": "eth_sendTransaction rejection",
+        "sentTransactions": 0
+      }
+    },
+    {
+      "name": "four real wallet transactions and reload recovery",
+      "status": "FAIL",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('alert').filter({ hasText: '未收到原交易哈希' }) to be visible\u001b[22m\n"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01-marketplace",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-35-37-690Z/screenshots/01-marketplace.png",
+      "url": "http://127.0.0.1:3000/jobs",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-10-11T09:35:39.284Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet"
+    },
+    {
+      "name": "02-create-prepared",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-35-37-690Z/screenshots/02-create-prepared.png",
+      "url": "http://127.0.0.1:3000/create",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-10-11T09:35:41.390Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet",
+      "templateId": "dedupe-stable-v1"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "blockedExternal": [],
+  "walletRequests": [
+    {
+      "at": "2026-10-11T09:35:38.664Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:38.691Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:39.738Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:39.750Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:39.995Z",
+      "method": "eth_requestAccounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:40.009Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:40.038Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:40.051Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:40.199Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:40.216Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:40.231Z",
+      "method": "personal_sign",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:40.401Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:40.417Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:40.431Z",
+      "method": "personal_sign",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:41.429Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:41.446Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:41.532Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:41.563Z",
+      "method": "eth_sendTransaction",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:41.701Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:41.722Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:41.793Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:41.808Z",
+      "method": "eth_sendTransaction",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:42.029Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:42.041Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:42.244Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:42.259Z",
+      "method": "eth_accounts",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:42.318Z",
+      "method": "eth_chainId",
+      "role": "client"
+    },
+    {
+      "at": "2026-10-11T09:35:42.334Z",
+      "method": "eth_sendTransaction",
+      "role": "client"
+    }
+  ],
+  "failure": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('alert').filter({ hasText: '未收到原交易哈希' }) to be visible\u001b[22m\n",
+  "finishedAt": "2026-10-11T09:36:12.264Z",
+  "summary": {
+    "passed": 5,
+    "failed": 1,
+    "notRun": 0
+  }
+}

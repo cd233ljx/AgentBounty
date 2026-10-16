@@ -1,0 +1,56 @@
+(node:1224318) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/cd233/CODE/AgentBounty/frontend/src/lib/prototype-view-state.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/cd233/CODE/AgentBounty/frontend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# Subtest: completed chain job permits only original Fault verification after worker exits
+ok 1 - completed chain job permits only original Fault verification after worker exits
+  ---
+  duration_ms: 0.793192
+  type: 'test'
+  ...
+# Subtest: completed Fault while worker is active cannot be resumed or recreated
+ok 2 - completed Fault while worker is active cannot be resumed or recreated
+  ---
+  duration_ms: 0.120616
+  type: 'test'
+  ...
+# Subtest: cancel request cannot expose resume while original process is exiting
+ok 3 - cancel request cannot expose resume while original process is exiting
+  ---
+  duration_ms: 0.113982
+  type: 'test'
+  ...
+# Subtest: cancelled original run is resumable only after actual worker exit
+ok 4 - cancelled original run is resumable only after actual worker exit
+  ---
+  duration_ms: 0.1635
+  type: 'test'
+  ...
+# Subtest: successful completed and actually rejected terminal runs expose no new execution
+ok 5 - successful completed and actually rejected terminal runs expose no new execution
+  ---
+  duration_ms: 0.140521
+  type: 'test'
+  ...
+# Subtest: unknown worker activity does not authorize Fault recovery
+ok 6 - unknown worker activity does not authorize Fault recovery
+  ---
+  duration_ms: 0.122293
+  type: 'test'
+  ...
+# Subtest: an existing Funded Fault cannot expose a fresh start when control fields are missing
+ok 7 - an existing Funded Fault cannot expose a fresh start when control fields are missing
+  ---
+  duration_ms: 0.16308
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11.854291

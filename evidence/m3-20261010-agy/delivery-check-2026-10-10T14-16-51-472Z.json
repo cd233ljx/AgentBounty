@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "agentbounty.delivery-scan.v1",
+  "checkedAt": "2026-10-10T14:16:51.472Z",
+  "baselineChecks": [
+    {
+      "path": "contracts/src/AgenticJobEscrow.sol",
+      "sha256": "8e2f405821273dd193455bbf765e94358ac1897319791af9a1db3d9c745d4e7e",
+      "result": "PASS"
+    },
+    {
+      "path": "contracts/src/SigilGateHook.sol",
+      "sha256": "9d7337ef95a18c03a240309e214a22cb97771bbc4c7039d3ccddc3cc392810de",
+      "result": "PASS"
+    },
+    {
+      "path": "contracts/test/AgenticJobEscrow.t.sol",
+      "sha256": "8efd095d95075d8f25c18af9ff792aa58d858f8ee3361b339e48cd8cb08d30b0",
+      "result": "PASS"
+    },
+    {
+      "path": "contracts/test/SigilGateHook.t.sol",
+      "sha256": "1979064ca1321673871ce6561321d4e4ed851dfb0c83c62e37638b3341693ad0",
+      "result": "PASS"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "35714dda9c38f5324e8ba2d1a5a22e1fd7197be25d81bb53b6183d637452a2a9",
+      "result": "PASS"
+    },
+    {
+      "path": "plugin/package-lock.json",
+      "sha256": "1bcaac2d8f58eda0b59df3c6141c35e3b01df4c15ef6814ccae301189787e1e4",
+      "result": "PASS"
+    },
+    {
+      "path": "relay/package-lock.json",
+      "sha256": "07032f5a928c336e3a2fb4e40175d3bcdc6cae8c5001a398589fc05ede34555b",
+      "result": "PASS"
+    }
+  ],
+  "secretScan": {
+    "paths": [
+      "frontend/.next/static",
+      "evidence/m1-20261010-chain",
+      "evidence/m2-20261010-demo",
+      "evidence/m3-20261010-agy",
+      "recovery",
+      "deployments",
+      "packages/shared/abi"
+    ],
+    "files": 445,
+    "bytes": 14960176,
+    "knownDevelopmentKeys": 5,
+    "mnemonicChecked": true,
+    "hits": [],
+    "result": "PASS"
+  },
+  "limitations": [
+    "Only known public development private keys/mnemonic were scanned; this is not a general secret detector.",
+    "Available frontend static assets, M1/scripted/live evidence including public CLI probe files, recovery, deployment and ABI were checked; host credentials were never read."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "label": "ui-funds-final-readonly",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-browser-check.mjs"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:16:56.892746+00:00",
+  "finishedAt": "2026-10-11T10:17:08.100394+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/ui-funds-final-readonly-101656892712.log",
+  "logSha256": "fd3649eadf544d1a0a245ee0c0d49484cfb7781b6b1deae6955766f5b23861ce"
+}

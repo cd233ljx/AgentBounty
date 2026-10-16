@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "agentbounty.complete-local-prototype-summary.v1",
+  "createdAtUtc": "2026-10-11T10:41:16.732673+00:00",
+  "implementationStatus": "COMPLETE_LOCAL_PROTOTYPE",
+  "scope": "仅127.0.0.1、Anvil31337、无价值BOUNTY；文件持久Relay/索引、角色MCP、浏览器交易、独立验收与原任务恢复。",
+  "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+  "independentCheckSuites": {
+    "contracts": 120,
+    "executor": 11,
+    "modules": 34,
+    "adapterWallet": 29,
+    "httpFunctional": 14,
+    "runtimeControl": 10,
+    "uiControl": 7,
+    "indexer": 4,
+    "broadcastRecovery": 6,
+    "pressure": 3,
+    "browser": 10
+  },
+  "countPolicy": "检查入口可能重叠，不相加为独立业务任务；同任务失败后续检保留原失败和原job/run。",
+  "scripted": {
+    "attempted": 10,
+    "passed": 10,
+    "failed": 0,
+    "jobIds": [
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29"
+    ]
+  },
+  "live": {
+    "attempted": 20,
+    "passed": 19,
+    "failed": 1,
+    "successRate": 0.95,
+    "jobIds": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49"
+    ],
+    "retainedFailure": {
+      "jobId": "36",
+      "runId": "819a7ac7-6d03-4d7c-9f40-1c227ba34715",
+      "reason": "实际CLI 90秒watchdog超时，未生成有效候选，原任务保持Funded，无结算；未以替代运行覆盖。",
+      "usage": null
+    }
+  },
+  "httpPerformance": {
+    "requests": 800,
+    "successful": 800,
+    "errors": 0,
+    "p95TargetUnderMs": 1000,
+    "groups": 8,
+    "p95GroupsPassed": 7,
+    "missedGroups": [
+      {
+        "path": "/runs/cacbc94c-22c3-484a-82c7-0bac351cafe6",
+        "concurrency": 5,
+        "requests": 100,
+        "success": 100,
+        "errors": 0,
+        "medianMs": 946.963107213378,
+        "p95Ms": 1078.089740127325,
+        "maxMs": 1353.6006226204336,
+        "meanMs": 950.9615315543488,
+        "windowSeconds": 19.19590524211526,
+        "observedRequestsPerSecond": 5.209444344442944,
+        "p95TargetUnder1000Ms": false
+      }
+    ],
+    "policy": "最后源码版本独立800请求，另40次预热；前轮800保留，不合并或择优。"
+  },
+  "originalSpecificationAcceptance": {
+    "pass": 37,
+    "fail": 0,
+    "notRun": 3
+  },
+  "originalSpecificationNotRun": [
+    "AC-23",
+    "AC-26",
+    "AC-34"
+  ],
+  "services": "本任务Web、Relay监听已停止；make stop仅停Anvil与Kubo，保留数据。",
+  "sources": {
+    "contracts": {
+      "path": "evidence/m4-20261011-prototype/contracts-test.log",
+      "sha256": "13e102c7f5b0fa0b535ce9b4e36e1b2908c04df8631dd90eea55191f80bfd7b7"
+    },
+    "executor": {
+      "path": "evidence/m4-20261011-prototype/executor-test.log",
+      "sha256": "86651e50643626f1d0a7132cbd0e07e20213b1e0cb0e4b977dff1b73bc7684c0"
+    },
+    "modules": {
+      "path": "evidence/m4-20261011-prototype/commands/modules-controls-final-102911116921.json",
+      "sha256": "cad344fadcf6b78b1a9a14af274aaaee6fce268c7b7c320d75b74386ffe3d783"
+    },
+    "adapterWallet": {
+      "path": "evidence/m4-20261011-prototype/commands/adapter-wallet-controls-102636375572.json",
+      "sha256": "f738ddfee73b5557dd05c56352e9ee126a6ec7211093a2c37f65017f730cc470"
+    },
+    "httpFunctional": {
+      "path": "evidence/m4-20261011-prototype/http-controls-final/summary.json",
+      "sha256": "de02fe2292a190d4a904e770402ecbf6f474b7f33dad116072ede7b6e86d12bd"
+    },
+    "runtimeControl": {
+      "path": "evidence/m4-20261011-prototype/runtime-control-concurrent-final/control-summary.json",
+      "sha256": "1bdfc9aff24c92811b644035f2b4e5fd1071fe29e8d02850ae066d58a65fe6df"
+    },
+    "uiControl": {
+      "path": "evidence/m4-20261011-prototype/commands/frontend-control-state-102224814493.json",
+      "sha256": "f3441d388c9decf5ed12066b7e31e00c5f3b68d69505873e249a07a910ed90a5"
+    },
+    "indexer": {
+      "path": "evidence/m4-20261011-prototype/indexer/summary.json",
+      "sha256": "2c276b5af89b493ffe8675cf6b8c065a3a29782d34bfb1325986fd1a80fdd9df"
+    },
+    "broadcastRecovery": {
+      "path": "evidence/m4-20261011-prototype/recovery-final/recovery-summary.json",
+      "sha256": "463b7d2365ba5941acc418f7b1f61f61a1d4cc126136fd503638ae352fd9c308"
+    },
+    "pressure": {
+      "path": "evidence/m4-20261011-prototype/pressure/summary.json",
+      "sha256": "b6314441d24d847ef91fd5e1581b391bfd0d5acf9cd2a83b16bba10d1874b0c9"
+    },
+    "scripted": {
+      "path": "evidence/m4-20261011-prototype/scripted-repetitions/summary.json",
+      "sha256": "7e6d7df7fede1043451cc1abcc56ce32a4f83fd4342903b22b5d2ba9b0bcd43b"
+    },
+    "live": {
+      "path": "evidence/m4-20261011-prototype/live-repetitions/summary.json",
+      "sha256": "33b7d118600aea73e1dbb7651eb8a6051895fb6cdd94cfb675d3b2d86766a3aa"
+    },
+    "httpPerformance": {
+      "path": "evidence/m4-20261011-prototype/performance-final/summary.json",
+      "sha256": "16e64edbfda552342cbfb6641b6ce269e536f4814291a08679ccc74716228f85"
+    },
+    "previousHttpPerformance": {
+      "path": "evidence/m4-20261011-prototype/performance/summary.json",
+      "sha256": "81e36cc5496e955f552bdf5a6cc473cd0887b76f94180728006fb61bb20917ed"
+    },
+    "storageRecovery": {
+      "path": "evidence/m4-20261011-prototype/storage-recovery-final/summary.json",
+      "sha256": "53820fdfe6c9796737e476806e2a524223e6a1bbb0af3f2216e2d3968f618d80"
+    },
+    "platformExit": {
+      "path": "evidence/m4-20261011-prototype/platform-exit/2026-10-11T10-08-17-128Z/summary.json",
+      "sha256": "34cd7f831652bdb64309a7a0d096fac982a2cedff9c402f58af35cb2d397f8a8"
+    },
+    "fundAttribution": {
+      "path": "evidence/m4-20261011-prototype/fund-attribution/summary.json",
+      "sha256": "6843cf8c328ee02ea4c704fbb3e7aea0929ba9d69278df3f1c68492f0bc8abaa"
+    },
+    "relayRefundFinal": {
+      "path": "evidence/m4-20261011-prototype/relay-refund-2026-10-11T10-21-46-357Z/summary.json",
+      "sha256": "9028acdb46d76300d2a31e4ea42efb5be5d507639ba885a02b3153c7479ec2bc"
+    },
+    "relayRefundFirstFailure": {
+      "path": "evidence/m4-20261011-prototype/relay-refund-2026-10-11T10-18-29-634Z/summary.json",
+      "sha256": "1d7f87297925af2e04bc84b24077d9a1360932d8c95ca62d9ddf1c7c32e31213"
+    },
+    "browser": {
+      "path": "evidence/m4-20261011-prototype/browser/2026-10-11T09-39-30-439Z/browser-report.json",
+      "sha256": "2570f3dc8cf8e9f636ad062832740a2f132940152b4ad437503215092d19d5c3"
+    },
+    "failedRunBrowser": {
+      "path": "evidence/m4-20261011-prototype/browser/2026-10-11T10-27-58-407Z/fault-browser-report.json",
+      "sha256": "0142902d2b9ac36410bd24a1ebaa1892d9cec5354c219e489c2f704059d9996c"
+    },
+    "deliveryScan": {
+      "path": "evidence/m4-20261011-prototype/delivery-check-2026-10-11T10-33-21-190Z.json",
+      "sha256": "1915b9639a389775ce1792c6f26c07fc545acf802dc7a51eac604830f088d474"
+    },
+    "frontendBuild": {
+      "path": "evidence/m4-20261011-prototype/commands/frontend-build-final-controls-101946869624.json",
+      "sha256": "095a1668c39d1a096db4ac6f017dcd38d7db887ef0fdf0f82ce02e2db817ef2a"
+    },
+    "frontendType": {
+      "path": "evidence/m4-20261011-prototype/commands/frontend-typecheck-final-101412421497.json",
+      "sha256": "11ca1efa0920f06f48b9aff6e5a6a9753f16351269fd40442de1766f11b1630a"
+    },
+    "frontendLint": {
+      "path": "evidence/m4-20261011-prototype/commands/frontend-lint-controls-102223658518.json",
+      "sha256": "020b40d3cd9b5bc6db16ce37a12efac86b56ced1f317666cdfc134a4cd48d920"
+    },
+    "pluginBuild": {
+      "path": "evidence/m4-20261011-prototype/commands/plugin-build-final-controls-102558650672.json",
+      "sha256": "71c865aca0b299a5aa308016805df8e0459de45dc8b646cd0fce08a5df08fe97"
+    },
+    "applicationStop": {
+      "path": "evidence/m4-20261011-prototype/application-stop.json",
+      "sha256": "0ebb409c00a8f6b4080bbce1b5587806ea58ad8a46afa7857bea864fb1fede9a"
+    },
+    "dependencyStop": {
+      "path": "evidence/m4-20261011-prototype/commands/final-stop-103406321855.json",
+      "sha256": "80843b69248bd45f9a678130c6d6d6fc47e8e7618655bc8991e82bf3be759dd2"
+    }
+  },
+  "thesis": {
+    "docx": "docs/thesis/output/AgentBounty_系统设计论文_原型实测完善版.docx",
+    "pdf": "docs/thesis/output/AgentBounty_系统设计论文_原型实测完善版.pdf",
+    "pages": 178,
+    "chapterCjkCharacters": 64206,
+    "figures": 59,
+    "tables": 77,
+    "references": 35,
+    "automaticDocumentQc": "PASS",
+    "qcCommandRecord": "evidence/m4-20261011-prototype/commands/thesis-qc-final-105739310523.json",
+    "docxSha256": "326c75d1ed728e35da4aed7933e73984d04c5d3eb7bf5becd38ab3d4484cbd04",
+    "pdfSha256": "9cb0cbc833dd5480765ab67481db2beb750e891389892a51e63b3b09e2b00f6f",
+    "manualVisualQc": "PASS",
+    "deliveryManifest": "docs/thesis/DELIVERY_MANIFEST.json"
+  }
+}

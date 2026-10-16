@@ -1,0 +1,15 @@
+
+> frontend@0.1.0 lint
+> eslint
+
+
+/home/cd233/CODE/AgentBounty/frontend/src/components/upstream-job-page.tsx
+    3:25  warning  'useCallback' is defined but never used               @typescript-eslint/no-unused-vars
+   76:28  warning  'encryptionReady' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  137:9   warning  'status' is assigned a value but never used           @typescript-eslint/no-unused-vars
+
+/home/cd233/CODE/AgentBounty/frontend/src/lib/websocket.ts
+  132:3  warning  '_timeoutMs' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 4 problems (0 errors, 4 warnings)
+

@@ -1,0 +1,623 @@
+{
+  "schemaVersion": "agentbounty.prototype-repetitions.v1",
+  "mode": "scripted",
+  "startedAt": "2026-10-11T09:40:51.978585+00:00",
+  "finishedAt": "2026-10-11T09:43:11.386721+00:00",
+  "plannedPerTemplate": 5,
+  "planned": 10,
+  "cases": [
+    {
+      "number": 1,
+      "templateId": "dedupe-stable-v1",
+      "mode": "scripted",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "dedupe-stable-v1",
+        "success",
+        "scripted"
+      ],
+      "startedAt": "2026-10-11T09:40:51.978727+00:00",
+      "finishedAt": "2026-10-11T09:41:05.703173+00:00",
+      "commandSeconds": 13.724466645158827,
+      "exitCode": 0,
+      "runId": "8bc9323d-d536-4e0a-9140-fa277ae78180",
+      "log": "evidence/m4-20261011-prototype/scripted-repetitions/01-dedupe-stable-v1.log",
+      "logSha256": "66dc576ccc341fa93a4237a3a1836a5f7c49718fb51694faa82290a178f4a323",
+      "source": "evidence/m4-20261011-prototype/runtime/8bc9323d-d536-4e0a-9140-fa277ae78180/evidence.json",
+      "sourceSha256": "95e2ca015ec3f5bb2f4fdc792fbc39390c01101016300c346349b38119f4b754",
+      "jobId": "20",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 0,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 8.815,
+      "balanceBefore": {
+        "client": "9000000000",
+        "provider": "1350000000",
+        "evaluator": "75000000",
+        "treasury": "75000000",
+        "escrow": "0"
+      },
+      "balanceAfter": {
+        "client": "8900000000",
+        "provider": "1440000000",
+        "evaluator": "80000000",
+        "treasury": "80000000",
+        "escrow": "0"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreiahpgcchxx2x2qxw32hvqyt6zwaclhmo67fu4rbmpggmvt34652x4",
+        "reason": "0x20b4eefd4345f7c5b8c532dbc6a3176737ad683a519d1df2f3e544ad17e2a66d",
+        "decodedReason": "0x20b4eefd4345f7c5b8c532dbc6a3176737ad683a519d1df2f3e544ad17e2a66d",
+        "transactionHash": "0x65f86cff51a1b6da8e3d6a4bb955da5cdf188936cf9d5e54865b60569a7e63e0",
+        "verified": true
+      },
+      "model": null,
+      "passed": true
+    },
+    {
+      "number": 2,
+      "templateId": "merge-intervals-v1",
+      "mode": "scripted",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "merge-intervals-v1",
+        "success",
+        "scripted"
+      ],
+      "startedAt": "2026-10-11T09:41:05.704334+00:00",
+      "finishedAt": "2026-10-11T09:41:19.649748+00:00",
+      "commandSeconds": 13.945427854079753,
+      "exitCode": 0,
+      "runId": "a2d2ad9f-08c9-4d5e-9eaf-6bb8a900a08a",
+      "log": "evidence/m4-20261011-prototype/scripted-repetitions/02-merge-intervals-v1.log",
+      "logSha256": "426b406589183dc505865fe6a7111ee26af1fd9e545fb20c48a52d0e789390b8",
+      "source": "evidence/m4-20261011-prototype/runtime/a2d2ad9f-08c9-4d5e-9eaf-6bb8a900a08a/evidence.json",
+      "sourceSha256": "b72372c31366f8e43c35136439cdf10f98390253bfec583b7e33fbee06ff4629",
+      "jobId": "21",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 0,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 8.966,
+      "balanceBefore": {
+        "client": "8900000000",
+        "provider": "1440000000",
+        "evaluator": "80000000",
+        "treasury": "80000000",
+        "escrow": "0"
+      },
+      "balanceAfter": {
+        "client": "8800000000",
+        "provider": "1530000000",
+        "evaluator": "85000000",
+        "treasury": "85000000",
+        "escrow": "0"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreib4nkyiyaq4353jbbllelj4mwcvo6rgmcvy7447ylhycrnmwomo54",
+        "reason": "0x665f0d6abe7b2183fd266545ad35de4a6956e9f6a5cd683d20317e0548328024",
+        "decodedReason": "0x665f0d6abe7b2183fd266545ad35de4a6956e9f6a5cd683d20317e0548328024",
+        "transactionHash": "0xa47a85d0c49b53a1a693aeb250f6b1d4260a25204f555e853208d6648ca6e618",
+        "verified": true
+      },
+      "model": null,
+      "passed": true
+    },
+    {
+      "number": 3,
+      "templateId": "dedupe-stable-v1",
+      "mode": "scripted",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "dedupe-stable-v1",
+        "success",
+        "scripted"
+      ],
+      "startedAt": "2026-10-11T09:41:19.651235+00:00",
+      "finishedAt": "2026-10-11T09:41:33.776585+00:00",
+      "commandSeconds": 14.125361581332982,
+      "exitCode": 0,
+      "runId": "82b544d7-4b8e-4742-bb73-c2a08a5a977f",
+      "log": "evidence/m4-20261011-prototype/scripted-repetitions/03-dedupe-stable-v1.log",
+      "logSha256": "940e3843e87eb932829fc253a46df0555547e3c6658bf5327905579f206cb4c7",
+      "source": "evidence/m4-20261011-prototype/runtime/82b544d7-4b8e-4742-bb73-c2a08a5a977f/evidence.json",
+      "sourceSha256": "d4994ea19fec9bb51f8e5ab6f2551a13f7bfe60539f666bda54d6f5ca088e7ad",
+      "jobId": "22",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 0,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 9.129,
+      "balanceBefore": {
+        "client": "8800000000",
+        "provider": "1530000000",
+        "evaluator": "85000000",
+        "treasury": "85000000",
+        "escrow": "0"
+      },
+      "balanceAfter": {
+        "client": "8700000000",
+        "provider": "1620000000",
+        "evaluator": "90000000",
+        "treasury": "90000000",
+        "escrow": "0"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreic73xstzcs7gpz447zvfqo7x273wb6tp6xvokigilhdgzp4vpc2xu",
+        "reason": "0x315ebda03dea811f92cf4d9307c2c43613dc86ab33a0f487933751cbcb253458",
+        "decodedReason": "0x315ebda03dea811f92cf4d9307c2c43613dc86ab33a0f487933751cbcb253458",
+        "transactionHash": "0xa33249d322736e213d132dae101ee6ecb9ad7c9920e78ef75e9c8c583c9dd593",
+        "verified": true
+      },
+      "model": null,
+      "passed": true
+    },
+    {
+      "number": 4,
+      "templateId": "merge-intervals-v1",
+      "mode": "scripted",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "merge-intervals-v1",
+        "success",
+        "scripted"
+      ],
+      "startedAt": "2026-10-11T09:41:33.778540+00:00",
+      "finishedAt": "2026-10-11T09:41:47.821311+00:00",
+      "commandSeconds": 14.042784065008163,
+      "exitCode": 0,
+      "runId": "8fa0192a-95a0-4747-ad0f-9645b60af948",
+      "log": "evidence/m4-20261011-prototype/scripted-repetitions/04-merge-intervals-v1.log",
+      "logSha256": "978affdda40496ee728a5c17e1ae5733b56bc3442bf423ed9c334253a6a6af7e",
+      "source": "evidence/m4-20261011-prototype/runtime/8fa0192a-95a0-4747-ad0f-9645b60af948/evidence.json",
+      "sourceSha256": "6f9188591f81d1b8839e0010bdcbe4fcc958aee9402df94b549e99ecf3c486b0",
+      "jobId": "23",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 0,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 9.045,
+      "balanceBefore": {
+        "client": "8700000000",
+        "provider": "1620000000",
+        "evaluator": "90000000",
+        "treasury": "90000000",
+        "escrow": "0"
+      },
+      "balanceAfter": {
+        "client": "8600000000",
+        "provider": "1710000000",
+        "evaluator": "95000000",
+        "treasury": "95000000",
+        "escrow": "0"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreifsx6dvtogd44bqnx3slyc73362ulzxl4tiaw7uwdeqm5i3nwni7e",
+        "reason": "0x90ad74ccead0c27f06f979c0f61cdc062025018c38ed24b7e58adbe5afca6a46",
+        "decodedReason": "0x90ad74ccead0c27f06f979c0f61cdc062025018c38ed24b7e58adbe5afca6a46",
+        "transactionHash": "0xaf20ae142b1ca59e95cb90c335a00e0ca957b8e5c0ac8d5a239b8faa2c3dd63a",
+        "verified": true
+      },
+      "model": null,
+      "passed": true
+    },
+    {
+      "number": 5,
+      "templateId": "dedupe-stable-v1",
+      "mode": "scripted",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "dedupe-stable-v1",
+        "success",
+        "scripted"
+      ],
+      "startedAt": "2026-10-11T09:41:47.823472+00:00",
+      "finishedAt": "2026-10-11T09:42:01.743659+00:00",
+      "commandSeconds": 13.920188700314611,
+      "exitCode": 0,
+      "runId": "25a76737-4699-4843-9882-6c73059d5e13",
+      "log": "evidence/m4-20261011-prototype/scripted-repetitions/05-dedupe-stable-v1.log",
+      "logSha256": "4ca00a61b6a8ea198ccd51ff07cf0a731ea1f512696af4ac038b5a63e8b47bb9",
+      "source": "evidence/m4-20261011-prototype/runtime/25a76737-4699-4843-9882-6c73059d5e13/evidence.json",
+      "sourceSha256": "3bd0218c8090fcd3cfa05f6b2b483fcbb21c46ccd2dfcdc0cb77701bea11d001",
+      "jobId": "24",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 0,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 8.965,
+      "balanceBefore": {
+        "client": "8600000000",
+        "provider": "1710000000",
+        "evaluator": "95000000",
+        "treasury": "95000000",
+        "escrow": "0"
+      },
+      "balanceAfter": {
+        "client": "8500000000",
+        "provider": "1800000000",
+        "evaluator": "100000000",
+        "treasury": "100000000",
+        "escrow": "0"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreid5nh7reybuf33xp6kdh42vl34x4pv34audlh4mni5nr6g3kqo3wi",
+        "reason": "0x6987419b675efd84bdfbc0422c133311471f2ae85f6e46eaae11ec184da74c1a",
+        "decodedReason": "0x6987419b675efd84bdfbc0422c133311471f2ae85f6e46eaae11ec184da74c1a",
+        "transactionHash": "0xa7da900627f7594f47b63bbd299562c5d028ffb5465d97fcacddd5bc6a0cd263",
+        "verified": true
+      },
+      "model": null,
+      "passed": true
+    },
+    {
+      "number": 6,
+      "templateId": "merge-intervals-v1",
+      "mode": "scripted",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "merge-intervals-v1",
+        "success",
+        "scripted"
+      ],
+      "startedAt": "2026-10-11T09:42:01.744486+00:00",
+      "finishedAt": "2026-10-11T09:42:15.644514+00:00",
+      "commandSeconds": 13.900047913193703,
+      "exitCode": 0,
+      "runId": "5237ec50-1d92-446f-a412-49853e58e8a5",
+      "log": "evidence/m4-20261011-prototype/scripted-repetitions/06-merge-intervals-v1.log",
+      "logSha256": "fc72ef1428431d132f71e0d918d581960b9fce4a33ed9bb90c64e6d75c38dd72",
+      "source": "evidence/m4-20261011-prototype/runtime/5237ec50-1d92-446f-a412-49853e58e8a5/evidence.json",
+      "sourceSha256": "7113b499f42dea81d83a002254338060b594ed83783cd8ded18561e0786637f9",
+      "jobId": "25",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 0,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 8.915,
+      "balanceBefore": {
+        "client": "8500000000",
+        "provider": "1800000000",
+        "evaluator": "100000000",
+        "treasury": "100000000",
+        "escrow": "0"
+      },
+      "balanceAfter": {
+        "client": "8400000000",
+        "provider": "1890000000",
+        "evaluator": "105000000",
+        "treasury": "105000000",
+        "escrow": "0"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreifx5fghnazg5dvb4kgyian7raqenscjdmpzriscllijwbtniyeviy",
+        "reason": "0x6ab1401647a615d1cd03c5792972ba1b6fff8660b57bdbaf0aa418b824866e54",
+        "decodedReason": "0x6ab1401647a615d1cd03c5792972ba1b6fff8660b57bdbaf0aa418b824866e54",
+        "transactionHash": "0x97fbae0d81cf6e20edfbdfc0a68c563380c22f5705a7603741de39a5d76c815c",
+        "verified": true
+      },
+      "model": null,
+      "passed": true
+    },
+    {
+      "number": 7,
+      "templateId": "dedupe-stable-v1",
+      "mode": "scripted",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "dedupe-stable-v1",
+        "success",
+        "scripted"
+      ],
+      "startedAt": "2026-10-11T09:42:15.646776+00:00",
+      "finishedAt": "2026-10-11T09:42:29.527106+00:00",
+      "commandSeconds": 13.880344056058675,
+      "exitCode": 0,
+      "runId": "f4c68301-2ede-4720-8861-442459076f98",
+      "log": "evidence/m4-20261011-prototype/scripted-repetitions/07-dedupe-stable-v1.log",
+      "logSha256": "c57b927c9b2e3ebdf8e0da881e06cd50d3013f4102678662571cd75723934a90",
+      "source": "evidence/m4-20261011-prototype/runtime/f4c68301-2ede-4720-8861-442459076f98/evidence.json",
+      "sourceSha256": "e24c83a21f369ff137eb3306ea1afef678c61aa0d0022aefee800c3dbec36cec",
+      "jobId": "26",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 0,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 8.887,
+      "balanceBefore": {
+        "client": "8400000000",
+        "provider": "1890000000",
+        "evaluator": "105000000",
+        "treasury": "105000000",
+        "escrow": "0"
+      },
+      "balanceAfter": {
+        "client": "8300000000",
+        "provider": "1980000000",
+        "evaluator": "110000000",
+        "treasury": "110000000",
+        "escrow": "0"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreibwhkcdhbxhgoosipvgtu4e3gupruf5wgdsgxi4vylanrhtarnhva",
+        "reason": "0xae776bf0f4922c3c5e7ee67a7f6c172d6ae0905c7ebc035ae9c41d836f1fcad5",
+        "decodedReason": "0xae776bf0f4922c3c5e7ee67a7f6c172d6ae0905c7ebc035ae9c41d836f1fcad5",
+        "transactionHash": "0x2b6208e350b615a40446f4efa65f2ba64b91de8689838fb0538808ea3c2c239a",
+        "verified": true
+      },
+      "model": null,
+      "passed": true
+    },
+    {
+      "number": 8,
+      "templateId": "merge-intervals-v1",
+      "mode": "scripted",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "merge-intervals-v1",
+        "success",
+        "scripted"
+      ],
+      "startedAt": "2026-10-11T09:42:29.528208+00:00",
+      "finishedAt": "2026-10-11T09:42:43.525513+00:00",
+      "commandSeconds": 13.997321083210409,
+      "exitCode": 0,
+      "runId": "2c8a3b0a-4f61-439d-b17b-32ad69730bd4",
+      "log": "evidence/m4-20261011-prototype/scripted-repetitions/08-merge-intervals-v1.log",
+      "logSha256": "570ac4ba55745dc8c0e388b6c3b7981192c7a605bb8b2b45f9ff1c20e77e6921",
+      "source": "evidence/m4-20261011-prototype/runtime/2c8a3b0a-4f61-439d-b17b-32ad69730bd4/evidence.json",
+      "sourceSha256": "54e7e932d996687b57cbcb439cd0abdca51c8452f31fa2f16e8b9db8d6515156",
+      "jobId": "27",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 0,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 9.025,
+      "balanceBefore": {
+        "client": "8300000000",
+        "provider": "1980000000",
+        "evaluator": "110000000",
+        "treasury": "110000000",
+        "escrow": "0"
+      },
+      "balanceAfter": {
+        "client": "8200000000",
+        "provider": "2070000000",
+        "evaluator": "115000000",
+        "treasury": "115000000",
+        "escrow": "0"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreicd4jofoitclc2ez3czeuvddpqkhy6fgbaphdqymp7znwmafnrmoi",
+        "reason": "0x58abe32077bc7be39f2fd95e8170f4d20619109a9a8b046e5f9d570e718ffd94",
+        "decodedReason": "0x58abe32077bc7be39f2fd95e8170f4d20619109a9a8b046e5f9d570e718ffd94",
+        "transactionHash": "0x08bb16f31dbbe484d31e02f9270204bcee0f7f033dc4d0132012b2d221bdf4cf",
+        "verified": true
+      },
+      "model": null,
+      "passed": true
+    },
+    {
+      "number": 9,
+      "templateId": "dedupe-stable-v1",
+      "mode": "scripted",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "dedupe-stable-v1",
+        "success",
+        "scripted"
+      ],
+      "startedAt": "2026-10-11T09:42:43.528072+00:00",
+      "finishedAt": "2026-10-11T09:42:57.330773+00:00",
+      "commandSeconds": 13.802711396943778,
+      "exitCode": 0,
+      "runId": "1c971d60-f96c-4f73-85e3-a7e0010c76d6",
+      "log": "evidence/m4-20261011-prototype/scripted-repetitions/09-dedupe-stable-v1.log",
+      "logSha256": "786f23bd20e09145239d7b90e71e921d378478aa83da960e3c2d0ebb3a24e017",
+      "source": "evidence/m4-20261011-prototype/runtime/1c971d60-f96c-4f73-85e3-a7e0010c76d6/evidence.json",
+      "sourceSha256": "39b7e85d8e23888f4a54d6fa139ccb0c9dc1de4ee897d6f919f0b79814a41dcf",
+      "jobId": "28",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 0,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 8.853,
+      "balanceBefore": {
+        "client": "8200000000",
+        "provider": "2070000000",
+        "evaluator": "115000000",
+        "treasury": "115000000",
+        "escrow": "0"
+      },
+      "balanceAfter": {
+        "client": "8100000000",
+        "provider": "2160000000",
+        "evaluator": "120000000",
+        "treasury": "120000000",
+        "escrow": "0"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreiazbs53plwnoblzjdvklp4bfesvnmr3qwdycmv2lgsd26ifopcw4e",
+        "reason": "0x97d280d3f063d88f699a06bd8909368f065042553c332b7084814dc3ac510ef1",
+        "decodedReason": "0x97d280d3f063d88f699a06bd8909368f065042553c332b7084814dc3ac510ef1",
+        "transactionHash": "0xca76fad6cf01483169dd9eaf7c95215a03169dc4a85618db1b1fe454b3f29b1b",
+        "verified": true
+      },
+      "model": null,
+      "passed": true
+    },
+    {
+      "number": 10,
+      "templateId": "merge-intervals-v1",
+      "mode": "scripted",
+      "command": [
+        "./scripts/with-env.sh",
+        "node",
+        "plugin/dist/local/prototype/runtime.js",
+        "run-new",
+        "merge-intervals-v1",
+        "success",
+        "scripted"
+      ],
+      "startedAt": "2026-10-11T09:42:57.333404+00:00",
+      "finishedAt": "2026-10-11T09:43:11.384279+00:00",
+      "commandSeconds": 14.050884784664959,
+      "exitCode": 0,
+      "runId": "798b7e05-0ce4-4da4-8226-b48f18da64d0",
+      "log": "evidence/m4-20261011-prototype/scripted-repetitions/10-merge-intervals-v1.log",
+      "logSha256": "bf7a35418227b84c1696a01b39edf14e4d3f516b75da9e77aee2eeb86f8f029a",
+      "source": "evidence/m4-20261011-prototype/runtime/798b7e05-0ce4-4da4-8226-b48f18da64d0/evidence.json",
+      "sourceSha256": "64a3518c9b6d20e738582f15344b36f5f1c4fbb4c606a600bf2a256fedd2eb89",
+      "jobId": "29",
+      "status": "PASS",
+      "stage": "Completed",
+      "modelCalls": 0,
+      "publicTests": null,
+      "privateTests": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "transactions": 6,
+      "uniqueTransactionHashes": 6,
+      "businessSeconds": 9.047,
+      "balanceBefore": {
+        "client": "8100000000",
+        "provider": "2160000000",
+        "evaluator": "120000000",
+        "treasury": "120000000",
+        "escrow": "0"
+      },
+      "balanceAfter": {
+        "client": "8000000000",
+        "provider": "2250000000",
+        "evaluator": "125000000",
+        "treasury": "125000000",
+        "escrow": "0"
+      },
+      "failure": null,
+      "settlement": {
+        "reportCid": "bafkreigkpdpvrmpg5l3vkawn75nhwei32gsuphd5nte2wlkxiwezt4olkq",
+        "reason": "0xc93c916c036aaaf9d8c84cb36f21221760dee04e659ca1270a87f3f85285500d",
+        "decodedReason": "0xc93c916c036aaaf9d8c84cb36f21221760dee04e659ca1270a87f3f85285500d",
+        "transactionHash": "0xf4734dc89d8eb6918e7f739e44a3d64caf9713db3e66bbbfceafd2b54181a15f",
+        "verified": true
+      },
+      "model": null,
+      "passed": true
+    }
+  ],
+  "status": "PASS",
+  "sampling": "All scheduled jobs, alternating frozen templates; no omitted failed attempts or automatic retries.",
+  "passed": 10
+}

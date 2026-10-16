@@ -1,0 +1,27 @@
+[
+  {
+    "file": "fig6-8-repeats.png",
+    "description": "30次独立重复任务的运行区间与外层命令总耗时",
+    "source": "docs/thesis/prototype-experiment-data.json；scripted-repetitions与live-repetitions"
+  },
+  {
+    "file": "fig6-9-recovery.png",
+    "description": "六个真实中断点的恢复耗时及资金检查结果",
+    "source": "evidence/m4-20261011-prototype/recovery-final/recovery-summary.json"
+  },
+  {
+    "file": "fig6-10-pressure.png",
+    "description": "内存、进程数与临时目录三类真实资源压力结果",
+    "source": "evidence/m4-20261011-prototype/pressure/summary.json"
+  },
+  {
+    "file": "fig6-11-http.png",
+    "description": "四类只读HTTP路由在两种并发下的实测响应耗时",
+    "source": "evidence/m4-20261011-prototype/performance-final/summary.json"
+  },
+  {
+    "file": "fig6-12-generations.png",
+    "description": "20次真实生成的CLI调用次数与输入输出Token",
+    "source": "docs/thesis/prototype-experiment-data.json；live-repetitions"
+  }
+]

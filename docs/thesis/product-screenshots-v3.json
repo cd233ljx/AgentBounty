@@ -1,0 +1,680 @@
+{
+  "schemaVersion": "agentbounty.thesis.product-screenshots.v3",
+  "selection": "Actual product frames; figures 18-25. Original capture batches preserved. Run figure uses separately completed live job44; other selected task frames use original browser job19.",
+  "screenshots": [
+    {
+      "name": "01-marketplace",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/01-marketplace.png",
+      "url": "http://127.0.0.1:3000/jobs",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-10-11T09:54:28.536Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/01-marketplace.png",
+      "selectedPath": "docs/thesis/figures/fig5-18-market.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/browser-report.json",
+      "sha256": "92be3a7aef3114445a5acb3313887eb38fdca8d114baa3ed3dd09ac7e9b18646",
+      "pixelSize": [
+        1440,
+        1000
+      ],
+      "recommendedWidthCm": 15.4,
+      "approxBodyFontPtAtRecommendedWidth": 3.64,
+      "unchangedNativeScreenshot": true,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm"
+    },
+    {
+      "name": "03-create-funded-receipts",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-39-30-439Z/screenshots/03-create-funded-receipts.png",
+      "url": "http://127.0.0.1:3000/create",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-10-11T09:39:33.339Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet",
+      "jobId": "19",
+      "transactionHashes": [
+        "0x79f3e5d3ac0f4299e36137266f087533d7b8f9ea9904983cfe8ea1ad8516644c",
+        "0x1dca06f4b6174f9b06b3288fe6d5b2dc9de833b9ffa476b1e763b0e16d580aa9",
+        "0x49ee3c95cf95a0b540a8377515417af2495f6669606a081b8e23020de46acfa5",
+        "0xfb95ff210b492aee1ec194d2544185aa817ee4a706ffbb1c920f262b887e1dda"
+      ],
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-39-30-439Z/screenshots/03-create-funded-receipts.png",
+      "selectedPath": "docs/thesis/figures/fig5-19-create.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-39-30-439Z/browser-report.json",
+      "sha256": "39b1ca8ab519fb608d0d56536bfc927d5193ef3d269e616f415cc6a26ff5ba10",
+      "pixelSize": [
+        1440,
+        1000
+      ],
+      "recommendedWidthCm": 15.4,
+      "approxBodyFontPtAtRecommendedWidth": 3.64,
+      "unchangedNativeScreenshot": true,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm"
+    },
+    {
+      "name": "05-task-candidate-source",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/05-task-candidate-source.png",
+      "url": "http://127.0.0.1:3000/jobs/19",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-10-11T09:54:30.403Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet",
+      "jobId": "19",
+      "runId": "ab7f2ab9-d608-48e3-9362-0623a54089f8",
+      "mode": "scripted",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/05-task-candidate-source.png",
+      "selectedPath": "docs/thesis/figures/fig5-20-detail.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/browser-report.json",
+      "sha256": "baabb35d8935ad1e8a6fd2d4cb94e89a5053f405c85993a07e49a2bec6882f3f",
+      "pixelSize": [
+        1440,
+        1000
+      ],
+      "recommendedWidthCm": 15.4,
+      "approxBodyFontPtAtRecommendedWidth": 3.64,
+      "unchangedNativeScreenshot": true,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm"
+    },
+    {
+      "name": "08-agent-directory",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/08-agent-directory.png",
+      "url": "http://127.0.0.1:3000/agents",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-10-11T09:54:33.960Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/08-agent-directory.png",
+      "selectedPath": "docs/thesis/figures/fig5-21-agents.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/browser-report.json",
+      "sha256": "a633a52a4fbc000dfae5c6055ad8afbc6e3fa73a4e49a128cfc08c2eb85fc703",
+      "pixelSize": [
+        1440,
+        1000
+      ],
+      "recommendedWidthCm": 15.4,
+      "approxBodyFontPtAtRecommendedWidth": 3.64,
+      "unchangedNativeScreenshot": true,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm"
+    },
+    {
+      "name": "04-existing-run-timeline",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/screenshots/04-existing-run-timeline.png",
+      "url": "http://127.0.0.1:3000/runs/9bf52ce4-75bb-484a-9a32-44937a8074ee",
+      "viewport": {
+        "width": 1440,
+        "height": 1150
+      },
+      "at": "2026-10-11T09:54:59.124Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet",
+      "jobId": "44",
+      "runId": "9bf52ce4-75bb-484a-9a32-44937a8074ee",
+      "mode": "live",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/screenshots/04-existing-run-timeline.png",
+      "selectedPath": "docs/thesis/figures/fig5-22-run.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-54-678Z/browser-report.json",
+      "sha256": "686393bb25bee61aea0db7e79e560419ce2013b1d8e4837fc0e210f8e14ea087",
+      "pixelSize": [
+        1440,
+        1150
+      ],
+      "recommendedWidthCm": 15.4,
+      "approxBodyFontPtAtRecommendedWidth": 3.64,
+      "unchangedNativeScreenshot": true,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm"
+    },
+    {
+      "name": "06-independent-evidence-settlement",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T10-16-57-268Z/screenshots/06-independent-evidence-settlement.png",
+      "url": "http://127.0.0.1:3000/evidence/jobs/19",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-10-11T10:17:03.170Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet",
+      "jobId": "19",
+      "verified": true,
+      "fundAttributionVerified": true,
+      "jobAttributedDelta": {
+        "client": "-100000000",
+        "provider": "90000000",
+        "evaluator": "5000000",
+        "treasury": "5000000",
+        "escrow": "0"
+      },
+      "windowContainsOtherActivity": false,
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-57-268Z/screenshots/06-independent-evidence-settlement.png",
+      "selectedPath": "docs/thesis/figures/fig5-23-evidence.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-57-268Z/browser-report.json",
+      "sha256": "caa7c55bfaf6faba1486162569a0f1de6ee4aab0df45f662b827e5218dbfad14",
+      "pixelSize": [
+        1440,
+        1000
+      ],
+      "recommendedWidthCm": 15.4,
+      "approxBodyFontPtAtRecommendedWidth": 3.64,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm",
+      "unchangedNativeScreenshot": true
+    },
+    {
+      "name": "09-demo-mode-navigation",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/09-demo-mode-navigation.png",
+      "url": "http://127.0.0.1:3000/demo",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-10-11T09:54:35.740Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/09-demo-mode-navigation.png",
+      "selectedPath": "docs/thesis/figures/fig5-24-demo.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/browser-report.json",
+      "sha256": "e5a8cd6086419d040d9e6a5a21b450bbf90e52ac8594b103b3419fb5f0efaf29",
+      "pixelSize": [
+        1440,
+        1000
+      ],
+      "recommendedWidthCm": 15.4,
+      "approxBodyFontPtAtRecommendedWidth": 3.64,
+      "unchangedNativeScreenshot": true,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm"
+    },
+    {
+      "name": "10-responsive-marketplace",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/10-responsive-marketplace.png",
+      "url": "http://127.0.0.1:3000/jobs",
+      "at": "2026-10-11T09:54:36.366Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/10-responsive-marketplace.png",
+      "selectedPath": "docs/thesis/figures/fig5-25-responsive.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/browser-report.json",
+      "sha256": "09c29c93636e39288780f871c18c627934a75a9e4106f36d94b3e85858715920",
+      "pixelSize": [
+        390,
+        844
+      ],
+      "recommendedWidthCm": 8.225,
+      "approxBodyFontPtAtRecommendedWidth": 7.17,
+      "unchangedNativeScreenshot": true,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm"
+    }
+  ],
+  "nativeRegions": [
+    {
+      "name": "region-create-confirmed-receipts",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-create-confirmed-receipts.png",
+      "url": "http://127.0.0.1:3000/create",
+      "at": "2026-10-11T10:16:59.201Z",
+      "viewport": {
+        "width": 1150,
+        "height": 1400
+      },
+      "nativeElementBounds": {
+        "x": 586,
+        "y": 390.796875,
+        "width": 542,
+        "height": 815.78125
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "scope": {
+        "jobId": "19",
+        "sourceJournal": "evidence/m4-20261011-prototype/browser/2026-10-11T09-39-30-439Z/creation-journals.json"
+      },
+      "fixture": "public development account read-only EIP1193 fixture; archived confirmed journal restored",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-create-confirmed-receipts.png",
+      "selectedPath": "docs/thesis/figures/region-create-confirmed-receipts.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/region-report.json",
+      "sha256": "032b7df38c1878a12105b1c03ffe7583f26961bc341ec9c7693a0cb2830d99c1",
+      "pixelSize": [
+        542,
+        817
+      ],
+      "recommendedWidthCm": 11.809,
+      "approxBodyFontPtAtRecommendedWidth": 7.41,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm",
+      "unchangedNativeElementScreenshot": true
+    },
+    {
+      "name": "region-job-candidate-source",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-job-candidate-source.png",
+      "url": "http://127.0.0.1:3000/jobs/19",
+      "at": "2026-10-11T10:16:59.837Z",
+      "viewport": {
+        "width": 1150,
+        "height": 1400
+      },
+      "nativeElementBounds": {
+        "x": 22,
+        "y": 564.671875,
+        "width": 632.328125,
+        "height": 433.734375
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "scope": {
+        "jobId": "19",
+        "mode": "scripted"
+      },
+      "fixture": "public development account read-only EIP1193 fixture; archived confirmed journal restored",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-job-candidate-source.png",
+      "selectedPath": "docs/thesis/figures/region-job-candidate-source.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/region-report.json",
+      "sha256": "12d8149f6771ffc24350d3151fc12a76881a5ac81ca5d239ec1e0365fe62c97f",
+      "pixelSize": [
+        633,
+        435
+      ],
+      "recommendedWidthCm": 15.4,
+      "approxBodyFontPtAtRecommendedWidth": 8.28,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm",
+      "unchangedNativeElementScreenshot": true
+    },
+    {
+      "name": "region-live-run-events",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-live-run-events.png",
+      "url": "http://127.0.0.1:3000/runs/9bf52ce4-75bb-484a-9a32-44937a8074ee",
+      "at": "2026-10-11T10:17:00.883Z",
+      "viewport": {
+        "width": 1150,
+        "height": 1400
+      },
+      "nativeElementBounds": {
+        "x": 22,
+        "y": 547.625,
+        "width": 632.328125,
+        "height": 875.1875
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "scope": {
+        "jobId": "44",
+        "runId": "9bf52ce4-75bb-484a-9a32-44937a8074ee",
+        "mode": "live",
+        "modelCalls": 1
+      },
+      "fixture": "public development account read-only EIP1193 fixture; archived confirmed journal restored",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-live-run-events.png",
+      "selectedPath": "docs/thesis/figures/region-live-run-events.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/region-report.json",
+      "sha256": "ea0de0c69650bad08c4c7275cba0b93c758615d47e2f5d603e408d299a364075",
+      "pixelSize": [
+        633,
+        876
+      ],
+      "recommendedWidthCm": 12.862,
+      "approxBodyFontPtAtRecommendedWidth": 6.91,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm",
+      "unchangedNativeElementScreenshot": true
+    },
+    {
+      "name": "region-independent-report",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-independent-report.png",
+      "url": "http://127.0.0.1:3000/evidence/jobs/19",
+      "at": "2026-10-11T10:17:01.949Z",
+      "viewport": {
+        "width": 1150,
+        "height": 1400
+      },
+      "nativeElementBounds": {
+        "x": 22,
+        "y": 441.9375,
+        "width": 542,
+        "height": 570.625
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "scope": {
+        "jobId": "19",
+        "mode": "scripted",
+        "verified": true
+      },
+      "fixture": "public development account read-only EIP1193 fixture; archived confirmed journal restored",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-independent-report.png",
+      "selectedPath": "docs/thesis/figures/region-independent-report.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/region-report.json",
+      "sha256": "e60250f6a38095725d15f6967e58848b96c27319b5f3161f8d1edb6e1be4f5bd",
+      "pixelSize": [
+        542,
+        572
+      ],
+      "recommendedWidthCm": 15.4,
+      "approxBodyFontPtAtRecommendedWidth": 9.66,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm",
+      "unchangedNativeElementScreenshot": true
+    },
+    {
+      "name": "region-actual-balances",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-actual-balances.png",
+      "url": "http://127.0.0.1:3000/evidence/jobs/19",
+      "at": "2026-10-11T10:17:02.140Z",
+      "viewport": {
+        "width": 1150,
+        "height": 1400
+      },
+      "nativeElementBounds": {
+        "x": 586,
+        "y": 441.9375,
+        "width": 542,
+        "height": 675.875
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "scope": {
+        "jobId": "19",
+        "mode": "scripted",
+        "verified": true,
+        "jobAttributedDelta": {
+          "client": "-100000000",
+          "provider": "90000000",
+          "evaluator": "5000000",
+          "treasury": "5000000",
+          "escrow": "0"
+        },
+        "windowContainsOtherActivity": false
+      },
+      "fixture": "public development account read-only EIP1193 fixture; archived confirmed journal restored",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-actual-balances.png",
+      "selectedPath": "docs/thesis/figures/region-actual-balances.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/region-report.json",
+      "sha256": "1406362f0eb21e798df0186db6168016814ef8bcc075a962646f71b9b79d1aed",
+      "pixelSize": [
+        542,
+        677
+      ],
+      "recommendedWidthCm": 14.251,
+      "approxBodyFontPtAtRecommendedWidth": 8.94,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm",
+      "unchangedNativeElementScreenshot": true
+    },
+    {
+      "name": "region-attribution-and-account-window",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-attribution-and-account-window.png",
+      "url": "http://127.0.0.1:3000/evidence/jobs/19",
+      "at": "2026-10-11T10:17:02.358Z",
+      "viewport": {
+        "width": 1150,
+        "height": 1400
+      },
+      "nativeElementBounds": {
+        "x": 586,
+        "y": 441.9375,
+        "width": 542,
+        "height": 981.90625
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "scope": {
+        "jobId": "19",
+        "mode": "scripted",
+        "verified": true,
+        "jobAttributedDelta": {
+          "client": "-100000000",
+          "provider": "90000000",
+          "evaluator": "5000000",
+          "treasury": "5000000",
+          "escrow": "0"
+        },
+        "windowDelta": {
+          "client": "-100000000",
+          "provider": "90000000",
+          "evaluator": "5000000",
+          "treasury": "5000000",
+          "escrow": "0"
+        },
+        "otherActivityDelta": {
+          "client": "0",
+          "provider": "0",
+          "evaluator": "0",
+          "treasury": "0",
+          "escrow": "0"
+        }
+      },
+      "fixture": "public development account read-only EIP1193 fixture; archived confirmed journal restored",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/screenshots/region-attribution-and-account-window.png",
+      "selectedPath": "docs/thesis/figures/region-attribution-and-account-window.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/region-report.json",
+      "sha256": "4c97ba684d90cfa9aeeee2083241df9a868f95db2f008a3b0f4bba572717eb06",
+      "pixelSize": [
+        542,
+        983
+      ],
+      "recommendedWidthCm": 9.814,
+      "approxBodyFontPtAtRecommendedWidth": 6.16,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm",
+      "unchangedNativeElementScreenshot": true
+    }
+  ],
+  "readabilityNote": "Whole desktop frames have small body text at the actual Word width. Native report/balance/source regions support detail reading. See product-screenshot-readability-v3.md. Final Word/PDF pagination remains a separate check.",
+  "supersededSelections": [
+    {
+      "name": "06-independent-evidence-settlement",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/06-independent-evidence-settlement.png",
+      "url": "http://127.0.0.1:3000/evidence/jobs/19",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-10-11T09:54:32.137Z",
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "fixture": "public test injected wallet",
+      "jobId": "19",
+      "verified": true,
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/screenshots/06-independent-evidence-settlement.png",
+      "selectedPath": "docs/thesis/figures/fig5-23-evidence.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-54-26-834Z/browser-report.json",
+      "sha256": "2f70fdbf271ea3e9b97e073f4ebaa93aa2ac4667e6dcfb4a4432437cab3c32c4",
+      "pixelSize": [
+        1440,
+        1000
+      ],
+      "recommendedWidthCm": 15.4,
+      "approxBodyFontPtAtRecommendedWidth": 3.64,
+      "unchangedNativeScreenshot": true,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm"
+    },
+    {
+      "name": "region-create-confirmed-receipts",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/screenshots/region-create-confirmed-receipts.png",
+      "url": "http://127.0.0.1:3000/create",
+      "at": "2026-10-11T09:56:36.071Z",
+      "viewport": {
+        "width": 1150,
+        "height": 1400
+      },
+      "nativeElementBounds": {
+        "x": 586,
+        "y": 390.796875,
+        "width": 542,
+        "height": 815.78125
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "scope": {
+        "jobId": "19",
+        "sourceJournal": "evidence/m4-20261011-prototype/browser/2026-10-11T09-39-30-439Z/creation-journals.json"
+      },
+      "fixture": "public development account read-only EIP1193 fixture; archived confirmed journal restored",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/screenshots/region-create-confirmed-receipts.png",
+      "selectedPath": "docs/thesis/figures/region-create-confirmed-receipts.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/region-report.json",
+      "sha256": "032b7df38c1878a12105b1c03ffe7583f26961bc341ec9c7693a0cb2830d99c1",
+      "pixelSize": [
+        542,
+        817
+      ],
+      "recommendedWidthCm": 11.809,
+      "approxBodyFontPtAtRecommendedWidth": 7.41,
+      "unchangedNativeElementScreenshot": true,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm"
+    },
+    {
+      "name": "region-job-candidate-source",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/screenshots/region-job-candidate-source.png",
+      "url": "http://127.0.0.1:3000/jobs/19",
+      "at": "2026-10-11T09:56:36.682Z",
+      "viewport": {
+        "width": 1150,
+        "height": 1400
+      },
+      "nativeElementBounds": {
+        "x": 22,
+        "y": 564.671875,
+        "width": 632.328125,
+        "height": 433.734375
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "scope": {
+        "jobId": "19",
+        "mode": "scripted"
+      },
+      "fixture": "public development account read-only EIP1193 fixture; archived confirmed journal restored",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/screenshots/region-job-candidate-source.png",
+      "selectedPath": "docs/thesis/figures/region-job-candidate-source.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/region-report.json",
+      "sha256": "12d8149f6771ffc24350d3151fc12a76881a5ac81ca5d239ec1e0365fe62c97f",
+      "pixelSize": [
+        633,
+        435
+      ],
+      "recommendedWidthCm": 15.4,
+      "approxBodyFontPtAtRecommendedWidth": 8.28,
+      "unchangedNativeElementScreenshot": true,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm"
+    },
+    {
+      "name": "region-live-run-events",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/screenshots/region-live-run-events.png",
+      "url": "http://127.0.0.1:3000/runs/9bf52ce4-75bb-484a-9a32-44937a8074ee",
+      "at": "2026-10-11T09:56:37.772Z",
+      "viewport": {
+        "width": 1150,
+        "height": 1400
+      },
+      "nativeElementBounds": {
+        "x": 22,
+        "y": 547.625,
+        "width": 632.328125,
+        "height": 875.1875
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "scope": {
+        "jobId": "44",
+        "runId": "9bf52ce4-75bb-484a-9a32-44937a8074ee",
+        "mode": "live",
+        "modelCalls": 1
+      },
+      "fixture": "public development account read-only EIP1193 fixture; archived confirmed journal restored",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/screenshots/region-live-run-events.png",
+      "selectedPath": "docs/thesis/figures/region-live-run-events.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/region-report.json",
+      "sha256": "ea0de0c69650bad08c4c7275cba0b93c758615d47e2f5d603e408d299a364075",
+      "pixelSize": [
+        633,
+        876
+      ],
+      "recommendedWidthCm": 12.862,
+      "approxBodyFontPtAtRecommendedWidth": 6.91,
+      "unchangedNativeElementScreenshot": true,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm"
+    },
+    {
+      "name": "region-independent-report",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/screenshots/region-independent-report.png",
+      "url": "http://127.0.0.1:3000/evidence/jobs/19",
+      "at": "2026-10-11T09:56:38.293Z",
+      "viewport": {
+        "width": 1150,
+        "height": 1400
+      },
+      "nativeElementBounds": {
+        "x": 22,
+        "y": 441.9375,
+        "width": 542,
+        "height": 570.625
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "scope": {
+        "jobId": "19",
+        "mode": "scripted",
+        "verified": true
+      },
+      "fixture": "public development account read-only EIP1193 fixture; archived confirmed journal restored",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/screenshots/region-independent-report.png",
+      "selectedPath": "docs/thesis/figures/region-independent-report.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/region-report.json",
+      "sha256": "e60250f6a38095725d15f6967e58848b96c27319b5f3161f8d1edb6e1be4f5bd",
+      "pixelSize": [
+        542,
+        572
+      ],
+      "recommendedWidthCm": 15.4,
+      "approxBodyFontPtAtRecommendedWidth": 9.66,
+      "unchangedNativeElementScreenshot": true,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm"
+    },
+    {
+      "name": "region-actual-balances",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/screenshots/region-actual-balances.png",
+      "url": "http://127.0.0.1:3000/evidence/jobs/19",
+      "at": "2026-10-11T09:56:38.463Z",
+      "viewport": {
+        "width": 1150,
+        "height": 1400
+      },
+      "nativeElementBounds": {
+        "x": 586,
+        "y": 441.9375,
+        "width": 542,
+        "height": 636.078125
+      },
+      "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+      "scope": {
+        "jobId": "19",
+        "mode": "scripted",
+        "verified": true
+      },
+      "fixture": "public development account read-only EIP1193 fixture; archived confirmed journal restored",
+      "sourcePath": "evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/screenshots/region-actual-balances.png",
+      "selectedPath": "docs/thesis/figures/region-actual-balances.png",
+      "captureReport": "evidence/m4-20261011-prototype/browser/2026-10-11T09-56-34-924Z/region-report.json",
+      "sha256": "5a4b28cd97a0b368ddb060cb63a4a913cd76d1b8a83a190d3977b32d79d4e852",
+      "pixelSize": [
+        542,
+        638
+      ],
+      "recommendedWidthCm": 15.122,
+      "approxBodyFontPtAtRecommendedWidth": 9.49,
+      "unchangedNativeElementScreenshot": true,
+      "wordScalingRule": "Actual build_word.py: maximum width 15.4 cm; portrait height cap 17.8 cm"
+    }
+  ],
+  "finalFundsCapture": {
+    "fullReport": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-57-268Z/browser-report.json",
+    "regionReport": "evidence/m4-20261011-prototype/browser/2026-10-11T10-16-58-118Z/region-report.json",
+    "jobId": "19",
+    "jobAttributedDelta": {
+      "client": "-100000000",
+      "provider": "90000000",
+      "evaluator": "5000000",
+      "treasury": "5000000",
+      "escrow": "0"
+    },
+    "windowContainsOtherActivity": false,
+    "readOnly": true,
+    "originalCaptureBatchesUnchanged": true
+  }
+}

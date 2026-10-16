@@ -1,0 +1,36 @@
+{
+  "finishedAt": "2026-10-11T09:19:56.254Z",
+  "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+  "checks": 4,
+  "passed": 4,
+  "observations": [
+    {
+      "name": "same canonical log sync is idempotent",
+      "passed": true,
+      "returnedEvents": 54
+    },
+    {
+      "name": "checkpoint survives new indexer process instance",
+      "passed": true
+    },
+    {
+      "name": "removed test cache rebuilds from actual deployment logs",
+      "passed": true
+    },
+    {
+      "name": "actual Anvil rollback invalidates checkpoint and removes orphan log",
+      "passed": true,
+      "orphanTransactionHash": "0x57056169e2c7b7711f820fdce6a6537693e147f299b11f746e57c0460aa2d013",
+      "originalBlock": "71",
+      "sync": {
+        "blockNumber": "70",
+        "blockHash": "0x223be5ea49db74cb4a8306c78f305e12a596b459f696e36943d6e967166c2294",
+        "updatedAt": "2026-10-11T09:19:56.240Z",
+        "rebuilt": true,
+        "epoch": 2
+      }
+    }
+  ],
+  "finalJobCount": "10",
+  "note": "Real localhost RPC logs and a disposable index cache. Snapshot discards only the test-created Open job; no business run, data volume or archive removed."
+}

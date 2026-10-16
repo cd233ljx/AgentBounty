@@ -1,0 +1,18 @@
+
+> @s0nderlabs/souq-mcp@1.3.1 build
+> tsc
+
+src/local/prototype/indexer.ts(62,75): error TS2322: Type '`0x${string}`[]' is not assignable to type '[] | [signature: `0x${string}`, ...args: `0x${string}`[]]'.
+  Type '`0x${string}`[]' is not assignable to type '[signature: `0x${string}`, ...args: `0x${string}`[]]'.
+    Source provides no match for required element at position 0 in target.
+src/local/prototype/indexer.ts(64,84): error TS2322: Type 'undefined' is not assignable to type 'string'.
+src/local/prototype/mcp.ts(38,108): error TS2339: Property 'hash' does not exist on type 'TxSubmission'.
+src/local/prototype/mcp.ts(57,71): error TS2322: Type '`0x${string}`[]' is not assignable to type '[] | [signature: `0x${string}`, ...args: `0x${string}`[]]'.
+  Type '`0x${string}`[]' is not assignable to type '[signature: `0x${string}`, ...args: `0x${string}`[]]'.
+    Source provides no match for required element at position 0 in target.
+src/local/prototype/mcp.ts(60,24): error TS2352: Conversion of type 'readonly unknown[] | undefined' to type '{ jobId: bigint; }' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Property 'jobId' is missing in type 'readonly unknown[]' but required in type '{ jobId: bigint; }'.
+src/local/prototype/server.ts(141,11): error TS7034: Variable 'all' implicitly has type 'any[]' in some locations where its type cannot be determined.
+src/local/prototype/server.ts(144,58): error TS7005: Variable 'all' implicitly has an 'any[]' type.
+src/local/prototype/server.ts(165,55): error TS2345: Argument of type 'string' is not assignable to parameter of type '`${string}-${string}-${string}-${string}-${string}`'.
+src/local/wallet.ts(224,54): error TS2322: Type '`0x${string}`' is not assignable to type '`0x02${string}` | `0x01${string}` | `0x03${string}` | `0x04${string}` | TransactionSerializedLegacy'.

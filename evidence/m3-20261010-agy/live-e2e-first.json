@@ -1,0 +1,13 @@
+{
+  "command": [
+    "make",
+    "test-live",
+    "PROFILE=course-local-live"
+  ],
+  "startedAt": "2026-10-10T14:18:26.079318+00:00",
+  "finishedAt": "2026-10-10T14:20:25.041731+00:00",
+  "durationSeconds": 118.962,
+  "exitCode": 2,
+  "result": "FAIL",
+  "log": "live-e2e-first.log"
+}

@@ -1,0 +1,517 @@
+{
+  "schemaVersion": "agentbounty.thesis.visual-qc-stats.v3",
+  "checkedAtUtc": "2026-10-11T10:58:42.252445+00:00",
+  "status": "PASS",
+  "artifact": {
+    "pdfPath": "/home/cd233/CODE/AgentBounty/docs/thesis/output/AgentBounty_系统设计论文_原型实测完善版.pdf",
+    "sha256": "9cb0cbc833dd5480765ab67481db2beb750e891389892a51e63b3b09e2b00f6f",
+    "pages": 178,
+    "renderVersion": "final-delivery",
+    "bodyStartPhysicalPage": 14,
+    "docxPath": "/home/cd233/CODE/AgentBounty/docs/thesis/output/AgentBounty_系统设计论文_原型实测完善版.docx",
+    "docxSha256": "326c75d1ed728e35da4aed7933e73984d04c5d3eb7bf5becd38ab3d4484cbd04"
+  },
+  "scope": "第6章新增五张统计图、压力/恢复/资金/Gas/HTTP表及复杂跨页表；人工逐页view_image核对",
+  "manualImageViews": [
+    {
+      "physicalPage": 119,
+      "printedPage": 106,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-119.png"
+    },
+    {
+      "physicalPage": 120,
+      "printedPage": 107,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-120.png"
+    },
+    {
+      "physicalPage": 121,
+      "printedPage": 108,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-121.png"
+    },
+    {
+      "physicalPage": 125,
+      "printedPage": 112,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-125.png"
+    },
+    {
+      "physicalPage": 136,
+      "printedPage": 123,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-136.png"
+    },
+    {
+      "physicalPage": 138,
+      "printedPage": 125,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-138.png"
+    },
+    {
+      "physicalPage": 139,
+      "printedPage": 126,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-139.png"
+    },
+    {
+      "physicalPage": 140,
+      "printedPage": 127,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-140.png"
+    },
+    {
+      "physicalPage": 141,
+      "printedPage": 128,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-141.png"
+    },
+    {
+      "physicalPage": 142,
+      "printedPage": 129,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-142.png"
+    },
+    {
+      "physicalPage": 145,
+      "printedPage": 132,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-145.png"
+    },
+    {
+      "physicalPage": 149,
+      "printedPage": 136,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-149.png"
+    },
+    {
+      "physicalPage": 150,
+      "printedPage": 137,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-150.png"
+    },
+    {
+      "physicalPage": 151,
+      "printedPage": 138,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-151.png"
+    },
+    {
+      "physicalPage": 152,
+      "printedPage": 139,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-152.png"
+    },
+    {
+      "physicalPage": 153,
+      "printedPage": 140,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-153.png"
+    },
+    {
+      "physicalPage": 156,
+      "printedPage": 143,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-156.png"
+    },
+    {
+      "physicalPage": 157,
+      "printedPage": 144,
+      "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/final/page-157.png"
+    }
+  ],
+  "dataChecks": [
+    {
+      "object": "图6-3及表6-17",
+      "physicalPage": 136,
+      "printedPage": 123,
+      "status": "PASS",
+      "detail": "665/1480/457 ms，512 MiB/64 pids/32 MiB及实际退出字段完整，无裁切。"
+    },
+    {
+      "object": "图6-4及表6-18",
+      "physicalPages": [
+        137,
+        138
+      ],
+      "printedPages": [
+        124,
+        125
+      ],
+      "status": "PASS",
+      "detail": "六任务16.43/13.73/13.41/13.28/11.13/4.64秒，六笔唯一交易、原hash/nonce和90/5/5说明一致。"
+    },
+    {
+      "object": "表6-19真实生成失败",
+      "physicalPage": 139,
+      "printedPage": 126,
+      "status": "PASS",
+      "detail": "job36超时、四笔交易、用量null、Funded100保留；运行92.679秒及命令93.559秒完整。"
+    },
+    {
+      "object": "表6-26交错资金及表6-27/28 Gas",
+      "physicalPages": [
+        145,
+        146,
+        147
+      ],
+      "printedPages": [
+        132,
+        133,
+        134
+      ],
+      "status": "PASS",
+      "detail": "窗口、本job和其它活动三种归属符号明确；全局Escrow残留与本job负债0不混淆；失败任务未执行项未补零。"
+    },
+    {
+      "object": "图6-8及表6-30/31",
+      "physicalPages": [
+        149,
+        150
+      ],
+      "printedPages": [
+        136,
+        137
+      ],
+      "status": "PASS",
+      "detail": "实际样本n=10；live去重红叉失败保留；运行/命令/公开/私有计时口径分别展示。"
+    },
+    {
+      "object": "图6-9及表6-32",
+      "physicalPage": 151,
+      "printedPage": 138,
+      "status": "PASS",
+      "detail": "20次CLI和19次用量覆盖；失败位置标未报告；295397小计未称完整20次总用量。"
+    },
+    {
+      "object": "图6-10及表6-33",
+      "physicalPages": [
+        152,
+        153
+      ],
+      "printedPages": [
+        139,
+        140
+      ],
+      "status": "PASS",
+      "detail": "最终800/800，表中P95 1078.090 ms，图标签1078.1 ms，1000 ms目标线及7/8未达说明一致；首次1119.853 ms单列历史。"
+    },
+    {
+      "object": "表6-7运行控制",
+      "status": "PASS",
+      "detail": "最终十个控制用例完整放在一页，R-01～R-10、135毫秒及事件序号4→12完整。",
+      "physicalPage": 125,
+      "printedPage": 112
+    },
+    {
+      "object": "表6-36汇总续表",
+      "physicalPages": [
+        156,
+        157
+      ],
+      "printedPages": [
+        143,
+        144
+      ],
+      "status": "PASS",
+      "detail": "两页表头重复；34/34、10/10、7/7、14/14和P95 7/8完整，续页非单行片段。"
+    },
+    {
+      "object": "表6-4输入输出用例续表",
+      "physicalPages": [
+        120,
+        121
+      ],
+      "printedPages": [
+        107,
+        108
+      ],
+      "status": "PASS",
+      "detail": "首次片段两行，续页八行并重复四列表头；JSON输入输出完整，无孤行、拆行或裁切。"
+    },
+    {
+      "object": "表6-21平台退出",
+      "physicalPage": 141,
+      "printedPage": 128,
+      "status": "PASS",
+      "detail": "表题、四列表头及五行结果整体放在一页，原首片段单行问题已消除。"
+    },
+    {
+      "object": "表6-22通知与退款续表",
+      "physicalPages": [
+        141,
+        142
+      ],
+      "printedPages": [
+        128,
+        129
+      ],
+      "status": "PASS",
+      "detail": "两页各有多行，续页重复三列表头；seq271/272、私有2/6、真实100退款和失败留档说明完整。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "stats-layout-01",
+      "severity": "minor",
+      "object": "表6-21平台退出",
+      "physicalPages": [
+        140,
+        141
+      ],
+      "printedPages": [
+        126,
+        127
+      ],
+      "detail": "首片段为表头和1个数据行，余4行在下一页且表头重复；数据完整，无溢出，但建议把起始移至下一页以消除单行表格片段。",
+      "blocking": false,
+      "status": "RESOLVED",
+      "resolvedPhysicalPage": 141,
+      "resolvedPrintedPage": 128,
+      "resolution": "排版层保持平台退出表整体，已用最终PDF真实view_image确认。"
+    }
+  ],
+  "needsFinalArtifactRefresh": false,
+  "notes": [
+    "只读核对，未改章节、原始证据或服务。",
+    "最终正文人工复查18页，加前一版广泛22页审查；五张新增统计图均再次查看。",
+    "平台退出表的首片段单行问题已解决，第6章无未解决视觉问题。",
+    "附录E最后一次排版调整后，最终PDF的这18页栅格与已人工查看图像逐字节SHA-256相同，正文位置保持。"
+  ],
+  "reviewHistory": [
+    {
+      "artifact": {
+        "pdfPath": "/home/cd233/CODE/AgentBounty/docs/thesis/output/AgentBounty_系统设计论文_原型实测完善版.pdf",
+        "sha256": "c8eadeb82aae73aea3a5fb8afea64d89ff3c03e5819f3eeca193bbea76b0b339",
+        "pages": 179,
+        "renderVersion": "second-render-before-English-abstract-spacing-change"
+      },
+      "manualImageViews": [
+        {
+          "physicalPage": 121,
+          "printedPage": 107,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-121.png"
+        },
+        {
+          "physicalPage": 125,
+          "printedPage": 111,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-125.png"
+        },
+        {
+          "physicalPage": 126,
+          "printedPage": 112,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-126.png"
+        },
+        {
+          "physicalPage": 127,
+          "printedPage": 113,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-127.png"
+        },
+        {
+          "physicalPage": 128,
+          "printedPage": 114,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-128.png"
+        },
+        {
+          "physicalPage": 131,
+          "printedPage": 117,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-131.png"
+        },
+        {
+          "physicalPage": 136,
+          "printedPage": 122,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-136.png"
+        },
+        {
+          "physicalPage": 137,
+          "printedPage": 123,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-137.png"
+        },
+        {
+          "physicalPage": 138,
+          "printedPage": 124,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-138.png"
+        },
+        {
+          "physicalPage": 139,
+          "printedPage": 125,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-139.png"
+        },
+        {
+          "physicalPage": 140,
+          "printedPage": 126,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-140.png"
+        },
+        {
+          "physicalPage": 141,
+          "printedPage": 127,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-141.png"
+        },
+        {
+          "physicalPage": 145,
+          "printedPage": 131,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-145.png"
+        },
+        {
+          "physicalPage": 146,
+          "printedPage": 132,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-146.png"
+        },
+        {
+          "physicalPage": 147,
+          "printedPage": 133,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-147.png"
+        },
+        {
+          "physicalPage": 149,
+          "printedPage": 135,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-149.png"
+        },
+        {
+          "physicalPage": 150,
+          "printedPage": 136,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-150.png"
+        },
+        {
+          "physicalPage": 151,
+          "printedPage": 137,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-151.png"
+        },
+        {
+          "physicalPage": 152,
+          "printedPage": 138,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-152.png"
+        },
+        {
+          "physicalPage": 153,
+          "printedPage": 139,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-153.png"
+        },
+        {
+          "physicalPage": 156,
+          "printedPage": 142,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-156.png"
+        },
+        {
+          "physicalPage": 157,
+          "printedPage": 143,
+          "imagePath": "/home/cd233/CODE/AgentBounty/.cache/thesis/qc-v3-stats/page-157.png"
+        }
+      ],
+      "status": "PASS_WITH_LAYOUT_NOTE"
+    },
+    {
+      "artifact": {
+        "pdfPath": "/home/cd233/CODE/AgentBounty/docs/thesis/output/AgentBounty_系统设计论文_原型实测完善版.pdf",
+        "sha256": "9cb0cbc833dd5480765ab67481db2beb750e891389892a51e63b3b09e2b00f6f",
+        "pages": 178,
+        "renderVersion": "final-delivery",
+        "bodyStartPhysicalPage": 14,
+        "docxPath": "/home/cd233/CODE/AgentBounty/docs/thesis/output/AgentBounty_系统设计论文_原型实测完善版.docx",
+        "docxSha256": "326c75d1ed728e35da4aed7933e73984d04c5d3eb7bf5becd38ab3d4484cbd04"
+      },
+      "status": "PASS",
+      "manualFocusedPages": [
+        119,
+        120,
+        121,
+        125,
+        136,
+        138,
+        139,
+        140,
+        141,
+        142,
+        145,
+        149,
+        150,
+        151,
+        152,
+        153,
+        156,
+        157
+      ]
+    }
+  ],
+  "finalRasterEquivalence": {
+    "status": "PASS",
+    "comparedPages": 18,
+    "method": "PyMuPDF 1.7x PNG SHA-256 exactly equals the manually inspected fixed-layout page image",
+    "results": [
+      {
+        "physicalPage": 119,
+        "printedPage": 106,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 120,
+        "printedPage": 107,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 121,
+        "printedPage": 108,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 125,
+        "printedPage": 112,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 136,
+        "printedPage": 123,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 138,
+        "printedPage": 125,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 139,
+        "printedPage": 126,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 140,
+        "printedPage": 127,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 141,
+        "printedPage": 128,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 142,
+        "printedPage": 129,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 145,
+        "printedPage": 132,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 149,
+        "printedPage": 136,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 150,
+        "printedPage": 137,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 151,
+        "printedPage": 138,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 152,
+        "printedPage": 139,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 153,
+        "printedPage": 140,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 156,
+        "printedPage": 143,
+        "identicalRaster": true
+      },
+      {
+        "physicalPage": 157,
+        "printedPage": 144,
+        "identicalRaster": true
+      }
+    ]
+  }
+}

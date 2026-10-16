@@ -1,0 +1,14 @@
+{
+  "label": "demo-startup-local-build",
+  "command": [
+    "make",
+    "local-build"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-15T06:16:35.244334+00:00",
+  "finishedAt": "2026-10-15T06:16:44.818547+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/demo-startup-local-build-061635244298.log",
+  "logSha256": "40b775c91eb5f00d7bdd8f7fa29e24f9a23db20b5fb10a99d76bec11245a621f"
+}

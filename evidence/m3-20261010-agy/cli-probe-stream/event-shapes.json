@@ -1,0 +1,146 @@
+[
+  {
+    "line": 1,
+    "markers": {
+      "event": "init"
+    },
+    "keys": [
+      "event",
+      "conversation_id",
+      "init"
+    ],
+    "shape": {
+      "event": "str",
+      "conversation_id": "str",
+      "init": {
+        "cwd": "str",
+        "tools": [
+          "str",
+          "str",
+          "str"
+        ],
+        "permission_mode": "str",
+        "expanded_commands": [
+          {
+            "name": "str",
+            "type": "str"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "line": 2,
+    "markers": {
+      "event": "step_update"
+    },
+    "keys": [
+      "event",
+      "step_update"
+    ],
+    "shape": {
+      "event": "str",
+      "step_update": {
+        "conversation_id": "str",
+        "step_index": "int",
+        "state": "str",
+        "step_type": "str"
+      }
+    }
+  },
+  {
+    "line": 3,
+    "markers": {
+      "event": "step_update"
+    },
+    "keys": [
+      "event",
+      "step_update"
+    ],
+    "shape": {
+      "event": "str",
+      "step_update": {
+        "conversation_id": "str",
+        "step_index": "int",
+        "state": "str",
+        "step_type": "str",
+        "text_delta": "str"
+      }
+    }
+  },
+  {
+    "line": 4,
+    "markers": {
+      "event": "step_update"
+    },
+    "keys": [
+      "event",
+      "step_update"
+    ],
+    "shape": {
+      "event": "str",
+      "step_update": {
+        "conversation_id": "str",
+        "step_index": "int",
+        "state": "str",
+        "step_type": "str",
+        "text_delta": "str"
+      }
+    }
+  },
+  {
+    "line": 5,
+    "markers": {
+      "event": "step_update"
+    },
+    "keys": [
+      "event",
+      "step_update"
+    ],
+    "shape": {
+      "event": "str",
+      "step_update": {
+        "conversation_id": "str",
+        "step_index": "int",
+        "state": "str",
+        "step_type": "str",
+        "text_delta": "str",
+        "duration_seconds": "float",
+        "usage": {
+          "input_tokens": "int",
+          "output_tokens": "int",
+          "thinking_tokens": "int",
+          "cache_read_tokens": "int",
+          "total_tokens": "int"
+        }
+      }
+    }
+  },
+  {
+    "line": 6,
+    "markers": {
+      "event": "result"
+    },
+    "keys": [
+      "event",
+      "result"
+    ],
+    "shape": {
+      "event": "str",
+      "result": {
+        "conversation_id": "str",
+        "status": "str",
+        "response": "str",
+        "duration_seconds": "float",
+        "num_turns": "int",
+        "usage": {
+          "input_tokens": "int",
+          "output_tokens": "int",
+          "thinking_tokens": "int",
+          "cache_read_tokens": "int",
+          "total_tokens": "int"
+        }
+      }
+    }
+  }
+]

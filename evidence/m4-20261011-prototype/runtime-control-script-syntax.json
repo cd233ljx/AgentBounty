@@ -1,0 +1,14 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "--check",
+    "scripts/prototype-runtime-control-check.mjs"
+  ],
+  "startedAt": "2026-10-11T09:30:50.367063+00:00",
+  "finishedAt": "2026-10-11T09:30:50.420712+00:00",
+  "durationSeconds": 0.054,
+  "exitCode": 0,
+  "result": "PASS",
+  "log": "runtime-control-script-syntax.log"
+}

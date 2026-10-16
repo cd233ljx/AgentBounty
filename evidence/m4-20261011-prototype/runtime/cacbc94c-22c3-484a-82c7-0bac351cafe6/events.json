@@ -1,0 +1,110 @@
+[
+  {
+    "seq": 1,
+    "at": "2026-10-11T10:08:18.284Z",
+    "type": "Queued",
+    "message": "运行已保存，等待受控Worker。"
+  },
+  {
+    "seq": 2,
+    "at": "2026-10-11T10:08:19.139Z",
+    "type": "TransactionConfirmed",
+    "message": "create 已确认。",
+    "data": {
+      "hash": "0x5c0f2c1fde741b0ed0d68fee633c35ddf8d9f4ec8e262fefdc4efaf1eb4404ce",
+      "role": "client",
+      "blockNumber": "310"
+    }
+  },
+  {
+    "seq": 3,
+    "at": "2026-10-11T10:08:19.661Z",
+    "type": "TransactionConfirmed",
+    "message": "set-budget 已确认。",
+    "data": {
+      "hash": "0xdf5ad56e5703bc8f12ecc503dd51f9dbd5812d6e84ba690a393d95f58bb5891f",
+      "role": "client",
+      "blockNumber": "311"
+    }
+  },
+  {
+    "seq": 4,
+    "at": "2026-10-11T10:08:20.179Z",
+    "type": "TransactionConfirmed",
+    "message": "approve 已确认。",
+    "data": {
+      "hash": "0x6770a123966352b87de1e093bd89bdfa15f9f485084ea922f708d518943beed6",
+      "role": "client",
+      "blockNumber": "312"
+    }
+  },
+  {
+    "seq": 5,
+    "at": "2026-10-11T10:08:20.770Z",
+    "type": "TransactionConfirmed",
+    "message": "fund 已确认。",
+    "data": {
+      "hash": "0x8806b44bfa60b37eb129b0af638990c94ac9aabc898d302abba57a7f5e31fa46",
+      "role": "client",
+      "blockNumber": "313"
+    }
+  },
+  {
+    "seq": 6,
+    "at": "2026-10-11T10:08:20.930Z",
+    "type": "Generating",
+    "message": "预设修复；模型调用0，公开与私有执行仍实际运行。"
+  },
+  {
+    "seq": 7,
+    "at": "2026-10-11T10:08:22.669Z",
+    "type": "Packaging",
+    "message": "公开结果已记录，正在打包固定候选。"
+  },
+  {
+    "seq": 8,
+    "at": "2026-10-11T10:08:25.316Z",
+    "type": "Packaging",
+    "message": "公开结果已记录，正在打包固定候选。"
+  },
+  {
+    "seq": 9,
+    "at": "2026-10-11T10:08:25.843Z",
+    "type": "TransactionConfirmed",
+    "message": "submit 已确认。",
+    "data": {
+      "hash": "0x42c919263808b8f8bb74f441ccdfa073704e5debd506d8bb74380e6ffbe39f3b",
+      "role": "provider",
+      "blockNumber": "314"
+    }
+  },
+  {
+    "seq": 10,
+    "at": "2026-10-11T10:08:25.851Z",
+    "type": "Submitted",
+    "message": "Provider提交已确认，交由独立Evaluator进程。"
+  },
+  {
+    "seq": 11,
+    "at": "2026-10-11T10:08:26.639Z",
+    "type": "Evaluating",
+    "message": "独立Evaluator从Kubo取回固定候选，运行私有案例。"
+  },
+  {
+    "seq": 12,
+    "at": "2026-10-11T10:08:29.834Z",
+    "type": "TransactionConfirmed",
+    "message": "complete 已确认。",
+    "data": {
+      "hash": "0x1a7067dd87e526dbaab23f8609bd7c091c6f1a9ef9730d3c2fbad657792d326f",
+      "role": "evaluator",
+      "blockNumber": "315"
+    }
+  },
+  {
+    "seq": 13,
+    "at": "2026-10-11T10:08:29.854Z",
+    "type": "Completed",
+    "message": "独立结算已确认；报告与真实交易输入绑定。"
+  }
+]

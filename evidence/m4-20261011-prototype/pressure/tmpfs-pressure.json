@@ -1,0 +1,65 @@
+{
+  "test": "tmpfs-pressure",
+  "passed": true,
+  "case": {
+    "caseId": "tmpfs-pressure",
+    "result": "pass",
+    "expectedOutputHash": "sha256:c3595b3e262a8bdf4e02b799c348ad50376973ce01ae79be091537e28661d1b8",
+    "observedOutputHash": "sha256:c3595b3e262a8bdf4e02b799c348ad50376973ce01ae79be091537e28661d1b8",
+    "observedOutput": {
+      "denied": true,
+      "errno": 28
+    },
+    "durationMs": 457,
+    "exitCode": 0,
+    "stdoutBytes": 27,
+    "stderrBytes": 0
+  },
+  "sandbox": {
+    "network": "none",
+    "user": "65534:65534",
+    "readOnlyRoot": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "nanoCpus": 1000000000,
+    "memoryBytes": 536870912,
+    "memorySwapBytes": 536870912,
+    "pids": 64,
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=33554432,mode=1777"
+    },
+    "ulimits": [
+      {
+        "Name": "fsize",
+        "Hard": 1048576,
+        "Soft": 1048576
+      },
+      {
+        "Name": "nofile",
+        "Hard": 128,
+        "Soft": 128
+      }
+    ],
+    "privileged": false,
+    "environmentNames": [
+      "GPG_KEY",
+      "LANG",
+      "PATH",
+      "PYTHON_SHA256",
+      "PYTHON_VERSION"
+    ],
+    "mounts": [
+      {
+        "destination": "/candidate/solution.py",
+        "readOnly": true,
+        "type": "bind"
+      }
+    ]
+  },
+  "imageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "sourceSha256": "sha256:7a7df69f3873a42fa596e8f50f783331c3fc94d227d2f7fe672f7f87b63fbb16"
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "agentbounty.delivery.v1",
+  "scope": {
+    "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+    "chainId": 31337,
+    "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+    "jobId": "35"
+  },
+  "taskManifestCid": "bafkreicnm6skxhthuqo4uhwvajilu253bma2f2bzy2iab2lp73ptldxfxa",
+  "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "runId": "2b9fe562-4ccc-42e4-88c0-85a3a18955b2",
+  "mode": "live",
+  "files": [
+    {
+      "cid": "bafkreig7eklbiq4y6ucasddwnv5es2muq2275aml6ltyhft27sj5edyalm",
+      "contentHash": "0x58e577cad37c05e26c2fe2871388d76f1c2b7b6e9c3d76b55335f3ae93a7d503",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 448,
+      "mediaType": "text/x-python",
+      "logicalPath": "src/solution.py"
+    }
+  ],
+  "publicTestSummary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "timedOut": 0,
+    "durationMs": 1673
+  },
+  "agentMetadata": {
+    "controllerVersion": "agy-cli.v1",
+    "modelLabel": "agy / gemini-3.8-flash-low",
+    "attempts": 1,
+    "modelCalls": 1
+  },
+  "createdAt": "2026-10-11T09:46:14.141Z"
+}

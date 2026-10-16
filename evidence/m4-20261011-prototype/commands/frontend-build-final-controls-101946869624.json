@@ -1,0 +1,16 @@
+{
+  "label": "frontend-build-final-controls",
+  "command": [
+    "../scripts/with-env.sh",
+    "npm",
+    "run",
+    "build"
+  ],
+  "cwd": "frontend",
+  "startedAt": "2026-10-11T10:19:46.869664+00:00",
+  "finishedAt": "2026-10-11T10:20:19.848387+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/frontend-build-final-controls-101946869624.log",
+  "logSha256": "96a6703be2ddcb914c280c083abf141e981fcea165e10464ba7081c75361521b"
+}

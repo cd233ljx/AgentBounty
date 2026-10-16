@@ -1,0 +1,15 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "plugin/dist/local/prototype/runtime.js",
+    "resume",
+    "67cbe4ce-0e67-47af-86b2-fbd1307fd3e7"
+  ],
+  "startedAt": "2026-10-11T09:30:26.763125+00:00",
+  "finishedAt": "2026-10-11T09:30:30.095630+00:00",
+  "durationSeconds": 3.333,
+  "exitCode": 0,
+  "result": "PASS",
+  "log": "runtime-mcp-original-resume.log"
+}

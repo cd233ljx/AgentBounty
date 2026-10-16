@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: strict stream parsing binds final source and real usage without trusting advertised tools
+ok 1 - strict stream parsing binds final source and real usage without trusting advertised tools
+  ---
+  duration_ms: 2.187719
+  type: 'test'
+  ...
+# Subtest: tool steps, incomplete/error results, extra keys, wrong conversation and duplicate results are rejected
+ok 2 - tool steps, incomplete/error results, extra keys, wrong conversation and duplicate results are rejected
+  ---
+  duration_ms: 0.866874
+  type: 'test'
+  ...
+# Subtest: generation environment drops role/model secrets and project Wrangler configuration
+ok 3 - generation environment drops role/model secrets and project Wrangler configuration
+  ---
+  duration_ms: 0.187036
+  type: 'test'
+  ...
+# Subtest: repair prompt contains only explicitly provided public inputs and names one allowed file
+ok 4 - repair prompt contains only explicitly provided public inputs and names one allowed file
+  ---
+  duration_ms: 1.036869
+  type: 'test'
+  ...
+# Subtest: actual child process capture enforces exit status, an empty workspace and no secret env
+ok 5 - actual child process capture enforces exit status, an empty workspace and no secret env
+  ---
+  duration_ms: 91.821876
+  type: 'test'
+  ...
+# Subtest: watchdog kills a stalled CLI and response-size limits stop runaway output
+ok 6 - watchdog kills a stalled CLI and response-size limits stop runaway output
+  ---
+  duration_ms: 160.735077
+  type: 'test'
+  ...
+# Subtest: a tool event terminates the CLI while preserving the received evidence
+ok 7 - a tool event terminates the CLI while preserving the received evidence
+  ---
+  duration_ms: 32.471387
+  type: 'test'
+  ...
+# Subtest: controlled run loader finds both modes and rejects path traversal and duplicate identities
+ok 8 - controlled run loader finds both modes and rejects path traversal and duplicate identities
+  ---
+  duration_ms: 19.71852
+  type: 'test'
+  ...
+# Subtest: controlled run loader rejects live claims under the scripted root and symlinked evidence
+ok 9 - controlled run loader rejects live claims under the scripted root and symlinked evidence
+  ---
+  duration_ms: 3.594608
+  type: 'test'
+  ...
+# Subtest: live evidence checks reject invented calls, changed request bytes and redirected response files
+ok 10 - live evidence checks reject invented calls, changed request bytes and redirected response files
+  ---
+  duration_ms: 9.18927
+  type: 'test'
+  ...
+# Subtest: live candidate and final execution remain bound to the parsed CLI response
+ok 11 - live candidate and final execution remain bound to the parsed CLI response
+  ---
+  duration_ms: 36.009214
+  type: 'test'
+  ...
+# Subtest: artifact verification binds exact bytes to CID, content hash, commitment and size
+ok 12 - artifact verification binds exact bytes to CID, content hash, commitment and size
+  ---
+  duration_ms: 9.676904
+  type: 'test'
+  ...
+# Subtest: logical paths reject traversal, absolute paths, ambiguous separators and unsafe characters
+ok 13 - logical paths reject traversal, absolute paths, ambiguous separators and unsafe characters
+  ---
+  duration_ms: 4.883464
+  type: 'test'
+  ...
+# Subtest: task, delivery, report and run contracts reject unknown versions and inconsistent mode claims
+ok 14 - task, delivery, report and run contracts reject unknown versions and inconsistent mode claims
+  ---
+  duration_ms: 5.156406
+  type: 'test'
+  ...
+# Subtest: live run contract preserves every CLI attempt and prevents scripted relabeling
+ok 15 - live run contract preserves every CLI attempt and prevents scripted relabeling
+  ---
+  duration_ms: 2.080023
+  type: 'test'
+  ...
+# Subtest: live delivery requires matching agy controller and nonzero generation attempts
+ok 16 - live delivery requires matching agy controller and nonzero generation attempts
+  ---
+  duration_ms: 1.26553
+  type: 'test'
+  ...
+# Subtest: Kubo configuration accepts only credential-free HTTP 127.0.0.1 endpoints
+ok 17 - Kubo configuration accepts only credential-free HTTP 127.0.0.1 endpoints
+  ---
+  duration_ms: 0.366738
+  type: 'test'
+  ...
+# Subtest: Kubo put uses the frozen import parameters and independently retrieves exact bytes
+ok 18 - Kubo put uses the frozen import parameters and independently retrieves exact bytes
+  ---
+  duration_ms: 54.376369
+  type: 'test'
+  ...
+# Subtest: Kubo refuses redirect responses without requesting the redirect target
+ok 19 - Kubo refuses redirect responses without requesting the redirect target
+  ---
+  duration_ms: 9.932454
+  type: 'test'
+  ...
+# Subtest: Kubo upload CID substitution and retrieved content tampering stop packaging
+ok 20 - Kubo upload CID substitution and retrieved content tampering stop packaging
+  ---
+  duration_ms: 17.170838
+  type: 'test'
+  ...
+# Subtest: Kubo rejects empty or oversized uploads before any request and limits streamed downloads
+ok 21 - Kubo rejects empty or oversized uploads before any request and limits streamed downloads
+  ---
+  duration_ms: 5.884434
+  type: 'test'
+  ...
+# Subtest: archived recovery refuses changed bytes and symbolic links
+ok 22 - archived recovery refuses changed bytes and symbolic links
+  ---
+  duration_ms: 11.082955
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 592.296272

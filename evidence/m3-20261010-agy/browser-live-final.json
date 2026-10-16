@@ -1,0 +1,13 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/browser-demo-check.mjs"
+  ],
+  "startedAt": "2026-10-10T14:24:11.876106+00:00",
+  "finishedAt": "2026-10-10T14:24:24.684475+00:00",
+  "durationSeconds": 12.808,
+  "exitCode": 0,
+  "result": "PASS",
+  "log": "browser-live-final.log"
+}

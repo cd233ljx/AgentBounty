@@ -1,0 +1,22 @@
+{
+  "checkedAtUtc": "2026-10-11T03:10:53.042788+00:00",
+  "qualityStatus": "PASS",
+  "pdfPages": 127,
+  "docxSha256": "18f681e544901d12f03f5a7bccf344a5e570c3ed9cc5cf5f5ef7623c0cf562e3",
+  "pdfSha256": "30e70ca0a8f47cccb9e2ff0baf090c5bb1fde6d88f6826112c072d3bdb50dea7",
+  "sourceSnapshotEntries": 65,
+  "sourceSnapshotMismatches": [],
+  "visualChecks": [
+    "章节3至5核心设计、数据字典、验收流程和工作台页面",
+    "第6章19表7图",
+    "修正后的模块调用、恢复、执行与验收4幅图",
+    "最终封面、目录、Gas表及其续页"
+  ],
+  "fixedIssues": [
+    "Provider和Evaluator通过角色钱包签名；Kubo不调用钱包",
+    "基础设施故障保留Submitted；仅pass/fail参与结算",
+    "工件校验失败停止恢复",
+    "Gas合计行与结算行保持同页"
+  ],
+  "pendingMeasuredData": "†目标集成与新增测试集中于相关设计段落及终稿核对清单"
+}

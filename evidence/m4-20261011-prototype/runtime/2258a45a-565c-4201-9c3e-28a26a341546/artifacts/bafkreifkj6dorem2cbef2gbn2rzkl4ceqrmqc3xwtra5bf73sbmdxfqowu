@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "agentbounty.delivery.v1",
+  "scope": {
+    "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+    "chainId": 31337,
+    "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+    "jobId": "57"
+  },
+  "taskManifestCid": "bafkreie6r3gglriyras5wevv3hxj52hl3qxzddclto7l7dzx7b4g2iaqqa",
+  "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "runId": "2258a45a-565c-4201-9c3e-28a26a341546",
+  "mode": "scripted",
+  "files": [
+    {
+      "cid": "bafkreihby4inzyftaoufbeglzkghxdrht2z7mw3j7ik5bwrgmeyenyzgri",
+      "contentHash": "0x225eeaecab04753363b127320a6ef98bf4169fc224c64e354f4bc5bef103d664",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 142,
+      "mediaType": "text/x-python",
+      "logicalPath": "src/solution.py"
+    }
+  ],
+  "publicTestSummary": {
+    "total": 4,
+    "passed": 2,
+    "failed": 2,
+    "timedOut": 0,
+    "durationMs": 1705
+  },
+  "agentMetadata": {
+    "controllerVersion": "scripted-demo.v1",
+    "modelLabel": "scripted; no model",
+    "attempts": 1,
+    "modelCalls": 0
+  },
+  "createdAt": "2026-10-15T06:32:44.853Z"
+}

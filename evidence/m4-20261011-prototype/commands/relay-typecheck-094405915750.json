@@ -1,0 +1,16 @@
+{
+  "label": "relay-typecheck",
+  "command": [
+    "../scripts/with-env.sh",
+    "npm",
+    "run",
+    "typecheck"
+  ],
+  "cwd": "relay",
+  "startedAt": "2026-10-11T09:44:05.915783+00:00",
+  "finishedAt": "2026-10-11T09:44:08.566987+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/relay-typecheck-094405915750.log",
+  "logSha256": "c96436972ea98acdd4f3fb1515852871715598f1752cd74dd6b883cae02a4117"
+}

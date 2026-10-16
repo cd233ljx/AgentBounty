@@ -1,0 +1,157 @@
+{
+  "candidateHash": "sha256:25b98cda766a29d4e9749bef4d493919c4fc8f21d4a6c6a925c4f61718124640",
+  "cases": [
+    {
+      "caseId": "single",
+      "durationMs": 469,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:16390873ae6b6a173fc894a873bab02283debbd320b5f0758849d01afa6ee8b6",
+      "observedOutput": [
+        9
+      ],
+      "observedOutputHash": "sha256:16390873ae6b6a173fc894a873bab02283debbd320b5f0758849d01afa6ee8b6",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 4
+    },
+    {
+      "caseId": "all-identical",
+      "durationMs": 413,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:180e99802972fc8cf719656e9b52287f895d857e7b7d612f3d03e6c6d786a3d4",
+      "observedOutput": [
+        -7
+      ],
+      "observedOutputHash": "sha256:180e99802972fc8cf719656e9b52287f895d857e7b7d612f3d03e6c6d786a3d4",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 5
+    },
+    {
+      "caseId": "descending",
+      "durationMs": 405,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:50e674656acf2ee93833646a9e1e0f22e231573572810d97685957f16d0906ca",
+      "observedOutput": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "observedOutputHash": "sha256:50e674656acf2ee93833646a9e1e0f22e231573572810d97685957f16d0906ca",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 12
+    },
+    {
+      "caseId": "interleaved",
+      "durationMs": 436,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:e817c76aeab940075b7cead7d514360b57392aefa1c95d902d0b8d552ba18880",
+      "observedOutput": [
+        8,
+        2,
+        5,
+        0
+      ],
+      "observedOutputHash": "sha256:e817c76aeab940075b7cead7d514360b57392aefa1c95d902d0b8d552ba18880",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 10
+    },
+    {
+      "caseId": "large-integers",
+      "durationMs": 409,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:5802d684f6905495c0d5697eec8f005be0ed4157717e61d8f672e34167e74f78",
+      "observedOutput": [
+        1099511627776,
+        -1099511627776,
+        1
+      ],
+      "observedOutputHash": "sha256:5802d684f6905495c0d5697eec8f005be0ed4157717e61d8f672e34167e74f78",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 33
+    },
+    {
+      "caseId": "negative-first",
+      "durationMs": 398,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:b02a96eb63eb511bccf8b2370ef678cb5698e36815277e4b177e4cb8ad6b5ab6",
+      "observedOutput": [
+        -1,
+        3,
+        -2,
+        0
+      ],
+      "observedOutputHash": "sha256:b02a96eb63eb511bccf8b2370ef678cb5698e36815277e4b177e4cb8ad6b5ab6",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 12
+    }
+  ],
+  "finishedAt": "2026-10-11T09:49:00.255Z",
+  "hashAlgorithm": "sha256",
+  "imageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "policyHash": "sha256:7e80385912775b2f683a8569e1a40f572273628b9d2ad62b02f1ac6a298328e0",
+  "sandbox": {
+    "capDrop": [
+      "ALL"
+    ],
+    "environmentNames": [
+      "GPG_KEY",
+      "LANG",
+      "PATH",
+      "PYTHON_SHA256",
+      "PYTHON_VERSION"
+    ],
+    "memoryBytes": 536870912,
+    "memorySwapBytes": 536870912,
+    "mounts": [
+      {
+        "destination": "/candidate/solution.py",
+        "readOnly": true,
+        "type": "bind"
+      }
+    ],
+    "nanoCpus": 1000000000,
+    "network": "none",
+    "pids": 64,
+    "privileged": false,
+    "readOnlyRoot": true,
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=33554432,mode=1777"
+    },
+    "ulimits": [
+      {
+        "Hard": 1048576,
+        "Name": "fsize",
+        "Soft": 1048576
+      },
+      {
+        "Hard": 128,
+        "Name": "nofile",
+        "Soft": 128
+      }
+    ],
+    "user": "65534:65534"
+  },
+  "schemaVersion": "agentbounty.executor-report.v1",
+  "startedAt": "2026-10-11T09:48:57.662Z",
+  "suite": "private",
+  "summary": {
+    "failed": 0,
+    "infrastructureErrors": 0,
+    "passed": 6,
+    "timedOut": 0,
+    "total": 6
+  },
+  "templateId": "dedupe-stable-v1",
+  "verdict": "pass",
+  "verifierVersion": "agentbounty.executor.v1"
+}

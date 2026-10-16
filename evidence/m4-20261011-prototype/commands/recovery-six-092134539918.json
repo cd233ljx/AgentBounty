@@ -1,0 +1,17 @@
+{
+  "label": "recovery-six",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-recovery-check.mjs",
+    "--output",
+    "evidence/m4-20261011-prototype/recovery-final"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T09:21:34.539964+00:00",
+  "finishedAt": "2026-10-11T09:23:12.583187+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/recovery-six-092134539918.log",
+  "logSha256": "e55e3cc1fd7892ff372ea822fcdc7385822a7e2b2138afbb2120a96679cddfe6"
+}

@@ -1,0 +1,19 @@
+{
+  "label": "adapter-wallet-controls",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "--test",
+    "plugin/dist/local/agy.test.js",
+    "plugin/dist/local/live-evidence.test.js",
+    "plugin/dist/local/storage.test.js",
+    "plugin/dist/local/wallet.test.js"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:26:36.375610+00:00",
+  "finishedAt": "2026-10-11T10:26:38.587495+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/adapter-wallet-controls-102636375572.log",
+  "logSha256": "92e814ecf04757a3375aaccb496a6b2787499747449696b926c1107da8c53924"
+}

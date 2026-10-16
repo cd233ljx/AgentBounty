@@ -1,0 +1,15 @@
+{
+  "label": "indexer",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-indexer-check.mjs"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T09:19:55.184597+00:00",
+  "finishedAt": "2026-10-11T09:20:00.162073+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/indexer-091955184560.log",
+  "logSha256": "aba17aec00a4b66e97d4dce2e2eed0ed8d48d343b21883aedfa2b3f812d89298"
+}

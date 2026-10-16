@@ -1,0 +1,148 @@
+{
+  "startedAt": "2026-10-11T10:29:10.140Z",
+  "finishedAt": "2026-10-11T10:29:14.653Z",
+  "checks": 14,
+  "passed": 14,
+  "failed": 0,
+  "observations": [
+    {
+      "name": "public configuration and no-store",
+      "passed": true,
+      "detail": {
+        "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+        "health": {
+          "service": "agentbounty-local-prototype",
+          "ready": true,
+          "chainId": 31337,
+          "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+          "dependencies": {
+            "chain": "ready",
+            "storage": "ready"
+          }
+        }
+      }
+    },
+    {
+      "name": "pagination consistent snapshot and no duplicates",
+      "passed": true,
+      "detail": {
+        "count": 55,
+        "firstId": "55",
+        "sync": {
+          "blockNumber": "339",
+          "blockHash": "0x64f911856e76a510b5fd458e7c09eea9beb769688de2aaa83dcfbf9dd5ae37ec",
+          "updatedAt": "2026-10-11T10:29:10.349Z",
+          "rebuilt": false,
+          "epoch": 1
+        }
+      }
+    },
+    {
+      "name": "status filter matches chain states",
+      "passed": true,
+      "detail": {
+        "completedReturned": 49
+      }
+    },
+    {
+      "name": "invalid and unknown job identifiers",
+      "passed": true,
+      "detail": {
+        "errors": [
+          "JOB_NOT_FOUND",
+          "JOB_NOT_FOUND"
+        ],
+        "invalidLimit": 400,
+        "invalidState": 400
+      }
+    },
+    {
+      "name": "agent directory uses actual related jobs",
+      "passed": true,
+      "detail": {
+        "relatedJobs": 55
+      }
+    },
+    {
+      "name": "job detail includes actual runtime control flags without process identity",
+      "passed": true,
+      "detail": {
+        "runId": "43782154-3183-48db-9f4d-7e963784c917",
+        "workerActive": false,
+        "cancelled": false
+      }
+    },
+    {
+      "name": "event cursor continues without repeated sequence",
+      "passed": true,
+      "detail": {
+        "first": [
+          1,
+          2
+        ],
+        "after": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "name": "unsigned run request is rejected",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "client cannot impersonate Provider execution",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "FORBIDDEN"
+      }
+    },
+    {
+      "name": "requestId cannot change signed parameters",
+      "passed": true,
+      "detail": {
+        "refusedStatus": 409
+      }
+    },
+    {
+      "name": "same signed event request returns existing response",
+      "passed": true,
+      "detail": {
+        "eventId": "signed:57145d98-a062-4981-bd07-e63010037674",
+        "seq": 283,
+        "identicalReplay": true
+      }
+    },
+    {
+      "name": "forged Completed event cannot change chain truth",
+      "passed": true,
+      "detail": {
+        "refusedStatus": 409,
+        "unchangedStatus": "Completed"
+      }
+    },
+    {
+      "name": "evidence export has explicit binding or missing fields",
+      "passed": true,
+      "detail": {
+        "verified": true,
+        "missing": [],
+        "artifacts": 6
+      }
+    },
+    {
+      "name": "IPFS route rejects arbitrary URL and invalid CID",
+      "passed": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_INPUT"
+      }
+    }
+  ],
+  "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3"
+}

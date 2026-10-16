@@ -1,0 +1,16 @@
+{
+  "label": "relay-refund-acceptance",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-relay-refund-check.mjs",
+    "--execute"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:18:29.277726+00:00",
+  "finishedAt": "2026-10-11T10:20:20.366940+00:00",
+  "exitCode": 1,
+  "status": "FAIL",
+  "log": "evidence/m4-20261011-prototype/commands/relay-refund-acceptance-101829277673.log",
+  "logSha256": "4f8a9f05a22570fadacd16e025ab45b91d90cf34a07622c2b0e6d2caa0812d9d"
+}

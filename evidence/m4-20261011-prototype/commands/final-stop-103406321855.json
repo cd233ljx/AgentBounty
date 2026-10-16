@@ -1,0 +1,14 @@
+{
+  "label": "final-stop",
+  "command": [
+    "make",
+    "stop"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:34:06.321891+00:00",
+  "finishedAt": "2026-10-11T10:34:06.784370+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/final-stop-103406321855.log",
+  "logSha256": "a8e9cdc1a2fb28d3690942bc2d139307cc0bdbc42da6c7ebcfef548abe414524"
+}

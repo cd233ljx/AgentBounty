@@ -1,0 +1,15 @@
+{
+  "label": "thesis-qc-final",
+  "command": [
+    "./scripts/with-env.sh",
+    "python",
+    "docs/thesis/tools/check_document.py"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:57:39.310558+00:00",
+  "finishedAt": "2026-10-11T10:57:44.159027+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/thesis-qc-final-105739310523.log",
+  "logSha256": "c1c3f1ef98cd5f1c20acafceb527c5584b0f6fa864335c3904acfca9e7d72e8b"
+}

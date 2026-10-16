@@ -12,14 +12,38 @@ export type BalanceRole = "client" | "provider" | "evaluator" | "treasury" | "es
 export type Balances = Record<BalanceRole, string>;
 
 export interface TestSummary { total: number; passed: number; failed: number; timedOut: number }
+export interface LocalModelAttempt {
+  attempt: number;
+  startedAt: string;
+  finishedAt: string | null;
+  status: "running" | "generated" | "pass" | "fail" | "model_error" | "infrastructure_error";
+  requestPath: string;
+  responsePath: string;
+  requestHash: string;
+  responseHash: string | null;
+  candidatePath: string | null;
+  candidateHash: string | null;
+  publicReportPath: string | null;
+  publicVerdict: "pass" | "fail" | "infrastructure_error" | null;
+  usage: { inputTokens: number | null; outputTokens: number | null } | null;
+}
 export interface LocalRun {
   runId: string;
   templateId: string;
-  mode: "scripted";
+  mode: "live" | "scripted";
   scenario: "success" | "reject";
   status: "IN_PROGRESS" | "PASS" | "FAIL";
   stage: string;
   modelCalls: number;
+  model?: {
+    provider: "agy-cli";
+    label: string;
+    requestedModel: string;
+    reportedModel: string | null;
+    invocationSemantics: "cli-generations";
+    binarySha256: string;
+    attempts: LocalModelAttempt[];
+  };
   startedAt: string;
   finishedAt?: string;
   title: string;

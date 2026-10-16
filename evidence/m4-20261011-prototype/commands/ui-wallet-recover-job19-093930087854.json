@@ -1,0 +1,15 @@
+{
+  "label": "ui-wallet-recover-job19",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-browser-check.mjs"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T09:39:30.087886+00:00",
+  "finishedAt": "2026-10-11T09:39:48.190922+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/ui-wallet-recover-job19-093930087854.log",
+  "logSha256": "601e4602a093f474afdd0b20d991361dc8ca9c29b96a4261feefcdaf2e59bb4f"
+}

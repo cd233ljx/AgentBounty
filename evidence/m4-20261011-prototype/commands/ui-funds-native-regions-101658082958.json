@@ -1,0 +1,15 @@
+{
+  "label": "ui-funds-native-regions",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-screenshot-regions.mjs"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:16:58.083020+00:00",
+  "finishedAt": "2026-10-11T10:17:02.425931+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/ui-funds-native-regions-101658082958.log",
+  "logSha256": "d57dfcde7d4b3610c95701da20735a721530237460f2c05e794777d6072a3c6d"
+}

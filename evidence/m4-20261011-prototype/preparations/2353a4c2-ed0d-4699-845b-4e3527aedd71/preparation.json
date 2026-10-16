@@ -1,0 +1,144 @@
+{
+  "preparationId": "2353a4c2-ed0d-4699-845b-4e3527aedd71",
+  "templateId": "merge-intervals-v1",
+  "taskManifestCid": "bafkreiax564gcbbgw4slydleymiofoktnf52zkvfwidxk2nosgkdw4xxgq",
+  "taskCommitment": "0x2822c92d92e06809cd077b4bd20ed870ba5dc07b3b19c7a01f75bea4bde9e119",
+  "budgetBaseUnits": "100000000",
+  "expiresAfterSeconds": 3600,
+  "expirySeconds": 3600,
+  "inputArtifacts": [
+    {
+      "cid": "bafkreieoexmqmu2yfsa4cqicfpe6latv7svq3xyoswfdwvavnypy2r2tte",
+      "contentHash": "0xc86cb07584b857abdd32777b1a160c796761dae94bddb41eec877835ff2fb3c2",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 298,
+      "mediaType": "text/x-python",
+      "logicalPath": "src/solution.py",
+      "kind": "input",
+      "cidCommitment": "0xc557c8c888bc51676c8d9f1e0095c70464be3b9dc7b2fc0427a03ec80a42434e"
+    },
+    {
+      "cid": "bafkreieajbl37jzklx5rmte43o73r7u6xtkxkdsadqgk4animvu5mxmgqq",
+      "contentHash": "0xeacdbfadbef40c07992d9bf1a8f37680dfa9ef19d8cbf558e6709ec5e3f94947",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 421,
+      "mediaType": "application/json",
+      "logicalPath": "tests/public-cases.json",
+      "kind": "public-cases",
+      "cidCommitment": "0x30712e53073caab97b399de8a517ff67e00541a0a9b3728b20c360f4ab3ee0cd"
+    }
+  ],
+  "taskManifest": {
+    "schemaVersion": "agentbounty.task.v1",
+    "taskType": "python-function-repair",
+    "title": "合并整数区间：处理空输入与嵌套",
+    "description": "只修改 src/solution.py 中的 solve(payload)，通过冻结 JSON 输入输出案例。",
+    "templateId": "merge-intervals-v1",
+    "templateVersion": "1.0.0",
+    "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "inputArtifacts": [
+      {
+        "cid": "bafkreieoexmqmu2yfsa4cqicfpe6latv7svq3xyoswfdwvavnypy2r2tte",
+        "contentHash": "0xc86cb07584b857abdd32777b1a160c796761dae94bddb41eec877835ff2fb3c2",
+        "hashAlgorithm": "keccak256",
+        "byteLength": 298,
+        "mediaType": "text/x-python",
+        "logicalPath": "src/solution.py"
+      },
+      {
+        "cid": "bafkreieajbl37jzklx5rmte43o73r7u6xtkxkdsadqgk4animvu5mxmgqq",
+        "contentHash": "0xeacdbfadbef40c07992d9bf1a8f37680dfa9ef19d8cbf558e6709ec5e3f94947",
+        "hashAlgorithm": "keccak256",
+        "byteLength": 421,
+        "mediaType": "application/json",
+        "logicalPath": "tests/public-cases.json"
+      }
+    ],
+    "allowedPaths": [
+      "src/solution.py"
+    ],
+    "runtimeImageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+    "evaluationPolicy": {
+      "version": "1.0.0",
+      "policyHash": "0xb217218163963c1ea1f3556e345fe13f6392e8c9519935baec108410343a6962",
+      "casesHash": "0x2e13f8e2a281f16006c553dc2f87ce8aab47452171672fe8fdcdc6cf1c37cd6d",
+      "comparison": "strict-json",
+      "interface": "solve(payload)",
+      "resourceLimits": {
+        "schemaVersion": "agentbounty.policy.v1",
+        "templateId": "merge-intervals-v1",
+        "comparator": "canonical-json-exact-v1",
+        "hashAlgorithm": "sha256",
+        "imageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+        "wrapperHash": "sha256:0a29ce2d93fe44516beb9b963301e0859be443dfa8828d6cb1c0afff639bc8b0",
+        "referenceHash": "sha256:7d05b8cb372349096caacfc9860cc5fca558f8b89dc7c70f65b0e7be3ebad54c",
+        "caseHashes": {
+          "public": "sha256:804857bfa72a5dfb164c9cdbbfb8fe9ebcd5750e401c0cae01a86569d65d8684",
+          "private": "sha256:52799189e04d133e8eedd2325cf7531179326646958ff2dd3c2a4df05657b9de"
+        },
+        "limits": {
+          "cpus": 1,
+          "memoryBytes": 536870912,
+          "pids": 64,
+          "tmpfsBytes": 33554432,
+          "fileBytes": 1048576,
+          "candidateBytes": 262144,
+          "inputBytes": 65536,
+          "stdoutBytes": 65536,
+          "stderrBytes": 32768,
+          "caseTimeoutMs": 3000
+        },
+        "notes": "Synthetic course-local cases; exact canonical JSON bytes, object keys sorted, arrays ordered, 1 differs from 1.0. No model call. Each case uses a fresh isolated container."
+      }
+    },
+    "capabilitiesRequired": [
+      "python",
+      "json-function"
+    ],
+    "createdAt": "2026-10-11T10:15:12.834Z"
+  },
+  "taskArtifact": {
+    "cid": "bafkreiax564gcbbgw4slydleymiofoktnf52zkvfwidxk2nosgkdw4xxgq",
+    "contentHash": "0x32b4b9da585ff153b9b6b16ad92c2e0dd96f06f9d439014379054f11c834d4e5",
+    "hashAlgorithm": "keccak256",
+    "byteLength": 2888,
+    "mediaType": "application/json",
+    "logicalPath": "manifests/task.json",
+    "kind": "task",
+    "cidCommitment": "0x2822c92d92e06809cd077b4bd20ed870ba5dc07b3b19c7a01f75bea4bde9e119"
+  },
+  "artifacts": [
+    {
+      "cid": "bafkreieoexmqmu2yfsa4cqicfpe6latv7svq3xyoswfdwvavnypy2r2tte",
+      "contentHash": "0xc86cb07584b857abdd32777b1a160c796761dae94bddb41eec877835ff2fb3c2",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 298,
+      "mediaType": "text/x-python",
+      "logicalPath": "src/solution.py",
+      "kind": "input",
+      "cidCommitment": "0xc557c8c888bc51676c8d9f1e0095c70464be3b9dc7b2fc0427a03ec80a42434e"
+    },
+    {
+      "cid": "bafkreieajbl37jzklx5rmte43o73r7u6xtkxkdsadqgk4animvu5mxmgqq",
+      "contentHash": "0xeacdbfadbef40c07992d9bf1a8f37680dfa9ef19d8cbf558e6709ec5e3f94947",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 421,
+      "mediaType": "application/json",
+      "logicalPath": "tests/public-cases.json",
+      "kind": "public-cases",
+      "cidCommitment": "0x30712e53073caab97b399de8a517ff67e00541a0a9b3728b20c360f4ab3ee0cd"
+    },
+    {
+      "cid": "bafkreiax564gcbbgw4slydleymiofoktnf52zkvfwidxk2nosgkdw4xxgq",
+      "contentHash": "0x32b4b9da585ff153b9b6b16ad92c2e0dd96f06f9d439014379054f11c834d4e5",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 2888,
+      "mediaType": "application/json",
+      "logicalPath": "manifests/task.json",
+      "kind": "task",
+      "cidCommitment": "0x2822c92d92e06809cd077b4bd20ed870ba5dc07b3b19c7a01f75bea4bde9e119"
+    }
+  ],
+  "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3"
+}

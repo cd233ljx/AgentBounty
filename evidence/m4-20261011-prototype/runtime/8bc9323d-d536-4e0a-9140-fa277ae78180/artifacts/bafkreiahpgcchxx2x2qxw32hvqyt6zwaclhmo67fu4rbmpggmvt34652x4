@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "agentbounty.verification.v1",
+  "scope": {
+    "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+    "chainId": 31337,
+    "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+    "jobId": "20"
+  },
+  "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "taskManifestCid": "bafkreibvi6xrjsfe3xgaucha4sabjtqoholtt76mwc2vmlaegsrq4d5bdm",
+  "deliveryManifestCid": "bafkreigv7ro5jupxsnrnugo5g5oahjtdtqldezveyepfi63cws2cyptgji",
+  "deliveryCommitment": "0xa1a6a6e671eadddddfb3f99db9d4ebef2b7864f4f64e4ed08aaa89646d9392e3",
+  "evaluationPolicyHash": "0xf475942f856e9d946e421a6134d7e17008cb5f2d00c888338209abe918741d44",
+  "runtimeImageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "verifierVersion": "container-json.v1",
+  "verdict": "pass",
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "timedOut": 0
+  },
+  "cases": [
+    {
+      "caseId": "single",
+      "result": "pass",
+      "durationMs": 393,
+      "observedOutputHash": "0xcbca847420dc8deefcc6a18eba50268b1b449aa5798fbdd95d0dd677df5150bc",
+      "expectedOutputHash": "0xcbca847420dc8deefcc6a18eba50268b1b449aa5798fbdd95d0dd677df5150bc"
+    },
+    {
+      "caseId": "all-identical",
+      "result": "pass",
+      "durationMs": 373,
+      "observedOutputHash": "0xb7a9673d35f1fedebe25eca488430925a01fdd8de38175f9016124d150a3b810",
+      "expectedOutputHash": "0xb7a9673d35f1fedebe25eca488430925a01fdd8de38175f9016124d150a3b810"
+    },
+    {
+      "caseId": "descending",
+      "result": "pass",
+      "durationMs": 395,
+      "observedOutputHash": "0x523ab4fc400c38d5ecf87e97c7899b580433bf17d271574f26ced7f8e4f5b0a1",
+      "expectedOutputHash": "0x523ab4fc400c38d5ecf87e97c7899b580433bf17d271574f26ced7f8e4f5b0a1"
+    },
+    {
+      "caseId": "interleaved",
+      "result": "pass",
+      "durationMs": 421,
+      "observedOutputHash": "0xcdb97150b582f5073c8a1abb1edddb604c48f8f0d479fb125a02850376472fd9",
+      "expectedOutputHash": "0xcdb97150b582f5073c8a1abb1edddb604c48f8f0d479fb125a02850376472fd9"
+    },
+    {
+      "caseId": "large-integers",
+      "result": "pass",
+      "durationMs": 438,
+      "observedOutputHash": "0x1da11d6c51cfef92376c198d7e5073c25aa737e7ef31910744bcdc09dcb8da01",
+      "expectedOutputHash": "0x1da11d6c51cfef92376c198d7e5073c25aa737e7ef31910744bcdc09dcb8da01"
+    },
+    {
+      "caseId": "negative-first",
+      "result": "pass",
+      "durationMs": 404,
+      "observedOutputHash": "0x33ff1d142ce73c97342610684bc5b5469decc63116807b9ca42f679b270dc36b",
+      "expectedOutputHash": "0x33ff1d142ce73c97342610684bc5b5469decc63116807b9ca42f679b270dc36b"
+    }
+  ],
+  "startedAt": "2026-10-11T09:40:58.490Z",
+  "finishedAt": "2026-10-11T09:41:01.000Z"
+}

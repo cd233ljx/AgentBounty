@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "agentbounty.thesis-delivery-manifest.v3",
+  "createdAtUtc": "2026-10-11T11:01:02.748523+00:00",
+  "status": "PASS",
+  "primaryWord": "docs/thesis/output/AgentBounty_系统设计论文_原型实测完善版.docx",
+  "pdfPreview": "docs/thesis/output/AgentBounty_系统设计论文_原型实测完善版.pdf",
+  "prototypeGuide": "docs/PROTOTYPE.md",
+  "quality": {
+    "pages": 178,
+    "chapters": 7,
+    "chapterCjkCharacters": 64206,
+    "figures": 59,
+    "tables": 77,
+    "references": 35,
+    "automaticDocumentQc": "PASS",
+    "manualVisualQc": "PASS",
+    "tocMismatches": 0,
+    "figureCaptionSeparation": 0
+  },
+  "sourceValidation": {
+    "frozenInputFiles": 1553,
+    "implementationFiles": 204,
+    "mismatches": 0,
+    "figureShaMismatches": 0
+  },
+  "realMeasurements": {
+    "scripted": "10/10",
+    "live": "19/20; retained failure job36, usage unknown",
+    "broadcastRecovery": "6/6",
+    "httpCorrectResponses": "800/800",
+    "httpP95GroupsUnder1000ms": "7/8",
+    "missedP95Ms": 1078.089740127325
+  },
+  "remainingSubmissionFields": [
+    "真实作者身份、致谢定稿",
+    "学校专用格式（若需）"
+  ],
+  "originalSpecificationNotRun": [
+    "AC-23",
+    "AC-26",
+    "AC-34"
+  ],
+  "entries": [
+    {
+      "path": "docs/thesis/output/AgentBounty_系统设计论文_原型实测完善版.docx",
+      "bytes": 12780321,
+      "sha256": "326c75d1ed728e35da4aed7933e73984d04c5d3eb7bf5becd38ab3d4484cbd04"
+    },
+    {
+      "path": "docs/thesis/output/AgentBounty_系统设计论文_原型实测完善版.pdf",
+      "bytes": 11628167,
+      "sha256": "9cb0cbc833dd5480765ab67481db2beb750e891389892a51e63b3b09e2b00f6f"
+    },
+    {
+      "path": "docs/thesis/quality-report.json",
+      "bytes": 11938,
+      "sha256": "eb55edf9475e39043d92479952bcd63060a16074938d24ff8dea4f8f1377288f"
+    },
+    {
+      "path": "docs/thesis/build-stats.json",
+      "bytes": 12173,
+      "sha256": "01850482fc3ccda429f18214dd9a2573a0be5d9150fd9e4d341ecb31439fac76"
+    },
+    {
+      "path": "docs/thesis/page-map.json",
+      "bytes": 10660,
+      "sha256": "c047bd90fb65c2b7bf0304dd502792b3ff4844f714cab84158238b1b9349cbd8"
+    },
+    {
+      "path": "docs/thesis/visual-qc-root-v3.json",
+      "bytes": 1304,
+      "sha256": "53e54aeae42869ba045d04701a5bcfb8f29905473a6ae3a36e4440d28b82fe21"
+    },
+    {
+      "path": "docs/thesis/visual-qc-ui-v3.json",
+      "bytes": 15145,
+      "sha256": "64046d5436ae9e7fe27669752ce6e7f0dc1332e817abb5df702100eff5c534ed"
+    },
+    {
+      "path": "docs/thesis/visual-qc-stats-v3.json",
+      "bytes": 15711,
+      "sha256": "c16752892016ee5946986e8eeb97191cebdc1b9317143b3d662417cf46f2bbc9"
+    },
+    {
+      "path": "docs/thesis/PROTOTYPE_SOURCES_20261011.json",
+      "bytes": 355167,
+      "sha256": "4d1a2f399ca2ef2b665193c6d4ad88f5df93cc64e776b1327b400da6b900c741"
+    },
+    {
+      "path": "docs/thesis/figure-catalog.json",
+      "bytes": 34152,
+      "sha256": "a1e4fd1df7f36ed6d2b8272c9330a3292d9e218dd6f9997a610b013bbbfda8a4"
+    },
+    {
+      "path": "docs/thesis/FINALIZATION_CHECKLIST.md",
+      "bytes": 7151,
+      "sha256": "78b0b24b1cfce44be47e64e3ef629952a2a070045ec4ef0b1c8b2705f02c7901"
+    },
+    {
+      "path": "docs/thesis/product-screenshots-v3.json",
+      "bytes": 29694,
+      "sha256": "cfbff408b3b99bd5d34ce64a1199628a53265ea80f46fa9c9d52e7f9baa85432"
+    },
+    {
+      "path": "docs/thesis/prototype-experiment-data.json",
+      "bytes": 934979,
+      "sha256": "48e60a9616c4f6b5168178c1ae8c086c5191c434d7bcf200977d106a03afbe74"
+    },
+    {
+      "path": "docs/thesis/README.md",
+      "bytes": 5056,
+      "sha256": "b1bb23a09c3330a9130c548da7d2f85788f75281680013affcca7c7ef88d3c13"
+    },
+    {
+      "path": "docs/PROTOTYPE.md",
+      "bytes": 13693,
+      "sha256": "6e439572d6d3dcdc488c16bf6ef110f054a534b4b889abb44e48359243ed0bad"
+    },
+    {
+      "path": "docs/ACCEPTANCE_STATUS.json",
+      "bytes": 47077,
+      "sha256": "eed1e20f37004d4cb83d7c3b0a50c481ee08eda18bf6125c9e960842b812a674"
+    },
+    {
+      "path": "evidence/m4-20261011-prototype/final-summary.json",
+      "bytes": 9025,
+      "sha256": "099bfcca1b63b30d32817aa9f13668894a326e356aa5d173d8c96dd5ce77f8d1"
+    },
+    {
+      "path": "evidence/m4-20261011-prototype/SOURCE_SHA256SUMS",
+      "bytes": 20226,
+      "sha256": "bd26931a81c4fa2d2961219c2b4deadfe299c55150bea2f5aa5bea3e92c32e13"
+    },
+    {
+      "path": "evidence/m4-20261011-prototype/commands/thesis-qc-final-105739310523.json",
+      "bytes": 460,
+      "sha256": "45991eec394894e58a294dab3b4e95022850f4af165b100ea6de9cf7d41c2255"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "agentbounty.task.v1",
+  "taskType": "python-function-repair",
+  "title": "稳定去重：保留首次出现顺序",
+  "description": "只修改 src/solution.py 中的 solve(payload)，通过冻结 JSON 输入输出案例。",
+  "templateId": "dedupe-stable-v1",
+  "templateVersion": "1.0.0",
+  "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "inputArtifacts": [
+    {
+      "cid": "bafkreihby4inzyftaoufbeglzkghxdrht2z7mw3j7ik5bwrgmeyenyzgri",
+      "contentHash": "0x225eeaecab04753363b127320a6ef98bf4169fc224c64e354f4bc5bef103d664",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 142,
+      "mediaType": "text/x-python",
+      "logicalPath": "src/solution.py"
+    },
+    {
+      "cid": "bafkreieaun2ozxgftuqodagyqdpiwa67gddxb5ugyq7d7l67kpnw3j3q4e",
+      "contentHash": "0xf5621c835c8c77699f7857d6e72324ee96ce3e5e923c9a6848fc10dd0a0f689b",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 414,
+      "mediaType": "application/json",
+      "logicalPath": "tests/public-cases.json"
+    }
+  ],
+  "allowedPaths": [
+    "src/solution.py"
+  ],
+  "runtimeImageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "evaluationPolicy": {
+    "version": "1.0.0",
+    "policyHash": "0xf475942f856e9d946e421a6134d7e17008cb5f2d00c888338209abe918741d44",
+    "casesHash": "0x50681ccae7b051e6e9ba0277f5acbc15efbe6a167e98a916435b65c11e87be54",
+    "comparison": "strict-json",
+    "interface": "solve(payload)",
+    "resourceLimits": {
+      "schemaVersion": "agentbounty.policy.v1",
+      "templateId": "dedupe-stable-v1",
+      "comparator": "canonical-json-exact-v1",
+      "hashAlgorithm": "sha256",
+      "imageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+      "wrapperHash": "sha256:0a29ce2d93fe44516beb9b963301e0859be443dfa8828d6cb1c0afff639bc8b0",
+      "referenceHash": "sha256:7a968bb51d860d50b884b08f3af68a2a5d373cadbffff012d9dc0d4dda7ae131",
+      "caseHashes": {
+        "public": "sha256:80a374ecdcc59d20e180d880de8b03df30c770f686c43e3fafdf53db6da770e1",
+        "private": "sha256:bdebb17728a262bafadc8f468551a53a3d56d5104f14b5703edb9c2a27e28969"
+      },
+      "limits": {
+        "cpus": 1,
+        "memoryBytes": 536870912,
+        "pids": 64,
+        "tmpfsBytes": 33554432,
+        "fileBytes": 1048576,
+        "candidateBytes": 262144,
+        "inputBytes": 65536,
+        "stdoutBytes": 65536,
+        "stderrBytes": 32768,
+        "caseTimeoutMs": 3000
+      },
+      "notes": "Synthetic course-local cases; exact canonical JSON bytes, object keys sorted, arrays ordered, 1 differs from 1.0. No model call. Each case uses a fresh isolated container."
+    }
+  },
+  "capabilitiesRequired": [
+    "python",
+    "json-function"
+  ],
+  "createdAt": "2026-10-11T09:35:40.744Z"
+}

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "frontend/node_modules/.bin/tsc",
+    "--project",
+    "frontend/tsconfig.json",
+    "--noEmit"
+  ],
+  "startedAt": "2026-10-10T14:22:15.143959+00:00",
+  "finishedAt": "2026-10-10T14:22:19.349145+00:00",
+  "durationSeconds": 4.205,
+  "exitCode": 0,
+  "result": "PASS",
+  "log": "frontend-types-unverified-model.log"
+}

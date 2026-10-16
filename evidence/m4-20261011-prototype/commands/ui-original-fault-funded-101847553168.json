@@ -1,0 +1,15 @@
+{
+  "label": "ui-original-fault-funded",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-readonly-fault-check.mjs"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:18:47.553203+00:00",
+  "finishedAt": "2026-10-11T10:18:49.847751+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/ui-original-fault-funded-101847553168.log",
+  "logSha256": "294970d0c0c19cb865f3bbb6c5d08e92dda996ef54cf8c293d822ad00fae3b29"
+}

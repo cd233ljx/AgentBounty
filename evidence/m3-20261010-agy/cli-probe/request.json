@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/home/cd233/.local/bin/agy",
+    "--sandbox",
+    "--mode",
+    "plan",
+    "--disable-slash-commands",
+    "--model",
+    "gemini-3.8-flash-low",
+    "--output-format",
+    "json",
+    "--json-schema",
+    "{\"type\":\"object\",\"properties\":{\"solution\":{\"type\":\"string\"}},\"required\":[\"solution\"],\"additionalProperties\":false}",
+    "--print-timeout",
+    "90s",
+    "--log-file",
+    "/home/cd233/CODE/AgentBounty/evidence/m3-20261010-agy-cli/probe-json-20261010T140721Z/agy-cli.log",
+    "-p",
+    "This is a text-only structured-output capability probe. Do not call tools, inspect files, search, execute commands, or modify any file. All information is here. Return a JSON object with exactly one key solution whose value is the Python source code: def solve(payload): followed by an indented return payload. No explanation or Markdown."
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty/evidence/m3-20261010-agy-cli/probe-json-20261010T140721Z/empty-workspace",
+  "prompt": "This is a text-only structured-output capability probe. Do not call tools, inspect files, search, execute commands, or modify any file. All information is here. Return a JSON object with exactly one key solution whose value is the Python source code: def solve(payload): followed by an indented return payload. No explanation or Markdown.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "solution": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "solution"
+    ],
+    "additionalProperties": false
+  }
+}

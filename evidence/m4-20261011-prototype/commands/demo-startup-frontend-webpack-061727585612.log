@@ -1,0 +1,86 @@
+
+> frontend@0.1.0 build
+> next build --webpack
+
+▲ Next.js 16.2.1 (webpack)
+
+  Creating an optimized production build ...
+⚠ Compiled with warnings in 30.6s
+
+./node_modules/@metamask/sdk/dist/browser/es/metamask-sdk.js
+Module not found: Can't resolve '@react-native-async-storage/async-storage' in '/home/cd233/CODE/AgentBounty/frontend/node_modules/@metamask/sdk/dist/browser/es'
+
+Import trace for requested module:
+./node_modules/@metamask/sdk/dist/browser/es/metamask-sdk.js
+./node_modules/wagmi/node_modules/@wagmi/connectors/dist/esm/metaMask.js
+./node_modules/wagmi/node_modules/@wagmi/connectors/dist/esm/exports/index.js
+./node_modules/wagmi/dist/esm/exports/connectors.js
+./node_modules/@privy-io/wagmi/dist/esm/index.mjs
+./src/providers/index.tsx
+./src/components/upstream-shell.tsx
+./src/components/app-shell.tsx
+
+⚠ Compiled with warnings in 20.4s
+
+./node_modules/@metamask/sdk/dist/browser/es/metamask-sdk.js
+Module not found: Can't resolve '@react-native-async-storage/async-storage' in '/home/cd233/CODE/AgentBounty/frontend/node_modules/@metamask/sdk/dist/browser/es'
+
+Import trace for requested module:
+./node_modules/@metamask/sdk/dist/browser/es/metamask-sdk.js
+./node_modules/wagmi/node_modules/@wagmi/connectors/dist/esm/metaMask.js
+./node_modules/wagmi/node_modules/@wagmi/connectors/dist/esm/exports/index.js
+./node_modules/wagmi/dist/esm/exports/connectors.js
+./node_modules/@privy-io/wagmi/dist/esm/index.mjs
+./src/providers/index.tsx
+./src/components/upstream-shell.tsx
+./src/components/app-shell.tsx
+
+./node_modules/@privy-io/react-auth/dist/esm/index-YDEix4mU.mjs
+Module not found: Can't resolve '@farcaster/mini-app-solana' in '/home/cd233/CODE/AgentBounty/frontend/node_modules/@privy-io/react-auth/dist/esm'
+
+Import trace for requested module:
+./node_modules/@privy-io/react-auth/dist/esm/index-YDEix4mU.mjs
+./node_modules/@privy-io/react-auth/dist/esm/index.mjs
+./src/components/upstream-create-page.tsx
+
+✓ Compiled successfully in 51s
+  Running TypeScript ...
+  Finished TypeScript in 9.4s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/6) ...
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+`useWallets` was called outside the PrivyProvider component
+  Generating static pages using 15 workers (1/6) 
+  Generating static pages using 15 workers (2/6) 
+  Generating static pages using 15 workers (4/6) 
+✓ Generating static pages using 15 workers (6/6) in 561ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /agents
+├ ƒ /agents/[address]
+├ ƒ /api/local-demo
+├ ƒ /api/prototype/[...path]
+├ ƒ /create
+├ ƒ /demo
+├ ƒ /evidence/jobs/[id]
+├ ○ /faucet
+├ ƒ /jobs
+├ ƒ /jobs/[id]
+├ ○ /local
+├ ƒ /runs/[runId]
+├ ○ /skill
+└ ƒ /skill.md
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

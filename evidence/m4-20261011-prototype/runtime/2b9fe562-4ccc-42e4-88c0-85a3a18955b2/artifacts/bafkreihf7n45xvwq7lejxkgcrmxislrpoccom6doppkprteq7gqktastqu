@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "agentbounty.verification.v1",
+  "scope": {
+    "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+    "chainId": 31337,
+    "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+    "jobId": "35"
+  },
+  "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "taskManifestCid": "bafkreicnm6skxhthuqo4uhwvajilu253bma2f2bzy2iab2lp73ptldxfxa",
+  "deliveryManifestCid": "bafkreic23lnubjimodro3iu32koxs7drxd2tmycwedmqmrn6yewimxy5hu",
+  "deliveryCommitment": "0x066c38135016942122a6e9c05b8d809bc0119d4eb0a2556d9374959e4e81d874",
+  "evaluationPolicyHash": "0xb217218163963c1ea1f3556e345fe13f6392e8c9519935baec108410343a6962",
+  "runtimeImageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "verifierVersion": "container-json.v1",
+  "verdict": "pass",
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "timedOut": 0
+  },
+  "cases": [
+    {
+      "caseId": "nested",
+      "result": "pass",
+      "durationMs": 429,
+      "observedOutputHash": "0x134b029191281a0a85fd528b712da7be9dd1939e6152ec8c9bc9eead9bf12bc0",
+      "expectedOutputHash": "0x134b029191281a0a85fd528b712da7be9dd1939e6152ec8c9bc9eead9bf12bc0"
+    },
+    {
+      "caseId": "duplicates",
+      "result": "pass",
+      "durationMs": 382,
+      "observedOutputHash": "0xd02aba5c89f969edd6502c3f0ae01c0f8c1767d8aa56eba29645604b973dbfd2",
+      "expectedOutputHash": "0xd02aba5c89f969edd6502c3f0ae01c0f8c1767d8aa56eba29645604b973dbfd2"
+    },
+    {
+      "caseId": "negative-and-points",
+      "result": "pass",
+      "durationMs": 408,
+      "observedOutputHash": "0x09ec601b03de4a8c1cc56f122785411b0f5e8180f531c459df4e59d0fee42284",
+      "expectedOutputHash": "0x09ec601b03de4a8c1cc56f122785411b0f5e8180f531c459df4e59d0fee42284"
+    },
+    {
+      "caseId": "positive-gap",
+      "result": "pass",
+      "durationMs": 357,
+      "observedOutputHash": "0x504a637eb51f00baf9be61fb76817c35c2814a0688c2629e0a7cd0e64b18dce3",
+      "expectedOutputHash": "0x504a637eb51f00baf9be61fb76817c35c2814a0688c2629e0a7cd0e64b18dce3"
+    },
+    {
+      "caseId": "bridge",
+      "result": "pass",
+      "durationMs": 407,
+      "observedOutputHash": "0x21051093f4f034f59e612b43f82a014827eab63488b718b73d066645c38569be",
+      "expectedOutputHash": "0x21051093f4f034f59e612b43f82a014827eab63488b718b73d066645c38569be"
+    },
+    {
+      "caseId": "same-start",
+      "result": "pass",
+      "durationMs": 408,
+      "observedOutputHash": "0x5b2d4774e4dd0de2218ce05c238f707bc21b97fa5cf0135d6911c3905131e65a",
+      "expectedOutputHash": "0x5b2d4774e4dd0de2218ce05c238f707bc21b97fa5cf0135d6911c3905131e65a"
+    }
+  ],
+  "startedAt": "2026-10-11T09:46:15.538Z",
+  "finishedAt": "2026-10-11T09:46:18.004Z"
+}

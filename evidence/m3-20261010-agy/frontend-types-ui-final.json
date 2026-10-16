@@ -1,0 +1,15 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "frontend/node_modules/.bin/tsc",
+    "--project",
+    "frontend/tsconfig.json",
+    "--noEmit"
+  ],
+  "startedAt": "2026-10-10T14:17:11.813970+00:00",
+  "finishedAt": "2026-10-10T14:17:15.931737+00:00",
+  "durationSeconds": 4.118,
+  "exitCode": 0,
+  "result": "PASS",
+  "log": "frontend-types-ui-final.log"
+}

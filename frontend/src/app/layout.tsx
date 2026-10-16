@@ -43,7 +43,7 @@ export default function RootLayout({
   return (
     <html lang="zh-CN" className={`${instrumentSerif.variable} ${sourceSerif4.variable} ${ioskeleyMono.variable}`}>
       <body>
-        <AppShell localProfile={process.env.APP_PROFILE === "course-local-scripted"}>
+        <AppShell localProfile={process.env.APP_PROFILE?.startsWith("course-local-") ?? false}>
           {children}
         </AppShell>
       </body>

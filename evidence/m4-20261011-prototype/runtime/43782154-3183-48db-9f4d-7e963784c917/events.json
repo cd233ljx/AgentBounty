@@ -1,0 +1,84 @@
+[
+  {
+    "seq": 1,
+    "at": "2026-10-11T10:26:38.302Z",
+    "type": "Queued",
+    "message": "运行已保存，等待受控Worker。"
+  },
+  {
+    "seq": 2,
+    "at": "2026-10-11T10:26:39.859Z",
+    "type": "Generating",
+    "message": "预设修复；模型调用0，公开与私有执行仍实际运行。"
+  },
+  {
+    "seq": 3,
+    "at": "2026-10-11T10:26:39.955Z",
+    "type": "CancellationRequested",
+    "message": "停止计算请求已保存；链上状态与预算不改变。"
+  },
+  {
+    "seq": 4,
+    "at": "2026-10-11T10:26:39.966Z",
+    "type": "Cancelled",
+    "message": "Candidate executor infrastructure failed; no automatic rejection"
+  },
+  {
+    "seq": 5,
+    "at": "2026-10-11T10:26:40.125Z",
+    "type": "Resuming",
+    "message": "先核查原交易hash、nonce、任务和工件，再接续原运行。"
+  },
+  {
+    "seq": 6,
+    "at": "2026-10-11T10:26:41.582Z",
+    "type": "Generating",
+    "message": "预设修复；模型调用0，公开与私有执行仍实际运行。"
+  },
+  {
+    "seq": 7,
+    "at": "2026-10-11T10:26:43.333Z",
+    "type": "Packaging",
+    "message": "公开结果已记录，正在打包固定候选。"
+  },
+  {
+    "seq": 8,
+    "at": "2026-10-11T10:26:43.921Z",
+    "type": "TransactionConfirmed",
+    "message": "submit 已确认。",
+    "data": {
+      "hash": "0x54cc48777942a605391c348ea3ec16e63399c42c98b2907b1e4b128bae797a06",
+      "role": "provider",
+      "blockNumber": "338"
+    }
+  },
+  {
+    "seq": 9,
+    "at": "2026-10-11T10:26:43.928Z",
+    "type": "Submitted",
+    "message": "Provider提交已确认，交由独立Evaluator进程。"
+  },
+  {
+    "seq": 10,
+    "at": "2026-10-11T10:26:44.728Z",
+    "type": "Evaluating",
+    "message": "独立Evaluator从Kubo取回固定候选，运行私有案例。"
+  },
+  {
+    "seq": 11,
+    "at": "2026-10-11T10:26:47.931Z",
+    "type": "TransactionConfirmed",
+    "message": "complete 已确认。",
+    "data": {
+      "hash": "0x9f659a501af96ff5f632572c3009b9f5de836132a190a7081299e4faf876a92a",
+      "role": "evaluator",
+      "blockNumber": "339"
+    }
+  },
+  {
+    "seq": 12,
+    "at": "2026-10-11T10:26:47.953Z",
+    "type": "Completed",
+    "message": "独立结算已确认；报告与真实交易输入绑定。"
+  }
+]

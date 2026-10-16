@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: strict stream parsing binds final source and real usage without trusting advertised tools
+ok 1 - strict stream parsing binds final source and real usage without trusting advertised tools
+  ---
+  duration_ms: 1.700084
+  type: 'test'
+  ...
+# Subtest: tool steps, incomplete/error results, extra keys, wrong conversation and duplicate results are rejected
+ok 2 - tool steps, incomplete/error results, extra keys, wrong conversation and duplicate results are rejected
+  ---
+  duration_ms: 0.828112
+  type: 'test'
+  ...
+# Subtest: generation environment drops role/model secrets and project Wrangler configuration
+ok 3 - generation environment drops role/model secrets and project Wrangler configuration
+  ---
+  duration_ms: 0.174814
+  type: 'test'
+  ...
+# Subtest: repair prompt contains only explicitly provided public inputs and names one allowed file
+ok 4 - repair prompt contains only explicitly provided public inputs and names one allowed file
+  ---
+  duration_ms: 0.943001
+  type: 'test'
+  ...
+# Subtest: actual child process capture enforces exit status, an empty workspace and no secret env
+ok 5 - actual child process capture enforces exit status, an empty workspace and no secret env
+  ---
+  duration_ms: 80.091978
+  type: 'test'
+  ...
+# Subtest: watchdog kills a stalled CLI and response-size limits stop runaway output
+ok 6 - watchdog kills a stalled CLI and response-size limits stop runaway output
+  ---
+  duration_ms: 135.603762
+  type: 'test'
+  ...
+# Subtest: a tool event terminates the CLI while preserving the received evidence
+ok 7 - a tool event terminates the CLI while preserving the received evidence
+  ---
+  duration_ms: 31.959309
+  type: 'test'
+  ...
+# Subtest: verification CLI accepts legacy targets and explicit modes while rejecting ambiguous arguments
+ok 8 - verification CLI accepts legacy targets and explicit modes while rejecting ambiguous arguments
+  ---
+  duration_ms: 1.954727
+  type: 'test'
+  ...
+# Subtest: verification CLI rejects an explicit UUID mode mismatch before contacting chain or Kubo
+ok 9 - verification CLI rejects an explicit UUID mode mismatch before contacting chain or Kubo
+  ---
+  duration_ms: 393.884234
+  type: 'test'
+  ...
+# Subtest: controlled run loader finds both modes and rejects path traversal and duplicate identities
+ok 10 - controlled run loader finds both modes and rejects path traversal and duplicate identities
+  ---
+  duration_ms: 7.87052
+  type: 'test'
+  ...
+# Subtest: controlled run loader rejects live claims under the scripted root and symlinked evidence
+ok 11 - controlled run loader rejects live claims under the scripted root and symlinked evidence
+  ---
+  duration_ms: 3.570791
+  type: 'test'
+  ...
+# Subtest: live evidence checks reject invented calls, changed request bytes and redirected response files
+ok 12 - live evidence checks reject invented calls, changed request bytes and redirected response files
+  ---
+  duration_ms: 9.357937
+  type: 'test'
+  ...
+# Subtest: live candidate and final execution remain bound to the parsed CLI response
+ok 13 - live candidate and final execution remain bound to the parsed CLI response
+  ---
+  duration_ms: 33.272401
+  type: 'test'
+  ...
+# Subtest: artifact verification binds exact bytes to CID, content hash, commitment and size
+ok 14 - artifact verification binds exact bytes to CID, content hash, commitment and size
+  ---
+  duration_ms: 8.912138
+  type: 'test'
+  ...
+# Subtest: logical paths reject traversal, absolute paths, ambiguous separators and unsafe characters
+ok 15 - logical paths reject traversal, absolute paths, ambiguous separators and unsafe characters
+  ---
+  duration_ms: 8.277627
+  type: 'test'
+  ...
+# Subtest: task, delivery, report and run contracts reject unknown versions and inconsistent mode claims
+ok 16 - task, delivery, report and run contracts reject unknown versions and inconsistent mode claims
+  ---
+  duration_ms: 4.555
+  type: 'test'
+  ...
+# Subtest: live run contract preserves every CLI attempt and prevents scripted relabeling
+ok 17 - live run contract preserves every CLI attempt and prevents scripted relabeling
+  ---
+  duration_ms: 1.965972
+  type: 'test'
+  ...
+# Subtest: live delivery requires matching agy controller and nonzero generation attempts
+ok 18 - live delivery requires matching agy controller and nonzero generation attempts
+  ---
+  duration_ms: 1.070742
+  type: 'test'
+  ...
+# Subtest: Kubo configuration accepts only credential-free HTTP 127.0.0.1 endpoints
+ok 19 - Kubo configuration accepts only credential-free HTTP 127.0.0.1 endpoints
+  ---
+  duration_ms: 0.317709
+  type: 'test'
+  ...
+# Subtest: Kubo put uses the frozen import parameters and independently retrieves exact bytes
+ok 20 - Kubo put uses the frozen import parameters and independently retrieves exact bytes
+  ---
+  duration_ms: 52.149609
+  type: 'test'
+  ...
+# Subtest: Kubo refuses redirect responses without requesting the redirect target
+ok 21 - Kubo refuses redirect responses without requesting the redirect target
+  ---
+  duration_ms: 8.783769
+  type: 'test'
+  ...
+# Subtest: Kubo upload CID substitution and retrieved content tampering stop packaging
+ok 22 - Kubo upload CID substitution and retrieved content tampering stop packaging
+  ---
+  duration_ms: 17.181594
+  type: 'test'
+  ...
+# Subtest: Kubo rejects empty or oversized uploads before any request and limits streamed downloads
+ok 23 - Kubo rejects empty or oversized uploads before any request and limits streamed downloads
+  ---
+  duration_ms: 6.465797
+  type: 'test'
+  ...
+# Subtest: archived recovery refuses changed bytes and symbolic links
+ok 24 - archived recovery refuses changed bytes and symbolic links
+  ---
+  duration_ms: 10.48986
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 844.195247

@@ -1,0 +1,10 @@
+{
+  "preparationId": "39fee238-8544-48b2-99ec-4d8bf6003f3a",
+  "bootstrap": false,
+  "requestId": "87238f5d-3155-4f5c-9e6d-5d9943ecb90a",
+  "workerPid": null,
+  "cancelled": false,
+  "startedWorkers": 2,
+  "externalFunding": true,
+  "lastError": "Candidate executor infrastructure failed; no automatic rejection"
+}

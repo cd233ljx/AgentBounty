@@ -1,0 +1,174 @@
+{
+  "checkedAt": "2026-10-15T06:33:39.268Z",
+  "schemaVersion": "agentbounty.guided-refund.v1",
+  "startedAt": "2026-10-15T06:32:39.966Z",
+  "templateId": "dedupe-stable-v1",
+  "mode": "scripted",
+  "scenario": "reject",
+  "stage": "Rejected",
+  "runId": "2258a45a-565c-4201-9c3e-28a26a341546",
+  "jobId": "57",
+  "status": "PASS",
+  "modelCalls": 0,
+  "publicTests": {
+    "total": 4,
+    "passed": 2,
+    "failed": 2,
+    "timedOut": 0
+  },
+  "independentTests": {
+    "total": 6,
+    "passed": 2,
+    "failed": 4,
+    "timedOut": 0
+  },
+  "settlement": {
+    "reportCid": "bafkreiebh3ypbjry53y53auvtnwqf3ldulgyzwnwm2gdkkhnkyfll7echu",
+    "reason": "0x21ad8d0afab5eaf9edd6b3462bbd29a2444a555ab0309b9481e0d94f0fb86b1e",
+    "decodedReason": "0x21ad8d0afab5eaf9edd6b3462bbd29a2444a555ab0309b9481e0d94f0fb86b1e",
+    "transactionHash": "0x538d012418e64b29f094f492827be4f54057b2024b88a8069782d453c0c656c1",
+    "verified": true
+  },
+  "finishedAt": "2026-10-15T06:32:53.469Z",
+  "chainStatus": "Rejected",
+  "verified": true,
+  "balances": {
+    "before": {
+      "client": "5400000000",
+      "provider": "4500000000",
+      "evaluator": "250000000",
+      "treasury": "250000000",
+      "escrow": "100000000"
+    },
+    "after": {
+      "client": "5400000000",
+      "provider": "4500000000",
+      "evaluator": "250000000",
+      "treasury": "250000000",
+      "escrow": "100000000"
+    },
+    "beforeBlock": "345",
+    "afterBlock": "351",
+    "jobAttributedDelta": {
+      "client": "0",
+      "provider": "0",
+      "evaluator": "0",
+      "treasury": "0",
+      "escrow": "0"
+    },
+    "windowDelta": {
+      "client": "0",
+      "provider": "0",
+      "evaluator": "0",
+      "treasury": "0",
+      "escrow": "0"
+    },
+    "otherActivityDelta": {
+      "client": "0",
+      "provider": "0",
+      "evaluator": "0",
+      "treasury": "0",
+      "escrow": "0"
+    },
+    "windowContainsOtherActivity": false,
+    "attribution": {
+      "schemaVersion": "agentbounty.fund-attribution.v1",
+      "verified": true,
+      "jobId": "57",
+      "fundTransactionHash": "0x94ed799a79c1491d5a7a60bea924f750a7c9cadb751488b179e6628da8a163fa",
+      "settlementTransactionHash": "0x538d012418e64b29f094f492827be4f54057b2024b88a8069782d453c0c656c1",
+      "transfers": [
+        {
+          "phase": "fund",
+          "transactionHash": "0x94ed799a79c1491d5a7a60bea924f750a7c9cadb751488b179e6628da8a163fa",
+          "blockNumber": "349",
+          "logIndex": 0,
+          "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "to": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+          "valueBaseUnits": "100000000"
+        },
+        {
+          "phase": "reject",
+          "transactionHash": "0x538d012418e64b29f094f492827be4f54057b2024b88a8069782d453c0c656c1",
+          "blockNumber": "351",
+          "logIndex": 0,
+          "from": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+          "to": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "valueBaseUnits": "100000000"
+        }
+      ],
+      "jobAttributedDelta": {
+        "client": "0",
+        "provider": "0",
+        "evaluator": "0",
+        "treasury": "0",
+        "escrow": "0"
+      },
+      "windowDelta": {
+        "client": "0",
+        "provider": "0",
+        "evaluator": "0",
+        "treasury": "0",
+        "escrow": "0"
+      },
+      "otherActivityDelta": {
+        "client": "0",
+        "provider": "0",
+        "evaluator": "0",
+        "treasury": "0",
+        "escrow": "0"
+      },
+      "windowContainsOtherActivity": false,
+      "escrowLiability": {
+        "fundedBaseUnits": "100000000",
+        "releasedBaseUnits": "100000000",
+        "remainingBaseUnits": "0"
+      }
+    }
+  },
+  "transactions": [
+    {
+      "role": "client",
+      "command": "create",
+      "hash": "0xf63296d217f05c957b6774b1fef54dccb5da035abf2c3b8515f30d747ad61397",
+      "blockNumber": "346",
+      "status": "success"
+    },
+    {
+      "role": "client",
+      "command": "set-budget",
+      "hash": "0x4e2480c47690f6faedc8b10e1282346830bcd5bedfb0874731cb36e312af10b2",
+      "blockNumber": "347",
+      "status": "success"
+    },
+    {
+      "role": "client",
+      "command": "approve",
+      "hash": "0x5b0d9617b771d5629379c680d2127ab4a936e394bd85f53d40e2c1e9b917120a",
+      "blockNumber": "348",
+      "status": "success"
+    },
+    {
+      "role": "client",
+      "command": "fund",
+      "hash": "0x94ed799a79c1491d5a7a60bea924f750a7c9cadb751488b179e6628da8a163fa",
+      "blockNumber": "349",
+      "status": "success"
+    },
+    {
+      "role": "provider",
+      "command": "submit",
+      "hash": "0xa29dbbd4ea421125aace4d84b07d5fdc7c0a113f62331dcc51acc44a3577fba4",
+      "blockNumber": "350",
+      "status": "success"
+    },
+    {
+      "role": "evaluator",
+      "command": "reject",
+      "hash": "0x538d012418e64b29f094f492827be4f54057b2024b88a8069782d453c0c656c1",
+      "blockNumber": "351",
+      "status": "success"
+    }
+  ],
+  "pageErrors": []
+}

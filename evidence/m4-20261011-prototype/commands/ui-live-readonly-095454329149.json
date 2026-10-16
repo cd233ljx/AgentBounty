@@ -1,0 +1,15 @@
+{
+  "label": "ui-live-readonly",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-browser-check.mjs"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T09:54:54.329186+00:00",
+  "finishedAt": "2026-10-11T09:55:04.228201+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/ui-live-readonly-095454329149.log",
+  "logSha256": "51de1a6d29ccb12bdc99cb97a61331267caf055ed67bbf0e174c55a60eca5df1"
+}

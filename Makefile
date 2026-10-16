@@ -1,10 +1,11 @@
 SHELL := /bin/bash
 PROFILE ?= course-local-scripted
 MODE ?= chain
+ROLE ?= provider
 ENV := ./scripts/with-env.sh
 COMPOSE := docker compose -f infra/compose.local.yaml
 
-.PHONY: doctor bootstrap build typecheck lint test up stop down status check-services relay-bundle local-build deploy-local seed-demo demo-success demo-reject demo-expiry test-e2e cli test-scripted verify-scripted web
+.PHONY: doctor bootstrap build typecheck lint test up stop down status check-services relay-bundle local-build deploy-local seed-demo demo-success demo-reject demo-expiry test-e2e cli test-scripted verify-scripted test-live verify-live web
 
 doctor:
 	$(ENV) python scripts/doctor.py
@@ -30,7 +31,7 @@ test:
 
 # Starts infrastructure only; application services come in later milestones.
 up:
-	@test "$(PROFILE)" = "course-local-scripted" || { echo 'Only PROFILE=course-local-scripted is prepared'; exit 2; }
+	@case "$(PROFILE)" in course-local-scripted|course-local-live) ;; *) echo 'Supported profiles: course-local-scripted, course-local-live'; exit 2;; esac
 	mkdir -p .local-data/anvil
 	$(COMPOSE) up -d --wait --wait-timeout 60
 
@@ -67,9 +68,12 @@ demo-success: seed-demo
 else ifeq ($(MODE),scripted)
 demo-success: seed-demo
 	$(ENV) node plugin/dist/local/scripted.js success $(TEMPLATE)
+else ifeq ($(MODE),live)
+demo-success: seed-demo
+	$(ENV) node plugin/dist/local/live.js success $(TEMPLATE)
 else
 demo-success:
-	@echo 'Implemented modes: chain (synthetic commitments), scripted (real Python verification); live/agy integration is deferred'; exit 2
+	@echo 'Supported modes: chain, scripted, live'; exit 2
 endif
 
 ifeq ($(MODE),scripted)
@@ -80,7 +84,7 @@ demo-reject: seed-demo
 	$(ENV) node plugin/dist/local/demo.js --scenario reject
 else
 demo-reject:
-	@echo 'Implemented modes: chain and scripted; live/agy integration is deferred'; exit 2
+	@echo 'demo-reject supports MODE=chain or MODE=scripted; live model output uses the evaluator verdict'; exit 2
 endif
 
 demo-expiry: seed-demo
@@ -103,6 +107,42 @@ test-scripted: seed-demo
 verify-scripted: local-build
 	$(ENV) node plugin/dist/local/verify-scripted.js $(if $(RUN),$(RUN),all)
 
-# The Chinese workbench is read-only; role transactions remain in the local CLI.
+# Explicitly invokes the authenticated local agy CLI; PROFILE alone never starts a model.
+test-live: seed-demo
+	$(ENV) node --test plugin/dist/local/agy.test.js plugin/dist/local/live-evidence.test.js plugin/dist/local/storage.test.js
+	$(ENV) node plugin/dist/local/live.js all
+	$(ENV) node plugin/dist/local/verify-scripted.js all --mode live
+
+verify-live: local-build
+	$(ENV) node plugin/dist/local/verify-scripted.js $(if $(RUN),$(RUN),all) --mode live
+
+# Chinese prototype pages include injected-wallet creation and funding.
 web:
 	cd frontend && ../scripts/with-env.sh npm run dev -- --hostname 127.0.0.1 --port 3000
+
+.PHONY: prototype-relay prototype-web prototype-mcp prototype-scripted prototype-live prototype-http prototype-recovery
+
+# Build once with make local-build, then run application processes independently.
+# Do not rebuild dist while a Provider/Evaluator is active.
+prototype-relay:
+	$(ENV) node plugin/dist/local/prototype/server.js
+
+prototype-web:
+	cd frontend && ../scripts/with-env.sh npm run start -- --hostname 127.0.0.1 --port 3000
+
+prototype-mcp:
+	@case "$(ROLE)" in client|provider|evaluator|treasury) ;; *) echo 'ROLE must be client, provider, evaluator or treasury'; exit 2;; esac
+	$(ENV) node plugin/dist/local/prototype/mcp.js --role $(ROLE)
+
+prototype-scripted:
+	$(ENV) node plugin/dist/local/prototype/runtime.js run-new $(if $(TEMPLATE),$(TEMPLATE),dedupe-stable-v1) success scripted
+
+# Explicit model entry; bringing up services never calls agy.
+prototype-live:
+	$(ENV) node plugin/dist/local/prototype/runtime.js run-new $(if $(TEMPLATE),$(TEMPLATE),dedupe-stable-v1) success live
+
+prototype-http:
+	$(ENV) node scripts/prototype-http-check.mjs
+
+prototype-recovery:
+	$(ENV) node scripts/prototype-recovery-check.mjs

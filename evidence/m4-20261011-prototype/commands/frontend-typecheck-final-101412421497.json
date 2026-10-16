@@ -1,0 +1,16 @@
+{
+  "label": "frontend-typecheck-final",
+  "command": [
+    "../scripts/with-env.sh",
+    "npx",
+    "tsc",
+    "--noEmit"
+  ],
+  "cwd": "frontend",
+  "startedAt": "2026-10-11T10:14:12.421535+00:00",
+  "finishedAt": "2026-10-11T10:14:17.482677+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/frontend-typecheck-final-101412421497.log",
+  "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

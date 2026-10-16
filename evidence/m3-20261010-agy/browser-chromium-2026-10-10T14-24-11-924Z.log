@@ -1,0 +1,3 @@
+[1010/222411.970602:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:126] Should skip nVidia device named: nvidia-drm
+
+DevTools listening on ws://127.0.0.1:40565/devtools/browser/ab6fed2a-ed72-4221-9b81-d4e43bef387c

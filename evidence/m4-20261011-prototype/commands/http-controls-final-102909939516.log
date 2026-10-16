@@ -1,0 +1,14 @@
+{"name":"public configuration and no-store","passed":true}
+{"name":"pagination consistent snapshot and no duplicates","passed":true}
+{"name":"status filter matches chain states","passed":true}
+{"name":"invalid and unknown job identifiers","passed":true}
+{"name":"agent directory uses actual related jobs","passed":true}
+{"name":"job detail includes actual runtime control flags without process identity","passed":true}
+{"name":"event cursor continues without repeated sequence","passed":true}
+{"name":"unsigned run request is rejected","passed":true}
+{"name":"client cannot impersonate Provider execution","passed":true}
+{"name":"requestId cannot change signed parameters","passed":true}
+{"name":"same signed event request returns existing response","passed":true}
+{"name":"forged Completed event cannot change chain truth","passed":true}
+{"name":"evidence export has explicit binding or missing fields","passed":true}
+{"name":"IPFS route rejects arbitrary URL and invalid CID","passed":true}

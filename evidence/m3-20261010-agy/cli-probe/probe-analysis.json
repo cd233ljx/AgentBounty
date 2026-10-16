@@ -1,0 +1,91 @@
+{
+  "actualCliVersion": "1.3.3",
+  "hostDocumentVersion": "1.1.14",
+  "outputKeys": [
+    "conversation_id",
+    "status",
+    "response",
+    "duration_seconds",
+    "num_turns",
+    "structured_output",
+    "json_schema",
+    "usage"
+  ],
+  "outputStatus": "SUCCESS",
+  "actualModelIdReported": null,
+  "requestedModelId": "gemini-3.8-flash-low",
+  "toolCallsVerifiable": false,
+  "toolCallsObserved": null,
+  "workspaceFilesAfter": [],
+  "usage": {
+    "input_tokens": 26913,
+    "output_tokens": 58,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 0,
+    "total_tokens": 26971
+  },
+  "outputSchemaResult": {
+    "solution": "{\"solution\": \"def solve(payload):\\n    return payload\"}"
+  },
+  "caveats": [
+    "--mode plan has no effect while slash command expansion is disabled, per actual stderr.",
+    "output-format=json reports no tool-call event records; zero tool use cannot be proven.",
+    "structured_output.solution is a nested JSON string rather than Python source.",
+    "stream-json exact event format and failure fields NOT_RUN: limited to one live smoke.",
+    "Public agent subcommand only lists available agents and has no configuration/tool allowlist flag; current agent list is empty.",
+    "--sandbox describes terminal restrictions only; it is not a complete filesystem isolation promise."
+  ],
+  "publicCommands": [
+    {
+      "name": "help",
+      "argv": [
+        "/home/cd233/.local/bin/agy",
+        "--help"
+      ],
+      "exitCode": 0,
+      "stdoutBytes": 0,
+      "stderrBytes": 2901
+    },
+    {
+      "name": "agents-help",
+      "argv": [
+        "/home/cd233/.local/bin/agy",
+        "help",
+        "agents"
+      ],
+      "exitCode": 0,
+      "stdoutBytes": 0,
+      "stderrBytes": 96
+    },
+    {
+      "name": "models",
+      "argv": [
+        "/home/cd233/.local/bin/agy",
+        "models"
+      ],
+      "exitCode": 0,
+      "stdoutBytes": 643,
+      "stderrBytes": 29
+    },
+    {
+      "name": "agents",
+      "argv": [
+        "/home/cd233/.local/bin/agy",
+        "agents"
+      ],
+      "exitCode": 0,
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "name": "version",
+      "argv": [
+        "/home/cd233/.local/bin/agy",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdoutBytes": 6,
+      "stderrBytes": 0
+    }
+  ]
+}

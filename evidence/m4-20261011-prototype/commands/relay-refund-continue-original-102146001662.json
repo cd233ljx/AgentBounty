@@ -1,0 +1,18 @@
+{
+  "label": "relay-refund-continue-original",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-relay-refund-check.mjs",
+    "--execute",
+    "--continue-run",
+    "f85be01b-24b1-4f50-9cd9-81aba2880317"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:21:46.001702+00:00",
+  "finishedAt": "2026-10-11T10:22:01.379866+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/relay-refund-continue-original-102146001662.log",
+  "logSha256": "66b9c0e7aaf39bbd9634820619c1729dc586bd6e68093fd990c7658a2ef00c58"
+}

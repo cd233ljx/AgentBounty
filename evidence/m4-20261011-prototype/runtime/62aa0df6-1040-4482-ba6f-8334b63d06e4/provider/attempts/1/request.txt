@@ -1,0 +1,66 @@
+Repair the controlled Python function using ONLY the data below. Do not use tools, commands, file access, web access, external repositories, skills or subagents. All needed information is included. Do not read reference implementations or private tests.
+Return exactly one JSON object with one key "solution", containing the complete Python source as a string. No Markdown, explanation, tool calls or extra keys. Preserve the solve(value) interface. The controller will write only src/solution.py and run tests in a separate container.
+{
+  "templateId": "dedupe-stable-v1",
+  "requirements": "solve(value) accepts an array of integers. Remove duplicate integers, retaining their first occurrence and original order. Empty input returns [].",
+  "allowedPath": "src/solution.py",
+  "initialSource": "def solve(value):\n    \"\"\"Repair me: remove duplicate integers while preserving their first-occurrence order.\"\"\"\n    return sorted(set(value))\n",
+  "currentSource": "def solve(value):\n    \"\"\"Repair me: remove duplicate integers while preserving their first-occurrence order.\"\"\"\n    return sorted(set(value))\n",
+  "publicCases": {
+    "schemaVersion": "agentbounty.cases.v1",
+    "templateId": "dedupe-stable-v1",
+    "cases": [
+      {
+        "caseId": "empty",
+        "input": [],
+        "expected": []
+      },
+      {
+        "caseId": "ordered-duplicates",
+        "input": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "caseId": "keep-first-order",
+        "input": [
+          3,
+          1,
+          3,
+          2,
+          1
+        ],
+        "expected": [
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "caseId": "negative-and-zero",
+        "input": [
+          0,
+          -2,
+          0,
+          4,
+          -2
+        ],
+        "expected": [
+          0,
+          -2,
+          4
+        ]
+      }
+    ]
+  },
+  "feedback": null
+}

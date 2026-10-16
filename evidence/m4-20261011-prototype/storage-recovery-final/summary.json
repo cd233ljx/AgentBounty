@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "agentbounty.storage-recovery-check.v1",
+  "startedAt": "2026-10-11T10:07:18.132Z",
+  "finishedAt": "2026-10-11T10:07:36.938Z",
+  "status": "PASS",
+  "observations": [
+    {
+      "label": "kubo-stop",
+      "args": [
+        "compose",
+        "-f",
+        "infra/compose.local.yaml",
+        "stop",
+        "kubo"
+      ],
+      "startedAt": "2026-10-11T10:07:24.198Z",
+      "finishedAt": "2026-10-11T10:07:24.528Z",
+      "exitCode": 0
+    },
+    {
+      "label": "resume-storage-unavailable",
+      "args": [
+        "/home/cd233/CODE/AgentBounty/plugin/dist/local/prototype/runtime.js",
+        "resume",
+        "0d956698-eb8b-4b0a-a178-503366cd1c44"
+      ],
+      "startedAt": "2026-10-11T10:07:24.528Z",
+      "finishedAt": "2026-10-11T10:07:25.135Z",
+      "exitCode": 1
+    },
+    {
+      "label": "kubo-restore",
+      "args": [
+        "compose",
+        "-f",
+        "infra/compose.local.yaml",
+        "up",
+        "-d",
+        "kubo"
+      ],
+      "startedAt": "2026-10-11T10:07:25.168Z",
+      "finishedAt": "2026-10-11T10:07:25.514Z",
+      "exitCode": 0
+    },
+    {
+      "label": "resume-storage-restored",
+      "args": [
+        "/home/cd233/CODE/AgentBounty/plugin/dist/local/prototype/runtime.js",
+        "resume",
+        "0d956698-eb8b-4b0a-a178-503366cd1c44"
+      ],
+      "startedAt": "2026-10-11T10:07:25.771Z",
+      "finishedAt": "2026-10-11T10:07:36.403Z",
+      "exitCode": 0
+    }
+  ],
+  "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+  "runId": "0d956698-eb8b-4b0a-a178-503366cd1c44",
+  "originalSubmitHash": "0xb766e2421a20054e64437e1151eb360bf84243ca8bc1b804067fd8860d584d67",
+  "originalSubmitNonce": 48,
+  "jobId": "50",
+  "beforeStorageStop": {
+    "at": "2026-10-11T10:07:24.174Z",
+    "jobId": "50",
+    "jobStatus": 2,
+    "blockNumber": "308",
+    "nonces": {
+      "client": 203,
+      "provider": 49,
+      "evaluator": 47
+    },
+    "balances": {
+      "client": "5900000000",
+      "provider": "3960000000",
+      "evaluator": "220000000",
+      "treasury": "220000000",
+      "escrow": "200000000"
+    }
+  },
+  "whileStorageUnavailable": {
+    "at": "2026-10-11T10:07:25.147Z",
+    "jobId": "50",
+    "jobStatus": 2,
+    "blockNumber": "308",
+    "nonces": {
+      "client": 203,
+      "provider": 49,
+      "evaluator": 47
+    },
+    "balances": {
+      "client": "5900000000",
+      "provider": "3960000000",
+      "evaluator": "220000000",
+      "treasury": "220000000",
+      "escrow": "200000000"
+    }
+  },
+  "afterStorageRestore": {
+    "at": "2026-10-11T10:07:36.928Z",
+    "jobId": "50",
+    "jobStatus": 3,
+    "blockNumber": "309",
+    "nonces": {
+      "client": 203,
+      "provider": 49,
+      "evaluator": 48
+    },
+    "balances": {
+      "client": "5900000000",
+      "provider": "4050000000",
+      "evaluator": "225000000",
+      "treasury": "225000000",
+      "escrow": "100000000"
+    }
+  },
+  "assertions": {
+    "actualSubmitted": true,
+    "actualKuboStopped": true,
+    "noAutomaticReject": true,
+    "noNonceOrBalanceChangeDuringFailure": true,
+    "sameSubmitHash": true,
+    "oneSettlement": true,
+    "finalFunds90_5_5": true
+  }
+}

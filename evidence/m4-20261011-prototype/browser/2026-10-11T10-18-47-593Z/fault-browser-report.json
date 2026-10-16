@@ -1,0 +1,77 @@
+{
+  "mode": "read-only-existing-fault",
+  "jobId": "36",
+  "expectedStatus": "Funded",
+  "startedAt": "2026-10-11T10:18:47.594Z",
+  "checks": [
+    {
+      "name": "actual original Fault has no verified settlement or attribution",
+      "status": "PASS"
+    },
+    {
+      "name": "original run remains Fault; only same-run recovery is offered",
+      "status": "PASS"
+    },
+    {
+      "name": "evidence does not infer a successful report or earnings from chain state",
+      "status": "PASS"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "fault-original-run-funded",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T10-18-47-593Z/screenshots/fault-original-run-funded.png",
+      "url": "http://127.0.0.1:3000/runs/819a7ac7-6d03-4d7c-9f40-1c227ba34715",
+      "at": "2026-10-11T10:18:49.137Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1150
+      },
+      "jobId": "36",
+      "runId": "819a7ac7-6d03-4d7c-9f40-1c227ba34715",
+      "fixture": "public Provider read-only test wallet; no signatures or transactions"
+    },
+    {
+      "name": "fault-unverified-evidence-funded",
+      "path": "/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/browser/2026-10-11T10-18-47-593Z/screenshots/fault-unverified-evidence-funded.png",
+      "url": "http://127.0.0.1:3000/evidence/jobs/36",
+      "at": "2026-10-11T10:18:49.781Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1150
+      },
+      "jobId": "36",
+      "runId": "819a7ac7-6d03-4d7c-9f40-1c227ba34715",
+      "fixture": "public Provider read-only test wallet; no signatures or transactions"
+    }
+  ],
+  "pageErrors": [],
+  "api": {
+    "jobStatus": "Funded",
+    "runId": "819a7ac7-6d03-4d7c-9f40-1c227ba34715",
+    "status": "FAIL",
+    "stage": "Fault",
+    "mode": "live",
+    "modelCalls": 1,
+    "workerActive": false,
+    "verified": false,
+    "settlement": null,
+    "attribution": null,
+    "missing": [
+      {
+        "field": "report",
+        "reason": "尚无独立验收报告。"
+      },
+      {
+        "field": "balances",
+        "reason": "尚无完整固定区块余额记录。"
+      },
+      {
+        "field": "run.completion",
+        "reason": "运行尚未完成可独立复核的归档。"
+      }
+    ]
+  },
+  "status": "PASS",
+  "finishedAt": "2026-10-11T10:18:49.781Z"
+}

@@ -1,0 +1,134 @@
+{
+  "candidateHash": "sha256:379954c56b65e576e7e3173c13ce9804c56f565d7eb8ae2337d3001fa6ad6fa6",
+  "cases": [
+    {
+      "caseId": "empty",
+      "durationMs": 418,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "observedOutput": [],
+      "observedOutputHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 3
+    },
+    {
+      "caseId": "overlap",
+      "durationMs": 382,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:947649fd508302bf629d49365d65e335457c742409f936dc8da28becd9e65f5d",
+      "observedOutput": [
+        [
+          1,
+          6
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "observedOutputHash": "sha256:947649fd508302bf629d49365d65e335457c742409f936dc8da28becd9e65f5d",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 15
+    },
+    {
+      "caseId": "touching",
+      "durationMs": 397,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:cbf07d0c3c6836054d98001977f9037d4b90b55e4ba4eae9b61dc3ac9e69c93b",
+      "observedOutput": [
+        [
+          1,
+          4
+        ]
+      ],
+      "observedOutputHash": "sha256:cbf07d0c3c6836054d98001977f9037d4b90b55e4ba4eae9b61dc3ac9e69c93b",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 8
+    },
+    {
+      "caseId": "unsorted",
+      "durationMs": 381,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:947649fd508302bf629d49365d65e335457c742409f936dc8da28becd9e65f5d",
+      "observedOutput": [
+        [
+          1,
+          6
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "observedOutputHash": "sha256:947649fd508302bf629d49365d65e335457c742409f936dc8da28becd9e65f5d",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 15
+    }
+  ],
+  "finishedAt": "2026-10-11T09:48:17.542Z",
+  "hashAlgorithm": "sha256",
+  "imageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "policyHash": "sha256:2a216d58b70b240a7157056a368d6539227515daef92edc1c0c15b49ff83f8de",
+  "sandbox": {
+    "capDrop": [
+      "ALL"
+    ],
+    "environmentNames": [
+      "GPG_KEY",
+      "LANG",
+      "PATH",
+      "PYTHON_SHA256",
+      "PYTHON_VERSION"
+    ],
+    "memoryBytes": 536870912,
+    "memorySwapBytes": 536870912,
+    "mounts": [
+      {
+        "destination": "/candidate/solution.py",
+        "readOnly": true,
+        "type": "bind"
+      }
+    ],
+    "nanoCpus": 1000000000,
+    "network": "none",
+    "pids": 64,
+    "privileged": false,
+    "readOnlyRoot": true,
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=33554432,mode=1777"
+    },
+    "ulimits": [
+      {
+        "Hard": 1048576,
+        "Name": "fsize",
+        "Soft": 1048576
+      },
+      {
+        "Hard": 128,
+        "Name": "nofile",
+        "Soft": 128
+      }
+    ],
+    "user": "65534:65534"
+  },
+  "schemaVersion": "agentbounty.executor-report.v1",
+  "startedAt": "2026-10-11T09:48:15.898Z",
+  "suite": "public",
+  "summary": {
+    "failed": 0,
+    "infrastructureErrors": 0,
+    "passed": 4,
+    "timedOut": 0,
+    "total": 4
+  },
+  "templateId": "merge-intervals-v1",
+  "verdict": "pass",
+  "verifierVersion": "agentbounty.executor.v1"
+}

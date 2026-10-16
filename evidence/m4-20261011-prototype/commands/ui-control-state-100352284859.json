@@ -1,0 +1,16 @@
+{
+  "label": "ui-control-state",
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "--test",
+    "scripts/prototype-view-state-check.mjs"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-11T10:03:52.284894+00:00",
+  "finishedAt": "2026-10-11T10:03:52.443410+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/m4-20261011-prototype/commands/ui-control-state-100352284859.log",
+  "logSha256": "bedb1b020c81a68258d4042149397796571b641f315dd45b8cc8f274bed3dd92"
+}

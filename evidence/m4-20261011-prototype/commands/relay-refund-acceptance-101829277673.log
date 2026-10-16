@@ -1,0 +1,1 @@
+{"status":"FAIL","observations":0,"failure":"Transaction receipt with hash \"0x7820f369efad093b7a57c482ceb74abb801670a8da9135b92c37d6ada604bded\" could not be found. The Transaction may not be processed on a block yet.\n\nVersion: viem@2.47.4","evidence":"/home/cd233/CODE/AgentBounty/evidence/m4-20261011-prototype/relay-refund-2026-10-11T10-18-29-634Z/summary.json"}

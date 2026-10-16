@@ -126,7 +126,7 @@ test('logical paths reject traversal, absolute paths, ambiguous separators and u
   }
 });
 
-test('task, delivery, report and run contracts reject unknown versions and live claims', () => {
+test('task, delivery, report and run contracts reject unknown versions and inconsistent mode claims', () => {
   const examples = [
     { schema: taskSchema, value: task() }, { schema: deliverySchema, value: delivery() },
     { schema: reportSchema, value: report() }, { schema: runSchema, value: run() },
@@ -141,6 +141,45 @@ test('task, delivery, report and run contracts reject unknown versions and live 
   assert.throws(() => deliverySchema.parse({ ...delivery(), mode: 'live' }));
   assert.throws(() => runSchema.parse({ ...run(), mode: 'live' }));
   assert.throws(() => runSchema.parse({ ...run(), modelCalls: 1 }));
+});
+
+function liveModel() {
+  return { provider: 'agy-cli', label: 'agy / requested-model', requestedModel: 'requested-model', reportedModel: null,
+    invocationSemantics: 'cli-generations', binarySha256: 'sha256:' + '11'.repeat(32), attempts: [] };
+}
+function generationAttempt() {
+  return { attempt: 1, startedAt: now, finishedAt: now, status: 'pass',
+    requestPath: 'provider/attempts/1/request.txt', responsePath: 'provider/attempts/1/response.ndjson',
+    requestHash: 'sha256:' + '11'.repeat(32), responseHash: 'sha256:' + '22'.repeat(32),
+    candidatePath: 'provider/attempts/1/solution.py', candidateHash: 'sha256:' + '33'.repeat(32),
+    publicReportPath: 'provider/attempts/1/public-execution.json', publicVerdict: 'pass', usage: null };
+}
+
+test('live run contract preserves every CLI attempt and prevents scripted relabeling', () => {
+  const preparing = { ...run(), mode: 'live', model: liveModel() };
+  assert.equal(runSchema.parse(preparing).modelCalls, 0);
+  assert.throws(() => runSchema.parse({ ...preparing, status: 'PASS' }));
+  const generated = { ...preparing, modelCalls: 1, model: { ...liveModel(), attempts: [generationAttempt()] } };
+  assert.equal(runSchema.parse(generated).modelCalls, 1);
+  assert.throws(() => runSchema.parse({ ...generated, modelCalls: 0 }));
+  assert.throws(() => runSchema.parse({ ...generated, mode: 'scripted' }));
+  assert.throws(() => runSchema.parse({ ...run(), model: liveModel() }));
+  assert.throws(() => runSchema.parse({ ...generated, model: { ...liveModel(), provider: 'preset', attempts: [generationAttempt()] } }));
+  assert.throws(() => runSchema.parse({ ...generated, model: { ...liveModel(), invocationSemantics: 'internal-model-requests', attempts: [generationAttempt()] } }));
+  assert.throws(() => runSchema.parse({ ...generated, model: { ...liveModel(), attempts: [{ ...generationAttempt(), requestPath: '../request.txt' }] } }));
+  assert.throws(() => runSchema.parse({ ...generated, model: { ...liveModel(), attempts: [{ ...generationAttempt(), attempt: 2 }] } }));
+  assert.throws(() => runSchema.parse({ ...generated, modelCalls: 4 }));
+});
+
+test('live delivery requires matching agy controller and nonzero generation attempts', () => {
+  const live = { ...delivery(), mode: 'live', agentMetadata: { controllerVersion: 'agy-cli.v1', modelLabel: 'agy / requested-model', attempts: 1, modelCalls: 1 } };
+  assert.equal(deliverySchema.parse(live).mode, 'live');
+  for (const agentMetadata of [
+    { ...live.agentMetadata, modelCalls: 0 }, { ...live.agentMetadata, controllerVersion: 'scripted-demo.v1' },
+    { ...live.agentMetadata, attempts: 2 }, { ...live.agentMetadata, modelLabel: 'scripted; no model' },
+    { ...live.agentMetadata, attempts: 4, modelCalls: 4 }, { ...live.agentMetadata, modelLabel: '' },
+  ]) assert.throws(() => deliverySchema.parse({ ...live, agentMetadata }));
+  assert.throws(() => deliverySchema.parse({ ...live, mode: 'scripted' }));
 });
 
 test('Kubo configuration accepts only credential-free HTTP 127.0.0.1 endpoints', () => {

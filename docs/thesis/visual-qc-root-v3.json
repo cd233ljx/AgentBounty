@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "agentbounty.thesis.manual-visual-qc.v1",
+  "checkedAtUtc": "2026-10-11T10:58:39.532267+00:00",
+  "status": "PASS",
+  "pdfSha256": "9cb0cbc833dd5480765ab67481db2beb750e891389892a51e63b3b09e2b00f6f",
+  "pdfPages": 178,
+  "reviewerScope": "Root: cover, Chinese/English abstracts, TOC and figure/table catalogs, selected chapter and appendix starts, final appendix page; chapter4/5 and chapter6 reviewed in separate reports.",
+  "physicalPagesViewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    30,
+    160,
+    172,
+    175,
+    178
+  ],
+  "actualViews": "Final full-size English abstract and final page, four contact sheets; selected text pages inspected for title/paragraph/table layout.",
+  "corrections": [
+    "Removed fenced-code comments from heading collection and TOC",
+    "Kept English Keywords with the one-page abstract",
+    "Minimum two data rows at first/last table segments; whole platform-exit table",
+    "Kept first/last code lines together",
+    "Condensed chapter4 summary and appendix final note to remove isolated final lines"
+  ],
+  "findings": [],
+  "sourceNotes": "Identity fields remain blank, acknowledgements are explicitly prewritten; failed experiment and unknown usage are retained."
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "make",
+    "stop"
+  ],
+  "startedAt": "2026-10-10T14:27:01.042626+00:00",
+  "finishedAt": "2026-10-10T14:27:01.438544+00:00",
+  "durationSeconds": 0.396,
+  "exitCode": 0,
+  "result": "PASS",
+  "log": "final-stop.log"
+}

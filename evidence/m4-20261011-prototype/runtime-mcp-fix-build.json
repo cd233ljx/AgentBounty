@@ -1,0 +1,16 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "npm",
+    "--prefix",
+    "plugin",
+    "run",
+    "build"
+  ],
+  "startedAt": "2026-10-11T09:29:44.305830+00:00",
+  "finishedAt": "2026-10-11T09:29:51.497126+00:00",
+  "durationSeconds": 7.191,
+  "exitCode": 0,
+  "result": "PASS",
+  "log": "runtime-mcp-fix-build.log"
+}
