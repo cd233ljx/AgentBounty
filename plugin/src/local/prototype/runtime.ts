@@ -1,6 +1,7 @@
+import { constants } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { randomUUID, createHash } from 'node:crypto';
-import { mkdir, open, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, open, readFile, readdir, writeFile, lstat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decodeEventLog, decodeFunctionData, encodeFunctionData, keccak256, toHex, zeroAddress, type Hex } from 'viem';
@@ -9,6 +10,7 @@ import { LocalWalletAdapter, type ValidatedContractCall } from '../wallet.js';
 import { KuboStorage } from '../storage.js';
 import { taskSchema, deliverySchema, reportSchema, runSchema, templateIdSchema, jsonBytes, type DemoRun, type StoredArtifact } from '../demo-schema.js';
 import { PROTOTYPE_RUNS_ROOT, fixtureDir, artifactRef, executeCandidate, recordTransaction, generateLiveCandidate, jsonValue } from '../scripted.js';
+import { freezeCustomTask, type CustomTask } from '../custom-task.js';
 import { loadAgyConfig } from '../agy.js';
 import { balancesAt, verifyScriptedRun, verifyExecution } from '../verify-scripted.js';
 import { outputHash } from '../evaluate.js';
@@ -38,6 +40,7 @@ async function event(runId: string, type: string, message: string, data?: Record
     const events = await readJson<RuntimeEvent[]>(path);
     events.push({ seq: events.length + 1, at: now(), type, message, ...(data ? { data } : {}) });
     await atomicJson(path, events);
+    console.error(`[${now()}] RUN ${runId} ${type} | ${message}${data?.hash ? ' tx=' + data.hash : ''}`);
   } finally { await release(); }
 }
 async function log(run: DemoRun, phase: string, message: string) {
@@ -58,8 +61,8 @@ async function preparation(id: string): Promise<PreparedTask> {
   taskSchema.parse(JSON.parse((await new KuboStorage().get(prep.taskArtifact)).toString('utf8')));
   return prep;
 }
-export async function prepareTask(input: { templateId: string }): Promise<Preparation> {
-  const template = templateIdSchema.parse(input.templateId);
+export async function prepareTask(input: { templateId: string; customTask?: CustomTask }): Promise<Preparation> {
+  const template = input.customTask ? await freezeCustomTask(input.customTask) : templateIdSchema.parse(input.templateId);
   const wallet = await LocalWalletAdapter.fromManifest({ role: 'client' }); const { manifest } = await loadDeployment();
   const preparationId = randomUUID(); const dir = join(PREPARATIONS, preparationId); await mkdir(dir, { recursive: true });
   const store = new KuboStorage(); const fixture = fixtureDir(template);
@@ -67,9 +70,10 @@ export async function prepareTask(input: { templateId: string }): Promise<Prepar
   const cases = await store.put(await readFile(join(fixture, 'public-cases.json')), 'public-cases', 'tests/public-cases.json', 'application/json', dir);
   const policy = await readFile(join(fixture, 'policy.json')); const privateCases = await readFile(join(fixture, 'private-cases.json'));
   const versions = await readJson<{ images: { pythonSandbox: string } }>(join(PROJECT_ROOT, 'versions.json'));
+  const customDescription = template.startsWith('custom-') ? await readJson<{ title: string; description: string }>(join(fixture, 'description.json')) : null;
   const task = taskSchema.parse({ schemaVersion: 'agentbounty.task.v1', taskType: 'python-function-repair',
-    title: template === 'dedupe-stable-v1' ? '稳定去重：保留首次出现顺序' : '合并整数区间：处理空输入与嵌套',
-    description: '只修改 src/solution.py 中的 solve(payload)，通过冻结 JSON 输入输出案例。',
+    title: customDescription?.title ?? (template === 'dedupe-stable-v1' ? '稳定去重：保留首次出现顺序' : '合并整数区间：处理空输入与嵌套'),
+    description: customDescription?.description ?? '只修改 src/solution.py 中的 solve(payload)，通过冻结 JSON 输入输出案例。',
     templateId: template, templateVersion: '1.0.0', client: manifest.roles.client, evaluator: manifest.roles.evaluator,
     inputArtifacts: [artifactRef(initial), artifactRef(cases)], allowedPaths: ['src/solution.py'], runtimeImageDigest: versions.images.pythonSandbox,
     evaluationPolicy: { version: '1.0.0', policyHash: keccak256(policy), casesHash: keccak256(privateCases), comparison: 'strict-json',
@@ -91,7 +95,7 @@ export async function findPreparationByCommitment(commitment: string): Promise<P
   }
   return null;
 }
-async function initialize(prep: PreparedTask, mode: 'scripted' | 'live', requestId: string, bootstrap: boolean, scope: Scope | null,
+async function initialize(prep: PreparedTask, mode: 'scripted' | 'live' | 'interactive', requestId: string, bootstrap: boolean, scope: Scope | null,
   scenario: 'success' | 'reject' = 'success') {
   const runId = randomUUID(); const dir = directory(runId); await mkdir(dir, { recursive: true });
   const model = mode === 'live' ? await loadAgyConfig() : null;
@@ -125,10 +129,11 @@ async function launch(runId: string) {
     } finally { await output.close(); }
   });
 }
-export async function startRun(input: { scope: Scope; mode: 'scripted' | 'live'; requestId: string; preparationId?: string }) {
-  if (!['scripted', 'live'].includes(input.mode) || !/^[a-zA-Z0-9_.:-]{1,120}$/.test(input.requestId)) throw new PrototypeError('INVALID_INPUT', 'Invalid mode or requestId');
+export async function startRun(input: { scope: Scope; mode: 'scripted' | 'live' | 'interactive'; requestId: string; preparationId?: string }) {
+  if (!['scripted', 'live', 'interactive'].includes(input.mode) || !/^[a-zA-Z0-9_.:-]{1,120}$/.test(input.requestId)) throw new PrototypeError('INVALID_INPUT', 'Invalid mode or requestId');
   const wallet = await LocalWalletAdapter.fromManifest({ role: 'provider', expectedEnvironmentId: input.scope.environmentId });
   if (input.scope.chainId !== 31337 || input.scope.escrowAddress.toLowerCase() !== wallet.manifest.escrowAddress.toLowerCase()) throw new PrototypeError('CHAIN_MISMATCH', 'Wrong scope');
+  if (input.mode !== 'interactive') { const prepared = input.preparationId ? await preparation(input.preparationId) : null; if (prepared?.templateId.startsWith('custom-')) throw new Error('Custom tasks require interactive authoring'); }
   const id = BigInt(input.scope.jobId); const job = await wallet.getJob(id); const block = await wallet.publicClient.getBlock();
   const releaseRequest = await acquireWaiting(requestPath(input.requestId) + '.lock', input.requestId);
   let release: (() => Promise<void>) | undefined;
@@ -161,9 +166,10 @@ export async function startRun(input: { scope: Scope; mode: 'scripted' | 'live';
     }
     if (!preparationId) throw new PrototypeError('ARTIFACT_MISMATCH', 'No prepared task matches the chain commitment');
     const prep = await preparation(preparationId);
+    if (prep.templateId.startsWith('custom-') && input.mode !== 'interactive') throw new Error('Custom tasks require interactive authoring');
     if (prep.taskCommitment !== job.description) throw new PrototypeError('ARTIFACT_MISMATCH', 'Prepared task differs from Job.description');
     const run = await initialize(prep, input.mode, input.requestId, false, input.scope);
-    await launch(run.runId); return { runId: run.runId, status: run.status, stage: run.stage, scope: input.scope };
+    if (input.mode !== 'interactive') await launch(run.runId); return { runId: run.runId, status: run.status, stage: run.stage, scope: input.scope };
   } finally { await release?.(); await releaseRequest(); }
 }
 export async function findRunByRequestId(requestId: string) {
@@ -277,7 +283,7 @@ async function externalTransactions(run: DemoRun, wallet: LocalWalletAdapter) {
   run.balanceBefore = await balancesAt(wallet, abis.token, BigInt(run.balanceBeforeBlock));
   await save(directory(run.runId), run);
 }
-async function providerWorker(runId: string, signal: AbortSignal) {
+async function providerWorker(runId: string, signal: AbortSignal, packageOnly = false) {
   let run = await load(runId); const state = await metadata(runId); const prep = await preparation(state.preparationId);
   const wallet = await LocalWalletAdapter.fromManifest({ role: state.bootstrap ? 'client' : 'provider' }); const { manifest, abis } = await loadDeployment();
   const checkCancel = () => { if (signal.aborted) throw new Error('Computation cancelled'); };
@@ -332,6 +338,8 @@ async function providerWorker(runId: string, signal: AbortSignal) {
         const generated = await generateLiveCandidate(await loadAgyConfig(), run.templateId, initial, publicBytes, directory(runId), run, provider,
           (phase, message) => log(run, phase, message), { signal, persist: save });
         candidate = generated.candidate; publicReport = generated.publicReport;
+      } else if (run.mode === 'interactive') {
+        throw new Error('Interactive candidate must be submitted explicitly');
       } else {
         await log(run, 'Generating', '预设修复；模型调用0，公开与私有执行仍实际运行。');
         candidate = await readFile(join(fixtureDir(run.templateId), run.scenario === 'success' ? 'reference.py' : 'src/solution.py'));
@@ -345,17 +353,19 @@ async function providerWorker(runId: string, signal: AbortSignal) {
     const policyBytes = await readFile(join(fixtureDir(run.templateId), 'policy.json'));
     const versions = await readJson<{ images: { pythonSandbox: string } }>(join(PROJECT_ROOT, 'versions.json'));
     await verifyExecution(jsonBytes(publicReport), 'public', run.templateId, candidate, policyBytes, versions.images.pythonSandbox);
-    if (publicReport.verdict === 'infrastructure_error' || run.scenario === 'success' && publicReport.verdict !== 'pass') throw new Error('Public tests did not permit submission');
+    if (publicReport.verdict === 'infrastructure_error' || run.mode !== 'interactive' && run.scenario === 'success' && publicReport.verdict !== 'pass') throw new Error('Public tests did not permit submission');
     run.publicTests = publicReport.summary; run.source.candidate = candidate.toString('utf8'); await log(run, 'Packaging', '公开结果已记录，正在打包固定候选。'); checkCancel();
     const solution = await put(run, candidate, 'candidate', 'src/solution.py', 'text/x-python');
     const delivery = deliverySchema.parse({ schemaVersion: 'agentbounty.delivery.v1', scope: run.scope, taskManifestCid: prep.taskManifestCid,
       provider: manifest.roles.provider, runId, mode: run.mode, files: [artifactRef(solution)],
       publicTestSummary: { ...publicReport.summary, durationMs: Date.parse(publicReport.finishedAt) - Date.parse(publicReport.startedAt) },
-      agentMetadata: { controllerVersion: run.mode === 'live' ? 'agy-cli.v1' : 'scripted-demo.v1', modelLabel: run.model?.label ?? 'scripted; no model',
+      agentMetadata: { controllerVersion: run.mode === 'interactive' ? 'interactive.v1' : run.mode === 'live' ? 'agy-cli.v1' : 'scripted-demo.v1', modelLabel: run.mode === 'interactive' ? 'interactive; model usage unknown' : run.model?.label ?? 'scripted; no model',
         attempts: run.mode === 'live' ? run.modelCalls : 1, modelCalls: run.modelCalls }, createdAt: now() });
     const delivered = await put(run, jsonBytes(delivery), 'delivery', 'manifests/delivery.json', 'application/json'); checkCancel();
+    if (packageOnly) { await log(run, 'ReadyForSubmission', '代码版本已固定；等待Provider浏览器钱包签名提交。'); return; }
     await transaction(run, 'submit', 'provider', async () => call('submit', [BigInt(run.scope!.jobId), delivered.cidCommitment, '0x'], BigInt(run.scope!.jobId)));
-    await log(run, 'Submitted', 'Provider提交已确认，交由独立Evaluator进程。'); checkCancel();
+    await log(run, 'Submitted', run.mode === 'interactive' ? 'Provider提交已确认；等待操作者在Evaluator终端启动独立验收。' : 'Provider提交已确认，正在启动独立Evaluator进程。'); checkCancel();
+    if (run.mode === 'interactive') return;
     await new Promise<void>((resolvePromise, reject) => {
       const child = spawn(process.execPath, [SCRIPT, 'evaluate', runId], { cwd: PROJECT_ROOT, env: process.env, stdio: ['ignore', 'inherit', 'inherit'] });
       const abort = () => { if (child.pid) process.kill(child.pid, 'SIGTERM'); };
@@ -461,6 +471,125 @@ async function worker(runId: string, evaluator = false) {
     await release?.();
   }
 }
+async function readCandidate(runId: string) {
+  uuid(runId);
+  let path = PROJECT_ROOT;
+  for (const part of ['.runtime', 'interactive', runId, 'src', 'solution.py']) {
+    path = join(path, part); const info = await lstat(path);
+    if (info.isSymbolicLink()) throw new Error('Candidate path cannot contain symbolic links');
+  }
+  const file = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+  try { const stat = await file.stat(); if (!stat.isFile() || stat.size > 262143) throw new Error('Invalid candidate file');
+    const buffer = Buffer.alloc(262144); const { bytesRead } = await file.read(buffer, 0, buffer.length, 0);
+    if (bytesRead > 262143) throw new Error('Candidate too large'); return buffer.subarray(0, bytesRead);
+  } finally { await file.close(); }
+}
+export async function candidatePreview(runId: string) {
+  const run = await load(runId); if (run.mode !== 'interactive') throw new Error('Not an interactive run');
+  const source = run.artifacts.some(a => a.kind === 'delivery') ? Buffer.from(run.source.candidate) : await readCandidate(runId);
+  const state = await metadata(runId); const prep = await preparation(state.preparationId);
+  return { runId, source: source.toString('utf8'), hash: keccak256(source),
+    initial: (await new KuboStorage().get(prep.inputArtifacts[0])).toString('utf8'),
+    frozen: run.artifacts.some(a => a.kind === 'delivery'), stage: run.stage };
+}
+export async function publicTestInteractive(runId: string, expectedHash: string) {
+  return withRuntimeControl(runId, async () => {
+    const run = await load(runId); if (run.mode !== 'interactive' || !run.scope) throw new Error('Invalid interactive run');
+    const wallet = await LocalWalletAdapter.fromManifest({ role: 'provider' });
+    if ((await wallet.getJob(BigInt(run.scope.jobId))).status !== 1) throw new Error('Only Funded tasks may self-test');
+    const source = await readCandidate(runId); if (keccak256(source) !== expectedHash) throw new Error('候选代码已变化，请刷新预览后重试');
+    const folder = join(directory(runId), 'self-tests', randomUUID()); await mkdir(folder, { recursive: true });
+    const path = join(folder, 'solution.py'); await writeFile(path, source);
+    const result = await executeCandidate(run.templateId, path, 'public');
+    await atomicJson(join(folder, 'execution.json'), result);
+    await event(runId, 'PublicSelfTest', `公开自测 ${result.summary.passed}/${result.summary.total}；未提交链上交易。`);
+    return { ...result, previewHash: expectedHash };
+  });
+}
+export async function evaluateSubmitted(runId: string) {
+  const release = await acquire(join(PRIVATE_ROOT, 'locks', 'evaluation-' + uuid(runId) + '.lock'), runId);
+  try {
+    const run = await load(runId); if (run.status === 'PASS') return;
+    const wallet = await LocalWalletAdapter.fromManifest({ role: 'evaluator' });
+    if (!run.scope) throw new Error('Missing scope');
+    const job = await wallet.getJob(BigInt(run.scope.jobId));
+    const ref = run.artifacts.find(a => a.kind === 'delivery');
+    if (!ref || job.deliverable !== ref.cidCommitment || ![2, 3, 4].includes(job.status)) throw new Error('No canonical matching submission');
+    if (!run.transactions.some(t => t.command === 'submit')) {
+      const { manifest, abis } = await loadDeployment();
+      const logs = await wallet.publicClient.getLogs({ address: manifest.escrowAddress, fromBlock: BigInt(manifest.deployBlock), toBlock: 'latest' });
+      for (const item of logs) {
+        const decoded = decodeEventLog({ abi: abis.escrow, data: item.data, topics: item.topics });
+        if (decoded.eventName === 'WorkSubmitted' && String((decoded.args as { jobId?: bigint }).jobId) === run.scope.jobId) {
+          run.transactions.push(await recordTransaction(wallet, 'provider', 'submit', item.transactionHash));
+        }
+      }
+      if (!run.transactions.some(t => t.command === 'submit')) throw new Error('Submission receipt missing');
+      await save(directory(runId), run);
+    }
+    await worker(runId, true);
+  } finally { await release(); }
+}
+export async function evaluatorWatch(signal: AbortSignal) {
+  console.error('Evaluator ready: polling canonical interactive submissions on Anvil 31337');
+  const retryAt = new Map<string, number>();
+  while (!signal.aborted) {
+    try {
+      const wallet = await LocalWalletAdapter.fromManifest({ role: 'evaluator' });
+      for (const run of await listRuns()) {
+        if (signal.aborted) break;
+        if (run.mode !== 'interactive' || run.status === 'PASS' || !run.scope || !run.artifacts.some(a => a.kind === 'delivery') || Date.now() < (retryAt.get(run.runId) ?? 0)) continue;
+        const job = await wallet.getJob(BigInt(run.scope.jobId));
+        if (![2, 3, 4].includes(job.status)) continue;
+        try { console.error(`Evaluator detected job #${run.scope.jobId}, run ${run.runId}`); await evaluateSubmitted(run.runId); retryAt.delete(run.runId); }
+        catch (error) { console.error(`Evaluator retry in 30s: ${run.runId}: ${error instanceof Error ? error.message : 'unavailable'}`); retryAt.set(run.runId, Date.now() + 30000); }
+      }
+    } catch (error) { console.error('Evaluator dependencies unavailable; retaining escrow:', error instanceof Error ? error.message : 'unknown'); }
+    await new Promise<void>(done => { const timer = setTimeout(finish, 2000); function finish() { clearTimeout(timer); signal.removeEventListener('abort', finish); done(); } signal.addEventListener('abort', finish, { once: true }); });
+  }
+}
+export async function prepareInteractive(jobId: string) {
+  if (!/^[1-9]\d*$/.test(jobId)) throw new Error('Invalid job ID');
+  const { manifest } = await loadDeployment();
+  const result = await startRun({ scope: { environmentId: manifest.environmentId, chainId: 31337, escrowAddress: manifest.escrowAddress, jobId }, mode: 'interactive', requestId: 'interactive-' + manifest.environmentId + '-' + jobId });
+  const run = await load(result.runId); const state = await metadata(run.runId); const prep = await preparation(state.preparationId);
+  const workspace = join(PROJECT_ROOT, '.runtime/interactive', run.runId);
+  await mkdir(join(workspace, 'src'), { recursive: true });
+  for (const [name, artifact] of [['src/solution.py', prep.inputArtifacts[0]], ['public-cases.json', prep.inputArtifacts[1]]] as const) {
+    try { await writeFile(join(workspace, name), await new KuboStorage().get(artifact), { flag: 'wx' }); }
+    catch (error) { if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error; }
+  }
+  await writeFile(join(workspace, 'TASK.md'), '# 交互式任务 ' + jobId + '\n' + String(prep.taskManifest?.description) + '\n只修改 src/solution.py 的 solve(payload)。公开案例见 public-cases.json。不要读取参考实现或私有案例。写好代码后停止，由操作者在网页公开自测并正式提交。模型使用次数未知。\n');
+  return { ...result, workspace, task: prep.taskManifest };
+}
+export async function submitInteractive(runId: string, options: { packageOnly?: boolean; expectedHash?: string } = {}) {
+  return withRuntimeControl(runId, async () => {
+    const run = await load(runId); const state = await metadata(runId);
+    if (run.mode !== 'interactive') throw new Error('Not an interactive run');
+    if (state.workerPid && alive(state.workerPid)) throw new Error('Worker active');
+    const fixed = run.artifacts.find(a => a.kind === 'delivery');
+    if (options.packageOnly && fixed) return { runId, deliveryCommitment: fixed.cidCommitment, candidateHash: keccak256(Buffer.from(run.source.candidate)) };
+    const wallet = await LocalWalletAdapter.fromManifest({ role: 'provider' });
+    const job = await wallet.getJob(BigInt(run.scope!.jobId));
+    if (job.status !== 1) return { runId, status: job.status, unchanged: true };
+    const path = join(PROJECT_ROOT, '.runtime/interactive', runId, 'src/solution.py');
+    const stat = await lstat(path); if (!stat.isFile() || stat.size > 262143) throw new Error('Candidate must be a regular bounded file');
+    const candidate = await readCandidate(runId);
+    if (options.expectedHash && keccak256(candidate) !== options.expectedHash) throw new Error('候选代码已变化，请刷新预览后重试');
+    const target = join(directory(runId), 'provider/src/solution.py');
+    if (run.artifacts.some(item => item.kind === 'candidate')) {
+      if (candidate.toString('utf8') !== run.source.candidate) throw new Error('Packaged candidate is immutable; restore original bytes');
+    }
+    await mkdir(join(directory(runId), 'provider/src'), { recursive: true }); await writeFile(target, candidate);
+    const report = await executeCandidate(run.templateId, target, 'public');
+    await atomicJson(join(directory(runId), 'public-execution.json'), report);
+    run.source.candidate = candidate.toString('utf8'); run.publicTests = report.summary; await save(directory(runId), run);
+    if (report.verdict === 'infrastructure_error' || !options.packageOnly && report.verdict !== 'pass') return { runId, submitted: false, publicTests: report };
+    await providerWorker(runId, new AbortController().signal, options.packageOnly);
+    if (options.packageOnly) { const saved = await load(runId); return { runId, deliveryCommitment: saved.artifacts.find(a => a.kind === 'delivery')!.cidCommitment, candidateHash: keccak256(candidate) }; }
+    return { runId, submitted: true, next: 'Operator runs runtime evaluate ' + runId };
+  });
+}
 export async function runNew(templateId: string, scenario: 'success' | 'reject', mode: 'scripted' | 'live') {
   if (!['success', 'reject'].includes(scenario) || !['scripted', 'live'].includes(mode)) throw new Error('Invalid runtime scenario or mode');
   if (mode === 'live' && scenario !== 'success') throw new Error('Live uses actual output, not a predeclared error');
@@ -474,9 +603,12 @@ async function main() {
   if (extra.length) throw new Error('Unexpected runtime arguments');
   if (command === 'run-new') return runNew(arg ?? 'dedupe-stable-v1', scenario as 'success' | 'reject', mode as 'scripted' | 'live');
   if (command === 'worker') return worker(uuid(arg));
-  if (command === 'evaluate') return worker(uuid(arg), true);
+  if (command === 'evaluate') return evaluateSubmitted(uuid(arg));
+  if (command === 'watch-evaluator') { const stop = new AbortController(); process.once('SIGINT', () => stop.abort()); process.once('SIGTERM', () => stop.abort()); return evaluatorWatch(stop.signal); }
   if (command === 'resume') return worker(uuid(arg));
   if (command === 'inspect') return getRun(uuid(arg), { publicView: true });
+  if (command === 'interactive-prepare') return prepareInteractive(arg);
+  if (command === 'interactive-submit') return submitInteractive(uuid(arg));
   if (command === 'prepare') return prepareTask({ templateId: arg });
   throw new Error('Usage: runtime run-new TEMPLATE success|reject scripted|live | prepare TEMPLATE | worker|resume|inspect RUN_UUID');
 }

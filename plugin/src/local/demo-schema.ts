@@ -5,7 +5,7 @@ const hash = z.string().regex(/^0x[0-9a-f]{64}$/i);
 const address = z.string().refine(isAddress);
 const decimal = z.string().regex(/^\d+$/);
 const sha256 = z.string().regex(/^sha256:[a-f0-9]{64}$/);
-export const templateIdSchema = z.enum(['dedupe-stable-v1', 'merge-intervals-v1']);
+export const templateIdSchema = z.union([z.enum(['dedupe-stable-v1', 'merge-intervals-v1']), z.string().regex(/^custom-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)]);
 export const cidSchema = z.string().regex(/^b[a-z2-7]{58}$/);
 export const logicalPathSchema = z.string().max(120).refine(value =>
   /^[a-zA-Z0-9_./-]+$/.test(value) && !value.startsWith('/') &&
@@ -30,13 +30,14 @@ export const taskSchema = z.object({
 });
 export const deliverySchema = z.object({
   schemaVersion: z.literal('agentbounty.delivery.v1'), scope: scopeSchema, taskManifestCid: cidSchema,
-  provider: address, runId: z.string().uuid(), mode: z.enum(['scripted', 'live']), files: z.array(artifactSchema).length(1),
+  provider: address, runId: z.string().uuid(), mode: z.enum(['scripted', 'live', 'interactive']), files: z.array(artifactSchema).length(1),
   publicTestSummary: summarySchema.extend({ durationMs: z.number().nonnegative() }),
-  agentMetadata: z.object({ controllerVersion: z.enum(['scripted-demo.v1', 'agy-cli.v1']), modelLabel: z.string().min(1),
+  agentMetadata: z.object({ controllerVersion: z.enum(['scripted-demo.v1', 'agy-cli.v1', 'interactive.v1']), modelLabel: z.string().min(1),
     attempts: z.number().int().min(1).max(3), modelCalls: z.number().int().min(0).max(3) }),
   createdAt: z.string().datetime(),
 }).superRefine((value, ctx) => {
   const metadata = value.agentMetadata;
+  if (value.mode === 'interactive' && (metadata.controllerVersion !== 'interactive.v1' || metadata.modelLabel !== 'interactive; model usage unknown' || metadata.modelCalls !== 0)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Interactive usage must remain unmeasured' });
   if (value.mode === 'scripted' && (metadata.controllerVersion !== 'scripted-demo.v1' ||
       metadata.modelLabel !== 'scripted; no model' || metadata.attempts !== 1 || metadata.modelCalls !== 0)) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['agentMetadata'], message: 'Scripted delivery must disclose one preset attempt and zero model calls' });
@@ -69,7 +70,7 @@ export const modelSchema = z.object({
 });
 export const runSchema = z.object({
   schemaVersion: z.literal('agentbounty.scripted-run.v1'), runId: z.string().uuid(), scope: scopeSchema.nullable(),
-  templateId: templateIdSchema, mode: z.enum(['scripted', 'live']), modelCalls: z.number().int().min(0).max(3), scenario: z.enum(['success', 'reject']),
+  templateId: templateIdSchema, mode: z.enum(['scripted', 'live', 'interactive']), modelCalls: z.number().int().min(0).max(3), scenario: z.enum(['success', 'reject']),
   model: modelSchema.optional(),
   title: z.string(), status: z.enum(['IN_PROGRESS', 'PASS', 'FAIL']), stage: z.string(),
   startedAt: z.string().datetime(), finishedAt: z.string().datetime().optional(), failure: z.string().optional(),
@@ -84,6 +85,7 @@ export const runSchema = z.object({
 }).superRefine((value, ctx) => {
   if (value.mode === 'scripted' && (value.modelCalls !== 0 || value.model !== undefined)) ctx.addIssue({ code: z.ZodIssueCode.custom,
     path: ['modelCalls'], message: 'Scripted runs cannot claim model calls' });
+  if (value.mode === 'interactive' && (value.modelCalls !== 0 || value.model)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Interactive usage is unmeasured' });
   if (value.mode === 'live') {
     if (!value.model || value.modelCalls !== value.model.attempts.length) ctx.addIssue({ code: z.ZodIssueCode.custom,
       path: ['model'], message: 'Live run must identify agy CLI and every initiated generation attempt' });

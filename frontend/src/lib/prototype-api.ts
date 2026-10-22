@@ -72,7 +72,7 @@ export function canonicalJson(value: unknown): string {
 }
 export async function apiSigned<T>(input: {
   path: string; action: string; jobId: string; data: Record<string, unknown>;
-  wallet: InjectedWallet; address: Address; config: PrototypeConfig;
+  wallet: InjectedWallet; address: Address; config: PrototypeConfig; onSigned?: () => void;
 }): Promise<T> {
   const requestId = typeof input.data.requestId === "string" ? input.data.requestId : crypto.randomUUID();
   const bodyHash = keccak256(stringToHex(canonicalJson(input.data)));
@@ -89,6 +89,7 @@ export async function apiSigned<T>(input: {
     throw new PrototypeApiError("CHAIN_MISMATCH", "签名请求与当前任务环境不一致，已停止提交。");
   }
   const signature = await signWalletMessage(input.wallet, input.address, challenge.message);
+  input.onSigned?.();
   return apiRequest<T>(input.path, { method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ auth: { challengeId: challenge.challengeId, address: input.address, signature }, data: input.data }) });
 }

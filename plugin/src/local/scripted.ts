@@ -17,7 +17,7 @@ export const RUNS_ROOT = join(PROJECT_ROOT, 'evidence/m2-20261010-demo/runs');
 export const LIVE_RUNS_ROOT = join(PROJECT_ROOT, 'evidence/m3-20261010-agy/runs');
 export const PROTOTYPE_RUNS_ROOT = join(PROJECT_ROOT, 'evidence/m4-20261011-prototype/runtime');
 export const RUN_ROOTS = [RUNS_ROOT, LIVE_RUNS_ROOT, PROTOTYPE_RUNS_ROOT];
-export const fixtureDir = (template: string) => join(PROJECT_ROOT, 'fixtures/python-function-repair', templateIdSchema.parse(template));
+export const fixtureDir = (template: string) => join(PROJECT_ROOT, template.startsWith('custom-') ? '.runtime/custom-tasks' : 'fixtures/python-function-repair', templateIdSchema.parse(template));
 export const jsonValue = <T>(value: unknown): T => JSON.parse(jsonBytes(value).toString('utf8')) as T;
 export async function persistRun(dir: string, run: DemoRun) {
   runSchema.parse(run);

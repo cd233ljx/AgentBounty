@@ -10,6 +10,7 @@ import { KuboStorage } from '../storage.js';
 import { listRunIds, loadRun } from '../evaluate.js';
 import { verifyScriptedRun, type FundAttribution } from '../verify-scripted.js';
 import { templateIdSchema, taskSchema, cidSchema, type StoredArtifact } from '../demo-schema.js';
+import { customTaskSchema } from '../custom-task.js';
 import { AuthStore } from './auth.js';
 import { LocalIndexer, type IndexBackend } from './indexer.js';
 import { JOB_STATES, PrototypeError, jsonSafe, roleForAddress, type RuntimeAdapter, type Scope, type SignedRequest } from './types.js';
@@ -224,18 +225,18 @@ export async function createPrototypeApp(options: PrototypeOptions) {
       const agent = pathname.match(/^\/relay\/agents\/(0x[0-9a-fA-F]{40})$/); if (method === 'GET' && agent) return { status: 200, body: await agents(agent[1]) };
       if (method === 'GET' && pathname === '/relay/events') return { status: 200, body: await indexer.events(url.searchParams.get('afterCursor') ?? '0', Number(url.searchParams.get('limit') ?? 100), url.searchParams.get('jobId') ?? undefined) };
       if (method === 'POST' && pathname === '/tasks/prepare') return authenticated(body, 'tasks.prepare', '0', ['client'], async input => {
-        const data = z.object({ templateId: templateIdSchema, provider: address.optional(), evaluator: address.optional(), budgetBaseUnits: decimal.optional(), expiredAt: decimal.optional(), requestId: requestId.optional() }).strict().parse(input);
+        const data = z.object({ templateId: templateIdSchema, customTask: customTaskSchema.optional(), provider: address.optional(), evaluator: address.optional(), budgetBaseUnits: decimal.optional(), expiredAt: decimal.optional(), requestId: requestId.optional() }).strict().parse(input);
         if ((data.provider && data.provider.toLowerCase() !== manifest.roles.provider.toLowerCase()) || (data.evaluator && data.evaluator.toLowerCase() !== manifest.roles.evaluator.toLowerCase()) || (data.budgetBaseUnits && data.budgetBaseUnits !== '100000000')) throw new PrototypeError('INVALID_INPUT', '完整本地原型使用固定角色与100 BOUNTY预算。');
         const block = await wallet.publicClient.getBlock(); const expiry = data.expiredAt ? BigInt(data.expiredAt) : block.timestamp + 3600n;
         if (expiry <= block.timestamp || expiry > block.timestamp + 31_536_000n) throw new PrototypeError('INVALID_INPUT', '到期时间必须在未来一年内。');
-        const preparation = await runtime.prepareTask({ templateId: data.templateId });
+        const preparation = await runtime.prepareTask({ templateId: data.templateId, customTask: data.customTask });
         const { keccak256, toHex } = await import('viem'); const { rawFixtureCid } = await import('../demo.js');
         cidSchema.parse(preparation.taskManifestCid);
         const response = await fetch(new URL(`/api/v0/cat?arg=${preparation.taskManifestCid}`, storage.url), { method: 'POST', signal: AbortSignal.timeout(15000), redirect: 'error' });
         const bytes = Buffer.from(await boundedBody(response, 262143));
         if (!response.ok || rawFixtureCid(bytes) !== preparation.taskManifestCid || keccak256(toHex(preparation.taskManifestCid)) !== preparation.taskCommitment) throw new PrototypeError('ARTIFACT_MISMATCH', '准备清单内容或承诺不一致。');
         const taskManifest = taskSchema.parse(JSON.parse(bytes.toString('utf8')));
-        if (taskManifest.templateId !== data.templateId || taskManifest.client.toLowerCase() !== manifest.roles.client.toLowerCase() || taskManifest.evaluator.toLowerCase() !== manifest.roles.evaluator.toLowerCase()) throw new PrototypeError('ARTIFACT_MISMATCH', '准备清单角色或模板不一致。');
+        if (taskManifest.templateId !== preparation.templateId || taskManifest.client.toLowerCase() !== manifest.roles.client.toLowerCase() || taskManifest.evaluator.toLowerCase() !== manifest.roles.evaluator.toLowerCase()) throw new PrototypeError('ARTIFACT_MISMATCH', '准备清单角色或模板不一致。');
         return { ...preparation, taskManifest, descriptionCommitment: preparation.taskCommitment, client: manifest.roles.client, provider: manifest.roles.provider, evaluator: manifest.roles.evaluator, expiredAt: String(expiry), budgetBaseUnits: '100000000' };
       });
       if (method === 'POST' && pathname === '/pin') return authenticated(body, 'pin', String((body as SignedRequest)?.data?.jobId ?? '0'), ['client', 'provider', 'evaluator', 'treasury'], async (input, _identity, id) => {
@@ -259,6 +260,22 @@ export async function createPrototypeApp(options: PrototypeOptions) {
           if (current.provider.toLowerCase() !== identity.toLowerCase() || current.status !== 'Funded' || block.timestamp >= BigInt(current.expiredAt)) throw new PrototypeError('CHAIN_STATE_MISMATCH', '只有未到期Funded任务的指定Provider可以启动。', 409);
           return runtime.startRun({ scope: scopeFor(id), mode: data.mode, requestId: reqId, preparationId: data.preparationId });
         });
+      }
+      const interactiveRoute = pathname.match(/^\/interactive\/([0-9a-f-]{36})\/(candidate|test|package)$/i);
+      if (interactiveRoute) {
+        const id = interactiveRoute[1]; const action = interactiveRoute[2];
+        const record = await run(id); const scope = record.scope as Scope;
+        if (!scope || record.mode !== 'interactive') throw new PrototypeError('INVALID_INPUT', '不是交互式任务');
+        const module = await import('./runtime.js');
+        if (method === 'GET' && action === 'candidate') return { status: 200, body: await module.candidatePreview(id) };
+        if (method === 'POST' && (action === 'test' || action === 'package')) {
+          return authenticated(body, `interactive.${action}`, scope.jobId, ['provider'], async (input, identity) => {
+            const data = z.object({ candidateHash: hash, requestId: requestId.optional() }).strict().parse(input);
+            const current = await job(scope.jobId);
+            if (current.provider.toLowerCase() !== identity.toLowerCase() || current.status !== 'Funded') throw new PrototypeError('FORBIDDEN', '仅Funded任务的Provider可以执行', 403);
+            return action === 'test' ? module.publicTestInteractive(id, data.candidateHash) : module.submitInteractive(id, { packageOnly: true, expectedHash: data.candidateHash });
+          });
+        }
       }
       const runRoute = pathname.match(/^\/runs\/([0-9a-f-]{36})(?:\/(events|cancel|resume))?$/i);
       if (runRoute) {
@@ -321,13 +338,23 @@ async function requestBody(request: IncomingMessage) {
 }
 export async function createPrototypeServer(options: PrototypeOptions) {
   const app = await createPrototypeApp(options);
+  const lastReads = new Map<string, number>();
   const server = createServer(async (request: IncomingMessage, response: ServerResponse) => {
+    const started = Date.now();
     let result: ApiResponse;
     try {
       const origin = request.headers.origin;
       if (origin) { const url = new URL(origin); if (url.hostname !== '127.0.0.1' && url.hostname !== 'localhost') throw new PrototypeError('FORBIDDEN', '仅允许本地来源。', 403); }
       result = await app.dispatch(request.method ?? 'GET', request.url ?? '/', await requestBody(request));
     } catch (error) { result = errorResponse(error); }
+    const method = request.method ?? 'GET';
+    const path = (request.url ?? '/').split('?')[0].replace(/[^a-zA-Z0-9/_-]/g, '').slice(0, 160);
+    const key = method + ' ' + path;
+    if (method !== 'GET' || result.status >= 400 || path !== '/health' && Date.now() - (lastReads.get(key) ?? 0) > 15000) {
+      console.error(`[${new Date().toISOString()}] API ${key} → ${result.status} (${Date.now() - started} ms)`);
+      if (lastReads.size >= 256) lastReads.clear();
+      lastReads.set(key, Date.now());
+    }
     response.writeHead(result.status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }); response.end(JSON.stringify(result.body));
   });
   return { ...app, server, listen: () => new Promise<void>((resolve, reject) => { server.once('error', reject); server.listen(8787, '127.0.0.1', () => resolve()); }) };

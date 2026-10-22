@@ -116,6 +116,10 @@ export async function verifyExecution(record: Buffer, suite: 'public' | 'private
 // claim that a local stdout archive proves a remote provider's identity.
 export async function verifyLiveEvidence(dir: string, run: DemoRun, policyBytes: Buffer, imageDigest: string,
   finalCandidate?: Buffer): Promise<void> {
+  if (run.mode === 'interactive') {
+    check(run.modelCalls === 0 && !run.model, 'Interactive usage must remain unmeasured');
+    return;
+  }
   if (run.mode === 'scripted') {
     check(run.modelCalls === 0 && !run.model, 'Scripted run claims model generation');
     return;

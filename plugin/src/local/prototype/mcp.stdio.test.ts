@@ -8,8 +8,8 @@ import { toolNamesForRole } from './mcp.js';
 import type { PrototypeRole } from './types.js';
 
 const required = ['get_wallet_info', 'create_job', 'set_provider', 'set_budget', 'fund_job', 'get_job', 'list_jobs',
-  'submit_work', 'complete_job', 'reject_job', 'claim_refund', 'read_deliverable', 'get_notifications'];
-test('role tool union covers all 13 required tools without exposing evaluator decisions to Provider', () => {
+  'submit_work', 'complete_job', 'reject_job', 'claim_refund', 'read_deliverable', 'get_notifications', 'prepare_interactive_task', 'submit_interactive_work'];
+test('role tool union covers required tools and interactive tools without exposing evaluator decisions to Provider', () => {
   const union = new Set((['client', 'provider', 'evaluator', 'treasury'] as const).flatMap(toolNamesForRole));
   assert.deepEqual([...union].sort(), required.sort());
   assert(!toolNamesForRole('provider').includes('complete_job')); assert(!toolNamesForRole('provider').includes('reject_job'));

@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Allow visual QA builds without replacing a running local preview's output.
+  distDir: process.env.AGENTBOUNTY_BUILD_DIR || ".next",
 };
 
 export default nextConfig;

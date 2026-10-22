@@ -1,4 +1,4 @@
-.local-workbench { max-width: 1680px; margin: 0 auto; padding: 0 40px; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; font-size: 13px; line-height: 1.65; }
+.local-workbench { max-width: 1680px; margin: 0 auto; padding: 0 40px; font-family: var(--font-sans); font-size: 13px; line-height: 1.65; }
 .local-workbench * { box-sizing: border-box; }
 .local-workbench button, .local-workbench select, .local-workbench a { -webkit-tap-highlight-color: transparent; }
 .local-workbench button, .local-workbench summary { cursor: pointer; }

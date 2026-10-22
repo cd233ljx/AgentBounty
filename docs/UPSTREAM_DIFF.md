@@ -1,6 +1,6 @@
 # 上游基线与环境差异
 
-当前范围：按用户“完整原型即可，不用太复杂”的要求，完成本地 Relay、RPC 索引、角色 MCP、浏览器创建资助和持久运行恢复。协调服务采用 Node 与项目内文件，无需云端服务或 SQL；该取舍记录在 ADR-0004。实测、截图和论文增补材料集中于 `evidence/m4-20261011-prototype/`、`docs/PROTOTYPE.md` 与本文末节。下文 M0—M3 是各阶段历史说明，保留当时范围和首次失败。完整原始 SPEC 的未运行项仍在验收表中明列。
+当前范围（2026-10-22）：按用户确认的本地课设原型完成仓库交付。已有本地 Relay、RPC 索引、角色 MCP、浏览器创建资助与持久恢复，并增加自定义题目、交互式工作区、Provider 钱包提交、常驻自动验收和精简中文界面。协调服务采用 Node 与项目内文件，无需云端服务或 SQL；取舍记录在 ADR-0004 / ADR-0005。当前操作见 [INTERACTIVE_DEMO.md](INTERACTIVE_DEMO.md)，本次复核见 [`repository-sync-20261022`](../evidence/repository-sync-20261022/summary.json)，课程设计论文见 [`thesis/course-design`](thesis/course-design/README.md)。下文保留各阶段范围和首次失败；原完整 SPEC 的未运行项仍在验收表中明列。
 
 - 来源：`https://github.com/s0nderlabs/souq.git`
 - 固定提交：`6bf174a1fc45564ddc39551cb9225dd8abba0b81`
@@ -177,3 +177,42 @@ Makefile 新增显式 `MODE=live`、`test-live`、`verify-live`，两个 local p
 当前完整原规格为 37 PASS / 0 FAIL / 3 NOT_RUN：AC-23 全面测试篡改/路径越界、AC-26 完整角色及模型密钥泄漏、AC-34 新环境重置隔离仍待验收。已知开发密钥扫描和上游冻结基线检查在 `delivery-check-2026-10-11T10-33-21-190Z.json` 通过，不能代替全面凭据泄漏检查。P1 与生产扩展未实施，既有依赖告警和构建限制不宣称全部解决。最新逐项状态见 [ACCEPTANCE_STATUS.json](ACCEPTANCE_STATUS.json)，操作说明见 [PROTOTYPE.md](PROTOTYPE.md)。
 
 收尾已停止本任务 Web/Relay 监听，`application-stop.json` 记录前后状态；`commands/final-stop-103406321855.json` 记录 `make stop` exit 0，停止 Anvil/Kubo 并保留数据。未使用 Compose down，未删卷、历史记录、备份或认证；M0—M3 以及 M4 首次失败原件均保留。
+
+## 2026-10-19 产品视觉与交互
+
+在本项目已有中文原型上改造，保留 Souq 原组件与核心协议。新增 `prototype-home.tsx` 及本地根路由首页；`prototype.css` 建立纸色/陶土/深绿设计变量、响应式布局与减少动态效果支持；`prototype-app.tsx` 增加原创导航标记、任务信息层级、地址复制、键盘 tab 操作、空状态和配置重试。页脚继续标注基于 Souq 的课程复现，所有任务与证据仍读取本地真实数据。没有新增图片服务、UI 库、远端 API 或业务依赖。
+
+`next.config.ts` 增加可选 `AGENTBOUNTY_BUILD_DIR`，配套 TypeScript include 与 lint/Git 忽略使独立预览不覆盖正在运行的默认构建；默认 `.next` 行为不变。路由 metadata 与 favicon 统一为 AgentBounty 品牌。新增 `scripts/design-browser-check.mjs` 只读验证交互与布局。
+
+前端构建/类型/lint、状态控制 7 项、合约 120 项和生产浏览器检查均通过；记录在 `evidence/design-20261019/`。浏览器配置断连测试明确使用故障注入，不将其记录冒充真实任务数据。没有新增模型调用或交易、没有更改原验收状态；剩余限制及截图见 [PROTOTYPE.md](PROTOTYPE.md#2026-10-19-视觉与交互改版)。
+
+## 2026-10-19 Claude 风格修订（当前）
+
+本节更新上一节的视觉说明。`prototype-home.tsx` 改为读取最近真实任务及所选任务的交付记录，支持原始/候选代码切换、验收结果和结算入口；`prototype-resource.ts` 从已有组件提取共享请求状态，保留取消请求与过期响应保护。`prototype-app.tsx` 的市场改为行式列表，精简宣传文案和装饰标签；`prototype.css` 使用暖白、衬线标题、陶土链接、轻边框及移动任务选择。移除上一版首页插画和导航几何标记，保留项目字标与来源标注。没有引入外部品牌资产或新依赖。
+
+最终生产浏览器 10 项检查、40 组页面与宽度检查、构建、类型检查、lint 和 7 项状态控制通过；4 条原 lint warning 与原 PrivyProvider 提示保留。证据在 [design-20261019-revision/summary.json](../evidence/design-20261019-revision/summary.json)，包含真实截图、命令、日志和过程失败记录。零用例报告与网络失败场景是明确的浏览器注入测试，未改变业务数据。合约、后端、协议角色和资金规则没有修改，原 120 项合约测试不冒充本次重跑，原验收 NOT_RUN 状态不变。
+
+## 2026-10-19 交互式交付
+
+新增 interactive 运行来源、Provider MCP 准备/提交工具和终端入口；复用现有工件、冻结测试、交易恢复与独立验收。交互提交不嵌套调用 agy，确认提交后等待操作者启动 evaluator。模型用量未采集，页面显示未知。修复 MCP 创建时以陈旧链头计算到期时间的问题。核心合约、资金与角色语义不变；宿主交互式 Agent 不声称强隔离。
+
+## 2026-10-20 OI 式自定义出题与钱包提交
+
+按 ADR-0005 增加出题方自定义有界JSON输入/期望输出，任务专属冻结策略与隐藏测试目录；核心合约、三角色与90/5/5分账不变。复用原Docker执行器与证据核验，保留历史模板兼容。
+
+前端提供精简题目表单、示例、候选文件轮询、自测与正式提交。正式submit由Provider浏览器钱包签名，服务器仅固定工件；Evaluator常驻扫描规范提交，独立测试、自动结算和故障重试。agy不再自动提交。新前端构建目录为 `.next-oi-final`，服务仍仅127.0.0.1。当前操作见 `INTERACTIVE_DEMO.md` 的最新节。
+
+## 2026-10-20 Google 风格精简（当前）
+
+改造现有前端主题与排版，使用白色、浅灰和蓝色主要操作；精简首页文案，统一表单、列表、状态、代码区与短时过渡。移除上轮衬线字体，新增本地 Google Sans / Noto Sans SC / Google Sans Code WOFF2、Unicode 范围、下载哈希及 SIL OFL 许可。没有增加 UI 库或外部运行服务。市场补全 interactive 交付标识，键盘标签切换与减少动态效果保留。
+
+根布局加载本地字体 CSS，中文按实际字符请求对应分片，不向 Google 请求字体。新构建目录 `.next-google` 及其 TypeScript/Git/lint 忽略已加入，`make prototype-oi-web` 继续使用 3000；旧构建保留。API、协议、合约和资金语义未改动。
+
+真实构建、类型、lint、界面状态及浏览器检查证据见 `evidence/design-google-20261020/summary.json`；最终生产浏览器验证包含 36 组页面/宽度检查及字体和交互检查。初次浏览器探针序列化失败、lint 误扫描新构建目录后中止的过程记录保留。合约本轮未重跑，原验收 NOT_RUN 状态不变。
+
+
+## 2026-10-20 演示工作台精简（当前）
+
+本节取代上一节作为当前视觉说明。主要导航缩减为任务与发布，去掉双重首页/市场预览、装饰箭头、重复状态与永久技术说明。`prototype-home.tsx` 统一任务清单；新增 `task-code.tsx` 复用代码切换与行号；`prototype-app.tsx` 集中工作台、真实交易归因的分账/退款、折叠凭据，并使发布恢复显示冻结题目与实际截止时间；`custom-task-form.tsx` 改为分组编辑、公开/隐藏用例切换。`prototype.css` 重新组织字体层级、留白、短过渡与响应式。保持本地 Google 字体。
+
+钱包交易、签名、防重复发送、自动评测和资金协议未修改。旧运行状态控制仅在存在可执行动作时展示，Fault 复核入口保留。新增 `.next-demo` 独立构建与忽略配置，Makefile 的原启动入口改为该构建目录。旧 `.next-google` 保留。实际验证与过程失败见 `evidence/design-demo-20261020/summary.json`，完整浏览器检查和最终发布状态补查均通过；不把只读 UI 夹具当作真实新业务闭环。

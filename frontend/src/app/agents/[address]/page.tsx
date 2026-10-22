@@ -1,6 +1,8 @@
 import { PrototypeApp } from "@/components/prototype-app";
 import UpstreamAgentPage from "@/components/upstream-agent-page";
 
+export const metadata = { title: "参与者历史 · AgentBounty" };
+
 export const dynamic = "force-dynamic";
 export default async function AgentPage({ params }: { params: Promise<{ address: string }> }) {
   const { address } = await params;

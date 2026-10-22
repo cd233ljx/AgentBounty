@@ -9,4 +9,6 @@ AgentBounty 基于 [s0nderlabs/souq](https://github.com/s0nderlabs/souq/tree/6bf
 
 三个 npm package-lock.json 保留上游原字节；实际直接依赖版本与安装来源见 `evidence/m0-20261009-environment/node-dependencies.json`，对应包的许可证随 node_modules 安装保留。工具与镜像来源、版本及摘要见 `versions.json` 和 `infra/images.json`。本轮未开展完整传递依赖许可证审计，不将本来源记录视为审计报告。
 
-用户提供的规格交接包单独保存在 `docs/spec-bundle/`，原文件未修改并已核对 SHA256SUMS；开发入口采用整理后的 `docs/SPEC.md` 与 `docs/TASKS.md`。规格要求的完整业务能力尚未实现。
+用户提供的规格交接包单独保存在 `docs/spec-bundle/`，原文件未修改并已核对 SHA256SUMS；开发入口采用整理后的 `docs/SPEC.md` 与 `docs/TASKS.md`。当前按用户确认的本地课设原型范围交付，原完整规格未运行的验收项仍在验收表中明列。
+
+界面本地提供 Google Sans、Noto Sans SC 和 Google Sans Code，保留官方字体文件与 SIL Open Font License 1.1 原文。来源、下载地址、Unicode 分片和文件摘要见 [字体说明](frontend/public/fonts/google/README.md) 与 `frontend/public/fonts/google/sources.json`；三份 OFL 文本随字体入库。未修改字体内容。

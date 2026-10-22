@@ -8,7 +8,7 @@ async function main() {
   if (extra.length || !['all', 'success'].includes(scenario) || (scenario === 'all' && template)) {
     throw new Error('Usage: live all|success [dedupe-stable-v1|merge-intervals-v1]');
   }
-  const templates = scenario === 'all' ? templateIdSchema.options : [templateIdSchema.parse(template ?? 'dedupe-stable-v1')];
+  const templates = scenario === 'all' ? ['dedupe-stable-v1', 'merge-intervals-v1'] : [templateIdSchema.parse(template ?? 'dedupe-stable-v1')];
   let rejected = false;
   for (const id of templates) {
     const dir = await runDemo(id, 'success', 'live');
