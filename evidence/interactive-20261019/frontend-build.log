@@ -1,0 +1,30 @@
+
+> frontend@0.1.0 build
+> next build
+
+▲ Next.js 16.2.1 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 12.9s
+  Running TypeScript ...
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.next-interactive/types/**/*.ts'
+  	- include was updated to add '.next-interactive/dev/types/**/*.ts'
+
+Failed to type check.
+
+./src/components/prototype-app.tsx:44:3
+Type error: Type '"live" | "scripted" | "interactive" | undefined' is not assignable to type '"live" | "scripted" | undefined'.
+  Type '"interactive"' is not assignable to type '"live" | "scripted" | undefined'.
+
+  [90m42 |[0m }
+  [90m43 |[0m [36mfunction[0m jobMode(job: [33mLocalJob[0m): [32m"live"[0m | [32m"scripted"[0m | [36mundefined[0m {
+[31m[1m>[0m [90m44 |[0m   [36mreturn[0m (job [36mas[0m [33mLocalJob[0m & { mode?: [32m"live"[0m | [32m"scripted"[0m }).mode ?? job.run?.mode;
+  [90m   |[0m   [31m[1m^[0m
+  [90m45 |[0m }
+  [90m46 |[0m [36mfunction[0m [33mState[0m({ job }: { job: [33mLocalJob[0m }) {
+  [90m47 |[0m   [36mreturn[0m <span className={[32m`prototype-state state-[0m${job.status.toLowerCase()[32m}`[0m} data-status...
+Next.js build worker exited with code: 1 and signal: null

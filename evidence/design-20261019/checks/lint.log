@@ -1,0 +1,65 @@
+
+> frontend@0.1.0 lint
+> eslint
+
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/node_modules_next_dist_0akau3c._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/[root-of-the-server]__0-jh8e0._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/[root-of-the-server]__0_r61l_._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/[root-of-the-server]__0aam45n._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/[root-of-the-server]__0zk1qlo._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/[root-of-the-server]__0v_4csc._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0-uw3f4._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0.tewi~._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0-9_53n._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_00ja2hr._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0061jrh._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_02ynvwx._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_041u190._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_04q7~-t._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_03a-~f-._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_05i7e9b._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_04wa48f._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_09wb3pt._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_05zv4kc._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_08mb-gb._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0_6zzm2._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0a_13x2._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0apzi7v._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0ayxisf._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/[root-of-the-server]__0qmrwf7._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_003or~q._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0b15ogr._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0dwkdme._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0dtxwl.._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0ex2noa._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0fhiul6._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0gnbksw._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0gwa1i2._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0h-bt6u._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0i2zfq2._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0hy9mrn._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0i4x-d3._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0it-zva._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0kk53w3._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0l9ee4y._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0o3rwx_._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0obg.eq._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0levm~7._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0oph5-q._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0oq..5x._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0tjzx.9._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0vt-e~0._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0vz87q_._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0r~bh3r._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0pq9mxw._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0wz.~~m._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0x1ypv-._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0z6don6._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_102_1sh._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0~hp6f3._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_0zrl7vr._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_109f.zc._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_10mbl_3._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_119.45h._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-design/dev/server/chunks/ssr/node_modules_11mtl8z._.js as it exceeds the max of 500KB.
+Terminated

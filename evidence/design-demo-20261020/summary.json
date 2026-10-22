@@ -1,0 +1,97 @@
+{
+  "status": "PASS",
+  "finishedAt": "2026-10-20T10:21:03.093199+00:00",
+  "scope": "Demo UI simplification and visual refinement",
+  "checks": {
+    "build-release": {
+      "status": "PASS",
+      "record": "checks/build-release.json"
+    },
+    "types-final": {
+      "status": "PASS",
+      "record": "checks/types-final.json"
+    },
+    "lint-final": {
+      "status": "PASS",
+      "record": "checks/lint-final.json"
+    },
+    "view-state": {
+      "status": "PASS",
+      "record": "checks/view-state.json"
+    },
+    "browser-final": {
+      "status": "PASS",
+      "record": "checks/browser-final.json"
+    },
+    "browser-checkout": {
+      "status": "PASS",
+      "record": "checks/browser-checkout.json"
+    },
+    "serving": {
+      "status": "PASS",
+      "record": "checks/serving.json"
+    }
+  },
+  "browser": {
+    "fullChecks": 14,
+    "layouts": 36,
+    "finalReleaseFocusedChecks": 4,
+    "report": "browser-final/report.json",
+    "focusedReport": "browser-checkout/report.json"
+  },
+  "review": "REVIEW.md",
+  "sourceSha256": {
+    "frontend/src/components/prototype-app.tsx": "af49acf952a37c8bc143d574358b266fd95287d6995ae743bb6ee0f2790305ed",
+    "frontend/src/components/prototype-home.tsx": "053b9995c30e1dbd23aa76b91e71c0d129d24b02f8a91c29f42fdf0602f784c6",
+    "frontend/src/components/task-code.tsx": "60ec7e4027978a531c943875e8e44e334b3113377983b53e3241f4e7aa3bea22",
+    "frontend/src/components/custom-task-form.tsx": "bd05603ff99454f4025885d5956e5ea74cfe5cbf8cc36174ffaf918eb54baf77",
+    "frontend/src/components/interactive-workspace.tsx": "264e44bb03a516db1b62c644fddfc2bef12481e037647d2778261098f12248b4",
+    "frontend/src/components/prototype.css": "ab3d674fb915de58d16fb436cf75db89cf0e6b41bb2d3cecdba72e8b34eefcad",
+    "frontend/src/app/page.tsx": "8f5c32fef9394e9af729102ff88194fd449fec85a1cab0374e8f8afd207bc9bf",
+    "frontend/src/app/jobs/page.tsx": "0928e414ba4238e992e61a2ac7d78b559e08b35a2b2c0e427daff5cda6b12538",
+    "frontend/src/app/create/page.tsx": "e34246df4911a3455cde0fba7a216971d31102719b1e7a4bc545bd6d0eb45711",
+    "Makefile": "f5e7fe1b7ee1b4b8e951856e86e3b1e775e25214b1058f395f4af70e7262854c"
+  },
+  "serving": {
+    "at": "2026-10-20T10:19:51.780206+00:00",
+    "status": "PASS",
+    "checks": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/create",
+        "status": 200
+      },
+      {
+        "path": "/jobs/62",
+        "status": 200
+      },
+      {
+        "path": "/api/prototype/config",
+        "status": 200
+      },
+      {
+        "path": "/api/prototype/relay/jobs/62",
+        "status": 200
+      }
+    ],
+    "chainId": "0x7a69",
+    "temporaryPreview3001": "STOPPED",
+    "entrypoint": "make prototype-oi-web",
+    "build": ".next-demo"
+  },
+  "notRun": [
+    "New MetaMask/agy end-to-end execution",
+    "Contract tests in this UI-only revision",
+    "Real mobile hardware / Safari / Firefox / full screen-reader audit",
+    "Original SPEC AC-23 / AC-26 / AC-34"
+  ],
+  "effects": {
+    "modelCalls": 0,
+    "sentTransactions": 0,
+    "chainReset": false,
+    "apiOrEvaluatorRestart": false
+  }
+}

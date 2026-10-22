@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "agentbounty.task.v1",
+  "taskType": "python-function-repair",
+  "title": "自定义稳定去重 pass",
+  "description": "保留整数首次出现顺序。",
+  "templateId": "custom-a33f96ec-bb9a-4bd6-baf8-6559ccd913a9",
+  "templateVersion": "1.0.0",
+  "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "inputArtifacts": [
+    {
+      "cid": "bafkreifthckbts2ufzm2moqpqisqddjcoxrjzmwtdapc6pr4ytnktta364",
+      "contentHash": "0xe61118ec082076e2e53947590a67918d18defaf8a9922d2d16446606f27bf1fc",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 52,
+      "mediaType": "text/x-python",
+      "logicalPath": "src/solution.py"
+    },
+    {
+      "cid": "bafkreif7ts6xflprktp6poidoahfruhoutgm7qtnu3elw55geyiutd5ika",
+      "contentHash": "0xbab0b3007eb838fc98728b029e3551ca7b0274f3db9d975aa3066f0ce3e342bc",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 274,
+      "mediaType": "application/json",
+      "logicalPath": "tests/public-cases.json"
+    }
+  ],
+  "allowedPaths": [
+    "src/solution.py"
+  ],
+  "runtimeImageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "evaluationPolicy": {
+    "version": "1.0.0",
+    "policyHash": "0x7b72a0005bafcf1b15a79534719b3f827e680c48bb7fd8656588505b672ca6f7",
+    "casesHash": "0xab7a27992c2770c7097e745f17e703488b9e5981450a357752d623828e1fa2f3",
+    "comparison": "strict-json",
+    "interface": "solve(payload)",
+    "resourceLimits": {
+      "schemaVersion": "agentbounty.policy.v1",
+      "templateId": "custom-a33f96ec-bb9a-4bd6-baf8-6559ccd913a9",
+      "comparator": "canonical-json-exact-v1",
+      "hashAlgorithm": "sha256",
+      "imageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+      "wrapperHash": "sha256:0a29ce2d93fe44516beb9b963301e0859be443dfa8828d6cb1c0afff639bc8b0",
+      "caseHashes": {
+        "public": "sha256:bf9cbd72adf154dfe7b903700e58d0eea4cccfc26da6c8bb77a62611498fa850",
+        "private": "sha256:c92f72972c2fad5f1fca479e35406f680fd8c7ee7aa85b2761dc5eb3a1693a5c"
+      },
+      "limits": {
+        "cpus": 1,
+        "memoryBytes": 536870912,
+        "pids": 64,
+        "tmpfsBytes": 33554432,
+        "fileBytes": 1048576,
+        "candidateBytes": 262144,
+        "inputBytes": 65536,
+        "stdoutBytes": 65536,
+        "stderrBytes": 32768,
+        "caseTimeoutMs": 3000
+      },
+      "notes": "Client-defined frozen JSON cases; no reference implementation."
+    }
+  },
+  "capabilitiesRequired": [
+    "python",
+    "json-function"
+  ],
+  "createdAt": "2026-10-19T16:16:08.178Z"
+}

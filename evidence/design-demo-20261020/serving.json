@@ -1,0 +1,30 @@
+{
+  "at": "2026-10-20T10:19:51.780206+00:00",
+  "status": "PASS",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/create",
+      "status": 200
+    },
+    {
+      "path": "/jobs/62",
+      "status": 200
+    },
+    {
+      "path": "/api/prototype/config",
+      "status": 200
+    },
+    {
+      "path": "/api/prototype/relay/jobs/62",
+      "status": 200
+    }
+  ],
+  "chainId": "0x7a69",
+  "temporaryPreview3001": "STOPPED",
+  "entrypoint": "make prototype-oi-web",
+  "build": ".next-demo"
+}

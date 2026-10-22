@@ -1,0 +1,13 @@
+[2026-10-19T16:16:09.761Z] RUN bbaa46d3-a0b9-48ea-8406-0d2a6d262d45 Queued | 运行已保存，等待受控Worker。
+file:///home/cd233/CODE/AgentBounty/plugin/dist/local/prototype/auth.js:103
+                throw new PrototypeError('FORBIDDEN', 'Authorization does not match this operation or role', 403);
+                      ^
+
+PrototypeError: Authorization does not match this operation or role
+    at file:///home/cd233/CODE/AgentBounty/plugin/dist/local/prototype/auth.js:103:23 {
+  code: 'FORBIDDEN',
+  status: 403,
+  retryable: false
+}
+
+Node.js v22.23.2

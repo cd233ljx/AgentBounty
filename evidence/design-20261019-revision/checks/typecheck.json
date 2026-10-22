@@ -1,0 +1,15 @@
+{
+  "command": [
+    "frontend/node_modules/.bin/tsc",
+    "--noEmit",
+    "-p",
+    "frontend/tsconfig.json"
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty",
+  "startedAt": "2026-10-19T09:35:30.117291+00:00",
+  "finishedAt": "2026-10-19T09:35:35.845710+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/design-20261019-revision/checks/typecheck.log",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

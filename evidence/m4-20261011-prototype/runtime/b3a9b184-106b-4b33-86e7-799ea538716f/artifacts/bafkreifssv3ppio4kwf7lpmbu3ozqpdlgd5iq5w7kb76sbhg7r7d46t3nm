@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "agentbounty.verification.v1",
+  "scope": {
+    "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+    "chainId": 31337,
+    "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+    "jobId": "63"
+  },
+  "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "taskManifestCid": "bafkreig5oikvk4zdtvzo63hrr43udamniijcouejqtk5x2qvsldwqsi2ia",
+  "deliveryManifestCid": "bafkreicg4g6apu4xrvd5uifxzyylx4ff7uw4cq6ybv5mmb4qz5endjc4pu",
+  "deliveryCommitment": "0x1ffc7a5460fcc599c881765f0bca008a32a8eaeae3bc2d12d866fc4e5a0bf1bb",
+  "evaluationPolicyHash": "0xe22ab5005d6613212ce58c0309fffc90b7a24999fc0c016023508c44d459664c",
+  "runtimeImageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "verifierVersion": "container-json.v1",
+  "verdict": "pass",
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "timedOut": 0
+  },
+  "cases": [
+    {
+      "caseId": "private-1",
+      "result": "pass",
+      "durationMs": 481,
+      "observedOutputHash": "0xb3898dfa6200852e78ee2a1450c4aa5d0e1473c149248d5f98ffd5b1abce214b",
+      "expectedOutputHash": "0xb3898dfa6200852e78ee2a1450c4aa5d0e1473c149248d5f98ffd5b1abce214b"
+    },
+    {
+      "caseId": "private-2",
+      "result": "pass",
+      "durationMs": 435,
+      "observedOutputHash": "0x45d0974d953d21c46295dd2dea350a132bf4dec13bb37288751446e451e905c6",
+      "expectedOutputHash": "0x45d0974d953d21c46295dd2dea350a132bf4dec13bb37288751446e451e905c6"
+    },
+    {
+      "caseId": "private-3",
+      "result": "pass",
+      "durationMs": 441,
+      "observedOutputHash": "0x9a8d421edb38e66a6b1953b7744c9dc04474154e701cd04b0e6a14ad7bd784c8",
+      "expectedOutputHash": "0x9a8d421edb38e66a6b1953b7744c9dc04474154e701cd04b0e6a14ad7bd784c8"
+    }
+  ],
+  "startedAt": "2026-10-20T13:23:14.527Z",
+  "finishedAt": "2026-10-20T13:23:15.966Z"
+}

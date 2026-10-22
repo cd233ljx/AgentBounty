@@ -1,0 +1,2 @@
+frontend/src/components/interactive-workspace.tsx(44,25): error TS2737: BigInt literals are not available when targeting lower than ES2020.
+frontend/src/components/interactive-workspace.tsx(44,31): error TS2737: BigInt literals are not available when targeting lower than ES2020.

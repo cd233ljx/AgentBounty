@@ -1,0 +1,17 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "npm",
+    "--prefix",
+    "frontend",
+    "run",
+    "build"
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty",
+  "startedAt": "2026-10-20T10:14:56.102498+00:00",
+  "finishedAt": "2026-10-20T10:15:20.272345+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/design-demo-20261020/checks/build-final.log",
+  "sha256": "318bbdcac6f645d4c9f773c677e001999a682daa85db03350b414e5a47c08202"
+}

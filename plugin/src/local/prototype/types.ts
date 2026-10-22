@@ -12,7 +12,7 @@ export type Preparation = {
 };
 export type RunStartResult = { runId: string; status: string; stage: string; scope?: Scope };
 export interface RuntimeAdapter {
-  prepareTask(input: { templateId: string }): Promise<Preparation>;
+  prepareTask(input: { templateId: string; customTask?: import("../custom-task.js").CustomTask }): Promise<Preparation>;
   startRun(input: { scope: Scope; mode: 'scripted' | 'live'; requestId: string; preparationId?: string }): Promise<RunStartResult>;
   getRun(runId: string, options?: { publicView?: boolean }): Promise<DemoRun | Record<string, unknown>>;
   listRunEvents(runId: string, afterSeq: number): Promise<{ events: RuntimeEvent[]; nextSeq: number }>;

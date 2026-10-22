@@ -1,0 +1,96 @@
+{
+  "originalCommit": "e67aad17d3faa6d61433e764a2e78e122049ec4d",
+  "reason": "The existing working tree contained later executor reruns in M2 evidence paths. Preserve those bytes separately and retain the original M2 snapshots at their original paths. This is archival only; no test result is changed.",
+  "files": [
+    {
+      "originalPath": "evidence/m2-20261010-demo/executor-candidate-exit-125.json",
+      "archivedRecheckPath": "evidence/repository-sync-20261022/executor-recheck-20261019/executor-candidate-exit-125.json",
+      "originalSha256": "1e8b79937efa6beef44ac889d5af2c13ebde3b9520ffb9a523ec5e60cbaeff3f",
+      "recheckSha256": "34c865b9f87be193efb8b84ccd14a78f8d298a8fd570df5ed5952b821265ace6"
+    },
+    {
+      "originalPath": "evidence/m2-20261010-demo/executor-dedupe-stable-v1-reference-private.json",
+      "archivedRecheckPath": "evidence/repository-sync-20261022/executor-recheck-20261019/executor-dedupe-stable-v1-reference-private.json",
+      "originalSha256": "c0d691d30099c85c5d43b75d9b58912149237bafbe9c127a2958641bfaab2d20",
+      "recheckSha256": "bd3fa76a53ffb7f36616ebcc282168551e0ba48952a33add5015e33b80f309b1"
+    },
+    {
+      "originalPath": "evidence/m2-20261010-demo/executor-dedupe-stable-v1-reference-public.json",
+      "archivedRecheckPath": "evidence/repository-sync-20261022/executor-recheck-20261019/executor-dedupe-stable-v1-reference-public.json",
+      "originalSha256": "11c21387b7da84d442b99b22b180fcdfda3ab4f9c58d7c3b8f92b6a791415c07",
+      "recheckSha256": "de48cfc3de070df596e030cb7de0d04bf319e030c7331f1388a9bd2ae64d8c91"
+    },
+    {
+      "originalPath": "evidence/m2-20261010-demo/executor-dedupe-stable-v1-wrong-private.json",
+      "archivedRecheckPath": "evidence/repository-sync-20261022/executor-recheck-20261019/executor-dedupe-stable-v1-wrong-private.json",
+      "originalSha256": "586829a8255a51c10c8cc2a723adc92efdd0b9112059649b26f9f3be63995bc6",
+      "recheckSha256": "cb7296d6d681b5cd18110c502ea18e0fb6ff4f516cf003a5fb7751e14fae3ff9"
+    },
+    {
+      "originalPath": "evidence/m2-20261010-demo/executor-docker-start-failure.json",
+      "archivedRecheckPath": "evidence/repository-sync-20261022/executor-recheck-20261019/executor-docker-start-failure.json",
+      "originalSha256": "724874c0ad6ad353038c1a5e5fae29382fbd3d2da4f2ca1ee9e4182ff3c004b5",
+      "recheckSha256": "874c3a04f7e4dfea06309da81368f5f25cbd7531e5e126a79b2eddeec7328dfd"
+    },
+    {
+      "originalPath": "evidence/m2-20261010-demo/executor-incomplete-json.json",
+      "archivedRecheckPath": "evidence/repository-sync-20261022/executor-recheck-20261019/executor-incomplete-json.json",
+      "originalSha256": "b7af8da79d0d09938064f112f81fbf30e74858fa7fd0e21c59eb08c52120382b",
+      "recheckSha256": "52339771482c39dd3d83457816d5df9ad28b09d1c95566a2c34ab260285a8ffc"
+    },
+    {
+      "originalPath": "evidence/m2-20261010-demo/executor-merge-intervals-v1-reference-private.json",
+      "archivedRecheckPath": "evidence/repository-sync-20261022/executor-recheck-20261019/executor-merge-intervals-v1-reference-private.json",
+      "originalSha256": "6edadca0ff527b13e7189e513a6f3fc1bf2083b357bd3ced82b0a21d80ed0075",
+      "recheckSha256": "c0203c065a10cb9d75d698c07b9518e857d1772090f72f64f5aabe603220070e"
+    },
+    {
+      "originalPath": "evidence/m2-20261010-demo/executor-merge-intervals-v1-reference-public.json",
+      "archivedRecheckPath": "evidence/repository-sync-20261022/executor-recheck-20261019/executor-merge-intervals-v1-reference-public.json",
+      "originalSha256": "d35ed652d451f46e7c9f24c1224fe23cdd2c40646711ffc90f0a530d84fb22db",
+      "recheckSha256": "11c256656b64f7f14dd761f407fe23a2224cfdba8313173128be4fc596de0648"
+    },
+    {
+      "originalPath": "evidence/m2-20261010-demo/executor-merge-intervals-v1-wrong-private.json",
+      "archivedRecheckPath": "evidence/repository-sync-20261022/executor-recheck-20261019/executor-merge-intervals-v1-wrong-private.json",
+      "originalSha256": "bbfabf39bd25c1e269558f22020e15848596dbe0147c8b7a5b91edce81436658",
+      "recheckSha256": "b29d9334d334c7153ef268858f322a0828fd1482e482f5997a33544c26d4c284"
+    },
+    {
+      "originalPath": "evidence/m2-20261010-demo/executor-missing-image.json",
+      "archivedRecheckPath": "evidence/repository-sync-20261022/executor-recheck-20261019/executor-missing-image.json",
+      "originalSha256": "b9a2dd8c40ea162c4a42ed9565d09c073a7bbbb528db9b7cc530d83a4159f2b1",
+      "recheckSha256": "dc93145f6c7e0c846fbb3e4b45cda42256d8dee717710e41b0e9279795930851"
+    },
+    {
+      "originalPath": "evidence/m2-20261010-demo/executor-non-finite-json.json",
+      "archivedRecheckPath": "evidence/repository-sync-20261022/executor-recheck-20261019/executor-non-finite-json.json",
+      "originalSha256": "c37ef5cdcb4f86e5fee2b8c96d8f62efc4a0d297664f11becf765b5d1a4efc54",
+      "recheckSha256": "7159e53f1233be1ed53c06c7b6956290d332602ad3a13552bd8785b529c6ec1e"
+    },
+    {
+      "originalPath": "evidence/m2-20261010-demo/executor-runtime-boundaries.json",
+      "archivedRecheckPath": "evidence/repository-sync-20261022/executor-recheck-20261019/executor-runtime-boundaries.json",
+      "originalSha256": "86fa24b336e3dab1837858d4fe902043059a41204643b63d8950cbb98496e7c2",
+      "recheckSha256": "0984a1ed8ea098a0ebeadafc4992c5e682bf1dc57233343105be679cf5fe9f03"
+    },
+    {
+      "originalPath": "evidence/m2-20261010-demo/executor-spoofed-success.json",
+      "archivedRecheckPath": "evidence/repository-sync-20261022/executor-recheck-20261019/executor-spoofed-success.json",
+      "originalSha256": "37d2246ba611092abfb371503f375e9b3d73c0e70b45b483c6edd1a06dc3be15",
+      "recheckSha256": "30d847ae4ed73a31234699384c2f398052c4a39eaad68df0f61820e11a11f15f"
+    },
+    {
+      "originalPath": "evidence/m2-20261010-demo/executor-stdout-cap.json",
+      "archivedRecheckPath": "evidence/repository-sync-20261022/executor-recheck-20261019/executor-stdout-cap.json",
+      "originalSha256": "f04e3ef0983ee5941f6caa76308a68cc622800b14509f5f37bf52476c3ce8245",
+      "recheckSha256": "b863b2f3d786837fd9fcbd275864b5b82711fa74c791eb155b76e38a32034070"
+    },
+    {
+      "originalPath": "evidence/m2-20261010-demo/executor-timeout.json",
+      "archivedRecheckPath": "evidence/repository-sync-20261022/executor-recheck-20261019/executor-timeout.json",
+      "originalSha256": "bf49758c15dd78f83d810c93dd0d5ae32eabf82c1a08d02a7ecb41e126e366fc",
+      "recheckSha256": "390f59f35e9394273e7c82c6c20bb99fd91b7d04f7a3b7a22acaa42732fe40da"
+    }
+  ]
+}

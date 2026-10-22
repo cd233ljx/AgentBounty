@@ -1,0 +1,130 @@
+file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/errors/getTransactionError.js:11
+    return new TransactionExecutionError(cause, {
+           ^
+
+TransactionExecutionError: Execution reverted with reason: custom error 0xd36c8500.
+
+Request Arguments:
+  from:   0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+  to:     0x2910E325cf29dd912E3476B61ef12F49cb931096
+  value:  0 ETH
+  data:   0x67df1bdb00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc000000000000000000000000000000000000000000000000000000006aca6690ab604f2bb3a29951772fc2837ddce1189750446f44709dcb3385e4937480acdc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000000
+
+Details: execution reverted: custom error 0xd36c8500
+Version: viem@2.47.4
+    at getTransactionError (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/errors/getTransactionError.js:11:12)
+    at sendTransaction (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/actions/wallet/sendTransaction.js:210:15)
+    ... 3 lines matching cause stack trace ...
+    at async file:///home/cd233/CODE/AgentBounty/scripts/interactive-check.mjs:8:17 {
+  cause: ExecutionRevertedError: Execution reverted with reason: custom error 0xd36c8500.
+  
+  Details: execution reverted: custom error 0xd36c8500
+  Version: viem@2.47.4
+      at getNodeError (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/errors/getNodeError.js:17:16)
+      at file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/errors/getTransactionError.js:6:23
+      at getTransactionError (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/errors/getTransactionError.js:10:7)
+      at sendTransaction (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/actions/wallet/sendTransaction.js:210:15)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async LocalWalletAdapter.sendContractCall (file:///home/cd233/CODE/AgentBounty/plugin/dist/local/wallet.js:193:37)
+      at async file:///home/cd233/CODE/AgentBounty/plugin/dist/local/prototype/mcp.js:67:28
+      at async file:///home/cd233/CODE/AgentBounty/scripts/interactive-check.mjs:8:17 {
+    details: 'execution reverted: custom error 0xd36c8500',
+    docsPath: undefined,
+    metaMessages: undefined,
+    shortMessage: 'Execution reverted with reason: custom error 0xd36c8500.',
+    version: '2.47.4',
+    [cause]: EstimateGasExecutionError: Execution reverted with reason: custom error 0xd36c8500.
+    
+    Estimate Gas Arguments:
+      from:                  0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+      to:                    0x2910E325cf29dd912E3476B61ef12F49cb931096
+      value:                 0 ETH
+      data:                  0x67df1bdb00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc000000000000000000000000000000000000000000000000000000006aca6690ab604f2bb3a29951772fc2837ddce1189750446f44709dcb3385e4937480acdc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000000
+      maxFeePerGas:          1.000000009 gwei
+      maxPriorityFeePerGas:  1 gwei
+      nonce:                 231
+    
+    Details: execution reverted: custom error 0xd36c8500
+    Version: viem@2.47.4
+        at getEstimateGasError (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/errors/getEstimateGasError.js:11:12)
+        at estimateGas (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/actions/public/estimateGas.js:114:15)
+        ... 5 lines matching cause stack trace ...
+        at async file:///home/cd233/CODE/AgentBounty/scripts/interactive-check.mjs:8:17 {
+      cause: ExecutionRevertedError: Execution reverted with reason: custom error 0xd36c8500.
+      
+      Details: execution reverted: custom error 0xd36c8500
+      Version: viem@2.47.4
+          at getNodeError (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/errors/getNodeError.js:17:16)
+          at file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/errors/getEstimateGasError.js:6:23
+          at getEstimateGasError (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/errors/getEstimateGasError.js:10:7)
+          at estimateGas (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/actions/public/estimateGas.js:114:15)
+          at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+          at async prepareTransactionRequest (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/actions/wallet/prepareTransactionRequest.js:303:23)
+          at async sendTransaction (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/actions/wallet/sendTransaction.js:166:29)
+          at async LocalWalletAdapter.sendContractCall (file:///home/cd233/CODE/AgentBounty/plugin/dist/local/wallet.js:193:37)
+          at async file:///home/cd233/CODE/AgentBounty/plugin/dist/local/prototype/mcp.js:67:28
+          at async file:///home/cd233/CODE/AgentBounty/scripts/interactive-check.mjs:8:17 {
+        details: 'execution reverted: custom error 0xd36c8500',
+        docsPath: undefined,
+        metaMessages: undefined,
+        shortMessage: 'Execution reverted with reason: custom error 0xd36c8500.',
+        version: '2.47.4',
+        [cause]: RpcRequestError: RPC Request failed.
+        
+        URL: http://127.0.0.1:8545
+        Request body: {"method":"eth_estimateGas","params":[{"data":"0x67df1bdb00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc000000000000000000000000000000000000000000000000000000006aca6690ab604f2bb3a29951772fc2837ddce1189750446f44709dcb3385e4937480acdc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000000","from":"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266","maxFeePerGas":"0x3b9aca09","maxPriorityFeePerGas":"0x3b9aca00","nonce":"0xe7","to":"0x2910E325cf29dd912E3476B61ef12F49cb931096","value":"0x0"}]}
+        
+        Details: execution reverted: custom error 0xd36c8500
+        Version: viem@2.47.4
+            at request (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/clients/transports/http.js:55:27)
+            at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            at async withRetry.delay.count.count (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/buildRequest.js:28:24)
+            at async attemptRetry (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/promise/withRetry.js:12:30) {
+          details: 'execution reverted: custom error 0xd36c8500',
+          docsPath: undefined,
+          metaMessages: [
+            'URL: http://127.0.0.1:8545',
+            'Request body: {"method":"eth_estimateGas","params":[{"data":"0x67df1bdb00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc000000000000000000000000000000000000000000000000000000006aca6690ab604f2bb3a29951772fc2837ddce1189750446f44709dcb3385e4937480acdc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000000","from":"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266","maxFeePerGas":"0x3b9aca09","maxPriorityFeePerGas":"0x3b9aca00","nonce":"0xe7","to":"0x2910E325cf29dd912E3476B61ef12F49cb931096","value":"0x0"}]}'
+          ],
+          shortMessage: 'RPC Request failed.',
+          version: '2.47.4',
+          code: 3,
+          data: '0xd36c8500',
+          url: 'http://127.0.0.1:8545',
+          [cause]: {
+            code: 3,
+            message: 'execution reverted: custom error 0xd36c8500',
+            data: '0xd36c8500'
+          }
+        }
+      },
+      details: 'execution reverted: custom error 0xd36c8500',
+      docsPath: undefined,
+      metaMessages: [
+        'Estimate Gas Arguments:',
+        '  from:                  0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\n' +
+          '  to:                    0x2910E325cf29dd912E3476B61ef12F49cb931096\n' +
+          '  value:                 0 ETH\n' +
+          '  data:                  0x67df1bdb00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc000000000000000000000000000000000000000000000000000000006aca6690ab604f2bb3a29951772fc2837ddce1189750446f44709dcb3385e4937480acdc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000000\n' +
+          '  maxFeePerGas:          1.000000009 gwei\n' +
+          '  maxPriorityFeePerGas:  1 gwei\n' +
+          '  nonce:                 231'
+      ],
+      shortMessage: 'Execution reverted with reason: custom error 0xd36c8500.',
+      version: '2.47.4'
+    }
+  },
+  details: 'execution reverted: custom error 0xd36c8500',
+  docsPath: undefined,
+  metaMessages: [
+    'Request Arguments:',
+    '  from:   0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\n' +
+      '  to:     0x2910E325cf29dd912E3476B61ef12F49cb931096\n' +
+      '  value:  0 ETH\n' +
+      '  data:   0x67df1bdb00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc000000000000000000000000000000000000000000000000000000006aca6690ab604f2bb3a29951772fc2837ddce1189750446f44709dcb3385e4937480acdc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000000'
+  ],
+  shortMessage: 'Execution reverted with reason: custom error 0xd36c8500.',
+  version: '2.47.4'
+}
+
+Node.js v22.23.2

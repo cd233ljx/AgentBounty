@@ -1,0 +1,24 @@
+{
+  "mode": "Node-signed EIP1193 browser fixture; no installed extension or model",
+  "checks": [
+    "Client creates custom question and funds with four browser transactions",
+    "Client cannot submit",
+    "Candidate filesystem changes appear automatically",
+    "Provider public self-test",
+    "Rejected wallet submission does not broadcast",
+    "Reload after rejection resubmits same frozen version exactly once",
+    "Watcher evaluates and settles without manual evaluate",
+    "UI automatically displays verdict"
+  ],
+  "errors": [],
+  "jobId": "62",
+  "runId": "41a6b567-f540-4fed-8e33-527be13c1d25",
+  "ok": true,
+  "transactions": [
+    {
+      "role": "provider",
+      "method": "submit",
+      "hash": "0x9b3147dc669aa09f2b14e47fb62d52f85f87491e21067acd37e438f2d98f697d"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "agentbounty.cases.v1",
+  "templateId": "custom-434ef4d6-0a60-45fa-af80-a4cff0e59887",
+  "cases": [
+    {
+      "caseId": "public-1",
+      "input": [],
+      "expected": []
+    },
+    {
+      "caseId": "public-2",
+      "input": [
+        3,
+        1,
+        3,
+        2
+      ],
+      "expected": [
+        3,
+        1,
+        2
+      ]
+    }
+  ]
+}

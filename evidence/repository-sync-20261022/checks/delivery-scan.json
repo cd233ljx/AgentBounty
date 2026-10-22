@@ -1,0 +1,15 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "evidence/repository-sync-20261022/tools/check_delivery.mjs"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-22T07:48:50.426674+00:00",
+  "finishedAt": "2026-10-22T07:48:56.952985+00:00",
+  "exitCode": 1,
+  "status": "FAIL",
+  "log": "evidence/repository-sync-20261022/checks/delivery-scan.log",
+  "logSha256": "835c00d4335105a87f3f62483424ea79f9507d507c9d197069f2b293115119be",
+  "environment": {}
+}

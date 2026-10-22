@@ -1,0 +1,17 @@
+[2026-10-19T16:19:18.727Z] RUN 41a6b567-f540-4fed-8e33-527be13c1d25 Queued | 运行已保存，等待受控Worker。
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 120000ms exceeded.
+Call log:
+[2m  - waiting for getByText('评测 3/3 · 通过', { exact: true }) to be visible[22m
+
+    at /home/cd233/CODE/AgentBounty/scripts/oi-browser-check.mjs:56:51 {
+  log: [
+    "  - waiting for getByText('评测 3/3 · 通过', { exact: true }) to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.2

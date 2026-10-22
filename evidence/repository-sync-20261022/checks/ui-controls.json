@@ -1,0 +1,17 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "--test",
+    "--experimental-strip-types",
+    "scripts/prototype-view-state-check.mjs"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-22T07:41:58.884268+00:00",
+  "finishedAt": "2026-10-22T07:41:59.082668+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/repository-sync-20261022/checks/ui-controls.log",
+  "logSha256": "7731758f9d1feaade0f2d62c92d56bfe1bf8df42589f1c4a9f74f711eef122a4",
+  "environment": {}
+}

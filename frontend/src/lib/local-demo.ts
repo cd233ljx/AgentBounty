@@ -30,7 +30,7 @@ export interface LocalModelAttempt {
 export interface LocalRun {
   runId: string;
   templateId: string;
-  mode: "live" | "scripted";
+  mode: "live" | "scripted" | "interactive";
   scenario: "success" | "reject";
   status: "IN_PROGRESS" | "PASS" | "FAIL";
   stage: string;

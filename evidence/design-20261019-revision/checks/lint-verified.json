@@ -1,0 +1,16 @@
+{
+  "command": [
+    "npm",
+    "--prefix",
+    "frontend",
+    "run",
+    "lint"
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty",
+  "startedAt": "2026-10-19T09:42:37.999514+00:00",
+  "finishedAt": "2026-10-19T09:42:42.369541+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/design-20261019-revision/checks/lint-verified.log",
+  "sha256": "02bad4d694b18fc4e09f7b8c6b2109ad874486712e0a88ece59421baa1698e4a"
+}

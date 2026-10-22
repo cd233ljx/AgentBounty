@@ -1,0 +1,14 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "evidence/design-demo-20261020/tools/browser-check.mjs"
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty",
+  "startedAt": "2026-10-20T10:19:17.949877+00:00",
+  "finishedAt": "2026-10-20T10:19:20.766517+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/design-demo-20261020/checks/browser-checkout.log",
+  "sha256": "5ec7997eb49cace6cba6f197b031973d84e06fdbd4b3f85e817ae177291fe316"
+}

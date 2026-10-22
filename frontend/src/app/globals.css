@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #FFFEF2;
-  --color-cream-dark: #F5F5F0;
-  --color-ink: #191918;
-  --color-ink-light: #8A8A8A;
-  --color-clay: #8B4C3B;
-  --color-clay-light: #A86B5A;
-  --color-fail: #A85C4F;
-  --color-border: #E5E4DC;
+  --color-cream: #FFFFFF;
+  --color-cream-dark: #F8F9FA;
+  --color-ink: #202124;
+  --color-ink-light: #5F6368;
+  --color-clay: #0B57D0;
+  --color-clay-light: #0842A0;
+  --color-fail: #B3261E;
+  --color-border: #E1E3E6;
 
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-serif: "Source Serif 4", Georgia, serif;
-  --font-mono: "Ioskeley Mono", "JetBrains Mono", monospace;
+  --font-sans: "Google Sans", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-display: "Google Sans", "Noto Sans SC", sans-serif;
+  --font-serif: "Google Sans", "Noto Sans SC", sans-serif;
+  --font-mono: "Google Sans Code", "Noto Sans SC", monospace;
 }
 
 html {
@@ -29,19 +30,6 @@ body {
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* Subtle noise grain overlay */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 256px 256px;
 }
 
 /* Mono label utility */

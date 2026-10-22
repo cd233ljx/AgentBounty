@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import math
+import re
 import os
 from pathlib import Path
 import selectors
@@ -137,9 +138,10 @@ def docker_command(arguments, timeout=10):
 
 
 def load_template(template_id):
-    if template_id not in TEMPLATES:
+    custom = re.fullmatch(r"custom-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", template_id) is not None
+    if template_id not in TEMPLATES and not custom:
         raise InfrastructureError("template is outside the fixed allowlist")
-    directory = ROOT / "fixtures" / "python-function-repair" / template_id
+    directory = (ROOT / ".runtime" / "custom-tasks" if custom else ROOT / "fixtures" / "python-function-repair") / template_id
     try:
         policy_bytes = (directory / "policy.json").read_bytes()
         policy = strict_json(policy_bytes)
@@ -154,7 +156,7 @@ def load_template(template_id):
                 or policy["limits"] != LIMITS
                 or policy["imageDigest"] != image
                 or policy["wrapperHash"] != sha256(wrapper_bytes)
-                or policy["referenceHash"] != sha256((directory / "reference.py").read_bytes())):
+                or (not custom and policy["referenceHash"] != sha256((directory / "reference.py").read_bytes()))):
             raise InfrastructureError("frozen policy does not match executor or runtime")
         suites = {}
         for suite in ("public", "private"):

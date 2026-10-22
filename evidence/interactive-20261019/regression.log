@@ -1,0 +1,240 @@
+TAP version 13
+# Subtest: canonical JSON binds key order consistently and rejects non-JSON primitives
+ok 1 - canonical JSON binds key order consistently and rejects non-JSON primitives
+  ---
+  duration_ms: 3.747494
+  type: 'test'
+  ...
+# Subtest: EIP-191 message freezes all scope fields and durable nonces survive restart
+ok 2 - EIP-191 message freezes all scope fields and durable nonces survive restart
+  ---
+  duration_ms: 17.554354
+  type: 'test'
+  ...
+# Subtest: changed request body, action, job, role and signer fail before consuming nonce
+ok 3 - changed request body, action, job, role and signer fail before consuming nonce
+  ---
+  duration_ms: 19.105887
+  type: 'test'
+  ...
+# Subtest: same requestId cannot be rebound and parallel consumption admits only one action
+ok 4 - same requestId cannot be rebound and parallel consumption admits only one action
+  ---
+  duration_ms: 14.801684
+  type: 'test'
+  ...
+# Subtest: done response is replayed after restart and expiry without a new nonce or work
+ok 5 - done response is replayed after restart and expiry without a new nonce or work
+  ---
+  duration_ms: 19.160224
+  type: 'test'
+  ...
+# Subtest: unused expired challenge rejects old signature and obtains a fresh monotonic nonce
+ok 6 - unused expired challenge rejects old signature and obtains a fresh monotonic nonce
+  ---
+  duration_ms: 7.128181
+  type: 'test'
+  ...
+# Subtest: pending run acceptance recovers original result without rerunning the action
+ok 7 - pending run acceptance recovers original result without rerunning the action
+  ---
+  duration_ms: 14.019038
+  type: 'test'
+  ...
+# Subtest: pending unknown request remains blocked and modified deployment rejects old authorization
+ok 8 - pending unknown request remains blocked and modified deployment rejects old authorization
+  ---
+  duration_ms: 11.363239
+  type: 'test'
+  ...
+# Subtest: unavailable private execution is preserved; successful retry is reused and tampering blocks recovery
+ok 9 - unavailable private execution is preserved; successful retry is reused and tampering blocks recovery
+  ---
+  duration_ms: 14.784084
+  type: 'test'
+  ...
+# Subtest: compiled ABI log decode deduplicates transaction/logIndex and preserves job scope
+ok 10 - compiled ABI log decode deduplicates transaction/logIndex and preserves job scope
+  ---
+  duration_ms: 29.835592
+  type: 'test'
+  ...
+# Subtest: checkpoint persistence avoids replay after restart and follows only new blocks
+ok 11 - checkpoint persistence avoids replay after restart and follows only new blocks
+  ---
+  duration_ms: 6.573009
+  type: 'test'
+  ...
+# Subtest: canonical hash replacement rebuilds stale chain facts and emits reset even for a job filter
+ok 12 - canonical hash replacement rebuilds stale chain facts and emits reset even for a job filter
+  ---
+  duration_ms: 9.33399
+  type: 'test'
+  ...
+# Subtest: head rewind rebuilds from deployment and keeps cursor monotonic
+ok 13 - head rewind rebuilds from deployment and keeps cursor monotonic
+  ---
+  duration_ms: 3.953597
+  type: 'test'
+  ...
+# Subtest: signed notices are idempotent and cannot masquerade as RPC chain events
+ok 14 - signed notices are idempotent and cannot masquerade as RPC chain events
+  ---
+  duration_ms: 3.398007
+  type: 'test'
+  ...
+# Subtest: invalid cursors, limits and job filters fail before any RPC access
+ok 15 - invalid cursors, limits and job filters fail before any RPC access
+  ---
+  duration_ms: 4.91832
+  type: 'test'
+  ...
+# Subtest: replaced sampled head never commits an inconsistent checkpoint
+ok 16 - replaced sampled head never commits an inconsistent checkpoint
+  ---
+  duration_ms: 4.757335
+  type: 'test'
+  ...
+# Subtest: indexes cannot be reused with a different deployment
+ok 17 - indexes cannot be reused with a different deployment
+  ---
+  duration_ms: 3.114101
+  type: 'test'
+  ...
+# Subtest: atomic journal replacement preserves complete bigint values with private permissions
+ok 18 - atomic journal replacement preserves complete bigint values with private permissions
+  ---
+  duration_ms: 11.490631
+  type: 'test'
+  ...
+# Subtest: an active process owns the scope until explicitly released
+ok 19 - an active process owns the scope until explicitly released
+  ---
+  duration_ms: 4.810205
+  type: 'test'
+  ...
+# Subtest: a dead owner permits a new scope mutex while preserving its transaction journal
+ok 20 - a dead owner permits a new scope mutex while preserving its transaction journal
+  ---
+  duration_ms: 4.383333
+  type: 'test'
+  ...
+# Subtest: an unreadable owner is not silently treated as a stale mutex
+ok 21 - an unreadable owner is not silently treated as a stale mutex
+  ---
+  duration_ms: 2.098184
+  type: 'test'
+  ...
+# Subtest: role tool union covers all 13 required tools without exposing evaluator decisions to Provider
+not ok 22 - role tool union covers all 13 required tools without exposing evaluator decisions to Provider
+  ---
+  duration_ms: 2.111104
+  type: 'test'
+  location: '/home/cd233/CODE/AgentBounty/plugin/dist/local/prototype/mcp.stdio.test.js:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      [
+        'claim_refund',
+        'complete_job',
+        'create_job',
+        'fund_job',
+    ...
+        'list_jobs',
+    +   'prepare_interactive_task',
+        'read_deliverable',
+        'reject_job',
+        'set_budget',
+        'set_provider',
+    +   'submit_interactive_work',
+        'submit_work'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'claim_refund'
+    1: 'complete_job'
+    2: 'create_job'
+    3: 'fund_job'
+    4: 'get_job'
+    5: 'get_notifications'
+    6: 'get_wallet_info'
+    7: 'list_jobs'
+    8: 'read_deliverable'
+    9: 'reject_job'
+    10: 'set_budget'
+    11: 'set_provider'
+    12: 'submit_work'
+  actual:
+    0: 'claim_refund'
+    1: 'complete_job'
+    2: 'create_job'
+    3: 'fund_job'
+    4: 'get_job'
+    5: 'get_notifications'
+    6: 'get_wallet_info'
+    7: 'list_jobs'
+    8: 'prepare_interactive_task'
+    9: 'read_deliverable'
+    10: 'reject_job'
+    11: 'set_budget'
+    12: 'set_provider'
+    13: 'submit_interactive_work'
+    14: 'submit_work'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/cd233/CODE/AgentBounty/plugin/dist/local/prototype/mcp.stdio.test.js:12:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: real SDK stdio initialization, tool enumeration, read-only call and role denial
+ok 23 - real SDK stdio initialization, tool enumeration, read-only call and role denial # SKIP
+  ---
+  duration_ms: 0.208408
+  type: 'test'
+  ...
+# Subtest: per-run control serializes concurrent launch/cancel metadata actions and releases after errors
+ok 24 - per-run control serializes concurrent launch/cancel metadata actions and releases after errors
+  ---
+  duration_ms: 45.056675
+  type: 'test'
+  ...
+# Subtest: HTTP public run keeps navigation/recovery metadata and strips private journal and model invocation files
+ok 25 - HTTP public run keeps navigation/recovery metadata and strips private journal and model invocation files
+  ---
+  duration_ms: 1.798632
+  type: 'test'
+  ...
+# Subtest: HTTP errors disclose structured safe errors without original exception paths or schema values
+ok 26 - HTTP errors disclose structured safe errors without original exception paths or schema values
+  ---
+  duration_ms: 1.493564
+  type: 'test'
+  ...
+# Subtest: bounded storage response checks stream bytes and rejects oversized or empty bodies
+ok 27 - bounded storage response checks stream bytes and rejects oversized or empty bodies
+  ---
+  duration_ms: 3.828091
+  type: 'test'
+  ...
+# Subtest: template catalog describes only actual frozen templates
+ok 28 - template catalog describes only actual frozen templates
+  ---
+  duration_ms: 0.170623
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 26
+# fail 1
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 639.324471

@@ -1,0 +1,15 @@
+{
+  "mode": "Node-signed EIP1193 browser fixture; no installed extension or model",
+  "checks": [
+    "Client creates custom question and funds with four browser transactions",
+    "Client cannot submit",
+    "Candidate filesystem changes appear automatically",
+    "Provider public self-test"
+  ],
+  "errors": [],
+  "jobId": "62",
+  "runId": "41a6b567-f540-4fed-8e33-527be13c1d25",
+  "body": "跳至主要内容\nAgentBounty\n任务档案\n任务市场\n创建任务\n服务目录\n运行模式\n本地网络 / 31337\n服务方 0x7099…dc79C8\n自动化测试注入钱包 · 公有开发账户 · 真实本地链交易\n\n任务 #62\n\n浏览器自定义稳定去重\n\n从任务输入到最终结算，查看这一项交付的完整记录。\n\n查看证据与结算 →\n\n链上记录\n\n已托管\nFunded\n100 BOUNTY\n\n任务预算\n\n需求方\n0xf39Fd6…b92266\n复制\n服务方\n0x709979…dc79C8\n复制\n验收者\n0x3C44Cd…4293BC\n复制\n完成期限\n2026/10/20 01:19:13\n托管合约\n0x2910E3…931096\n复制\n任务输入\n候选代码\n运行历史\n\n任务约定\n\n冻结的任务清单\n\n实现 solve(payload)：输入整数数组，移除重复项并保留首次出现的顺序，返回数组。\n\n任务模板\ncustom-caa550ab-715b-47a7-bb8c-997f7e070329\n输入工件\n2 份冻结材料\n↳\n\n服务方提交候选修复，独立验收者按照约定测试判断结果。资金以链上确认的结算为准。\n\n展开完整任务清单 JSON\n链上描述承诺\n0x513950…020fe0\n复制\n代码\n已固定\ndef solve(payload):\n    return list(dict.fromkeys(payload))\n\n原始代码\n自测\n提交中…\n\n最近一次运行\n\n交互式交付 · 执行中\n\n公开测试 2/2\n\n独立验收 尚未完成\n\n查看执行时间线 →\nAgentBounty / 基于 Souq 的课程复现\nBOUNTY 为无价值测试资产\nAnvil 31337 · 链上环境 ↗",
+  "ok": false,
+  "error": "AssertionError [ERR_ASSERTION]: Expected actual wallet rejection, not another error\n\ntrue !== false\n\n    at file:///home/cd233/CODE/AgentBounty/scripts/oi-browser-check.mjs:57:218\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)"
+}

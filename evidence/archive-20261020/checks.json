@@ -1,0 +1,19 @@
+{
+  "archive": {
+    "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+    "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+    "throughJobId": "62",
+    "archivedAt": "2026-10-20T10:35:37.998807+00:00"
+  },
+  "archivedCount": 62,
+  "visibleCount": 0,
+  "nextJobVisible": true,
+  "ports": {
+    "3000": "stopped",
+    "3001": "stopped",
+    "8787": "stopped",
+    "8545": "stopped",
+    "5001": "stopped",
+    "18081": "stopped"
+  }
+}

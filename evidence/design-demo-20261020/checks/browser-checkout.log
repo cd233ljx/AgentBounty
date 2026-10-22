@@ -1,0 +1,4 @@
+PASS Read-only Client wallet fixture enables preparation without signing
+PASS Restored creation displays the frozen title and correct next wallet step
+PASS Read-only fixtures: Provider enables submit; wrong role/network disables it; zero signing or sends
+PASS No browser exceptions or failed requests

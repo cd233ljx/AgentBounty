@@ -1,0 +1,85 @@
+{
+  "url": "https://claude.com/",
+  "elements": [
+    {
+      "tag": "BODY",
+      "text": "<style nonce=\"21yLfNOA8H/JBiRG+8Swag==\">.transition-overlay { display:",
+      "font": "anthropicSans, \"anthropicSans Fallback\", system-ui, sans-serif",
+      "size": "15px",
+      "color": "rgb(20, 20, 19)",
+      "background": "rgb(250, 249, 245)"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Product",
+      "font": "anthropicSans, \"anthropicSans Fallback\", system-ui, sans-serif",
+      "size": "15px",
+      "color": "rgb(48, 48, 46)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Developers",
+      "font": "anthropicSans, \"anthropicSans Fallback\", system-ui, sans-serif",
+      "size": "15px",
+      "color": "rgb(48, 48, 46)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Enterprise",
+      "font": "anthropicSans, \"anthropicSans Fallback\", system-ui, sans-serif",
+      "size": "15px",
+      "color": "rgb(48, 48, 46)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Resources",
+      "font": "anthropicSans, \"anthropicSans Fallback\", system-ui, sans-serif",
+      "size": "15px",
+      "color": "rgb(48, 48, 46)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Pricing",
+      "font": "anthropicSans, \"anthropicSans Fallback\", system-ui, sans-serif",
+      "size": "15px",
+      "color": "rgb(48, 48, 46)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "font": "anthropicSans, \"anthropicSans Fallback\", system-ui, sans-serif",
+      "size": "15px",
+      "color": "rgb(48, 48, 46)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "tag": "H1",
+      "text": "Think fast,build faster",
+      "font": "anthropicSerif, \"anthropicSerif Fallback\", Georgia, serif",
+      "size": "72px",
+      "color": "rgb(20, 20, 19)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Continue with Google",
+      "font": "anthropicSans, \"anthropicSans Fallback\", system-ui, sans-serif",
+      "size": "17px",
+      "color": "rgb(20, 20, 19)",
+      "background": "rgb(250, 249, 245)"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Continue with SSO",
+      "font": "anthropicSans, \"anthropicSans Fallback\", system-ui, sans-serif",
+      "size": "17px",
+      "color": "rgb(20, 20, 19)",
+      "background": "rgb(250, 249, 245)"
+    }
+  ]
+}

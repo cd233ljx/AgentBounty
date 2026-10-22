@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "agentbounty.repository-sync.v1",
+  "checkedAt": "2026-10-22T07:51:47.452185+00:00",
+  "status": "PASS",
+  "scope": "Current user-approved local course-design prototype repository closeout; not full original SPEC or production acceptance.",
+  "baseCommit": "e67aad17d3faa6d61433e764a2e78e122049ec4d",
+  "targetBranches": [
+    "codex/agy-live-demo",
+    "main"
+  ],
+  "checks": {
+    "plugin-build": {
+      "status": "PASS",
+      "record": "evidence/repository-sync-20261022/checks/plugin-build.json"
+    },
+    "frontend-build": {
+      "status": "PASS",
+      "record": "evidence/repository-sync-20261022/checks/frontend-build.json"
+    },
+    "typecheck": {
+      "status": "PASS",
+      "record": "evidence/repository-sync-20261022/checks/typecheck.json"
+    },
+    "lint": {
+      "status": "PASS",
+      "record": "evidence/repository-sync-20261022/checks/lint.json",
+      "errors": 0,
+      "warnings": 4
+    },
+    "contracts": {
+      "status": "PASS",
+      "record": "evidence/repository-sync-20261022/checks/contracts.json",
+      "passed": 120,
+      "skipped": 0
+    },
+    "executor": {
+      "status": "PASS",
+      "record": "evidence/repository-sync-20261022/checks/executor.json",
+      "passed": 11,
+      "skipped": 0
+    },
+    "backend-controls": {
+      "status": "PASS",
+      "record": "evidence/repository-sync-20261022/checks/backend-controls.json",
+      "passed": 48,
+      "skipped": 1
+    },
+    "ui-controls": {
+      "status": "PASS",
+      "record": "evidence/repository-sync-20261022/checks/ui-controls.json",
+      "passed": 7,
+      "skipped": 0
+    },
+    "delivery-scan-final": {
+      "status": "PASS",
+      "record": "evidence/repository-sync-20261022/checks/delivery-scan-final.json"
+    },
+    "whitespace-source": {
+      "status": "PASS",
+      "record": "evidence/repository-sync-20261022/checks/whitespace-source.json"
+    }
+  },
+  "skippedChecks": [
+    {
+      "name": "real SDK stdio MCP initialization and read-only role calls",
+      "reason": "The local RPC and application services remain stopped; RUN_PROTOTYPE_MCP_READONLY was not enabled.",
+      "record": "checks/backend-controls.log"
+    }
+  ],
+  "retainedFirstFailure": {
+    "record": "checks/delivery-scan.json",
+    "details": "delivery-scan-first.json",
+    "resolution": "The initial scanner matched its own public mnemonic fixture and a bare PKCS#8 header in a bundled key parser. The final scanner constructs the public test mnemonic in memory and requires an actual complete private-key block; final scan passes. No credential was removed or disclosed."
+  },
+  "historicalExecutorReruns": {
+    "count": 15,
+    "provenance": "executor-recheck-20261019/provenance.json",
+    "originalM2SnapshotsPreserved": true
+  },
+  "originalAcceptance": {
+    "pass": 37,
+    "fail": 0,
+    "notRun": 3
+  },
+  "notRun": [
+    "Original full AC-23 / AC-26 / AC-34 acceptance",
+    "Human MetaMask and new custom-task interactive agy end-to-end recording",
+    "New live model executions, transaction e2e, browser matrix and performance measurements during this sync",
+    "P1 and production deployment"
+  ],
+  "existingEvidence": {
+    "customTaskIntegration": "evidence/oi-20261020/summary.json",
+    "finalUI": "evidence/design-demo-20261020/summary.json",
+    "historicalPrototype": "evidence/m4-20261011-prototype/final-summary.json"
+  },
+  "thesis": {
+    "qualityReport": "docs/thesis/course-design/review/quality-report.json",
+    "recordedQualityStatus": "PASS",
+    "pdfPages": 45,
+    "artifactsSha256": {
+      "docs/thesis/output/AgentBounty_课程设计论文_规范重写版.docx": "abc51e753a77bd1dcfc27e6de1bc6a1c579a68d73ea574ae71368033049d0108",
+      "docs/thesis/output/AgentBounty_课程设计论文_规范重写版.pdf": "44991b737ba2aa3531a2b4c529c9824c285e4c49e2ebcd4862135ada3f0ca307"
+    },
+    "evidenceSourcesHashChecked": 11,
+    "layoutCheckRerun": false
+  },
+  "effects": {
+    "modelInvocations": 0,
+    "chainTransactions": 0,
+    "chainReset": false,
+    "applicationServiceChanges": false,
+    "authenticationChanges": false,
+    "dataDeletion": false
+  },
+  "limitations": [
+    "Known existing lint/build warnings and original acceptance limitations remain recorded.",
+    "Only pending delivery files and the current public frontend build received the targeted secret scan; this does not complete AC-26."
+  ],
+  "archiveWhitespace": {
+    "status": "WARN",
+    "record": "evidence/repository-sync-20261022/whitespace-archives.json",
+    "reason": "Original generated thesis figures, archival text and font licenses retain their bytes; production source whitespace check passes."
+  },
+  "documentation": {
+    "localLinksChecked": 101,
+    "missingLocalLinks": 0
+  },
+  "deliveryScan": {
+    "status": "PASS",
+    "report": "evidence/repository-sync-20261022/delivery-scan.json",
+    "scannedFiles": 1075,
+    "issues": 0
+  }
+}

@@ -1,0 +1,46 @@
+file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/rpc/http.js:79
+                throw new HttpRequestError({
+                      ^
+
+HttpRequestError: HTTP request failed.
+
+URL: http://127.0.0.1:8545/
+Request body: {"method":"eth_chainId"}
+
+Details: fetch failed
+Version: viem@2.47.4
+    at Object.request (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/rpc/http.js:79:23)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async fn (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/clients/transports/http.js:47:25)
+    at async request (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/clients/transports/http.js:51:45)
+    at async withRetry.delay.count.count (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/buildRequest.js:28:24)
+    at async attemptRetry (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/promise/withRetry.js:12:30) {
+  details: 'fetch failed',
+  docsPath: undefined,
+  metaMessages: [
+    'URL: http://127.0.0.1:8545/',
+    'Request body: {"method":"eth_chainId"}'
+  ],
+  shortMessage: 'HTTP request failed.',
+  version: '2.47.4',
+  body: { method: 'eth_chainId', params: undefined },
+  headers: undefined,
+  status: undefined,
+  url: 'http://127.0.0.1:8545/',
+  [cause]: TypeError: fetch failed
+      at node:internal/deps/undici/undici:15157:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async withTimeout.errorInstance.TimeoutError.body.body (file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/rpc/http.js:40:38)
+      at async file:///home/cd233/CODE/AgentBounty/plugin/node_modules/viem/_esm/utils/promise/withTimeout.js:18:25 {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:8545
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 8545
+    }
+  }
+}
+
+Node.js v22.23.2

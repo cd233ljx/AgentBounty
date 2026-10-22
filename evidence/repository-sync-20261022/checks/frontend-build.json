@@ -1,0 +1,20 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "npm",
+    "--prefix",
+    "frontend",
+    "run",
+    "build"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-22T07:40:18.584016+00:00",
+  "finishedAt": "2026-10-22T07:40:47.501315+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/repository-sync-20261022/checks/frontend-build.log",
+  "logSha256": "28e715ae52191d0c31bc9923f273b681345af50b22f2a3cb5b839a5e20c332ae",
+  "environment": {
+    "AGENTBOUNTY_BUILD_DIR": ".next-demo"
+  }
+}

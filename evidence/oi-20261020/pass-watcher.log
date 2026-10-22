@@ -1,0 +1,5 @@
+Evaluator ready: polling canonical interactive submissions on Anvil 31337
+Evaluator detected job #60, run bbaa46d3-a0b9-48ea-8406-0d2a6d262d45
+[2026-10-19T16:16:46.907Z] RUN bbaa46d3-a0b9-48ea-8406-0d2a6d262d45 Evaluating | 独立Evaluator从Kubo取回固定候选，运行私有案例。
+[2026-10-19T16:16:48.080Z] RUN bbaa46d3-a0b9-48ea-8406-0d2a6d262d45 TransactionConfirmed | complete 已确认。 tx=0xedf817e1b8d88de6e973060afd26e885ee098989d29d1a98d572c94fe2aafbcc
+[2026-10-19T16:16:48.103Z] RUN bbaa46d3-a0b9-48ea-8406-0d2a6d262d45 Completed | 独立结算已确认；报告与真实交易输入绑定。

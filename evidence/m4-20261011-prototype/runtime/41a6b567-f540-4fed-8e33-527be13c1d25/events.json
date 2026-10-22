@@ -1,0 +1,49 @@
+[
+  {
+    "seq": 1,
+    "at": "2026-10-19T16:19:18.725Z",
+    "type": "Queued",
+    "message": "运行已保存，等待受控Worker。"
+  },
+  {
+    "seq": 2,
+    "at": "2026-10-19T16:19:22.845Z",
+    "type": "PublicSelfTest",
+    "message": "公开自测 2/2；未提交链上交易。"
+  },
+  {
+    "seq": 3,
+    "at": "2026-10-19T16:19:26.173Z",
+    "type": "Packaging",
+    "message": "公开结果已记录，正在打包固定候选。"
+  },
+  {
+    "seq": 4,
+    "at": "2026-10-19T16:19:26.213Z",
+    "type": "ReadyForSubmission",
+    "message": "代码版本已固定；等待Provider浏览器钱包签名提交。"
+  },
+  {
+    "seq": 5,
+    "at": "2026-10-19T16:23:14.255Z",
+    "type": "Evaluating",
+    "message": "独立Evaluator从Kubo取回固定候选，运行私有案例。"
+  },
+  {
+    "seq": 6,
+    "at": "2026-10-19T16:23:16.202Z",
+    "type": "TransactionConfirmed",
+    "message": "complete 已确认。",
+    "data": {
+      "hash": "0xaa2e3ebd282f3665837bfd1f70b6c5a8a1d24170b47dc4839febe3caba3ddf8c",
+      "role": "evaluator",
+      "blockNumber": "381"
+    }
+  },
+  {
+    "seq": 7,
+    "at": "2026-10-19T16:23:16.225Z",
+    "type": "Completed",
+    "message": "独立结算已确认；报告与真实交易输入绑定。"
+  }
+]

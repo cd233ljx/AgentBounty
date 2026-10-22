@@ -1,0 +1,21 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    ".",
+    ":(exclude)evidence/**",
+    ":(exclude)docs/thesis/course-design/**",
+    ":(exclude)frontend/public/fonts/**"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-22T07:58:39.369626+00:00",
+  "finishedAt": "2026-10-22T07:58:39.378119+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/repository-sync-20261022/checks/whitespace-source.log",
+  "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": {}
+}

@@ -1,0 +1,110 @@
+{
+  "candidateHash": "sha256:cdfa95349ced5b6ab37cb83e0cf600d88581c59bcd337e211288debc6016baaf",
+  "cases": [
+    {
+      "caseId": "private-1",
+      "durationMs": 401,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:4618fb980d25a4f13b15ece3799bb61983c678fc1bcf1274183bb16e8a196abc",
+      "observedOutput": [
+        2,
+        1,
+        0
+      ],
+      "observedOutputHash": "sha256:4618fb980d25a4f13b15ece3799bb61983c678fc1bcf1274183bb16e8a196abc",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 8
+    },
+    {
+      "caseId": "private-2",
+      "durationMs": 433,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:d5b190d5de69511b5da7d8373f916dd55f1436413c0e0e2312a44ca7c4e66288",
+      "observedOutput": [
+        -1,
+        0,
+        3
+      ],
+      "observedOutputHash": "sha256:d5b190d5de69511b5da7d8373f916dd55f1436413c0e0e2312a44ca7c4e66288",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 9
+    },
+    {
+      "caseId": "private-3",
+      "durationMs": 388,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:589ffd3acf522ae81192579f297589e93b0c41f748b224d1b4bb5c857a2f70cb",
+      "observedOutput": [
+        7
+      ],
+      "observedOutputHash": "sha256:589ffd3acf522ae81192579f297589e93b0c41f748b224d1b4bb5c857a2f70cb",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 4
+    }
+  ],
+  "finishedAt": "2026-10-19T16:23:15.604Z",
+  "hashAlgorithm": "sha256",
+  "imageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "policyHash": "sha256:92f5452f2e4142f2b2ef1db426e81eaaf9d7a534b61481d85640afec6d074454",
+  "sandbox": {
+    "capDrop": [
+      "ALL"
+    ],
+    "environmentNames": [
+      "GPG_KEY",
+      "LANG",
+      "PATH",
+      "PYTHON_SHA256",
+      "PYTHON_VERSION"
+    ],
+    "memoryBytes": 536870912,
+    "memorySwapBytes": 536870912,
+    "mounts": [
+      {
+        "destination": "/candidate/solution.py",
+        "readOnly": true,
+        "type": "bind"
+      }
+    ],
+    "nanoCpus": 1000000000,
+    "network": "none",
+    "pids": 64,
+    "privileged": false,
+    "readOnlyRoot": true,
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=33554432,mode=1777"
+    },
+    "ulimits": [
+      {
+        "Hard": 1048576,
+        "Name": "fsize",
+        "Soft": 1048576
+      },
+      {
+        "Hard": 128,
+        "Name": "nofile",
+        "Soft": 128
+      }
+    ],
+    "user": "65534:65534"
+  },
+  "schemaVersion": "agentbounty.executor-report.v1",
+  "startedAt": "2026-10-19T16:23:14.309Z",
+  "suite": "private",
+  "summary": {
+    "failed": 0,
+    "infrastructureErrors": 0,
+    "passed": 3,
+    "timedOut": 0,
+    "total": 3
+  },
+  "templateId": "custom-caa550ab-715b-47a7-bb8c-997f7e070329",
+  "verdict": "pass",
+  "verifierVersion": "agentbounty.executor.v1"
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "npm",
+    "--prefix",
+    "frontend",
+    "run",
+    "lint"
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty",
+  "startedAt": "2026-10-19T08:36:45.454777+00:00",
+  "finishedAt": "2026-10-19T08:38:55.535380+00:00",
+  "exitCode": 143,
+  "status": "FAIL",
+  "log": "evidence/design-20261019/checks/lint.log",
+  "sha256": "9cc61664fb2d6be7dd69a5ec9b497e3085dcfa68d18648c9ea42fcc8c1c33f13"
+}

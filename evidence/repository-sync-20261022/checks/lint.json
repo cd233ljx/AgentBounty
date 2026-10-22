@@ -1,0 +1,14 @@
+{
+  "command": [
+    "make",
+    "lint"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-22T07:40:18.607111+00:00",
+  "finishedAt": "2026-10-22T07:40:27.849660+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/repository-sync-20261022/checks/lint.log",
+  "logSha256": "4bb90aaa792617b2738f23b94db08f6ceedf4ff11bcd74b1e63b413182b0b89b",
+  "environment": {}
+}

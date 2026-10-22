@@ -1,0 +1,444 @@
+{
+  "base": "http://127.0.0.1:3001",
+  "startedAt": "2026-10-20T09:29:12.319Z",
+  "checks": [
+    {
+      "name": "9 routes at 4 viewport widths: no horizontal page overflow",
+      "status": "PASS",
+      "detail": 36
+    },
+    {
+      "name": "Rendered Latin, Chinese and code use bundled Google fonts",
+      "status": "PASS",
+      "detail": [
+        {
+          "selector": ".bounty-wordmark",
+          "fonts": [
+            {
+              "familyName": "Google Sans",
+              "postScriptName": "GoogleSans-Regular",
+              "isCustomFont": true,
+              "glyphCount": 11
+            }
+          ]
+        },
+        {
+          "selector": ".desk-heading h1",
+          "fonts": [
+            {
+              "familyName": "Noto Sans SC Thin",
+              "postScriptName": "NotoSansSC-Thin",
+              "isCustomFont": true,
+              "glyphCount": 4
+            }
+          ]
+        },
+        {
+          "selector": ".desk-code-line > span:last-child",
+          "fonts": [
+            {
+              "familyName": "Google Sans Code Monospace",
+              "postScriptName": "GoogleSansCodeMonospace-Regular",
+              "isCustomFont": true,
+              "glyphCount": 19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Original and delivery code switches retain real source",
+      "status": "PASS"
+    },
+    {
+      "name": "Task selection loads the chosen chain record",
+      "status": "PASS"
+    },
+    {
+      "name": "Navigation, example form and disconnected-wallet guard remain usable",
+      "status": "PASS"
+    },
+    {
+      "name": "Keyboard tab change has a short content transition",
+      "status": "PASS",
+      "detail": [
+        {
+          "name": "surface-appear",
+          "duration": 180
+        }
+      ]
+    },
+    {
+      "name": "Background polling does not replay content transitions",
+      "status": "PASS"
+    },
+    {
+      "name": "Reduced motion disables content, indicator and disclosure motion",
+      "status": "PASS",
+      "detail": {
+        "content": "none",
+        "panel": "none",
+        "tab": "0s",
+        "details": "0s"
+      }
+    },
+    {
+      "name": "All page and font requests stay on the local origin",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "No browser exceptions or failed asset requests",
+      "status": "PASS"
+    }
+  ],
+  "layouts": [
+    {
+      "path": "/",
+      "width": 1440,
+      "scrollWidth": 1430,
+      "heading": "任务档案",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/jobs",
+      "width": 1440,
+      "scrollWidth": 1430,
+      "heading": "任务市场",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/create",
+      "width": 1440,
+      "scrollWidth": 1430,
+      "heading": "发布任务",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/jobs/62",
+      "width": 1440,
+      "scrollWidth": 1430,
+      "heading": "浏览器自定义稳定去重",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/agents",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "heading": "服务目录",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/agents/0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "width": 1440,
+      "scrollWidth": 1430,
+      "heading": "服务方的任务历史",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/runs/41a6b567-f540-4fed-8e33-527be13c1d25",
+      "width": 1440,
+      "scrollWidth": 1430,
+      "heading": "浏览器自定义稳定去重",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/evidence/jobs/62",
+      "width": 1440,
+      "scrollWidth": 1430,
+      "heading": "验收与结算",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/demo",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "heading": "运行方式",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/",
+      "width": 1366,
+      "scrollWidth": 1356,
+      "heading": "任务档案",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/jobs",
+      "width": 1366,
+      "scrollWidth": 1356,
+      "heading": "任务市场",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/create",
+      "width": 1366,
+      "scrollWidth": 1356,
+      "heading": "发布任务",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/jobs/62",
+      "width": 1366,
+      "scrollWidth": 1356,
+      "heading": "浏览器自定义稳定去重",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/agents",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "heading": "服务目录",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/agents/0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "width": 1366,
+      "scrollWidth": 1356,
+      "heading": "服务方的任务历史",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/runs/41a6b567-f540-4fed-8e33-527be13c1d25",
+      "width": 1366,
+      "scrollWidth": 1356,
+      "heading": "浏览器自定义稳定去重",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/evidence/jobs/62",
+      "width": 1366,
+      "scrollWidth": 1356,
+      "heading": "验收与结算",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/demo",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "heading": "运行方式",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/",
+      "width": 768,
+      "scrollWidth": 758,
+      "heading": "任务档案",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/jobs",
+      "width": 768,
+      "scrollWidth": 758,
+      "heading": "任务市场",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/create",
+      "width": 768,
+      "scrollWidth": 758,
+      "heading": "发布任务",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/jobs/62",
+      "width": 768,
+      "scrollWidth": 758,
+      "heading": "浏览器自定义稳定去重",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/agents",
+      "width": 768,
+      "scrollWidth": 758,
+      "heading": "服务目录",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/agents/0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "width": 768,
+      "scrollWidth": 758,
+      "heading": "服务方的任务历史",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/runs/41a6b567-f540-4fed-8e33-527be13c1d25",
+      "width": 768,
+      "scrollWidth": 758,
+      "heading": "浏览器自定义稳定去重",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/evidence/jobs/62",
+      "width": 768,
+      "scrollWidth": 758,
+      "heading": "验收与结算",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/demo",
+      "width": 768,
+      "scrollWidth": 758,
+      "heading": "运行方式",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "scrollWidth": 380,
+      "heading": "任务档案",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/jobs",
+      "width": 390,
+      "scrollWidth": 380,
+      "heading": "任务市场",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/create",
+      "width": 390,
+      "scrollWidth": 380,
+      "heading": "发布任务",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/jobs/62",
+      "width": 390,
+      "scrollWidth": 380,
+      "heading": "浏览器自定义稳定去重",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/agents",
+      "width": 390,
+      "scrollWidth": 380,
+      "heading": "服务目录",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/agents/0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "width": 390,
+      "scrollWidth": 380,
+      "heading": "服务方的任务历史",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/runs/41a6b567-f540-4fed-8e33-527be13c1d25",
+      "width": 390,
+      "scrollWidth": 380,
+      "heading": "浏览器自定义稳定去重",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/evidence/jobs/62",
+      "width": 390,
+      "scrollWidth": 380,
+      "heading": "验收与结算",
+      "fonts": "loaded",
+      "status": "PASS"
+    },
+    {
+      "path": "/demo",
+      "width": 390,
+      "scrollWidth": 380,
+      "heading": "运行方式",
+      "fonts": "loaded",
+      "status": "PASS"
+    }
+  ],
+  "fonts": [
+    {
+      "selector": ".bounty-wordmark",
+      "fonts": [
+        {
+          "familyName": "Google Sans",
+          "postScriptName": "GoogleSans-Regular",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ]
+    },
+    {
+      "selector": ".desk-heading h1",
+      "fonts": [
+        {
+          "familyName": "Noto Sans SC Thin",
+          "postScriptName": "NotoSansSC-Thin",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    {
+      "selector": ".desk-code-line > span:last-child",
+      "fonts": [
+        {
+          "familyName": "Google Sans Code Monospace",
+          "postScriptName": "GoogleSansCodeMonospace-Regular",
+          "isCustomFont": true,
+          "glyphCount": 19
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    "home-1440.png",
+    "jobs-1440.png",
+    "create-1440.png",
+    "task-1440.png",
+    "agents-1440.png",
+    "provider-1440.png",
+    "run-1440.png",
+    "evidence-1440.png",
+    "demo-1440.png",
+    "home-390.png",
+    "jobs-390.png",
+    "create-390.png",
+    "task-390.png",
+    "agents-390.png",
+    "provider-390.png",
+    "run-390.png",
+    "evidence-390.png",
+    "demo-390.png"
+  ],
+  "errors": [],
+  "failures": [],
+  "ok": true,
+  "finishedAt": "2026-10-20T09:29:50.133Z"
+}

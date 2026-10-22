@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "errors": [],
+  "checks": [
+    "Concise creation form",
+    "Completed custom verdict",
+    "Mobile no horizontal overflow"
+  ]
+}

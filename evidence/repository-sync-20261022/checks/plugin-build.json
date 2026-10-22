@@ -1,0 +1,18 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "npm",
+    "--prefix",
+    "plugin",
+    "run",
+    "build"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-22T07:40:18.584022+00:00",
+  "finishedAt": "2026-10-22T07:40:33.703784+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/repository-sync-20261022/checks/plugin-build.log",
+  "logSha256": "c3109f3a8085c2e108f078396344d07de5e7f533eab7fa71f303d627abeed5c7",
+  "environment": {}
+}

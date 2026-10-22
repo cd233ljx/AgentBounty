@@ -1,0 +1,122 @@
+{
+  "createdAt": "2026-10-19T09:47:50.897835+00:00",
+  "direction": "Claude-inspired warm editorial task archive, requested by user",
+  "preview": {
+    "url": "http://127.0.0.1:3001/",
+    "status": 200,
+    "checkedAt": "2026-10-19T09:47:50.897835+00:00"
+  },
+  "browser": {
+    "report": "browser-final/report.json",
+    "status": "PASS",
+    "checksPassed": 10,
+    "layouts": 40,
+    "screenshots": 17,
+    "visualReview": "All 17 current screenshots inspected; no blocking layout or readability issue found in the covered scenarios.",
+    "contrastFailures": 0,
+    "errorsAndRequests": {
+      "pageErrors": [],
+      "blockedRequests": [],
+      "writes": []
+    }
+  },
+  "commands": {
+    "build-verified": {
+      "command": [
+        "env",
+        "AGENTBOUNTY_BUILD_DIR=.next-design",
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "build"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty",
+      "startedAt": "2026-10-19T09:41:37.194490+00:00",
+      "finishedAt": "2026-10-19T09:42:00.965311+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "evidence/design-20261019-revision/checks/build-verified.log",
+      "sha256": "6655ea318fa77044346adfdd73402c96e65d0f6c6f4cdd7ac7979b975073fb1e"
+    },
+    "typecheck-verified": {
+      "command": [
+        "frontend/node_modules/.bin/tsc",
+        "--noEmit",
+        "-p",
+        "frontend/tsconfig.json"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty",
+      "startedAt": "2026-10-19T09:42:50.466302+00:00",
+      "finishedAt": "2026-10-19T09:42:55.860298+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "evidence/design-20261019-revision/checks/typecheck-verified.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint-verified": {
+      "command": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "lint"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty",
+      "startedAt": "2026-10-19T09:42:37.999514+00:00",
+      "finishedAt": "2026-10-19T09:42:42.369541+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "evidence/design-20261019-revision/checks/lint-verified.log",
+      "sha256": "02bad4d694b18fc4e09f7b8c6b2109ad874486712e0a88ece59421baa1698e4a"
+    },
+    "view-state": {
+      "command": [
+        "node",
+        "scripts/prototype-view-state-check.mjs"
+      ],
+      "cwd": "/home/cd233/CODE/AgentBounty",
+      "startedAt": "2026-10-19T09:28:44.988216+00:00",
+      "finishedAt": "2026-10-19T09:28:45.095775+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "evidence/design-20261019-revision/checks/view-state.log",
+      "sha256": "52946f759bfeb512cc158061ddd94c59ce1e515315f453c2a40403a4a10689b2"
+    }
+  },
+  "contracts": {
+    "rerunThisRevision": false,
+    "previousResult": "120 PASS",
+    "evidence": "../design-20261019/checks/contracts.json"
+  },
+  "sourceSha256": {
+    "frontend/src/components/prototype-home.tsx": "1438a5e64d70b221a65817ef9a795aa1c08c474670990f41e30525c91f19a20f",
+    "frontend/src/components/prototype-resource.ts": "1ed99c7109de3cc6c7123154941eefc5b2de44708111eab79e839d4ea92ccf6f",
+    "frontend/src/components/prototype-app.tsx": "84bda371294fcbf105f4c5b3bc0e2126041212d07fc5f30ccf90f09f13161000",
+    "frontend/src/components/prototype.css": "849fe8eb7cea3059f957aba5c088f9e5d603e77c9c14335f896d4f3d85b5a985",
+    "frontend/src/app/page.tsx": "fd9f89b4d703fd3342fbae460c0db535288f7f2ae943bc6069d39cae2f030e2f",
+    "scripts/design-browser-check.mjs": "e06d3ffe8def93fc7e1d4aa31ed8de7eab1a59b42ce3e556d82c6bd6a9b147f9"
+  },
+  "reference": {
+    "url": "https://claude.com/",
+    "files": "reference/",
+    "scope": "Public typography, palette and controls; reference media intentionally not loaded."
+  },
+  "knownWarnings": [
+    "4 existing upstream lint warnings",
+    "Existing PrivyProvider build warning"
+  ],
+  "notRun": [
+    "Safari",
+    "Firefox",
+    "Physical mobile devices",
+    "Screen reader",
+    "Wallet extension compatibility",
+    "AC-23",
+    "AC-26",
+    "AC-34"
+  ],
+  "scope": "Frontend design and read-only browser verification; no new model calls, chain transactions, or contract/backend changes.",
+  "history": "Earlier iterations and failed development checks are retained, including browser-dev/report.json.",
+  "documentation": "../../docs/PROTOTYPE.md"
+}

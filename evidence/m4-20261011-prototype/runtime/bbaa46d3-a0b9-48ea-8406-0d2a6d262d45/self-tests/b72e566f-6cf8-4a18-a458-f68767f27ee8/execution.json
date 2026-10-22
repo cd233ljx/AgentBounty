@@ -1,0 +1,81 @@
+{
+  "candidateHash": "sha256:cdfa95349ced5b6ab37cb83e0cf600d88581c59bcd337e211288debc6016baaf",
+  "cases": [
+    {
+      "caseId": "public-1",
+      "durationMs": 455,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+      "observedOutput": [
+        1,
+        2
+      ],
+      "observedOutputHash": "sha256:49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+      "result": "pass",
+      "stderrBytes": 0,
+      "stdoutBytes": 6
+    }
+  ],
+  "finishedAt": "2026-10-19T16:16:43.658Z",
+  "hashAlgorithm": "sha256",
+  "imageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "policyHash": "sha256:457c253ac1bd01aa7ab6967e326de8ac0139a229c2487605580b074640fed215",
+  "sandbox": {
+    "capDrop": [
+      "ALL"
+    ],
+    "environmentNames": [
+      "GPG_KEY",
+      "LANG",
+      "PATH",
+      "PYTHON_SHA256",
+      "PYTHON_VERSION"
+    ],
+    "memoryBytes": 536870912,
+    "memorySwapBytes": 536870912,
+    "mounts": [
+      {
+        "destination": "/candidate/solution.py",
+        "readOnly": true,
+        "type": "bind"
+      }
+    ],
+    "nanoCpus": 1000000000,
+    "network": "none",
+    "pids": 64,
+    "privileged": false,
+    "readOnlyRoot": true,
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=33554432,mode=1777"
+    },
+    "ulimits": [
+      {
+        "Hard": 1048576,
+        "Name": "fsize",
+        "Soft": 1048576
+      },
+      {
+        "Hard": 128,
+        "Name": "nofile",
+        "Soft": 128
+      }
+    ],
+    "user": "65534:65534"
+  },
+  "schemaVersion": "agentbounty.executor-report.v1",
+  "startedAt": "2026-10-19T16:16:43.138Z",
+  "suite": "public",
+  "summary": {
+    "failed": 0,
+    "infrastructureErrors": 0,
+    "passed": 1,
+    "timedOut": 0,
+    "total": 1
+  },
+  "templateId": "custom-a33f96ec-bb9a-4bd6-baf8-6559ccd913a9",
+  "verdict": "pass",
+  "verifierVersion": "agentbounty.executor.v1"
+}

@@ -1,0 +1,7 @@
+cd plugin && ../scripts/with-env.sh ./node_modules/.bin/tsc --noEmit
+cd relay && ../scripts/with-env.sh npm run typecheck
+
+> souq-api@1.0.0 typecheck
+> tsc --noEmit
+
+cd frontend && ../scripts/with-env.sh ./node_modules/.bin/tsc --noEmit

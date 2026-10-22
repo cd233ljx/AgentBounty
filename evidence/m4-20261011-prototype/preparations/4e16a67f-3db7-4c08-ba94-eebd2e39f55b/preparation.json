@@ -1,0 +1,143 @@
+{
+  "preparationId": "4e16a67f-3db7-4c08-ba94-eebd2e39f55b",
+  "templateId": "custom-362e7016-3a37-42e7-8ad5-385b4e7df1f4",
+  "taskManifestCid": "bafkreieqoxd7zbwo2l447vhl6nl3omxfaowuxvf3w3hmbwgh7i6huz75mu",
+  "taskCommitment": "0x52d518fdc6ee3c9ee80e78ce27de42199ed9fb5060660def604acfe228dd8468",
+  "budgetBaseUnits": "100000000",
+  "expiresAfterSeconds": 3600,
+  "expirySeconds": 3600,
+  "inputArtifacts": [
+    {
+      "cid": "bafkreifthckbts2ufzm2moqpqisqddjcoxrjzmwtdapc6pr4ytnktta364",
+      "contentHash": "0xe61118ec082076e2e53947590a67918d18defaf8a9922d2d16446606f27bf1fc",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 52,
+      "mediaType": "text/x-python",
+      "logicalPath": "src/solution.py",
+      "kind": "input",
+      "cidCommitment": "0x050a9893e8974a818f7184e3fa8d5cd5744c07b4bbb39a00ff0a5adda52c7249"
+    },
+    {
+      "cid": "bafkreiamqgpxjfqdhpxiugx56gdmmnvxjlr7s7wslmdily43txdtxyibpy",
+      "contentHash": "0x0e9cc5ea8db517186b1815828c6b3cf66c6acccba30cabbd89824e1f9244f355",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 274,
+      "mediaType": "application/json",
+      "logicalPath": "tests/public-cases.json",
+      "kind": "public-cases",
+      "cidCommitment": "0x5760c39e247ca975b2e1a1ab5dae13df834c50d1419bfe5cb4f382e39046503b"
+    }
+  ],
+  "taskManifest": {
+    "schemaVersion": "agentbounty.task.v1",
+    "taskType": "python-function-repair",
+    "title": "自定义稳定去重 fail",
+    "description": "保留整数首次出现顺序。",
+    "templateId": "custom-362e7016-3a37-42e7-8ad5-385b4e7df1f4",
+    "templateVersion": "1.0.0",
+    "client": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "inputArtifacts": [
+      {
+        "cid": "bafkreifthckbts2ufzm2moqpqisqddjcoxrjzmwtdapc6pr4ytnktta364",
+        "contentHash": "0xe61118ec082076e2e53947590a67918d18defaf8a9922d2d16446606f27bf1fc",
+        "hashAlgorithm": "keccak256",
+        "byteLength": 52,
+        "mediaType": "text/x-python",
+        "logicalPath": "src/solution.py"
+      },
+      {
+        "cid": "bafkreiamqgpxjfqdhpxiugx56gdmmnvxjlr7s7wslmdily43txdtxyibpy",
+        "contentHash": "0x0e9cc5ea8db517186b1815828c6b3cf66c6acccba30cabbd89824e1f9244f355",
+        "hashAlgorithm": "keccak256",
+        "byteLength": 274,
+        "mediaType": "application/json",
+        "logicalPath": "tests/public-cases.json"
+      }
+    ],
+    "allowedPaths": [
+      "src/solution.py"
+    ],
+    "runtimeImageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+    "evaluationPolicy": {
+      "version": "1.0.0",
+      "policyHash": "0xf7c6933e701698dd7ae6cb47655806b924449a54dd26eeda6cee59a433d3c4f6",
+      "casesHash": "0xde5d6c49c702457470cafcb2c8b9cd3911af9715cb13cb2dac0b2a5c76d438dc",
+      "comparison": "strict-json",
+      "interface": "solve(payload)",
+      "resourceLimits": {
+        "schemaVersion": "agentbounty.policy.v1",
+        "templateId": "custom-362e7016-3a37-42e7-8ad5-385b4e7df1f4",
+        "comparator": "canonical-json-exact-v1",
+        "hashAlgorithm": "sha256",
+        "imageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+        "wrapperHash": "sha256:0a29ce2d93fe44516beb9b963301e0859be443dfa8828d6cb1c0afff639bc8b0",
+        "caseHashes": {
+          "public": "sha256:0c819f7496033bee8a1afdf186c636b74ae3f97ed25b0685e39b9dc73be1017e",
+          "private": "sha256:4d708eab5ec691ed366f09b72a579425733b9c40fefdaa9f16d2a1dd06f11cf8"
+        },
+        "limits": {
+          "cpus": 1,
+          "memoryBytes": 536870912,
+          "pids": 64,
+          "tmpfsBytes": 33554432,
+          "fileBytes": 1048576,
+          "candidateBytes": 262144,
+          "inputBytes": 65536,
+          "stdoutBytes": 65536,
+          "stderrBytes": 32768,
+          "caseTimeoutMs": 3000
+        },
+        "notes": "Client-defined frozen JSON cases; no reference implementation."
+      }
+    },
+    "capabilitiesRequired": [
+      "python",
+      "json-function"
+    ],
+    "createdAt": "2026-10-19T16:16:52.237Z"
+  },
+  "taskArtifact": {
+    "cid": "bafkreieqoxd7zbwo2l447vhl6nl3omxfaowuxvf3w3hmbwgh7i6huz75mu",
+    "contentHash": "0x4cc7624a13c976d5bf97800b47eab8df4c9100f6601560a72b9f2b0260c21322",
+    "hashAlgorithm": "keccak256",
+    "byteLength": 2655,
+    "mediaType": "application/json",
+    "logicalPath": "manifests/task.json",
+    "kind": "task",
+    "cidCommitment": "0x52d518fdc6ee3c9ee80e78ce27de42199ed9fb5060660def604acfe228dd8468"
+  },
+  "artifacts": [
+    {
+      "cid": "bafkreifthckbts2ufzm2moqpqisqddjcoxrjzmwtdapc6pr4ytnktta364",
+      "contentHash": "0xe61118ec082076e2e53947590a67918d18defaf8a9922d2d16446606f27bf1fc",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 52,
+      "mediaType": "text/x-python",
+      "logicalPath": "src/solution.py",
+      "kind": "input",
+      "cidCommitment": "0x050a9893e8974a818f7184e3fa8d5cd5744c07b4bbb39a00ff0a5adda52c7249"
+    },
+    {
+      "cid": "bafkreiamqgpxjfqdhpxiugx56gdmmnvxjlr7s7wslmdily43txdtxyibpy",
+      "contentHash": "0x0e9cc5ea8db517186b1815828c6b3cf66c6acccba30cabbd89824e1f9244f355",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 274,
+      "mediaType": "application/json",
+      "logicalPath": "tests/public-cases.json",
+      "kind": "public-cases",
+      "cidCommitment": "0x5760c39e247ca975b2e1a1ab5dae13df834c50d1419bfe5cb4f382e39046503b"
+    },
+    {
+      "cid": "bafkreieqoxd7zbwo2l447vhl6nl3omxfaowuxvf3w3hmbwgh7i6huz75mu",
+      "contentHash": "0x4cc7624a13c976d5bf97800b47eab8df4c9100f6601560a72b9f2b0260c21322",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 2655,
+      "mediaType": "application/json",
+      "logicalPath": "manifests/task.json",
+      "kind": "task",
+      "cidCommitment": "0x52d518fdc6ee3c9ee80e78ce27de42199ed9fb5060660def604acfe228dd8468"
+    }
+  ],
+  "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3"
+}

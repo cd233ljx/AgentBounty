@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="467.716535pt" height="362.834646pt" viewBox="0 0 467.716535 362.834646" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-21T15:28:09.945322</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 362.834646 
+L 467.716535 362.834646 
+L 467.716535 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 5.669291 42.519685 
+L 102.047244 42.519685 
+L 102.047244 14.173228 
+L 5.669291 14.173228 
+z
+" clip-path="url(#pc185632386)" style="fill: #f4f4f4; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 123.307087 42.519685 
+L 219.685039 42.519685 
+L 219.685039 14.173228 
+L 123.307087 14.173228 
+z
+" clip-path="url(#pc185632386)" style="fill: #f4f4f4; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 242.362205 42.519685 
+L 338.740157 42.519685 
+L 338.740157 14.173228 
+L 242.362205 14.173228 
+z
+" clip-path="url(#pc185632386)" style="fill: #f4f4f4; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 362.834646 42.519685 
+L 459.212598 42.519685 
+L 459.212598 14.173228 
+L 362.834646 14.173228 
+z
+" clip-path="url(#pc185632386)" style="fill: #f4f4f4; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 53.858268 65.19685 
+Q 112.677165 65.19685 170.545734 65.19685 
+" clip-path="url(#pc185632386)" style="fill: none; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 166.945734 63.39685 
+L 170.545734 65.19685 
+L 166.945734 66.99685 
+z
+" clip-path="url(#pc185632386)" style="fill: #222222; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 171.496063 102.047244 
+Q 112.677165 102.047244 54.808597 102.047244 
+" clip-path="url(#pc185632386)" style="fill: none; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 58.408597 103.847244 
+L 54.808597 102.047244 
+L 58.408597 100.247244 
+z
+" clip-path="url(#pc185632386)" style="fill: #222222; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 53.858268 138.897638 
+Q 172.204724 138.897638 289.600852 138.897638 
+" clip-path="url(#pc185632386)" style="fill: none; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 286.000852 137.097638 
+L 289.600852 138.897638 
+L 286.000852 140.697638 
+z
+" clip-path="url(#pc185632386)" style="fill: #222222; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 411.023622 175.748031 
+Q 350.787402 175.748031 291.50151 175.748031 
+" clip-path="url(#pc185632386)" style="fill: none; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 295.10151 177.548031 
+L 291.50151 175.748031 
+L 295.10151 173.948031 
+z
+" clip-path="url(#pc185632386)" style="fill: #222222; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 411.023622 212.598425 
+Q 291.259843 212.598425 172.446392 212.598425 
+" clip-path="url(#pc185632386)" style="fill: none; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 176.046392 214.398425 
+L 172.446392 212.598425 
+L 176.046392 210.798425 
+z
+" clip-path="url(#pc185632386)" style="fill: #222222; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 435.11811 256.535433 
+Q 423.070866 256.535433 411.973951 256.535433 
+" clip-path="url(#pc185632386)" style="fill: none; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 415.573951 258.335433 
+L 411.973951 256.535433 
+L 415.573951 254.735433 
+z
+" clip-path="url(#pc185632386)" style="fill: #222222; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 411.023622 286.299213 
+Q 350.787402 286.299213 291.50151 286.299213 
+" clip-path="url(#pc185632386)" style="fill: none; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 295.10151 288.099213 
+L 291.50151 286.299213 
+L 295.10151 284.499213 
+z
+" clip-path="url(#pc185632386)" style="fill: #222222; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 53.858268 323.149606 
+Q 112.677165 323.149606 170.545734 323.149606 
+" clip-path="url(#pc185632386)" style="fill: none; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 166.945734 321.349606 
+L 170.545734 323.149606 
+L 166.945734 324.949606 
+z
+" clip-path="url(#pc185632386)" style="fill: #222222; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 53.858268 345.826772 
+L 53.858268 42.519685 
+" clip-path="url(#pc185632386)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #777777; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 171.496063 345.826772 
+L 171.496063 42.519685 
+" clip-path="url(#pc185632386)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #777777; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 290.551181 345.826772 
+L 290.551181 42.519685 
+" clip-path="url(#pc185632386)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #777777; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 411.023622 345.826772 
+L 411.023622 42.519685 
+" clip-path="url(#pc185632386)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #777777; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 411.023622 242.362205 
+L 435.11811 242.362205 
+" clip-path="url(#pc185632386)" style="fill: none; stroke: #222222; stroke-width: 0.85; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 435.11811 242.362205 
+L 435.11811 256.535433 
+" clip-path="url(#pc185632386)" style="fill: none; stroke: #222222; stroke-width: 0.85; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9.5px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="53.858268" y="31.039113" transform="rotate(-0 53.858268 31.039113)">服务方网页 / 钱包</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.5px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="171.496063" y="31.039113" transform="rotate(-0 171.496063 31.039113)">API 与工件服务</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.5px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="290.551181" y="31.039113" transform="rotate(-0 290.551181 31.039113)">本地链</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.5px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="411.023622" y="31.039113" transform="rotate(-0 411.023622 31.039113)">验收服务</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="112.677165" y="55.275591" transform="rotate(-0 112.677165 55.275591)">① 签名请求固定当前候选</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="112.677165" y="92.125984" transform="rotate(-0 112.677165 92.125984)">② 返回固定交付承诺</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="172.204724" y="128.976378" transform="rotate(-0 172.204724 128.976378)">③ 钱包发送 submit</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="350.787402" y="165.826772" transform="rotate(-0 350.787402 165.826772)">④ 查询规范提交</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="291.259843" y="202.677165" transform="rotate(-0 291.259843 202.677165)">⑤ 取回交付物与任务策略</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9.5px; font-family: 'Noto Sans CJK SC'; text-anchor: end" x="367.086614" y="252.141475" transform="rotate(-0 367.086614 252.141475)">运行隐藏测试</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="350.787402" y="276.377953" transform="rotate(-0 350.787402 276.377953)">⑥ complete / reject</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.2px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="112.677165" y="313.228346" transform="rotate(-0 112.677165 313.228346)">⑦ 查询报告与资金结果</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc185632386">
+   <rect x="0" y="0" width="467.716535" height="362.834646"/>
+  </clipPath>
+ </defs>
+</svg>

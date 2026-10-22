@@ -1,0 +1,14 @@
+{
+  "command": [
+    "make",
+    "test"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-22T07:40:18.588213+00:00",
+  "finishedAt": "2026-10-22T07:40:18.907943+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/repository-sync-20261022/checks/contracts.log",
+  "logSha256": "fd5c55971fa6fe98fbdd3466723d8c7a29ecae413db383fe9a1ad6764b9b0cc0",
+  "environment": {}
+}

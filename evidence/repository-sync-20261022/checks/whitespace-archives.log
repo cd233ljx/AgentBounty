@@ -1,0 +1,2401 @@
+docs/thesis/course-design/chapters/07-conclusion.md:20: new blank line at EOF.
+docs/thesis/course-design/figures/fig3-1-flow.svg:24: trailing whitespace.
++   <path d="M 0 249.448819 
+docs/thesis/course-design/figures/fig3-1-flow.svg:25: trailing whitespace.
++L 467.716535 249.448819 
+docs/thesis/course-design/figures/fig3-1-flow.svg:26: trailing whitespace.
++L 467.716535 0 
+docs/thesis/course-design/figures/fig3-1-flow.svg:27: trailing whitespace.
++L 0 0 
+docs/thesis/course-design/figures/fig3-1-flow.svg:33: trailing whitespace.
++    <path d="M 28.346457 65.19685 
+docs/thesis/course-design/figures/fig3-1-flow.svg:34: trailing whitespace.
++L 130.393701 65.19685 
+docs/thesis/course-design/figures/fig3-1-flow.svg:35: trailing whitespace.
++L 130.393701 36.850394 
+docs/thesis/course-design/figures/fig3-1-flow.svg:36: trailing whitespace.
++L 28.346457 36.850394 
+docs/thesis/course-design/figures/fig3-1-flow.svg:41: trailing whitespace.
++    <path d="M 28.346457 124.724409 
+docs/thesis/course-design/figures/fig3-1-flow.svg:42: trailing whitespace.
++L 130.393701 124.724409 
+docs/thesis/course-design/figures/fig3-1-flow.svg:43: trailing whitespace.
++L 130.393701 96.377953 
+docs/thesis/course-design/figures/fig3-1-flow.svg:44: trailing whitespace.
++L 28.346457 96.377953 
+docs/thesis/course-design/figures/fig3-1-flow.svg:49: trailing whitespace.
++    <path d="M 181.417323 124.724409 
+docs/thesis/course-design/figures/fig3-1-flow.svg:50: trailing whitespace.
++L 283.464567 124.724409 
+docs/thesis/course-design/figures/fig3-1-flow.svg:51: trailing whitespace.
++L 283.464567 96.377953 
+docs/thesis/course-design/figures/fig3-1-flow.svg:52: trailing whitespace.
++L 181.417323 96.377953 
+docs/thesis/course-design/figures/fig3-1-flow.svg:57: trailing whitespace.
++    <path d="M 181.417323 184.251969 
+docs/thesis/course-design/figures/fig3-1-flow.svg:58: trailing whitespace.
++L 283.464567 184.251969 
+docs/thesis/course-design/figures/fig3-1-flow.svg:59: trailing whitespace.
++L 283.464567 155.905512 
+docs/thesis/course-design/figures/fig3-1-flow.svg:60: trailing whitespace.
++L 181.417323 155.905512 
+docs/thesis/course-design/figures/fig3-1-flow.svg:65: trailing whitespace.
++    <path d="M 334.488189 184.251969 
+docs/thesis/course-design/figures/fig3-1-flow.svg:66: trailing whitespace.
++L 436.535433 184.251969 
+docs/thesis/course-design/figures/fig3-1-flow.svg:67: trailing whitespace.
++L 436.535433 155.905512 
+docs/thesis/course-design/figures/fig3-1-flow.svg:68: trailing whitespace.
++L 334.488189 155.905512 
+docs/thesis/course-design/figures/fig3-1-flow.svg:73: trailing whitespace.
++    <path d="M 297.637795 240.944882 
+docs/thesis/course-design/figures/fig3-1-flow.svg:74: trailing whitespace.
++L 371.338583 240.944882 
+docs/thesis/course-design/figures/fig3-1-flow.svg:75: trailing whitespace.
++L 371.338583 212.598425 
+docs/thesis/course-design/figures/fig3-1-flow.svg:76: trailing whitespace.
++L 297.637795 212.598425 
+docs/thesis/course-design/figures/fig3-1-flow.svg:81: trailing whitespace.
++    <path d="M 382.677165 240.944882 
+docs/thesis/course-design/figures/fig3-1-flow.svg:82: trailing whitespace.
++L 456.377953 240.944882 
+docs/thesis/course-design/figures/fig3-1-flow.svg:83: trailing whitespace.
++L 456.377953 212.598425 
+docs/thesis/course-design/figures/fig3-1-flow.svg:84: trailing whitespace.
++L 382.677165 212.598425 
+docs/thesis/course-design/figures/fig3-1-flow.svg:89: trailing whitespace.
++    <path d="M 79.370079 65.19685 
+docs/thesis/course-design/figures/fig3-1-flow.svg:90: trailing whitespace.
++Q 79.370079 80.787402 79.370079 95.427624 
+docs/thesis/course-design/figures/fig3-1-flow.svg:92: trailing whitespace.
++    <path d="M 81.170079 91.827624 
+docs/thesis/course-design/figures/fig3-1-flow.svg:93: trailing whitespace.
++L 79.370079 95.427624 
+docs/thesis/course-design/figures/fig3-1-flow.svg:94: trailing whitespace.
++L 77.570079 91.827624 
+docs/thesis/course-design/figures/fig3-1-flow.svg:99: trailing whitespace.
++    <path d="M 130.393701 110.551181 
+docs/thesis/course-design/figures/fig3-1-flow.svg:100: trailing whitespace.
++Q 155.905512 110.551181 180.466994 110.551181 
+docs/thesis/course-design/figures/fig3-1-flow.svg:102: trailing whitespace.
++    <path d="M 176.866994 108.751181 
+docs/thesis/course-design/figures/fig3-1-flow.svg:103: trailing whitespace.
++L 180.466994 110.551181 
+docs/thesis/course-design/figures/fig3-1-flow.svg:104: trailing whitespace.
++L 176.866994 112.351181 
+docs/thesis/course-design/figures/fig3-1-flow.svg:109: trailing whitespace.
++    <path d="M 232.440945 124.724409 
+docs/thesis/course-design/figures/fig3-1-flow.svg:110: trailing whitespace.
++Q 232.440945 140.314961 232.440945 154.955183 
+docs/thesis/course-design/figures/fig3-1-flow.svg:112: trailing whitespace.
++    <path d="M 234.240945 151.355183 
+docs/thesis/course-design/figures/fig3-1-flow.svg:113: trailing whitespace.
++L 232.440945 154.955183 
+docs/thesis/course-design/figures/fig3-1-flow.svg:114: trailing whitespace.
++L 230.640945 151.355183 
+docs/thesis/course-design/figures/fig3-1-flow.svg:119: trailing whitespace.
++    <path d="M 283.464567 170.07874 
+docs/thesis/course-design/figures/fig3-1-flow.svg:120: trailing whitespace.
++Q 308.976378 170.07874 333.53786 170.07874 
+docs/thesis/course-design/figures/fig3-1-flow.svg:122: trailing whitespace.
++    <path d="M 329.93786 168.27874 
+docs/thesis/course-design/figures/fig3-1-flow.svg:123: trailing whitespace.
++L 333.53786 170.07874 
+docs/thesis/course-design/figures/fig3-1-flow.svg:124: trailing whitespace.
++L 329.93786 171.87874 
+docs/thesis/course-design/figures/fig3-1-flow.svg:129: trailing whitespace.
++    <path d="M 334.488189 198.425197 
+docs/thesis/course-design/figures/fig3-1-flow.svg:130: trailing whitespace.
++Q 334.488189 205.511811 334.488189 211.648096 
+docs/thesis/course-design/figures/fig3-1-flow.svg:132: trailing whitespace.
++    <path d="M 336.288189 208.048096 
+docs/thesis/course-design/figures/fig3-1-flow.svg:133: trailing whitespace.
++L 334.488189 211.648096 
+docs/thesis/course-design/figures/fig3-1-flow.svg:134: trailing whitespace.
++L 332.688189 208.048096 
+docs/thesis/course-design/figures/fig3-1-flow.svg:139: trailing whitespace.
++    <path d="M 419.527559 198.425197 
+docs/thesis/course-design/figures/fig3-1-flow.svg:140: trailing whitespace.
++Q 419.527559 205.511811 419.527559 211.648096 
+docs/thesis/course-design/figures/fig3-1-flow.svg:142: trailing whitespace.
++    <path d="M 421.327559 208.048096 
+docs/thesis/course-design/figures/fig3-1-flow.svg:143: trailing whitespace.
++L 419.527559 211.648096 
+docs/thesis/course-design/figures/fig3-1-flow.svg:144: trailing whitespace.
++L 417.727559 208.048096 
+docs/thesis/course-design/figures/fig3-1-flow.svg:149: trailing whitespace.
++    <path d="M 360 184.251969 
+docs/thesis/course-design/figures/fig3-1-flow.svg:150: trailing whitespace.
++L 360 198.425197 
+docs/thesis/course-design/figures/fig3-1-flow.svg:154: trailing whitespace.
++    <path d="M 360 198.425197 
+docs/thesis/course-design/figures/fig3-1-flow.svg:155: trailing whitespace.
++L 334.488189 198.425197 
+docs/thesis/course-design/figures/fig3-1-flow.svg:159: trailing whitespace.
++    <path d="M 411.023622 184.251969 
+docs/thesis/course-design/figures/fig3-1-flow.svg:160: trailing whitespace.
++L 411.023622 198.425197 
+docs/thesis/course-design/figures/fig3-1-flow.svg:164: trailing whitespace.
++    <path d="M 411.023622 198.425197 
+docs/thesis/course-design/figures/fig3-1-flow.svg:165: trailing whitespace.
++L 419.527559 198.425197 
+docs/thesis/course-design/figures/fig3-2-functions.svg:24: trailing whitespace.
++   <path d="M 0 164.409449 
+docs/thesis/course-design/figures/fig3-2-functions.svg:25: trailing whitespace.
++L 467.716535 164.409449 
+docs/thesis/course-design/figures/fig3-2-functions.svg:26: trailing whitespace.
++L 467.716535 0 
+docs/thesis/course-design/figures/fig3-2-functions.svg:27: trailing whitespace.
++L 0 0 
+docs/thesis/course-design/figures/fig3-2-functions.svg:33: trailing whitespace.
++    <path d="M 153.070866 36.850394 
+docs/thesis/course-design/figures/fig3-2-functions.svg:34: trailing whitespace.
++L 314.645669 36.850394 
+docs/thesis/course-design/figures/fig3-2-functions.svg:35: trailing whitespace.
++L 314.645669 11.338583 
+docs/thesis/course-design/figures/fig3-2-functions.svg:36: trailing whitespace.
++L 153.070866 11.338583 
+docs/thesis/course-design/figures/fig3-2-functions.svg:41: trailing whitespace.
++    <path d="M 8.503937 150.23622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:42: trailing whitespace.
++L 76.535433 150.23622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:43: trailing whitespace.
++L 76.535433 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:44: trailing whitespace.
++L 8.503937 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:49: trailing whitespace.
++    <path d="M 8.503937 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:50: trailing whitespace.
++L 76.535433 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:51: trailing whitespace.
++L 76.535433 65.19685 
+docs/thesis/course-design/figures/fig3-2-functions.svg:52: trailing whitespace.
++L 8.503937 65.19685 
+docs/thesis/course-design/figures/fig3-2-functions.svg:57: trailing whitespace.
++    <path d="M 42.519685 51.023622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:58: trailing whitespace.
++Q 42.519685 58.110236 42.519685 64.246522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:60: trailing whitespace.
++    <path d="M 44.319685 60.646522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:61: trailing whitespace.
++L 42.519685 64.246522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:62: trailing whitespace.
++L 40.719685 60.646522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:67: trailing whitespace.
++    <path d="M 85.03937 150.23622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:68: trailing whitespace.
++L 153.070866 150.23622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:69: trailing whitespace.
++L 153.070866 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:70: trailing whitespace.
++L 85.03937 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:75: trailing whitespace.
++    <path d="M 85.03937 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:76: trailing whitespace.
++L 153.070866 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:77: trailing whitespace.
++L 153.070866 65.19685 
+docs/thesis/course-design/figures/fig3-2-functions.svg:78: trailing whitespace.
++L 85.03937 65.19685 
+docs/thesis/course-design/figures/fig3-2-functions.svg:83: trailing whitespace.
++    <path d="M 119.055118 51.023622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:84: trailing whitespace.
++Q 119.055118 58.110236 119.055118 64.246522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:86: trailing whitespace.
++    <path d="M 120.855118 60.646522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:87: trailing whitespace.
++L 119.055118 64.246522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:88: trailing whitespace.
++L 117.255118 60.646522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:93: trailing whitespace.
++    <path d="M 161.574803 150.23622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:94: trailing whitespace.
++L 229.606299 150.23622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:95: trailing whitespace.
++L 229.606299 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:96: trailing whitespace.
++L 161.574803 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:101: trailing whitespace.
++    <path d="M 161.574803 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:102: trailing whitespace.
++L 229.606299 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:103: trailing whitespace.
++L 229.606299 65.19685 
+docs/thesis/course-design/figures/fig3-2-functions.svg:104: trailing whitespace.
++L 161.574803 65.19685 
+docs/thesis/course-design/figures/fig3-2-functions.svg:109: trailing whitespace.
++    <path d="M 195.590551 51.023622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:110: trailing whitespace.
++Q 195.590551 58.110236 195.590551 64.246522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:112: trailing whitespace.
++    <path d="M 197.390551 60.646522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:113: trailing whitespace.
++L 195.590551 64.246522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:114: trailing whitespace.
++L 193.790551 60.646522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:119: trailing whitespace.
++    <path d="M 238.110236 150.23622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:120: trailing whitespace.
++L 306.141732 150.23622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:121: trailing whitespace.
++L 306.141732 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:122: trailing whitespace.
++L 238.110236 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:127: trailing whitespace.
++    <path d="M 238.110236 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:128: trailing whitespace.
++L 306.141732 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:129: trailing whitespace.
++L 306.141732 65.19685 
+docs/thesis/course-design/figures/fig3-2-functions.svg:130: trailing whitespace.
++L 238.110236 65.19685 
+docs/thesis/course-design/figures/fig3-2-functions.svg:135: trailing whitespace.
++    <path d="M 272.125984 51.023622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:136: trailing whitespace.
++Q 272.125984 58.110236 272.125984 64.246522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:138: trailing whitespace.
++    <path d="M 273.925984 60.646522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:139: trailing whitespace.
++L 272.125984 64.246522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:140: trailing whitespace.
++L 270.325984 60.646522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:145: trailing whitespace.
++    <path d="M 314.645669 150.23622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:146: trailing whitespace.
++L 382.677165 150.23622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:147: trailing whitespace.
++L 382.677165 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:148: trailing whitespace.
++L 314.645669 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:153: trailing whitespace.
++    <path d="M 314.645669 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:154: trailing whitespace.
++L 382.677165 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:155: trailing whitespace.
++L 382.677165 65.19685 
+docs/thesis/course-design/figures/fig3-2-functions.svg:156: trailing whitespace.
++L 314.645669 65.19685 
+docs/thesis/course-design/figures/fig3-2-functions.svg:161: trailing whitespace.
++    <path d="M 348.661417 51.023622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:162: trailing whitespace.
++Q 348.661417 58.110236 348.661417 64.246522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:164: trailing whitespace.
++    <path d="M 350.461417 60.646522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:165: trailing whitespace.
++L 348.661417 64.246522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:166: trailing whitespace.
++L 346.861417 60.646522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:171: trailing whitespace.
++    <path d="M 391.181102 150.23622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:172: trailing whitespace.
++L 459.212598 150.23622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:173: trailing whitespace.
++L 459.212598 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:174: trailing whitespace.
++L 391.181102 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:179: trailing whitespace.
++    <path d="M 391.181102 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:180: trailing whitespace.
++L 459.212598 85.03937 
+docs/thesis/course-design/figures/fig3-2-functions.svg:181: trailing whitespace.
++L 459.212598 65.19685 
+docs/thesis/course-design/figures/fig3-2-functions.svg:182: trailing whitespace.
++L 391.181102 65.19685 
+docs/thesis/course-design/figures/fig3-2-functions.svg:187: trailing whitespace.
++    <path d="M 425.19685 51.023622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:188: trailing whitespace.
++Q 425.19685 58.110236 425.19685 64.246522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:190: trailing whitespace.
++    <path d="M 426.99685 60.646522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:191: trailing whitespace.
++L 425.19685 64.246522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:192: trailing whitespace.
++L 423.39685 60.646522 
+docs/thesis/course-design/figures/fig3-2-functions.svg:197: trailing whitespace.
++    <path d="M 42.519685 51.023622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:198: trailing whitespace.
++L 425.19685 51.023622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:202: trailing whitespace.
++    <path d="M 233.858268 51.023622 
+docs/thesis/course-design/figures/fig3-2-functions.svg:203: trailing whitespace.
++L 233.858268 36.850394 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:24: trailing whitespace.
++   <path d="M 0 325.984252 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:25: trailing whitespace.
++L 467.716535 325.984252 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:26: trailing whitespace.
++L 467.716535 0 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:27: trailing whitespace.
++L 0 0 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:33: trailing whitespace.
++    <path d="M 7.086614 79.370079 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:34: trailing whitespace.
++L 460.629921 79.370079 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:35: trailing whitespace.
++L 460.629921 24.094488 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:36: trailing whitespace.
++L 7.086614 24.094488 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:37: trailing whitespace.
++L 7.086614 79.370079 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:42: trailing whitespace.
++    <path d="M 56.692913 68.031496 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:43: trailing whitespace.
++L 177.165354 68.031496 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:44: trailing whitespace.
++L 177.165354 35.433071 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:45: trailing whitespace.
++L 56.692913 35.433071 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:50: trailing whitespace.
++    <path d="M 191.338583 68.031496 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:51: trailing whitespace.
++L 311.811024 68.031496 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:52: trailing whitespace.
++L 311.811024 35.433071 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:53: trailing whitespace.
++L 191.338583 35.433071 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:58: trailing whitespace.
++    <path d="M 325.984252 68.031496 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:59: trailing whitespace.
++L 446.456693 68.031496 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:60: trailing whitespace.
++L 446.456693 35.433071 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:61: trailing whitespace.
++L 325.984252 35.433071 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:66: trailing whitespace.
++    <path d="M 7.086614 151.653543 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:67: trailing whitespace.
++L 460.629921 151.653543 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:68: trailing whitespace.
++L 460.629921 96.377953 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:69: trailing whitespace.
++L 7.086614 96.377953 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:70: trailing whitespace.
++L 7.086614 151.653543 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:75: trailing whitespace.
++    <path d="M 56.692913 140.314961 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:76: trailing whitespace.
++L 177.165354 140.314961 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:77: trailing whitespace.
++L 177.165354 107.716535 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:78: trailing whitespace.
++L 56.692913 107.716535 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:83: trailing whitespace.
++    <path d="M 191.338583 140.314961 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:84: trailing whitespace.
++L 311.811024 140.314961 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:85: trailing whitespace.
++L 311.811024 107.716535 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:86: trailing whitespace.
++L 191.338583 107.716535 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:91: trailing whitespace.
++    <path d="M 325.984252 140.314961 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:92: trailing whitespace.
++L 446.456693 140.314961 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:93: trailing whitespace.
++L 446.456693 107.716535 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:94: trailing whitespace.
++L 325.984252 107.716535 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:99: trailing whitespace.
++    <path d="M 7.086614 223.937008 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:100: trailing whitespace.
++L 460.629921 223.937008 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:101: trailing whitespace.
++L 460.629921 168.661417 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:102: trailing whitespace.
++L 7.086614 168.661417 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:103: trailing whitespace.
++L 7.086614 223.937008 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:108: trailing whitespace.
++    <path d="M 56.692913 212.598425 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:109: trailing whitespace.
++L 177.165354 212.598425 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:110: trailing whitespace.
++L 177.165354 180 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:111: trailing whitespace.
++L 56.692913 180 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:116: trailing whitespace.
++    <path d="M 191.338583 212.598425 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:117: trailing whitespace.
++L 311.811024 212.598425 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:118: trailing whitespace.
++L 311.811024 180 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:119: trailing whitespace.
++L 191.338583 180 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:124: trailing whitespace.
++    <path d="M 325.984252 212.598425 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:125: trailing whitespace.
++L 446.456693 212.598425 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:126: trailing whitespace.
++L 446.456693 180 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:127: trailing whitespace.
++L 325.984252 180 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:132: trailing whitespace.
++    <path d="M 7.086614 296.220472 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:133: trailing whitespace.
++L 460.629921 296.220472 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:134: trailing whitespace.
++L 460.629921 240.944882 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:135: trailing whitespace.
++L 7.086614 240.944882 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:136: trailing whitespace.
++L 7.086614 296.220472 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:141: trailing whitespace.
++    <path d="M 56.692913 284.88189 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:142: trailing whitespace.
++L 177.165354 284.88189 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:143: trailing whitespace.
++L 177.165354 252.283465 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:144: trailing whitespace.
++L 56.692913 252.283465 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:149: trailing whitespace.
++    <path d="M 191.338583 284.88189 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:150: trailing whitespace.
++L 311.811024 284.88189 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:151: trailing whitespace.
++L 311.811024 252.283465 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:152: trailing whitespace.
++L 191.338583 252.283465 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:157: trailing whitespace.
++    <path d="M 325.984252 284.88189 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:158: trailing whitespace.
++L 446.456693 284.88189 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:159: trailing whitespace.
++L 446.456693 252.283465 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:160: trailing whitespace.
++L 325.984252 252.283465 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:165: trailing whitespace.
++    <path d="M 233.858268 79.370079 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:166: trailing whitespace.
++Q 233.858268 87.874016 233.858268 95.427624 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:168: trailing whitespace.
++    <path d="M 235.658268 91.827624 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:169: trailing whitespace.
++L 233.858268 95.427624 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:170: trailing whitespace.
++L 232.058268 91.827624 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:175: trailing whitespace.
++    <path d="M 233.858268 151.653543 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:176: trailing whitespace.
++Q 233.858268 160.15748 233.858268 167.711088 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:178: trailing whitespace.
++    <path d="M 235.658268 164.111088 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:179: trailing whitespace.
++L 233.858268 167.711088 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:180: trailing whitespace.
++L 232.058268 164.111088 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:185: trailing whitespace.
++    <path d="M 233.858268 223.937008 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:186: trailing whitespace.
++Q 233.858268 232.440945 233.858268 239.994553 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:188: trailing whitespace.
++    <path d="M 235.658268 236.394553 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:189: trailing whitespace.
++L 233.858268 239.994553 
+docs/thesis/course-design/figures/fig4-1-architecture.svg:190: trailing whitespace.
++L 232.058268 236.394553 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:24: trailing whitespace.
++   <path d="M 0 266.456693 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:25: trailing whitespace.
++L 467.716535 266.456693 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:26: trailing whitespace.
++L 467.716535 0 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:27: trailing whitespace.
++L 0 0 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:33: trailing whitespace.
++    <path d="M 11.338583 76.535433 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:34: trailing whitespace.
++L 133.228346 76.535433 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:35: trailing whitespace.
++L 133.228346 34.015748 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:36: trailing whitespace.
++L 11.338583 34.015748 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:41: trailing whitespace.
++    <path d="M 155.905512 252.283465 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:42: trailing whitespace.
++L 456.377953 252.283465 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:43: trailing whitespace.
++L 456.377953 12.755906 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:44: trailing whitespace.
++L 155.905512 12.755906 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:45: trailing whitespace.
++L 155.905512 252.283465 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:50: trailing whitespace.
++    <path d="M 172.913386 73.700787 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:51: trailing whitespace.
++L 289.133858 73.700787 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:52: trailing whitespace.
++L 289.133858 43.937008 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:53: trailing whitespace.
++L 172.913386 43.937008 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:58: trailing whitespace.
++    <path d="M 323.149606 73.700787 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:59: trailing whitespace.
++L 439.370079 73.700787 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:60: trailing whitespace.
++L 439.370079 43.937008 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:61: trailing whitespace.
++L 323.149606 43.937008 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:66: trailing whitespace.
++    <path d="M 172.913386 147.401575 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:67: trailing whitespace.
++L 289.133858 147.401575 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:68: trailing whitespace.
++L 289.133858 117.637795 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:69: trailing whitespace.
++L 172.913386 117.637795 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:74: trailing whitespace.
++    <path d="M 323.149606 147.401575 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:75: trailing whitespace.
++L 439.370079 147.401575 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:76: trailing whitespace.
++L 439.370079 117.637795 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:77: trailing whitespace.
++L 323.149606 117.637795 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:82: trailing whitespace.
++    <path d="M 172.913386 221.102362 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:83: trailing whitespace.
++L 289.133858 221.102362 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:84: trailing whitespace.
++L 289.133858 191.338583 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:85: trailing whitespace.
++L 172.913386 191.338583 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:90: trailing whitespace.
++    <path d="M 323.149606 221.102362 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:91: trailing whitespace.
++L 439.370079 221.102362 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:92: trailing whitespace.
++L 439.370079 191.338583 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:93: trailing whitespace.
++L 323.149606 191.338583 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:98: trailing whitespace.
++    <path d="M 133.228346 55.275591 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:99: trailing whitespace.
++Q 153.070866 55.275591 171.963057 55.275591 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:101: trailing whitespace.
++    <path d="M 168.363057 53.475591 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:102: trailing whitespace.
++L 171.963057 55.275591 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:103: trailing whitespace.
++L 168.363057 57.075591 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:108: trailing whitespace.
++    <path d="M 72.283465 132.661417 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:109: trailing whitespace.
++Q 122.598425 132.661417 171.963057 132.661417 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:111: trailing whitespace.
++    <path d="M 168.363057 130.861417 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:112: trailing whitespace.
++L 171.963057 132.661417 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:113: trailing whitespace.
++L 168.363057 134.461417 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:118: trailing whitespace.
++    <path d="M 289.133858 58.96063 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:119: trailing whitespace.
++Q 306.141732 58.96063 322.199277 58.96063 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:121: trailing whitespace.
++    <path d="M 318.599277 57.16063 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:122: trailing whitespace.
++L 322.199277 58.96063 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:123: trailing whitespace.
++L 318.599277 60.76063 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:128: trailing whitespace.
++    <path d="M 231.023622 73.700787 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:129: trailing whitespace.
++Q 231.023622 95.669291 231.023622 116.687466 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:131: trailing whitespace.
++    <path d="M 232.823622 113.087466 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:132: trailing whitespace.
++L 231.023622 116.687466 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:133: trailing whitespace.
++L 229.223622 113.087466 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:138: trailing whitespace.
++    <path d="M 381.259843 73.700787 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:139: trailing whitespace.
++Q 381.259843 95.669291 381.259843 116.687466 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:141: trailing whitespace.
++    <path d="M 383.059843 113.087466 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:142: trailing whitespace.
++L 381.259843 116.687466 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:143: trailing whitespace.
++L 379.459843 113.087466 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:148: trailing whitespace.
++    <path d="M 164.409449 206.362205 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:149: trailing whitespace.
++Q 168.661417 206.362205 171.963057 206.362205 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:151: trailing whitespace.
++    <path d="M 168.363057 204.562205 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:152: trailing whitespace.
++L 171.963057 206.362205 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:153: trailing whitespace.
++L 168.363057 208.162205 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:158: trailing whitespace.
++    <path d="M 449.291339 206.362205 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:159: trailing whitespace.
++Q 444.330709 206.362205 440.320408 206.362205 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:161: trailing whitespace.
++    <path d="M 443.920408 208.162205 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:162: trailing whitespace.
++L 440.320408 206.362205 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:163: trailing whitespace.
++L 443.920408 204.562205 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:168: trailing whitespace.
++    <path d="M 72.283465 76.535433 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:169: trailing whitespace.
++L 72.283465 132.661417 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:173: trailing whitespace.
++    <path d="M 192.755906 73.700787 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:174: trailing whitespace.
++L 192.755906 102.047244 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:178: trailing whitespace.
++    <path d="M 192.755906 102.047244 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:179: trailing whitespace.
++L 164.409449 102.047244 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:183: trailing whitespace.
++    <path d="M 164.409449 102.047244 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:184: trailing whitespace.
++L 164.409449 206.362205 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:188: trailing whitespace.
++    <path d="M 420.944882 73.700787 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:189: trailing whitespace.
++L 449.291339 73.700787 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:193: trailing whitespace.
++    <path d="M 449.291339 73.700787 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:194: trailing whitespace.
++L 449.291339 206.362205 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:224: trailing whitespace.
++     <path d="M 140.565085 46.704862 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:225: trailing whitespace.
++L 165.576647 46.704862 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:226: trailing whitespace.
++L 165.576647 35.499862 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:227: trailing whitespace.
++L 140.565085 35.499862 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:235: trailing whitespace.
++     <path d="M 65.46437 110.48439 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:236: trailing whitespace.
++L 104.61437 110.48439 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:237: trailing whitespace.
++L 104.61437 99.27939 
+docs/thesis/course-design/figures/fig4-2-deployment.svg:238: trailing whitespace.
++L 65.46437 99.27939 
+docs/thesis/course-design/figures/fig4-3-data.svg:24: trailing whitespace.
++   <path d="M 0 255.11811 
+docs/thesis/course-design/figures/fig4-3-data.svg:25: trailing whitespace.
++L 467.716535 255.11811 
+docs/thesis/course-design/figures/fig4-3-data.svg:26: trailing whitespace.
++L 467.716535 0 
+docs/thesis/course-design/figures/fig4-3-data.svg:27: trailing whitespace.
++L 0 0 
+docs/thesis/course-design/figures/fig4-3-data.svg:33: trailing whitespace.
++    <path d="M 14.173228 82.204724 
+docs/thesis/course-design/figures/fig4-3-data.svg:34: trailing whitespace.
++L 136.062992 82.204724 
+docs/thesis/course-design/figures/fig4-3-data.svg:35: trailing whitespace.
++L 136.062992 25.511811 
+docs/thesis/course-design/figures/fig4-3-data.svg:36: trailing whitespace.
++L 14.173228 25.511811 
+docs/thesis/course-design/figures/fig4-3-data.svg:41: trailing whitespace.
++    <path d="M 14.173228 25.511811 
+docs/thesis/course-design/figures/fig4-3-data.svg:42: trailing whitespace.
++L 136.062992 25.511811 
+docs/thesis/course-design/figures/fig4-3-data.svg:43: trailing whitespace.
++L 136.062992 7.086614 
+docs/thesis/course-design/figures/fig4-3-data.svg:44: trailing whitespace.
++L 14.173228 7.086614 
+docs/thesis/course-design/figures/fig4-3-data.svg:49: trailing whitespace.
++    <path d="M 172.913386 82.204724 
+docs/thesis/course-design/figures/fig4-3-data.svg:50: trailing whitespace.
++L 294.80315 82.204724 
+docs/thesis/course-design/figures/fig4-3-data.svg:51: trailing whitespace.
++L 294.80315 25.511811 
+docs/thesis/course-design/figures/fig4-3-data.svg:52: trailing whitespace.
++L 172.913386 25.511811 
+docs/thesis/course-design/figures/fig4-3-data.svg:57: trailing whitespace.
++    <path d="M 172.913386 25.511811 
+docs/thesis/course-design/figures/fig4-3-data.svg:58: trailing whitespace.
++L 294.80315 25.511811 
+docs/thesis/course-design/figures/fig4-3-data.svg:59: trailing whitespace.
++L 294.80315 7.086614 
+docs/thesis/course-design/figures/fig4-3-data.svg:60: trailing whitespace.
++L 172.913386 7.086614 
+docs/thesis/course-design/figures/fig4-3-data.svg:65: trailing whitespace.
++    <path d="M 331.653543 82.204724 
+docs/thesis/course-design/figures/fig4-3-data.svg:66: trailing whitespace.
++L 453.543307 82.204724 
+docs/thesis/course-design/figures/fig4-3-data.svg:67: trailing whitespace.
++L 453.543307 25.511811 
+docs/thesis/course-design/figures/fig4-3-data.svg:68: trailing whitespace.
++L 331.653543 25.511811 
+docs/thesis/course-design/figures/fig4-3-data.svg:73: trailing whitespace.
++    <path d="M 331.653543 25.511811 
+docs/thesis/course-design/figures/fig4-3-data.svg:74: trailing whitespace.
++L 453.543307 25.511811 
+docs/thesis/course-design/figures/fig4-3-data.svg:75: trailing whitespace.
++L 453.543307 7.086614 
+docs/thesis/course-design/figures/fig4-3-data.svg:76: trailing whitespace.
++L 331.653543 7.086614 
+docs/thesis/course-design/figures/fig4-3-data.svg:81: trailing whitespace.
++    <path d="M 14.173228 212.598425 
+docs/thesis/course-design/figures/fig4-3-data.svg:82: trailing whitespace.
++L 136.062992 212.598425 
+docs/thesis/course-design/figures/fig4-3-data.svg:83: trailing whitespace.
++L 136.062992 155.905512 
+docs/thesis/course-design/figures/fig4-3-data.svg:84: trailing whitespace.
++L 14.173228 155.905512 
+docs/thesis/course-design/figures/fig4-3-data.svg:89: trailing whitespace.
++    <path d="M 14.173228 155.905512 
+docs/thesis/course-design/figures/fig4-3-data.svg:90: trailing whitespace.
++L 136.062992 155.905512 
+docs/thesis/course-design/figures/fig4-3-data.svg:91: trailing whitespace.
++L 136.062992 137.480315 
+docs/thesis/course-design/figures/fig4-3-data.svg:92: trailing whitespace.
++L 14.173228 137.480315 
+docs/thesis/course-design/figures/fig4-3-data.svg:97: trailing whitespace.
++    <path d="M 172.913386 212.598425 
+docs/thesis/course-design/figures/fig4-3-data.svg:98: trailing whitespace.
++L 294.80315 212.598425 
+docs/thesis/course-design/figures/fig4-3-data.svg:99: trailing whitespace.
++L 294.80315 155.905512 
+docs/thesis/course-design/figures/fig4-3-data.svg:100: trailing whitespace.
++L 172.913386 155.905512 
+docs/thesis/course-design/figures/fig4-3-data.svg:105: trailing whitespace.
++    <path d="M 172.913386 155.905512 
+docs/thesis/course-design/figures/fig4-3-data.svg:106: trailing whitespace.
++L 294.80315 155.905512 
+docs/thesis/course-design/figures/fig4-3-data.svg:107: trailing whitespace.
++L 294.80315 137.480315 
+docs/thesis/course-design/figures/fig4-3-data.svg:108: trailing whitespace.
++L 172.913386 137.480315 
+docs/thesis/course-design/figures/fig4-3-data.svg:113: trailing whitespace.
++    <path d="M 331.653543 212.598425 
+docs/thesis/course-design/figures/fig4-3-data.svg:114: trailing whitespace.
++L 453.543307 212.598425 
+docs/thesis/course-design/figures/fig4-3-data.svg:115: trailing whitespace.
++L 453.543307 155.905512 
+docs/thesis/course-design/figures/fig4-3-data.svg:116: trailing whitespace.
++L 331.653543 155.905512 
+docs/thesis/course-design/figures/fig4-3-data.svg:121: trailing whitespace.
++    <path d="M 331.653543 155.905512 
+docs/thesis/course-design/figures/fig4-3-data.svg:122: trailing whitespace.
++L 453.543307 155.905512 
+docs/thesis/course-design/figures/fig4-3-data.svg:123: trailing whitespace.
++L 453.543307 137.480315 
+docs/thesis/course-design/figures/fig4-3-data.svg:124: trailing whitespace.
++L 331.653543 137.480315 
+docs/thesis/course-design/figures/fig4-3-data.svg:129: trailing whitespace.
++    <path d="M 136.062992 56.692913 
+docs/thesis/course-design/figures/fig4-3-data.svg:130: trailing whitespace.
++Q 154.488189 56.692913 171.963057 56.692913 
+docs/thesis/course-design/figures/fig4-3-data.svg:132: trailing whitespace.
++    <path d="M 168.363057 54.892913 
+docs/thesis/course-design/figures/fig4-3-data.svg:133: trailing whitespace.
++L 171.963057 56.692913 
+docs/thesis/course-design/figures/fig4-3-data.svg:134: trailing whitespace.
++L 168.363057 58.492913 
+docs/thesis/course-design/figures/fig4-3-data.svg:139: trailing whitespace.
++    <path d="M 294.80315 56.692913 
+docs/thesis/course-design/figures/fig4-3-data.svg:140: trailing whitespace.
++Q 313.228346 56.692913 330.703214 56.692913 
+docs/thesis/course-design/figures/fig4-3-data.svg:142: trailing whitespace.
++    <path d="M 327.103214 54.892913 
+docs/thesis/course-design/figures/fig4-3-data.svg:143: trailing whitespace.
++L 330.703214 56.692913 
+docs/thesis/course-design/figures/fig4-3-data.svg:144: trailing whitespace.
++L 327.103214 58.492913 
+docs/thesis/course-design/figures/fig4-3-data.svg:149: trailing whitespace.
++    <path d="M 75.11811 82.204724 
+docs/thesis/course-design/figures/fig4-3-data.svg:150: trailing whitespace.
++Q 75.11811 109.84252 75.11811 136.529986 
+docs/thesis/course-design/figures/fig4-3-data.svg:152: trailing whitespace.
++    <path d="M 76.91811 132.929986 
+docs/thesis/course-design/figures/fig4-3-data.svg:153: trailing whitespace.
++L 75.11811 136.529986 
+docs/thesis/course-design/figures/fig4-3-data.svg:154: trailing whitespace.
++L 73.31811 132.929986 
+docs/thesis/course-design/figures/fig4-3-data.svg:159: trailing whitespace.
++    <path d="M 136.062992 184.251969 
+docs/thesis/course-design/figures/fig4-3-data.svg:160: trailing whitespace.
++Q 154.488189 184.251969 171.963057 184.251969 
+docs/thesis/course-design/figures/fig4-3-data.svg:162: trailing whitespace.
++    <path d="M 168.363057 182.451969 
+docs/thesis/course-design/figures/fig4-3-data.svg:163: trailing whitespace.
++L 171.963057 184.251969 
+docs/thesis/course-design/figures/fig4-3-data.svg:164: trailing whitespace.
++L 168.363057 186.051969 
+docs/thesis/course-design/figures/fig4-3-data.svg:169: trailing whitespace.
++    <path d="M 294.80315 184.251969 
+docs/thesis/course-design/figures/fig4-3-data.svg:170: trailing whitespace.
++Q 313.228346 184.251969 330.703214 184.251969 
+docs/thesis/course-design/figures/fig4-3-data.svg:172: trailing whitespace.
++    <path d="M 327.103214 182.451969 
+docs/thesis/course-design/figures/fig4-3-data.svg:173: trailing whitespace.
++L 330.703214 184.251969 
+docs/thesis/course-design/figures/fig4-3-data.svg:174: trailing whitespace.
++L 327.103214 186.051969 
+docs/thesis/course-design/figures/fig4-3-data.svg:179: trailing whitespace.
++    <path d="M 392.598425 82.204724 
+docs/thesis/course-design/figures/fig4-3-data.svg:180: trailing whitespace.
++Q 392.598425 109.84252 392.598425 136.529986 
+docs/thesis/course-design/figures/fig4-3-data.svg:182: trailing whitespace.
++    <path d="M 394.398425 132.929986 
+docs/thesis/course-design/figures/fig4-3-data.svg:183: trailing whitespace.
++L 392.598425 136.529986 
+docs/thesis/course-design/figures/fig4-3-data.svg:184: trailing whitespace.
++L 390.798425 132.929986 
+docs/thesis/course-design/figures/fig4-3-data.svg:226: trailing whitespace.
++     <path d="M 145.235767 48.122185 
+docs/thesis/course-design/figures/fig4-3-data.svg:227: trailing whitespace.
++L 163.740611 48.122185 
+docs/thesis/course-design/figures/fig4-3-data.svg:228: trailing whitespace.
++L 163.740611 36.917185 
+docs/thesis/course-design/figures/fig4-3-data.svg:229: trailing whitespace.
++L 145.235767 36.917185 
+docs/thesis/course-design/figures/fig4-3-data.svg:237: trailing whitespace.
++     <path d="M 303.975925 48.122185 
+docs/thesis/course-design/figures/fig4-3-data.svg:238: trailing whitespace.
++L 322.480768 48.122185 
+docs/thesis/course-design/figures/fig4-3-data.svg:239: trailing whitespace.
++L 322.480768 36.917185 
+docs/thesis/course-design/figures/fig4-3-data.svg:240: trailing whitespace.
++L 303.975925 36.917185 
+docs/thesis/course-design/figures/fig4-3-data.svg:248: trailing whitespace.
++     <path d="M 83.535026 114.736358 
+docs/thesis/course-design/figures/fig4-3-data.svg:249: trailing whitespace.
++L 103.551588 114.736358 
+docs/thesis/course-design/figures/fig4-3-data.svg:250: trailing whitespace.
++L 103.551588 103.531358 
+docs/thesis/course-design/figures/fig4-3-data.svg:251: trailing whitespace.
++L 83.535026 103.531358 
+docs/thesis/course-design/figures/fig4-3-data.svg:259: trailing whitespace.
++     <path d="M 140.943306 171.203022 
+docs/thesis/course-design/figures/fig4-3-data.svg:260: trailing whitespace.
++L 168.033072 171.203022 
+docs/thesis/course-design/figures/fig4-3-data.svg:261: trailing whitespace.
++L 168.033072 160.450522 
+docs/thesis/course-design/figures/fig4-3-data.svg:262: trailing whitespace.
++L 140.943306 160.450522 
+docs/thesis/course-design/figures/fig4-3-data.svg:270: trailing whitespace.
++     <path d="M 299.683464 171.203022 
+docs/thesis/course-design/figures/fig4-3-data.svg:271: trailing whitespace.
++L 326.773229 171.203022 
+docs/thesis/course-design/figures/fig4-3-data.svg:272: trailing whitespace.
++L 326.773229 160.450522 
+docs/thesis/course-design/figures/fig4-3-data.svg:273: trailing whitespace.
++L 299.683464 160.450522 
+docs/thesis/course-design/figures/fig4-3-data.svg:281: trailing whitespace.
++     <path d="M 397.702913 114.736358 
+docs/thesis/course-design/figures/fig4-3-data.svg:282: trailing whitespace.
++L 435.682913 114.736358 
+docs/thesis/course-design/figures/fig4-3-data.svg:283: trailing whitespace.
++L 435.682913 103.531358 
+docs/thesis/course-design/figures/fig4-3-data.svg:284: trailing whitespace.
++L 397.702913 103.531358 
+docs/thesis/course-design/figures/fig4-4-states.svg:24: trailing whitespace.
++   <path d="M 0 269.291339 
+docs/thesis/course-design/figures/fig4-4-states.svg:25: trailing whitespace.
++L 467.716535 269.291339 
+docs/thesis/course-design/figures/fig4-4-states.svg:26: trailing whitespace.
++L 467.716535 0 
+docs/thesis/course-design/figures/fig4-4-states.svg:27: trailing whitespace.
++L 0 0 
+docs/thesis/course-design/figures/fig4-4-states.svg:33: trailing whitespace.
++    <path d="M 189.92126 40.393701 
+docs/thesis/course-design/figures/fig4-4-states.svg:34: trailing whitespace.
++L 277.795276 40.393701 
+docs/thesis/course-design/figures/fig4-4-states.svg:35: trailing whitespace.
++L 277.795276 15.708661 
+docs/thesis/course-design/figures/fig4-4-states.svg:36: trailing whitespace.
++L 189.92126 15.708661 
+docs/thesis/course-design/figures/fig4-4-states.svg:41: trailing whitespace.
++    <path d="M 189.92126 109.96063 
+docs/thesis/course-design/figures/fig4-4-states.svg:42: trailing whitespace.
++L 277.795276 109.96063 
+docs/thesis/course-design/figures/fig4-4-states.svg:43: trailing whitespace.
++L 277.795276 85.275591 
+docs/thesis/course-design/figures/fig4-4-states.svg:44: trailing whitespace.
++L 189.92126 85.275591 
+docs/thesis/course-design/figures/fig4-4-states.svg:49: trailing whitespace.
++    <path d="M 189.92126 179.527559 
+docs/thesis/course-design/figures/fig4-4-states.svg:50: trailing whitespace.
++L 277.795276 179.527559 
+docs/thesis/course-design/figures/fig4-4-states.svg:51: trailing whitespace.
++L 277.795276 154.84252 
+docs/thesis/course-design/figures/fig4-4-states.svg:52: trailing whitespace.
++L 189.92126 154.84252 
+docs/thesis/course-design/figures/fig4-4-states.svg:57: trailing whitespace.
++    <path d="M 189.92126 249.094488 
+docs/thesis/course-design/figures/fig4-4-states.svg:58: trailing whitespace.
++L 277.795276 249.094488 
+docs/thesis/course-design/figures/fig4-4-states.svg:59: trailing whitespace.
++L 277.795276 224.409449 
+docs/thesis/course-design/figures/fig4-4-states.svg:60: trailing whitespace.
++L 189.92126 224.409449 
+docs/thesis/course-design/figures/fig4-4-states.svg:65: trailing whitespace.
++    <path d="M 17.007874 179.527559 
+docs/thesis/course-design/figures/fig4-4-states.svg:66: trailing whitespace.
++L 104.88189 179.527559 
+docs/thesis/course-design/figures/fig4-4-states.svg:67: trailing whitespace.
++L 104.88189 154.84252 
+docs/thesis/course-design/figures/fig4-4-states.svg:68: trailing whitespace.
++L 17.007874 154.84252 
+docs/thesis/course-design/figures/fig4-4-states.svg:73: trailing whitespace.
++    <path d="M 362.834646 179.527559 
+docs/thesis/course-design/figures/fig4-4-states.svg:74: trailing whitespace.
++L 450.708661 179.527559 
+docs/thesis/course-design/figures/fig4-4-states.svg:75: trailing whitespace.
++L 450.708661 154.84252 
+docs/thesis/course-design/figures/fig4-4-states.svg:76: trailing whitespace.
++L 362.834646 154.84252 
+docs/thesis/course-design/figures/fig4-4-states.svg:81: trailing whitespace.
++    <path d="M 233.858268 40.393701 
+docs/thesis/course-design/figures/fig4-4-states.svg:82: trailing whitespace.
++Q 233.858268 62.834646 233.858268 84.325262 
+docs/thesis/course-design/figures/fig4-4-states.svg:84: trailing whitespace.
++    <path d="M 235.658268 80.725262 
+docs/thesis/course-design/figures/fig4-4-states.svg:85: trailing whitespace.
++L 233.858268 84.325262 
+docs/thesis/course-design/figures/fig4-4-states.svg:86: trailing whitespace.
++L 232.058268 80.725262 
+docs/thesis/course-design/figures/fig4-4-states.svg:91: trailing whitespace.
++    <path d="M 233.858268 109.96063 
+docs/thesis/course-design/figures/fig4-4-states.svg:92: trailing whitespace.
++Q 233.858268 132.401575 233.858268 153.892191 
+docs/thesis/course-design/figures/fig4-4-states.svg:94: trailing whitespace.
++    <path d="M 235.658268 150.292191 
+docs/thesis/course-design/figures/fig4-4-states.svg:95: trailing whitespace.
++L 233.858268 153.892191 
+docs/thesis/course-design/figures/fig4-4-states.svg:96: trailing whitespace.
++L 232.058268 150.292191 
+docs/thesis/course-design/figures/fig4-4-states.svg:101: trailing whitespace.
++    <path d="M 233.858268 179.527559 
+docs/thesis/course-design/figures/fig4-4-states.svg:102: trailing whitespace.
++Q 233.858268 201.968504 233.858268 223.45912 
+docs/thesis/course-design/figures/fig4-4-states.svg:104: trailing whitespace.
++    <path d="M 235.658268 219.85912 
+docs/thesis/course-design/figures/fig4-4-states.svg:105: trailing whitespace.
++L 233.858268 223.45912 
+docs/thesis/course-design/figures/fig4-4-states.svg:106: trailing whitespace.
++L 232.058268 219.85912 
+docs/thesis/course-design/figures/fig4-4-states.svg:111: trailing whitespace.
++    <path d="M 7.086614 167.185039 
+docs/thesis/course-design/figures/fig4-4-states.svg:112: trailing whitespace.
++Q 12.047244 167.185039 16.057545 167.185039 
+docs/thesis/course-design/figures/fig4-4-states.svg:114: trailing whitespace.
++    <path d="M 12.457545 165.385039 
+docs/thesis/course-design/figures/fig4-4-states.svg:115: trailing whitespace.
++L 16.057545 167.185039 
+docs/thesis/course-design/figures/fig4-4-states.svg:116: trailing whitespace.
++L 12.457545 168.985039 
+docs/thesis/course-design/figures/fig4-4-states.svg:121: trailing whitespace.
++    <path d="M 60.944882 97.61811 
+docs/thesis/course-design/figures/fig4-4-states.svg:122: trailing whitespace.
++Q 60.944882 126.230315 60.944882 153.892191 
+docs/thesis/course-design/figures/fig4-4-states.svg:124: trailing whitespace.
++    <path d="M 62.744882 150.292191 
+docs/thesis/course-design/figures/fig4-4-states.svg:125: trailing whitespace.
++L 60.944882 153.892191 
+docs/thesis/course-design/figures/fig4-4-states.svg:126: trailing whitespace.
++L 59.144882 150.292191 
+docs/thesis/course-design/figures/fig4-4-states.svg:131: trailing whitespace.
++    <path d="M 189.92126 167.185039 
+docs/thesis/course-design/figures/fig4-4-states.svg:132: trailing whitespace.
++Q 147.401575 167.185039 105.832219 167.185039 
+docs/thesis/course-design/figures/fig4-4-states.svg:134: trailing whitespace.
++    <path d="M 109.432219 168.985039 
+docs/thesis/course-design/figures/fig4-4-states.svg:135: trailing whitespace.
++L 105.832219 167.185039 
+docs/thesis/course-design/figures/fig4-4-states.svg:136: trailing whitespace.
++L 109.432219 165.385039 
+docs/thesis/course-design/figures/fig4-4-states.svg:141: trailing whitespace.
++    <path d="M 406.771654 97.61811 
+docs/thesis/course-design/figures/fig4-4-states.svg:142: trailing whitespace.
++Q 406.771654 126.230315 406.771654 153.892191 
+docs/thesis/course-design/figures/fig4-4-states.svg:144: trailing whitespace.
++    <path d="M 408.571654 150.292191 
+docs/thesis/course-design/figures/fig4-4-states.svg:145: trailing whitespace.
++L 406.771654 153.892191 
+docs/thesis/course-design/figures/fig4-4-states.svg:146: trailing whitespace.
++L 404.971654 150.292191 
+docs/thesis/course-design/figures/fig4-4-states.svg:151: trailing whitespace.
++    <path d="M 277.795276 167.185039 
+docs/thesis/course-design/figures/fig4-4-states.svg:152: trailing whitespace.
++Q 320.314961 167.185039 361.884317 167.185039 
+docs/thesis/course-design/figures/fig4-4-states.svg:154: trailing whitespace.
++    <path d="M 358.284317 165.385039 
+docs/thesis/course-design/figures/fig4-4-states.svg:155: trailing whitespace.
++L 361.884317 167.185039 
+docs/thesis/course-design/figures/fig4-4-states.svg:156: trailing whitespace.
++L 358.284317 168.985039 
+docs/thesis/course-design/figures/fig4-4-states.svg:161: trailing whitespace.
++    <path d="M 189.92126 28.051181 
+docs/thesis/course-design/figures/fig4-4-states.svg:162: trailing whitespace.
++L 7.086614 28.051181 
+docs/thesis/course-design/figures/fig4-4-states.svg:166: trailing whitespace.
++    <path d="M 7.086614 28.051181 
+docs/thesis/course-design/figures/fig4-4-states.svg:167: trailing whitespace.
++L 7.086614 167.185039 
+docs/thesis/course-design/figures/fig4-4-states.svg:171: trailing whitespace.
++    <path d="M 189.92126 97.61811 
+docs/thesis/course-design/figures/fig4-4-states.svg:172: trailing whitespace.
++L 60.944882 97.61811 
+docs/thesis/course-design/figures/fig4-4-states.svg:176: trailing whitespace.
++    <path d="M 277.795276 97.61811 
+docs/thesis/course-design/figures/fig4-4-states.svg:177: trailing whitespace.
++L 406.771654 97.61811 
+docs/thesis/course-design/figures/fig4-4-states.svg:200: trailing whitespace.
++     <path d="M 242.981647 68.437146 
+docs/thesis/course-design/figures/fig4-4-states.svg:201: trailing whitespace.
++L 264.419928 68.437146 
+docs/thesis/course-design/figures/fig4-4-states.svg:202: trailing whitespace.
++L 264.419928 57.232146 
+docs/thesis/course-design/figures/fig4-4-states.svg:203: trailing whitespace.
++L 242.981647 57.232146 
+docs/thesis/course-design/figures/fig4-4-states.svg:211: trailing whitespace.
++     <path d="M 239.408891 138.004075 
+docs/thesis/course-design/figures/fig4-4-states.svg:212: trailing whitespace.
++L 270.827329 138.004075 
+docs/thesis/course-design/figures/fig4-4-states.svg:213: trailing whitespace.
++L 270.827329 126.799075 
+docs/thesis/course-design/figures/fig4-4-states.svg:214: trailing whitespace.
++L 239.408891 126.799075 
+docs/thesis/course-design/figures/fig4-4-states.svg:222: trailing whitespace.
++     <path d="M 239.85748 207.571004 
+docs/thesis/course-design/figures/fig4-4-states.svg:223: trailing whitespace.
++L 281.717323 207.571004 
+docs/thesis/course-design/figures/fig4-4-states.svg:224: trailing whitespace.
++L 281.717323 196.366004 
+docs/thesis/course-design/figures/fig4-4-states.svg:225: trailing whitespace.
++L 239.85748 196.366004 
+docs/thesis/course-design/figures/fig4-4-states.svg:233: trailing whitespace.
++     <path d="M 60.749225 33.653681 
+docs/thesis/course-design/figures/fig4-4-states.svg:234: trailing whitespace.
++L 86.65235 33.653681 
+docs/thesis/course-design/figures/fig4-4-states.svg:235: trailing whitespace.
++L 86.65235 22.448681 
+docs/thesis/course-design/figures/fig4-4-states.svg:236: trailing whitespace.
++L 60.749225 22.448681 
+docs/thesis/course-design/figures/fig4-4-states.svg:244: trailing whitespace.
++     <path d="M 111.772847 103.22061 
+docs/thesis/course-design/figures/fig4-4-states.svg:245: trailing whitespace.
++L 137.675972 103.22061 
+docs/thesis/course-design/figures/fig4-4-states.svg:246: trailing whitespace.
++L 137.675972 92.01561 
+docs/thesis/course-design/figures/fig4-4-states.svg:247: trailing whitespace.
++L 111.772847 92.01561 
+docs/thesis/course-design/figures/fig4-4-states.svg:255: trailing whitespace.
++     <path d="M 134.450012 163.811161 
+docs/thesis/course-design/figures/fig4-4-states.svg:256: trailing whitespace.
++L 160.353137 163.811161 
+docs/thesis/course-design/figures/fig4-4-states.svg:257: trailing whitespace.
++L 160.353137 152.606161 
+docs/thesis/course-design/figures/fig4-4-states.svg:258: trailing whitespace.
++L 134.450012 152.606161 
+docs/thesis/course-design/figures/fig4-4-states.svg:266: trailing whitespace.
++     <path d="M 326.836772 103.22061 
+docs/thesis/course-design/figures/fig4-4-states.svg:267: trailing whitespace.
++L 364.816772 103.22061 
+docs/thesis/course-design/figures/fig4-4-states.svg:268: trailing whitespace.
++L 364.816772 92.01561 
+docs/thesis/course-design/figures/fig4-4-states.svg:269: trailing whitespace.
++L 326.836772 92.01561 
+docs/thesis/course-design/figures/fig4-4-states.svg:277: trailing whitespace.
++     <path d="M 301.324961 163.811161 
+docs/thesis/course-design/figures/fig4-4-states.svg:278: trailing whitespace.
++L 339.304961 163.811161 
+docs/thesis/course-design/figures/fig4-4-states.svg:279: trailing whitespace.
++L 339.304961 152.606161 
+docs/thesis/course-design/figures/fig4-4-states.svg:280: trailing whitespace.
++L 301.324961 152.606161 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:24: trailing whitespace.
++   <path d="M 0 232.440945 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:25: trailing whitespace.
++L 467.716535 232.440945 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:26: trailing whitespace.
++L 467.716535 0 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:27: trailing whitespace.
++L 0 0 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:33: trailing whitespace.
++    <path d="M 154.488189 42.519685 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:34: trailing whitespace.
++L 313.228346 42.519685 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:35: trailing whitespace.
++L 313.228346 14.173228 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:36: trailing whitespace.
++L 154.488189 14.173228 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:41: trailing whitespace.
++    <path d="M 154.488189 102.047244 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:42: trailing whitespace.
++L 313.228346 102.047244 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:43: trailing whitespace.
++L 313.228346 73.700787 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:44: trailing whitespace.
++L 154.488189 73.700787 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:49: trailing whitespace.
++    <path d="M 17.007874 170.07874 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:50: trailing whitespace.
++L 147.401575 170.07874 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:51: trailing whitespace.
++L 147.401575 131.811024 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:52: trailing whitespace.
++L 17.007874 131.811024 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:57: trailing whitespace.
++    <path d="M 170.07874 170.07874 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:58: trailing whitespace.
++L 300.472441 170.07874 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:59: trailing whitespace.
++L 300.472441 131.811024 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:60: trailing whitespace.
++L 170.07874 131.811024 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:65: trailing whitespace.
++    <path d="M 323.149606 170.07874 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:66: trailing whitespace.
++L 453.543307 170.07874 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:67: trailing whitespace.
++L 453.543307 131.811024 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:68: trailing whitespace.
++L 323.149606 131.811024 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:73: trailing whitespace.
++    <path d="M 154.488189 226.771654 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:74: trailing whitespace.
++L 313.228346 226.771654 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:75: trailing whitespace.
++L 313.228346 198.425197 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:76: trailing whitespace.
++L 154.488189 198.425197 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:81: trailing whitespace.
++    <path d="M 233.858268 42.519685 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:82: trailing whitespace.
++Q 233.858268 58.110236 233.858268 72.750459 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:84: trailing whitespace.
++    <path d="M 235.658268 69.150459 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:85: trailing whitespace.
++L 233.858268 72.750459 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:86: trailing whitespace.
++L 232.058268 69.150459 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:91: trailing whitespace.
++    <path d="M 82.204724 117.637795 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:92: trailing whitespace.
++Q 82.204724 124.724409 82.204724 130.860695 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:94: trailing whitespace.
++    <path d="M 84.004724 127.260695 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:95: trailing whitespace.
++L 82.204724 130.860695 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:96: trailing whitespace.
++L 80.404724 127.260695 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:101: trailing whitespace.
++    <path d="M 235.275591 117.637795 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:102: trailing whitespace.
++Q 235.275591 124.724409 235.275591 130.860695 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:104: trailing whitespace.
++    <path d="M 237.075591 127.260695 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:105: trailing whitespace.
++L 235.275591 130.860695 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:106: trailing whitespace.
++L 233.475591 127.260695 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:111: trailing whitespace.
++    <path d="M 388.346457 117.637795 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:112: trailing whitespace.
++Q 388.346457 124.724409 388.346457 130.860695 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:114: trailing whitespace.
++    <path d="M 390.146457 127.260695 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:115: trailing whitespace.
++L 388.346457 130.860695 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:116: trailing whitespace.
++L 386.546457 127.260695 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:121: trailing whitespace.
++    <path d="M 82.204724 212.598425 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:122: trailing whitespace.
++Q 118.346457 212.598425 153.53786 212.598425 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:124: trailing whitespace.
++    <path d="M 149.93786 210.798425 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:125: trailing whitespace.
++L 153.53786 212.598425 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:126: trailing whitespace.
++L 149.93786 214.398425 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:131: trailing whitespace.
++    <path d="M 388.346457 212.598425 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:132: trailing whitespace.
++Q 350.787402 212.598425 314.178675 212.598425 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:134: trailing whitespace.
++    <path d="M 317.778675 214.398425 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:135: trailing whitespace.
++L 314.178675 212.598425 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:136: trailing whitespace.
++L 317.778675 210.798425 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:141: trailing whitespace.
++    <path d="M 233.858268 102.047244 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:142: trailing whitespace.
++L 233.858268 117.637795 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:146: trailing whitespace.
++    <path d="M 233.858268 117.637795 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:147: trailing whitespace.
++L 82.204724 117.637795 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:151: trailing whitespace.
++    <path d="M 233.858268 102.047244 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:152: trailing whitespace.
++L 233.858268 117.637795 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:156: trailing whitespace.
++    <path d="M 233.858268 117.637795 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:157: trailing whitespace.
++L 235.275591 117.637795 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:161: trailing whitespace.
++    <path d="M 233.858268 102.047244 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:162: trailing whitespace.
++L 233.858268 117.637795 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:166: trailing whitespace.
++    <path d="M 233.858268 117.637795 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:167: trailing whitespace.
++L 388.346457 117.637795 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:171: trailing whitespace.
++    <path d="M 82.204724 170.07874 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:172: trailing whitespace.
++L 82.204724 212.598425 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:176: trailing whitespace.
++    <path d="M 388.346457 170.07874 
+docs/thesis/course-design/figures/fig5-1-freeze.svg:177: trailing whitespace.
++L 388.346457 212.598425 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:24: trailing whitespace.
++   <path d="M 0 362.834646 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:25: trailing whitespace.
++L 467.716535 362.834646 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:26: trailing whitespace.
++L 467.716535 0 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:27: trailing whitespace.
++L 0 0 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:33: trailing whitespace.
++    <path d="M 5.669291 42.519685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:34: trailing whitespace.
++L 102.047244 42.519685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:35: trailing whitespace.
++L 102.047244 14.173228 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:36: trailing whitespace.
++L 5.669291 14.173228 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:41: trailing whitespace.
++    <path d="M 123.307087 42.519685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:42: trailing whitespace.
++L 219.685039 42.519685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:43: trailing whitespace.
++L 219.685039 14.173228 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:44: trailing whitespace.
++L 123.307087 14.173228 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:49: trailing whitespace.
++    <path d="M 242.362205 42.519685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:50: trailing whitespace.
++L 338.740157 42.519685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:51: trailing whitespace.
++L 338.740157 14.173228 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:52: trailing whitespace.
++L 242.362205 14.173228 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:57: trailing whitespace.
++    <path d="M 362.834646 42.519685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:58: trailing whitespace.
++L 459.212598 42.519685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:59: trailing whitespace.
++L 459.212598 14.173228 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:60: trailing whitespace.
++L 362.834646 14.173228 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:65: trailing whitespace.
++    <path d="M 53.858268 65.19685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:66: trailing whitespace.
++Q 112.677165 65.19685 170.545734 65.19685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:68: trailing whitespace.
++    <path d="M 166.945734 63.39685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:69: trailing whitespace.
++L 170.545734 65.19685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:70: trailing whitespace.
++L 166.945734 66.99685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:75: trailing whitespace.
++    <path d="M 171.496063 102.047244 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:76: trailing whitespace.
++Q 112.677165 102.047244 54.808597 102.047244 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:78: trailing whitespace.
++    <path d="M 58.408597 103.847244 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:79: trailing whitespace.
++L 54.808597 102.047244 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:80: trailing whitespace.
++L 58.408597 100.247244 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:85: trailing whitespace.
++    <path d="M 53.858268 138.897638 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:86: trailing whitespace.
++Q 172.204724 138.897638 289.600852 138.897638 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:88: trailing whitespace.
++    <path d="M 286.000852 137.097638 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:89: trailing whitespace.
++L 289.600852 138.897638 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:90: trailing whitespace.
++L 286.000852 140.697638 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:95: trailing whitespace.
++    <path d="M 411.023622 175.748031 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:96: trailing whitespace.
++Q 350.787402 175.748031 291.50151 175.748031 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:98: trailing whitespace.
++    <path d="M 295.10151 177.548031 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:99: trailing whitespace.
++L 291.50151 175.748031 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:100: trailing whitespace.
++L 295.10151 173.948031 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:105: trailing whitespace.
++    <path d="M 411.023622 212.598425 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:106: trailing whitespace.
++Q 291.259843 212.598425 172.446392 212.598425 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:108: trailing whitespace.
++    <path d="M 176.046392 214.398425 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:109: trailing whitespace.
++L 172.446392 212.598425 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:110: trailing whitespace.
++L 176.046392 210.798425 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:115: trailing whitespace.
++    <path d="M 435.11811 256.535433 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:116: trailing whitespace.
++Q 423.070866 256.535433 411.973951 256.535433 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:118: trailing whitespace.
++    <path d="M 415.573951 258.335433 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:119: trailing whitespace.
++L 411.973951 256.535433 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:120: trailing whitespace.
++L 415.573951 254.735433 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:125: trailing whitespace.
++    <path d="M 411.023622 286.299213 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:126: trailing whitespace.
++Q 350.787402 286.299213 291.50151 286.299213 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:128: trailing whitespace.
++    <path d="M 295.10151 288.099213 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:129: trailing whitespace.
++L 291.50151 286.299213 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:130: trailing whitespace.
++L 295.10151 284.499213 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:135: trailing whitespace.
++    <path d="M 53.858268 323.149606 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:136: trailing whitespace.
++Q 112.677165 323.149606 170.545734 323.149606 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:138: trailing whitespace.
++    <path d="M 166.945734 321.349606 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:139: trailing whitespace.
++L 170.545734 323.149606 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:140: trailing whitespace.
++L 166.945734 324.949606 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:145: trailing whitespace.
++    <path d="M 53.858268 345.826772 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:146: trailing whitespace.
++L 53.858268 42.519685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:150: trailing whitespace.
++    <path d="M 171.496063 345.826772 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:151: trailing whitespace.
++L 171.496063 42.519685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:155: trailing whitespace.
++    <path d="M 290.551181 345.826772 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:156: trailing whitespace.
++L 290.551181 42.519685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:160: trailing whitespace.
++    <path d="M 411.023622 345.826772 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:161: trailing whitespace.
++L 411.023622 42.519685 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:165: trailing whitespace.
++    <path d="M 411.023622 242.362205 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:166: trailing whitespace.
++L 435.11811 242.362205 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:170: trailing whitespace.
++    <path d="M 435.11811 242.362205 
+docs/thesis/course-design/figures/fig5-2-sequence.svg:171: trailing whitespace.
++L 435.11811 256.535433 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:24: trailing whitespace.
++   <path d="M 0 328.818898 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:25: trailing whitespace.
++L 467.716535 328.818898 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:26: trailing whitespace.
++L 467.716535 0 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:27: trailing whitespace.
++L 0 0 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:33: trailing whitespace.
++    <path d="M 147.401575 48.188976 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:34: trailing whitespace.
++L 320.314961 48.188976 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:35: trailing whitespace.
++L 320.314961 19.84252 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:36: trailing whitespace.
++L 147.401575 19.84252 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:41: trailing whitespace.
++    <path d="M 147.401575 107.716535 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:42: trailing whitespace.
++L 320.314961 107.716535 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:43: trailing whitespace.
++L 320.314961 79.370079 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:44: trailing whitespace.
++L 147.401575 79.370079 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:49: trailing whitespace.
++    <path d="M 147.401575 167.244094 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:50: trailing whitespace.
++L 320.314961 167.244094 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:51: trailing whitespace.
++L 320.314961 138.897638 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:52: trailing whitespace.
++L 147.401575 138.897638 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:57: trailing whitespace.
++    <path d="M 233.858268 188.503937 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:58: trailing whitespace.
++L 297.637795 206.220472 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:59: trailing whitespace.
++L 233.858268 223.937008 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:60: trailing whitespace.
++L 170.07874 206.220472 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:65: trailing whitespace.
++    <path d="M 11.338583 221.102362 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:66: trailing whitespace.
++L 110.551181 221.102362 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:67: trailing whitespace.
++L 110.551181 189.92126 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:68: trailing whitespace.
++L 11.338583 189.92126 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:73: trailing whitespace.
++    <path d="M 147.401575 277.795276 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:74: trailing whitespace.
++L 320.314961 277.795276 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:75: trailing whitespace.
++L 320.314961 249.448819 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:76: trailing whitespace.
++L 147.401575 249.448819 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:81: trailing whitespace.
++    <path d="M 147.401575 325.984252 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:82: trailing whitespace.
++L 320.314961 325.984252 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:83: trailing whitespace.
++L 320.314961 297.637795 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:84: trailing whitespace.
++L 147.401575 297.637795 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:89: trailing whitespace.
++    <path d="M 233.858268 48.188976 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:90: trailing whitespace.
++Q 233.858268 63.779528 233.858268 78.41975 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:92: trailing whitespace.
++    <path d="M 235.658268 74.81975 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:93: trailing whitespace.
++L 233.858268 78.41975 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:94: trailing whitespace.
++L 232.058268 74.81975 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:99: trailing whitespace.
++    <path d="M 233.858268 107.716535 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:100: trailing whitespace.
++Q 233.858268 123.307087 233.858268 137.947309 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:102: trailing whitespace.
++    <path d="M 235.658268 134.347309 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:103: trailing whitespace.
++L 233.858268 137.947309 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:104: trailing whitespace.
++L 232.058268 134.347309 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:109: trailing whitespace.
++    <path d="M 233.858268 167.244094 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:110: trailing whitespace.
++Q 233.858268 177.874016 233.858268 187.553608 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:112: trailing whitespace.
++    <path d="M 235.658268 183.953608 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:113: trailing whitespace.
++L 233.858268 187.553608 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:114: trailing whitespace.
++L 232.058268 183.953608 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:119: trailing whitespace.
++    <path d="M 233.858268 277.795276 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:120: trailing whitespace.
++Q 233.858268 287.716535 233.858268 296.687466 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:122: trailing whitespace.
++    <path d="M 235.658268 293.087466 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:123: trailing whitespace.
++L 233.858268 296.687466 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:124: trailing whitespace.
++L 232.058268 293.087466 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:129: trailing whitespace.
++    <path d="M 170.07874 206.362205 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:130: trailing whitespace.
++Q 140.314961 206.362205 111.50151 206.362205 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:132: trailing whitespace.
++    <path d="M 115.10151 208.162205 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:133: trailing whitespace.
++L 111.50151 206.362205 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:134: trailing whitespace.
++L 115.10151 204.562205 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:139: trailing whitespace.
++    <path d="M 233.858268 223.937008 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:140: trailing whitespace.
++Q 233.858268 236.692913 233.858268 248.49849 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:142: trailing whitespace.
++    <path d="M 235.658268 244.89849 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:143: trailing whitespace.
++L 233.858268 248.49849 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:144: trailing whitespace.
++L 232.058268 244.89849 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:171: trailing whitespace.
++     <path d="M 133.407638 199.775728 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:172: trailing whitespace.
++L 144.387638 199.775728 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:173: trailing whitespace.
++L 144.387638 188.570728 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:174: trailing whitespace.
++L 133.407638 188.570728 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:182: trailing whitespace.
++     <path d="M 241.124173 240.878091 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:183: trailing whitespace.
++L 252.104173 240.878091 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:184: trailing whitespace.
++L 252.104173 229.673091 
+docs/thesis/course-design/figures/fig5-3-evaluation.svg:185: trailing whitespace.
++L 241.124173 229.673091 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:24: trailing whitespace.
++   <path d="M 0 252.283465 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:25: trailing whitespace.
++L 467.716535 252.283465 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:26: trailing whitespace.
++L 467.716535 0 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:27: trailing whitespace.
++L 0 0 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:33: trailing whitespace.
++    <path d="M 153.070866 42.519685 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:34: trailing whitespace.
++L 314.645669 42.519685 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:35: trailing whitespace.
++L 314.645669 14.173228 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:36: trailing whitespace.
++L 153.070866 14.173228 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:41: trailing whitespace.
++    <path d="M 153.070866 99.212598 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:42: trailing whitespace.
++L 314.645669 99.212598 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:43: trailing whitespace.
++L 314.645669 70.866142 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:44: trailing whitespace.
++L 153.070866 70.866142 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:49: trailing whitespace.
++    <path d="M 14.173228 170.07874 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:50: trailing whitespace.
++L 147.401575 170.07874 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:51: trailing whitespace.
++L 147.401575 133.228346 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:52: trailing whitespace.
++L 14.173228 133.228346 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:57: trailing whitespace.
++    <path d="M 167.244094 170.07874 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:58: trailing whitespace.
++L 300.472441 170.07874 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:59: trailing whitespace.
++L 300.472441 133.228346 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:60: trailing whitespace.
++L 167.244094 133.228346 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:65: trailing whitespace.
++    <path d="M 320.314961 170.07874 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:66: trailing whitespace.
++L 453.543307 170.07874 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:67: trailing whitespace.
++L 453.543307 133.228346 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:68: trailing whitespace.
++L 320.314961 133.228346 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:73: trailing whitespace.
++    <path d="M 153.070866 240.944882 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:74: trailing whitespace.
++L 314.645669 240.944882 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:75: trailing whitespace.
++L 314.645669 212.598425 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:76: trailing whitespace.
++L 153.070866 212.598425 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:81: trailing whitespace.
++    <path d="M 233.858268 42.519685 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:82: trailing whitespace.
++Q 233.858268 56.692913 233.858268 69.915813 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:84: trailing whitespace.
++    <path d="M 235.658268 66.315813 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:85: trailing whitespace.
++L 233.858268 69.915813 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:86: trailing whitespace.
++L 232.058268 66.315813 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:91: trailing whitespace.
++    <path d="M 80.787402 116.220472 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:92: trailing whitespace.
++Q 80.787402 124.724409 80.787402 132.278018 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:94: trailing whitespace.
++    <path d="M 82.587402 128.678018 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:95: trailing whitespace.
++L 80.787402 132.278018 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:96: trailing whitespace.
++L 78.987402 128.678018 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:101: trailing whitespace.
++    <path d="M 233.858268 116.220472 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:102: trailing whitespace.
++Q 233.858268 124.724409 233.858268 132.278018 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:104: trailing whitespace.
++    <path d="M 235.658268 128.678018 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:105: trailing whitespace.
++L 233.858268 132.278018 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:106: trailing whitespace.
++L 232.058268 128.678018 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:111: trailing whitespace.
++    <path d="M 386.929134 116.220472 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:112: trailing whitespace.
++Q 386.929134 124.724409 386.929134 132.278018 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:114: trailing whitespace.
++    <path d="M 388.729134 128.678018 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:115: trailing whitespace.
++L 386.929134 132.278018 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:116: trailing whitespace.
++L 385.129134 128.678018 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:121: trailing whitespace.
++    <path d="M 80.787402 226.771654 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:122: trailing whitespace.
++Q 116.929134 226.771654 152.120537 226.771654 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:124: trailing whitespace.
++    <path d="M 148.520537 224.971654 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:125: trailing whitespace.
++L 152.120537 226.771654 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:126: trailing whitespace.
++L 148.520537 228.571654 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:131: trailing whitespace.
++    <path d="M 386.929134 226.771654 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:132: trailing whitespace.
++Q 350.787402 226.771654 315.595998 226.771654 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:134: trailing whitespace.
++    <path d="M 319.195998 228.571654 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:135: trailing whitespace.
++L 315.595998 226.771654 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:136: trailing whitespace.
++L 319.195998 224.971654 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:141: trailing whitespace.
++    <path d="M 233.858268 170.07874 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:142: trailing whitespace.
++Q 233.858268 191.338583 233.858268 211.648096 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:144: trailing whitespace.
++    <path d="M 235.658268 208.048096 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:145: trailing whitespace.
++L 233.858268 211.648096 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:146: trailing whitespace.
++L 232.058268 208.048096 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:151: trailing whitespace.
++    <path d="M 233.858268 99.212598 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:152: trailing whitespace.
++L 233.858268 116.220472 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:156: trailing whitespace.
++    <path d="M 233.858268 116.220472 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:157: trailing whitespace.
++L 80.787402 116.220472 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:161: trailing whitespace.
++    <path d="M 233.858268 99.212598 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:162: trailing whitespace.
++L 233.858268 116.220472 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:166: trailing whitespace.
++    <path d="M 233.858268 116.220472 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:167: trailing whitespace.
++L 233.858268 116.220472 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:171: trailing whitespace.
++    <path d="M 233.858268 99.212598 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:172: trailing whitespace.
++L 233.858268 116.220472 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:176: trailing whitespace.
++    <path d="M 233.858268 116.220472 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:177: trailing whitespace.
++L 386.929134 116.220472 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:181: trailing whitespace.
++    <path d="M 80.787402 170.07874 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:182: trailing whitespace.
++L 80.787402 226.771654 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:186: trailing whitespace.
++    <path d="M 386.929134 170.07874 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:187: trailing whitespace.
++L 386.929134 226.771654 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:213: trailing whitespace.
++     <path d="M 240.62811 195.52376 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:214: trailing whitespace.
++L 269.60811 195.52376 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:215: trailing whitespace.
++L 269.60811 184.31876 
+docs/thesis/course-design/figures/fig5-4-recovery.svg:216: trailing whitespace.
++L 240.62811 184.31876 
+docs/thesis/course-design/figures/fig6-1-gas.svg:24: trailing whitespace.
++   <path d="M 0 252 
+docs/thesis/course-design/figures/fig6-1-gas.svg:25: trailing whitespace.
++L 468 252 
+docs/thesis/course-design/figures/fig6-1-gas.svg:26: trailing whitespace.
++L 468 0 
+docs/thesis/course-design/figures/fig6-1-gas.svg:27: trailing whitespace.
++L 0 0 
+docs/thesis/course-design/figures/fig6-1-gas.svg:33: trailing whitespace.
++    <path d="M 57.96 209.10875 
+docs/thesis/course-design/figures/fig6-1-gas.svg:34: trailing whitespace.
++L 457 209.10875 
+docs/thesis/course-design/figures/fig6-1-gas.svg:35: trailing whitespace.
++L 457 11 
+docs/thesis/course-design/figures/fig6-1-gas.svg:36: trailing whitespace.
++L 57.96 11 
+docs/thesis/course-design/figures/fig6-1-gas.svg:43: trailing whitespace.
++      <path d="M 57.96 209.10875 
+docs/thesis/course-design/figures/fig6-1-gas.svg:44: trailing whitespace.
++L 57.96 11 
+docs/thesis/course-design/figures/fig6-1-gas.svg:49: trailing whitespace.
++       <path id="ma667a82ba0" d="M 0 0 
+docs/thesis/course-design/figures/fig6-1-gas.svg:50: trailing whitespace.
++L 0 3.5 
+docs/thesis/course-design/figures/fig6-1-gas.svg:63: trailing whitespace.
++      <path d="M 103.049266 209.10875 
+docs/thesis/course-design/figures/fig6-1-gas.svg:64: trailing whitespace.
++L 103.049266 11 
+docs/thesis/course-design/figures/fig6-1-gas.svg:78: trailing whitespace.
++      <path d="M 148.138531 209.10875 
+docs/thesis/course-design/figures/fig6-1-gas.svg:79: trailing whitespace.
++L 148.138531 11 
+docs/thesis/course-design/figures/fig6-1-gas.svg:93: trailing whitespace.
++      <path d="M 193.227797 209.10875 
+docs/thesis/course-design/figures/fig6-1-gas.svg:94: trailing whitespace.
++L 193.227797 11 
+docs/thesis/course-design/figures/fig6-1-gas.svg:108: trailing whitespace.
++      <path d="M 238.317062 209.10875 
+docs/thesis/course-design/figures/fig6-1-gas.svg:109: trailing whitespace.
++L 238.317062 11 
+docs/thesis/course-design/figures/fig6-1-gas.svg:123: trailing whitespace.
++      <path d="M 283.406328 209.10875 
+docs/thesis/course-design/figures/fig6-1-gas.svg:124: trailing whitespace.
++L 283.406328 11 
+docs/thesis/course-design/figures/fig6-1-gas.svg:138: trailing whitespace.
++      <path d="M 328.495593 209.10875 
+docs/thesis/course-design/figures/fig6-1-gas.svg:139: trailing whitespace.
++L 328.495593 11 
+docs/thesis/course-design/figures/fig6-1-gas.svg:153: trailing whitespace.
++      <path d="M 373.584859 209.10875 
+docs/thesis/course-design/figures/fig6-1-gas.svg:154: trailing whitespace.
++L 373.584859 11 
+docs/thesis/course-design/figures/fig6-1-gas.svg:168: trailing whitespace.
++      <path d="M 418.674124 209.10875 
+docs/thesis/course-design/figures/fig6-1-gas.svg:169: trailing whitespace.
++L 418.674124 11 
+docs/thesis/course-design/figures/fig6-1-gas.svg:189: trailing whitespace.
++       <path id="m691979a4c0" d="M 0 0 
+docs/thesis/course-design/figures/fig6-1-gas.svg:190: trailing whitespace.
++L -3.5 0 
+docs/thesis/course-design/figures/fig6-1-gas.svg:253: trailing whitespace.
++    <path d="M 57.96 200.103807 
+docs/thesis/course-design/figures/fig6-1-gas.svg:254: trailing whitespace.
++L 243.802171 200.103807 
+docs/thesis/course-design/figures/fig6-1-gas.svg:255: trailing whitespace.
++L 243.802171 180.235249 
+docs/thesis/course-design/figures/fig6-1-gas.svg:256: trailing whitespace.
++L 57.96 180.235249 
+docs/thesis/course-design/figures/fig6-1-gas.svg:261: trailing whitespace.
++    <path d="M 57.96 168.057746 
+docs/thesis/course-design/figures/fig6-1-gas.svg:262: trailing whitespace.
++L 190.445789 168.057746 
+docs/thesis/course-design/figures/fig6-1-gas.svg:263: trailing whitespace.
++L 190.445789 148.189188 
+docs/thesis/course-design/figures/fig6-1-gas.svg:264: trailing whitespace.
++L 57.96 148.189188 
+docs/thesis/course-design/figures/fig6-1-gas.svg:269: trailing whitespace.
++    <path d="M 57.96 136.011685 
+docs/thesis/course-design/figures/fig6-1-gas.svg:270: trailing whitespace.
++L 229.31499 136.011685 
+docs/thesis/course-design/figures/fig6-1-gas.svg:271: trailing whitespace.
++L 229.31499 116.143127 
+docs/thesis/course-design/figures/fig6-1-gas.svg:272: trailing whitespace.
++L 57.96 116.143127 
+docs/thesis/course-design/figures/fig6-1-gas.svg:277: trailing whitespace.
++    <path d="M 57.96 103.965623 
+docs/thesis/course-design/figures/fig6-1-gas.svg:278: trailing whitespace.
++L 161.487208 103.965623 
+docs/thesis/course-design/figures/fig6-1-gas.svg:279: trailing whitespace.
++L 161.487208 84.097065 
+docs/thesis/course-design/figures/fig6-1-gas.svg:280: trailing whitespace.
++L 57.96 84.097065 
+docs/thesis/course-design/figures/fig6-1-gas.svg:285: trailing whitespace.
++    <path d="M 57.96 71.919562 
+docs/thesis/course-design/figures/fig6-1-gas.svg:286: trailing whitespace.
++L 182.963225 71.919562 
+docs/thesis/course-design/figures/fig6-1-gas.svg:287: trailing whitespace.
++L 182.963225 52.051004 
+docs/thesis/course-design/figures/fig6-1-gas.svg:288: trailing whitespace.
++L 57.96 52.051004 
+docs/thesis/course-design/figures/fig6-1-gas.svg:293: trailing whitespace.
++    <path d="M 57.96 39.873501 
+docs/thesis/course-design/figures/fig6-1-gas.svg:294: trailing whitespace.
++L 400.207816 39.873501 
+docs/thesis/course-design/figures/fig6-1-gas.svg:295: trailing whitespace.
++L 400.207816 20.004943 
+docs/thesis/course-design/figures/fig6-1-gas.svg:296: trailing whitespace.
++L 57.96 20.004943 
+docs/thesis/course-design/figures/fig6-1-gas.svg:301: trailing whitespace.
++    <path d="M 57.96 209.10875 
+docs/thesis/course-design/figures/fig6-1-gas.svg:302: trailing whitespace.
++L 57.96 11 
+docs/thesis/course-design/figures/fig6-1-gas.svg:306: trailing whitespace.
++    <path d="M 57.96 209.10875 
+docs/thesis/course-design/figures/fig6-1-gas.svg:307: trailing whitespace.
++L 457 209.10875 
+docs/thesis/course-design/figures/fig6-2-latency.svg:24: trailing whitespace.
++   <path d="M 0 273.6 
+docs/thesis/course-design/figures/fig6-2-latency.svg:25: trailing whitespace.
++L 468 273.6 
+docs/thesis/course-design/figures/fig6-2-latency.svg:26: trailing whitespace.
++L 468 0 
+docs/thesis/course-design/figures/fig6-2-latency.svg:27: trailing whitespace.
++L 0 0 
+docs/thesis/course-design/figures/fig6-2-latency.svg:33: trailing whitespace.
++    <path d="M 55.12 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:34: trailing whitespace.
++L 457 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:35: trailing whitespace.
++L 457 11 
+docs/thesis/course-design/figures/fig6-2-latency.svg:36: trailing whitespace.
++L 55.12 11 
+docs/thesis/course-design/figures/fig6-2-latency.svg:44: trailing whitespace.
++       <path id="m2afc5b33d9" d="M 0 0 
+docs/thesis/course-design/figures/fig6-2-latency.svg:45: trailing whitespace.
++L 0 3.5 
+docs/thesis/course-design/figures/fig6-2-latency.svg:90: trailing whitespace.
++      <path d="M 55.12 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:91: trailing whitespace.
++L 457 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:96: trailing whitespace.
++       <path id="mbbc945f659" d="M 0 0 
+docs/thesis/course-design/figures/fig6-2-latency.svg:97: trailing whitespace.
++L -3.5 0 
+docs/thesis/course-design/figures/fig6-2-latency.svg:110: trailing whitespace.
++      <path d="M 55.12 207.9968 
+docs/thesis/course-design/figures/fig6-2-latency.svg:111: trailing whitespace.
++L 457 207.9968 
+docs/thesis/course-design/figures/fig6-2-latency.svg:125: trailing whitespace.
++      <path d="M 55.12 170.4736 
+docs/thesis/course-design/figures/fig6-2-latency.svg:126: trailing whitespace.
++L 457 170.4736 
+docs/thesis/course-design/figures/fig6-2-latency.svg:140: trailing whitespace.
++      <path d="M 55.12 132.9504 
+docs/thesis/course-design/figures/fig6-2-latency.svg:141: trailing whitespace.
++L 457 132.9504 
+docs/thesis/course-design/figures/fig6-2-latency.svg:155: trailing whitespace.
++      <path d="M 55.12 95.4272 
+docs/thesis/course-design/figures/fig6-2-latency.svg:156: trailing whitespace.
++L 457 95.4272 
+docs/thesis/course-design/figures/fig6-2-latency.svg:170: trailing whitespace.
++      <path d="M 55.12 57.904 
+docs/thesis/course-design/figures/fig6-2-latency.svg:171: trailing whitespace.
++L 457 57.904 
+docs/thesis/course-design/figures/fig6-2-latency.svg:185: trailing whitespace.
++      <path d="M 55.12 20.3808 
+docs/thesis/course-design/figures/fig6-2-latency.svg:186: trailing whitespace.
++L 457 20.3808 
+docs/thesis/course-design/figures/fig6-2-latency.svg:203: trailing whitespace.
++    <path d="M 73.387273 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:204: trailing whitespace.
++L 105.505554 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:205: trailing whitespace.
++L 105.505554 200.415537 
+docs/thesis/course-design/figures/fig6-2-latency.svg:206: trailing whitespace.
++L 73.387273 200.415537 
+docs/thesis/course-design/figures/fig6-2-latency.svg:211: trailing whitespace.
++    <path d="M 173.756903 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:212: trailing whitespace.
++L 205.875185 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:213: trailing whitespace.
++L 205.875185 227.374818 
+docs/thesis/course-design/figures/fig6-2-latency.svg:214: trailing whitespace.
++L 173.756903 227.374818 
+docs/thesis/course-design/figures/fig6-2-latency.svg:219: trailing whitespace.
++    <path d="M 274.126533 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:220: trailing whitespace.
++L 306.244815 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:221: trailing whitespace.
++L 306.244815 199.58368 
+docs/thesis/course-design/figures/fig6-2-latency.svg:222: trailing whitespace.
++L 274.126533 199.58368 
+docs/thesis/course-design/figures/fig6-2-latency.svg:227: trailing whitespace.
++    <path d="M 374.496164 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:228: trailing whitespace.
++L 406.614446 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:229: trailing whitespace.
++L 406.614446 202.899642 
+docs/thesis/course-design/figures/fig6-2-latency.svg:230: trailing whitespace.
++L 374.496164 202.899642 
+docs/thesis/course-design/figures/fig6-2-latency.svg:235: trailing whitespace.
++    <path d="M 105.505554 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:236: trailing whitespace.
++L 137.623836 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:237: trailing whitespace.
++L 137.623836 172.667023 
+docs/thesis/course-design/figures/fig6-2-latency.svg:238: trailing whitespace.
++L 105.505554 172.667023 
+docs/thesis/course-design/figures/fig6-2-latency.svg:243: trailing whitespace.
++    <path d="M 205.875185 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:244: trailing whitespace.
++L 237.993467 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:245: trailing whitespace.
++L 237.993467 203.775683 
+docs/thesis/course-design/figures/fig6-2-latency.svg:246: trailing whitespace.
++L 205.875185 203.775683 
+docs/thesis/course-design/figures/fig6-2-latency.svg:251: trailing whitespace.
++    <path d="M 306.244815 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:252: trailing whitespace.
++L 338.363097 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:253: trailing whitespace.
++L 338.363097 123.822939 
+docs/thesis/course-design/figures/fig6-2-latency.svg:254: trailing whitespace.
++L 306.244815 123.822939 
+docs/thesis/course-design/figures/fig6-2-latency.svg:259: trailing whitespace.
++    <path d="M 406.614446 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:260: trailing whitespace.
++L 438.732727 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:261: trailing whitespace.
++L 438.732727 43.253115 
+docs/thesis/course-design/figures/fig6-2-latency.svg:262: trailing whitespace.
++L 406.614446 43.253115 
+docs/thesis/course-design/figures/fig6-2-latency.svg:267: trailing whitespace.
++    <path d="M 55.12 57.904 
+docs/thesis/course-design/figures/fig6-2-latency.svg:268: trailing whitespace.
++L 457 57.904 
+docs/thesis/course-design/figures/fig6-2-latency.svg:272: trailing whitespace.
++    <path d="M 55.12 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:273: trailing whitespace.
++L 55.12 11 
+docs/thesis/course-design/figures/fig6-2-latency.svg:277: trailing whitespace.
++    <path d="M 55.12 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:278: trailing whitespace.
++L 457 245.52 
+docs/thesis/course-design/figures/fig6-2-latency.svg:310: trailing whitespace.
++     <path d="M 63.22 26.263438 
+docs/thesis/course-design/figures/fig6-2-latency.svg:311: trailing whitespace.
++L 81.22 26.263438 
+docs/thesis/course-design/figures/fig6-2-latency.svg:312: trailing whitespace.
++L 81.22 19.963438 
+docs/thesis/course-design/figures/fig6-2-latency.svg:313: trailing whitespace.
++L 63.22 19.963438 
+docs/thesis/course-design/figures/fig6-2-latency.svg:321: trailing whitespace.
++     <path d="M 131.431563 26.263438 
+docs/thesis/course-design/figures/fig6-2-latency.svg:322: trailing whitespace.
++L 149.431563 26.263438 
+docs/thesis/course-design/figures/fig6-2-latency.svg:323: trailing whitespace.
++L 149.431563 19.963438 
+docs/thesis/course-design/figures/fig6-2-latency.svg:324: trailing whitespace.
++L 131.431563 19.963438 
+evidence/design-20261019-revision/checks/build-claude.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/design-20261019-revision/checks/build-claude.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/design-20261019-revision/checks/build-claude.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/design-20261019-revision/checks/build-claude.log:47: new blank line at EOF.
+evidence/design-20261019-revision/checks/build-delivery.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/design-20261019-revision/checks/build-delivery.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/design-20261019-revision/checks/build-delivery.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/design-20261019-revision/checks/build-delivery.log:47: new blank line at EOF.
+evidence/design-20261019-revision/checks/build-final.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/design-20261019-revision/checks/build-final.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/design-20261019-revision/checks/build-final.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/design-20261019-revision/checks/build-final.log:47: new blank line at EOF.
+evidence/design-20261019-revision/checks/build-verified.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/design-20261019-revision/checks/build-verified.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/design-20261019-revision/checks/build-verified.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/design-20261019-revision/checks/build-verified.log:47: new blank line at EOF.
+evidence/design-20261019-revision/checks/build.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/design-20261019-revision/checks/build.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/design-20261019-revision/checks/build.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/design-20261019-revision/checks/build.log:47: new blank line at EOF.
+evidence/design-20261019-revision/checks/lint-claude.log:15: new blank line at EOF.
+evidence/design-20261019-revision/checks/lint-final.log:15: new blank line at EOF.
+evidence/design-20261019-revision/checks/lint-verified.log:15: new blank line at EOF.
+evidence/design-20261019-revision/checks/lint.log:15: new blank line at EOF.
+evidence/design-20261019/checks/build-final.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/design-20261019/checks/build-final.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/design-20261019/checks/build-final.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/design-20261019/checks/build-final.log:47: new blank line at EOF.
+evidence/design-20261019/checks/build.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/design-20261019/checks/build.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/design-20261019/checks/build.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/design-20261019/checks/build.log:47: new blank line at EOF.
+evidence/design-20261019/checks/lint-final.log:15: new blank line at EOF.
+evidence/design-demo-20261020/build.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/design-demo-20261020/build.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/design-demo-20261020/build.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/design-demo-20261020/build.log:47: new blank line at EOF.
+evidence/design-demo-20261020/checks/archive-build.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/design-demo-20261020/checks/archive-build.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/design-demo-20261020/checks/archive-build.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/design-demo-20261020/checks/archive-build.log:47: new blank line at EOF.
+evidence/design-demo-20261020/checks/build-final.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/design-demo-20261020/checks/build-final.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/design-demo-20261020/checks/build-final.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/design-demo-20261020/checks/build-final.log:47: new blank line at EOF.
+evidence/design-demo-20261020/checks/build-release.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/design-demo-20261020/checks/build-release.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/design-demo-20261020/checks/build-release.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/design-demo-20261020/checks/build-release.log:47: new blank line at EOF.
+evidence/design-demo-20261020/checks/build.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/design-demo-20261020/checks/build.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/design-demo-20261020/checks/build.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/design-demo-20261020/checks/build.log:47: new blank line at EOF.
+evidence/design-demo-20261020/checks/lint-final.log:15: new blank line at EOF.
+evidence/design-demo-20261020/checks/lint.log:18: new blank line at EOF.
+evidence/design-google-20261020/change.patch:5: trailing whitespace.
++ 
+evidence/design-google-20261020/change.patch:23: trailing whitespace.
++ 
+evidence/design-google-20261020/change.patch:32: trailing whitespace.
++ 
+evidence/design-google-20261020/change.patch:52: trailing whitespace.
++ 
+evidence/design-google-20261020/change.patch:88: trailing whitespace.
++ 
+evidence/design-google-20261020/change.patch:150: trailing whitespace.
++ 
+evidence/design-google-20261020/change.patch:419: trailing whitespace.
++ 
+evidence/design-google-20261020/change.patch:509: trailing whitespace.
++ 
+evidence/design-google-20261020/change.patch:606: trailing whitespace.
++ 
+evidence/design-google-20261020/change.patch:616: trailing whitespace.
++ 
+evidence/design-google-20261020/checks/build-final.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/design-google-20261020/checks/build-final.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/design-google-20261020/checks/build-final.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/design-google-20261020/checks/build-final.log:47: new blank line at EOF.
+evidence/design-google-20261020/checks/build.log:14: space before tab in indent.
++  	- include was updated to add '.next-google/types/**/*.ts'
+evidence/design-google-20261020/checks/build.log:15: space before tab in indent.
++  	- include was updated to add '.next-google/dev/types/**/*.ts'
+evidence/design-google-20261020/checks/build.log:27: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/design-google-20261020/checks/build.log:28: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/design-google-20261020/checks/build.log:29: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/design-google-20261020/checks/build.log:54: new blank line at EOF.
+evidence/design-google-20261020/checks/lint-final.log:15: new blank line at EOF.
+evidence/design-google-20261020/checks/lint-verified.log:15: new blank line at EOF.
+evidence/footer-20261020/build.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/footer-20261020/build.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/footer-20261020/build.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/footer-20261020/build.log:47: new blank line at EOF.
+evidence/interactive-20261019/frontend-build-final.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/interactive-20261019/frontend-build-final.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/interactive-20261019/frontend-build-final.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/interactive-20261019/frontend-build-final.log:47: new blank line at EOF.
+evidence/interactive-20261019/frontend-build.log:14: space before tab in indent.
++  	- include was updated to add '.next-interactive/types/**/*.ts'
+evidence/interactive-20261019/frontend-build.log:15: space before tab in indent.
++  	- include was updated to add '.next-interactive/dev/types/**/*.ts'
+evidence/interactive-20261019/integration.log:20: trailing whitespace.
++  
+evidence/interactive-20261019/integration.log:37: trailing whitespace.
++    
+evidence/interactive-20261019/integration.log:46: trailing whitespace.
++    
+evidence/interactive-20261019/integration.log:54: trailing whitespace.
++      
+evidence/interactive-20261019/integration.log:73: trailing whitespace.
++        
+evidence/interactive-20261019/integration.log:76: trailing whitespace.
++        
+evidence/interactive-20261019/lint.log:15: new blank line at EOF.
+evidence/interactive-20261019/logging-build.log:4: new blank line at EOF.
+evidence/interactive-20261019/plugin-build.log:4: new blank line at EOF.
+evidence/interactive-20261019/regression.log:139: trailing whitespace.
++    
+evidence/interactive-20261019/regression.log:155: trailing whitespace.
++    
+evidence/oi-20261020/browser-resume.log:1: trailing whitespace.
++rejection alert: 
+evidence/oi-20261020/build-final.log:4: new blank line at EOF.
+evidence/oi-20261020/build.log:4: new blank line at EOF.
+evidence/oi-20261020/frontend-build-compact.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/oi-20261020/frontend-build-compact.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/oi-20261020/frontend-build-compact.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/oi-20261020/frontend-build-compact.log:47: new blank line at EOF.
+evidence/oi-20261020/frontend-build-final.log:14: space before tab in indent.
++  	- include was updated to add '.next-oi-final/types/**/*.ts'
+evidence/oi-20261020/frontend-build-final.log:15: space before tab in indent.
++  	- include was updated to add '.next-oi-final/dev/types/**/*.ts'
+evidence/oi-20261020/frontend-build-final.log:27: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/oi-20261020/frontend-build-final.log:28: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/oi-20261020/frontend-build-final.log:29: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/oi-20261020/frontend-build-final.log:54: new blank line at EOF.
+evidence/oi-20261020/frontend-build-release.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/oi-20261020/frontend-build-release.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/oi-20261020/frontend-build-release.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/oi-20261020/frontend-build-release.log:47: new blank line at EOF.
+evidence/oi-20261020/frontend-build.log:14: space before tab in indent.
++  	- include was updated to add '.next-oi/types/**/*.ts'
+evidence/oi-20261020/frontend-build.log:15: space before tab in indent.
++  	- include was updated to add '.next-oi/dev/types/**/*.ts'
+evidence/oi-20261020/frontend-build.log:27: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/oi-20261020/frontend-build.log:28: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/oi-20261020/frontend-build.log:29: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/oi-20261020/frontend-build.log:54: new blank line at EOF.
+evidence/oi-20261020/lint-compact.log:15: new blank line at EOF.
+evidence/oi-20261020/lint-final.log:15: new blank line at EOF.
+evidence/oi-20261020/lint-release.log:15: new blank line at EOF.
+evidence/oi-20261020/lint.log:18: new blank line at EOF.
+evidence/oi-20261020/plugin-build-final.log:4: new blank line at EOF.
+evidence/oi-20261020/services-start.log:3: trailing whitespace.
++ Container agentbounty-course-local-kubo-1 Starting 
+evidence/oi-20261020/services-start.log:4: trailing whitespace.
++ Container agentbounty-course-local-anvil-1 Starting 
+evidence/oi-20261020/services-start.log:5: trailing whitespace.
++ Container agentbounty-course-local-kubo-1 Started 
+evidence/oi-20261020/services-start.log:6: trailing whitespace.
++ Container agentbounty-course-local-anvil-1 Started 
+evidence/oi-20261020/services-start.log:7: trailing whitespace.
++ Container agentbounty-course-local-anvil-1 Waiting 
+evidence/oi-20261020/services-start.log:8: trailing whitespace.
++ Container agentbounty-course-local-kubo-1 Waiting 
+evidence/oi-20261020/services-start.log:9: trailing whitespace.
++ Container agentbounty-course-local-anvil-1 Healthy 
+evidence/oi-20261020/services-start.log:10: trailing whitespace.
++ Container agentbounty-course-local-kubo-1 Healthy 
+evidence/repository-sync-20261022/checks/frontend-build.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/repository-sync-20261022/checks/frontend-build.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/repository-sync-20261022/checks/frontend-build.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/repository-sync-20261022/checks/frontend-build.log:47: new blank line at EOF.
+evidence/repository-sync-20261022/checks/lint.log:16: new blank line at EOF.
+evidence/repository-sync-20261022/checks/plugin-build.log:4: new blank line at EOF.
+evidence/repository-sync-20261022/checks/relay-typecheck.log:4: new blank line at EOF.
+evidence/selftest-feedback-20261020/build.log:20: trailing whitespace.
++  Generating static pages using 15 workers (1/6) 
+evidence/selftest-feedback-20261020/build.log:21: trailing whitespace.
++  Generating static pages using 15 workers (2/6) 
+evidence/selftest-feedback-20261020/build.log:22: trailing whitespace.
++  Generating static pages using 15 workers (4/6) 
+evidence/selftest-feedback-20261020/build.log:47: new blank line at EOF.
+frontend/public/fonts/google/googlesans-OFL.txt:1: trailing whitespace.
++Copyright 2025 The Google Sans Project Authors (https://github.com/googlefonts/googlesans)
+frontend/public/fonts/google/googlesans-OFL.txt:2: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:3: trailing whitespace.
++This Font Software is licensed under the SIL Open Font License, Version 1.1.
+frontend/public/fonts/google/googlesans-OFL.txt:4: trailing whitespace.
++This license is copied below, and is also available with a FAQ at:
+frontend/public/fonts/google/googlesans-OFL.txt:5: trailing whitespace.
++https://openfontlicense.org
+frontend/public/fonts/google/googlesans-OFL.txt:6: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:7: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:8: trailing whitespace.
++-----------------------------------------------------------
+frontend/public/fonts/google/googlesans-OFL.txt:9: trailing whitespace.
++SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+frontend/public/fonts/google/googlesans-OFL.txt:10: trailing whitespace.
++-----------------------------------------------------------
+frontend/public/fonts/google/googlesans-OFL.txt:11: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:12: trailing whitespace.
++PREAMBLE
+frontend/public/fonts/google/googlesans-OFL.txt:13: trailing whitespace.
++The goals of the Open Font License (OFL) are to stimulate worldwide
+frontend/public/fonts/google/googlesans-OFL.txt:14: trailing whitespace.
++development of collaborative font projects, to support the font creation
+frontend/public/fonts/google/googlesans-OFL.txt:15: trailing whitespace.
++efforts of academic and linguistic communities, and to provide a free and
+frontend/public/fonts/google/googlesans-OFL.txt:16: trailing whitespace.
++open framework in which fonts may be shared and improved in partnership
+frontend/public/fonts/google/googlesans-OFL.txt:17: trailing whitespace.
++with others.
+frontend/public/fonts/google/googlesans-OFL.txt:18: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:19: trailing whitespace.
++The OFL allows the licensed fonts to be used, studied, modified and
+frontend/public/fonts/google/googlesans-OFL.txt:20: trailing whitespace.
++redistributed freely as long as they are not sold by themselves. The
+frontend/public/fonts/google/googlesans-OFL.txt:21: trailing whitespace.
++fonts, including any derivative works, can be bundled, embedded, 
+frontend/public/fonts/google/googlesans-OFL.txt:22: trailing whitespace.
++redistributed and/or sold with any software provided that any reserved
+frontend/public/fonts/google/googlesans-OFL.txt:23: trailing whitespace.
++names are not used by derivative works. The fonts and derivatives,
+frontend/public/fonts/google/googlesans-OFL.txt:24: trailing whitespace.
++however, cannot be released under any other type of license. The
+frontend/public/fonts/google/googlesans-OFL.txt:25: trailing whitespace.
++requirement for fonts to remain under this license does not apply
+frontend/public/fonts/google/googlesans-OFL.txt:26: trailing whitespace.
++to any document created using the fonts or their derivatives.
+frontend/public/fonts/google/googlesans-OFL.txt:27: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:28: trailing whitespace.
++DEFINITIONS
+frontend/public/fonts/google/googlesans-OFL.txt:29: trailing whitespace.
++"Font Software" refers to the set of files released by the Copyright
+frontend/public/fonts/google/googlesans-OFL.txt:30: trailing whitespace.
++Holder(s) under this license and clearly marked as such. This may
+frontend/public/fonts/google/googlesans-OFL.txt:31: trailing whitespace.
++include source files, build scripts and documentation.
+frontend/public/fonts/google/googlesans-OFL.txt:32: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:33: trailing whitespace.
++"Reserved Font Name" refers to any names specified as such after the
+frontend/public/fonts/google/googlesans-OFL.txt:34: trailing whitespace.
++copyright statement(s).
+frontend/public/fonts/google/googlesans-OFL.txt:35: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:36: trailing whitespace.
++"Original Version" refers to the collection of Font Software components as
+frontend/public/fonts/google/googlesans-OFL.txt:37: trailing whitespace.
++distributed by the Copyright Holder(s).
+frontend/public/fonts/google/googlesans-OFL.txt:38: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:39: trailing whitespace.
++"Modified Version" refers to any derivative made by adding to, deleting,
+frontend/public/fonts/google/googlesans-OFL.txt:40: trailing whitespace.
++or substituting -- in part or in whole -- any of the components of the
+frontend/public/fonts/google/googlesans-OFL.txt:41: trailing whitespace.
++Original Version, by changing formats or by porting the Font Software to a
+frontend/public/fonts/google/googlesans-OFL.txt:42: trailing whitespace.
++new environment.
+frontend/public/fonts/google/googlesans-OFL.txt:43: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:44: trailing whitespace.
++"Author" refers to any designer, engineer, programmer, technical
+frontend/public/fonts/google/googlesans-OFL.txt:45: trailing whitespace.
++writer or other person who contributed to the Font Software.
+frontend/public/fonts/google/googlesans-OFL.txt:46: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:47: trailing whitespace.
++PERMISSION & CONDITIONS
+frontend/public/fonts/google/googlesans-OFL.txt:48: trailing whitespace.
++Permission is hereby granted, free of charge, to any person obtaining
+frontend/public/fonts/google/googlesans-OFL.txt:49: trailing whitespace.
++a copy of the Font Software, to use, study, copy, merge, embed, modify,
+frontend/public/fonts/google/googlesans-OFL.txt:50: trailing whitespace.
++redistribute, and sell modified and unmodified copies of the Font
+frontend/public/fonts/google/googlesans-OFL.txt:51: trailing whitespace.
++Software, subject to the following conditions:
+frontend/public/fonts/google/googlesans-OFL.txt:52: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:53: trailing whitespace.
++1) Neither the Font Software nor any of its individual components,
+frontend/public/fonts/google/googlesans-OFL.txt:54: trailing whitespace.
++in Original or Modified Versions, may be sold by itself.
+frontend/public/fonts/google/googlesans-OFL.txt:55: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:56: trailing whitespace.
++2) Original or Modified Versions of the Font Software may be bundled,
+frontend/public/fonts/google/googlesans-OFL.txt:57: trailing whitespace.
++redistributed and/or sold with any software, provided that each copy
+frontend/public/fonts/google/googlesans-OFL.txt:58: trailing whitespace.
++contains the above copyright notice and this license. These can be
+frontend/public/fonts/google/googlesans-OFL.txt:59: trailing whitespace.
++included either as stand-alone text files, human-readable headers or
+frontend/public/fonts/google/googlesans-OFL.txt:60: trailing whitespace.
++in the appropriate machine-readable metadata fields within text or
+frontend/public/fonts/google/googlesans-OFL.txt:61: trailing whitespace.
++binary files as long as those fields can be easily viewed by the user.
+frontend/public/fonts/google/googlesans-OFL.txt:62: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:63: trailing whitespace.
++3) No Modified Version of the Font Software may use the Reserved Font
+frontend/public/fonts/google/googlesans-OFL.txt:64: trailing whitespace.
++Name(s) unless explicit written permission is granted by the corresponding
+frontend/public/fonts/google/googlesans-OFL.txt:65: trailing whitespace.
++Copyright Holder. This restriction only applies to the primary font name as
+frontend/public/fonts/google/googlesans-OFL.txt:66: trailing whitespace.
++presented to the users.
+frontend/public/fonts/google/googlesans-OFL.txt:67: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:68: trailing whitespace.
++4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+frontend/public/fonts/google/googlesans-OFL.txt:69: trailing whitespace.
++Software shall not be used to promote, endorse or advertise any
+frontend/public/fonts/google/googlesans-OFL.txt:70: trailing whitespace.
++Modified Version, except to acknowledge the contribution(s) of the
+frontend/public/fonts/google/googlesans-OFL.txt:71: trailing whitespace.
++Copyright Holder(s) and the Author(s) or with their explicit written
+frontend/public/fonts/google/googlesans-OFL.txt:72: trailing whitespace.
++permission.
+frontend/public/fonts/google/googlesans-OFL.txt:73: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:74: trailing whitespace.
++5) The Font Software, modified or unmodified, in part or in whole,
+frontend/public/fonts/google/googlesans-OFL.txt:75: trailing whitespace.
++must be distributed entirely under this license, and must not be
+frontend/public/fonts/google/googlesans-OFL.txt:76: trailing whitespace.
++distributed under any other license. The requirement for fonts to
+frontend/public/fonts/google/googlesans-OFL.txt:77: trailing whitespace.
++remain under this license does not apply to any document created
+frontend/public/fonts/google/googlesans-OFL.txt:78: trailing whitespace.
++using the Font Software.
+frontend/public/fonts/google/googlesans-OFL.txt:79: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:80: trailing whitespace.
++TERMINATION
+frontend/public/fonts/google/googlesans-OFL.txt:81: trailing whitespace.
++This license becomes null and void if any of the above conditions are
+frontend/public/fonts/google/googlesans-OFL.txt:82: trailing whitespace.
++not met.
+frontend/public/fonts/google/googlesans-OFL.txt:83: trailing whitespace.
++
+frontend/public/fonts/google/googlesans-OFL.txt:84: trailing whitespace.
++DISCLAIMER
+frontend/public/fonts/google/googlesans-OFL.txt:85: trailing whitespace.
++THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+frontend/public/fonts/google/googlesans-OFL.txt:86: trailing whitespace.
++EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+frontend/public/fonts/google/googlesans-OFL.txt:87: trailing whitespace.
++MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+frontend/public/fonts/google/googlesans-OFL.txt:88: trailing whitespace.
++OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+frontend/public/fonts/google/googlesans-OFL.txt:89: trailing whitespace.
++COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+frontend/public/fonts/google/googlesans-OFL.txt:90: trailing whitespace.
++INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+frontend/public/fonts/google/googlesans-OFL.txt:91: trailing whitespace.
++DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+frontend/public/fonts/google/googlesans-OFL.txt:92: trailing whitespace.
++FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+frontend/public/fonts/google/googlesans-OFL.txt:93: trailing whitespace.
++OTHER DEALINGS IN THE FONT SOFTWARE.
+frontend/public/fonts/google/googlesanscode-OFL.txt:21: trailing whitespace.
++fonts, including any derivative works, can be bundled, embedded, 
+frontend/public/fonts/google/notosanssc-OFL.txt:21: trailing whitespace.
++fonts, including any derivative works, can be bundled, embedded, 

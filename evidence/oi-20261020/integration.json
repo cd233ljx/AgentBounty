@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "scenario": "pass",
+      "jobId": "60",
+      "runId": "bbaa46d3-a0b9-48ea-8406-0d2a6d262d45",
+      "templateId": "custom-a33f96ec-bb9a-4bd6-baf8-6559ccd913a9"
+    },
+    {
+      "scenario": "fail",
+      "jobId": "61",
+      "runId": "488819be-b3b6-4d64-b30b-4c76f8f7d625",
+      "templateId": "custom-362e7016-3a37-42e7-8ad5-385b4e7df1f4"
+    }
+  ],
+  "checks": [
+    "Client custom task freeze",
+    "Hidden cases not in preparation response",
+    "Client submission forbidden",
+    "Stale preview rejected",
+    "Public tests do not submit",
+    "Frozen version survives edit and retry",
+    "Provider signs real submit",
+    "Watcher automatic pass/payment and fail/refund",
+    "Evidence verified"
+  ],
+  "provenance": "Deterministic test candidates; no model invoked; Node wallets, browser tested separately"
+}

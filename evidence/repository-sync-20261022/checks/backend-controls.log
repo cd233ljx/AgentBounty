@@ -1,0 +1,304 @@
+TAP version 13
+# Subtest: strict stream parsing binds final source and real usage without trusting advertised tools
+ok 1 - strict stream parsing binds final source and real usage without trusting advertised tools
+  ---
+  duration_ms: 2.103838
+  type: 'test'
+  ...
+# Subtest: tool steps, incomplete/error results, extra keys, wrong conversation and duplicate results are rejected
+ok 2 - tool steps, incomplete/error results, extra keys, wrong conversation and duplicate results are rejected
+  ---
+  duration_ms: 1.048811
+  type: 'test'
+  ...
+# Subtest: generation environment drops role/model secrets and project Wrangler configuration
+ok 3 - generation environment drops role/model secrets and project Wrangler configuration
+  ---
+  duration_ms: 0.264141
+  type: 'test'
+  ...
+# Subtest: repair prompt contains only explicitly provided public inputs and names one allowed file
+ok 4 - repair prompt contains only explicitly provided public inputs and names one allowed file
+  ---
+  duration_ms: 1.755608
+  type: 'test'
+  ...
+# Subtest: actual child process capture enforces exit status, an empty workspace and no secret env
+ok 5 - actual child process capture enforces exit status, an empty workspace and no secret env
+  ---
+  duration_ms: 118.147922
+  type: 'test'
+  ...
+# Subtest: watchdog kills a stalled CLI and response-size limits stop runaway output
+ok 6 - watchdog kills a stalled CLI and response-size limits stop runaway output
+  ---
+  duration_ms: 151.339851
+  type: 'test'
+  ...
+# Subtest: a tool event terminates the CLI while preserving the received evidence
+ok 7 - a tool event terminates the CLI while preserving the received evidence
+  ---
+  duration_ms: 41.899988
+  type: 'test'
+  ...
+# Subtest: custom input is JSON-only, bounded and requires expected outputs
+ok 8 - custom input is JSON-only, bounded and requires expected outputs
+  ---
+  duration_ms: 18.572272
+  type: 'test'
+  ...
+# Subtest: custom storage cannot traverse to another directory
+ok 9 - custom storage cannot traverse to another directory
+  ---
+  duration_ms: 0.650574
+  type: 'test'
+  ...
+# Subtest: one job is attributed to its actual token transfers and clears only its own liability
+ok 10 - one job is attributed to its actual token transfers and clears only its own liability
+  ---
+  duration_ms: 19.5474
+  type: 'test'
+  ...
+# Subtest: another funded job stays in the real balance window without invalidating this settlement
+ok 11 - another funded job stays in the real balance window without invalidating this settlement
+  ---
+  duration_ms: 1.775442
+  type: 'test'
+  ...
+# Subtest: other completed jobs in the window do not become this job provider or evaluator income
+ok 12 - other completed jobs in the window do not become this job provider or evaluator income
+  ---
+  duration_ms: 1.405492
+  type: 'test'
+  ...
+# Subtest: funded rejection attributes a full refund even when another job pays out in the same window
+ok 13 - funded rejection attributes a full refund even when another job pays out in the same window
+  ---
+  duration_ms: 1.648611
+  type: 'test'
+  ...
+# Subtest: job scope, actual token address, transfer recipients and quantities are required
+ok 14 - job scope, actual token address, transfer recipients and quantities are required
+  ---
+  duration_ms: 8.198005
+  type: 'test'
+  ...
+# Subtest: zero fees follow the actual contract conditional transfers and integer payout formula
+ok 15 - zero fees follow the actual contract conditional transfers and integer payout formula
+  ---
+  duration_ms: 1.556629
+  type: 'test'
+  ...
+# Subtest: verification CLI accepts legacy targets and explicit modes while rejecting ambiguous arguments
+ok 16 - verification CLI accepts legacy targets and explicit modes while rejecting ambiguous arguments
+  ---
+  duration_ms: 2.910647
+  type: 'test'
+  ...
+# Subtest: verification CLI rejects an explicit UUID mode mismatch before contacting chain or Kubo
+ok 17 - verification CLI rejects an explicit UUID mode mismatch before contacting chain or Kubo
+  ---
+  duration_ms: 438.650986
+  type: 'test'
+  ...
+# Subtest: controlled run loader finds both modes and rejects path traversal and duplicate identities
+ok 18 - controlled run loader finds both modes and rejects path traversal and duplicate identities
+  ---
+  duration_ms: 15.126778
+  type: 'test'
+  ...
+# Subtest: controlled run loader rejects live claims under the scripted root and symlinked evidence
+ok 19 - controlled run loader rejects live claims under the scripted root and symlinked evidence
+  ---
+  duration_ms: 7.161625
+  type: 'test'
+  ...
+# Subtest: live evidence checks reject invented calls, changed request bytes and redirected response files
+ok 20 - live evidence checks reject invented calls, changed request bytes and redirected response files
+  ---
+  duration_ms: 17.817494
+  type: 'test'
+  ...
+# Subtest: live candidate and final execution remain bound to the parsed CLI response
+ok 21 - live candidate and final execution remain bound to the parsed CLI response
+  ---
+  duration_ms: 79.977754
+  type: 'test'
+  ...
+# Subtest: canonical JSON binds key order consistently and rejects non-JSON primitives
+ok 22 - canonical JSON binds key order consistently and rejects non-JSON primitives
+  ---
+  duration_ms: 4.328851
+  type: 'test'
+  ...
+# Subtest: EIP-191 message freezes all scope fields and durable nonces survive restart
+ok 23 - EIP-191 message freezes all scope fields and durable nonces survive restart
+  ---
+  duration_ms: 20.240857
+  type: 'test'
+  ...
+# Subtest: changed request body, action, job, role and signer fail before consuming nonce
+ok 24 - changed request body, action, job, role and signer fail before consuming nonce
+  ---
+  duration_ms: 30.786866
+  type: 'test'
+  ...
+# Subtest: same requestId cannot be rebound and parallel consumption admits only one action
+ok 25 - same requestId cannot be rebound and parallel consumption admits only one action
+  ---
+  duration_ms: 21.217102
+  type: 'test'
+  ...
+# Subtest: done response is replayed after restart and expiry without a new nonce or work
+ok 26 - done response is replayed after restart and expiry without a new nonce or work
+  ---
+  duration_ms: 22.904476
+  type: 'test'
+  ...
+# Subtest: unused expired challenge rejects old signature and obtains a fresh monotonic nonce
+ok 27 - unused expired challenge rejects old signature and obtains a fresh monotonic nonce
+  ---
+  duration_ms: 9.786342
+  type: 'test'
+  ...
+# Subtest: pending run acceptance recovers original result without rerunning the action
+ok 28 - pending run acceptance recovers original result without rerunning the action
+  ---
+  duration_ms: 20.515404
+  type: 'test'
+  ...
+# Subtest: pending unknown request remains blocked and modified deployment rejects old authorization
+ok 29 - pending unknown request remains blocked and modified deployment rejects old authorization
+  ---
+  duration_ms: 15.0642
+  type: 'test'
+  ...
+# Subtest: unavailable private execution is preserved; successful retry is reused and tampering blocks recovery
+ok 30 - unavailable private execution is preserved; successful retry is reused and tampering blocks recovery
+  ---
+  duration_ms: 21.488996
+  type: 'test'
+  ...
+# Subtest: compiled ABI log decode deduplicates transaction/logIndex and preserves job scope
+ok 31 - compiled ABI log decode deduplicates transaction/logIndex and preserves job scope
+  ---
+  duration_ms: 46.592084
+  type: 'test'
+  ...
+# Subtest: checkpoint persistence avoids replay after restart and follows only new blocks
+ok 32 - checkpoint persistence avoids replay after restart and follows only new blocks
+  ---
+  duration_ms: 18.628494
+  type: 'test'
+  ...
+# Subtest: canonical hash replacement rebuilds stale chain facts and emits reset even for a job filter
+ok 33 - canonical hash replacement rebuilds stale chain facts and emits reset even for a job filter
+  ---
+  duration_ms: 25.046028
+  type: 'test'
+  ...
+# Subtest: head rewind rebuilds from deployment and keeps cursor monotonic
+ok 34 - head rewind rebuilds from deployment and keeps cursor monotonic
+  ---
+  duration_ms: 8.444196
+  type: 'test'
+  ...
+# Subtest: signed notices are idempotent and cannot masquerade as RPC chain events
+ok 35 - signed notices are idempotent and cannot masquerade as RPC chain events
+  ---
+  duration_ms: 14.45141
+  type: 'test'
+  ...
+# Subtest: invalid cursors, limits and job filters fail before any RPC access
+ok 36 - invalid cursors, limits and job filters fail before any RPC access
+  ---
+  duration_ms: 6.962088
+  type: 'test'
+  ...
+# Subtest: replaced sampled head never commits an inconsistent checkpoint
+ok 37 - replaced sampled head never commits an inconsistent checkpoint
+  ---
+  duration_ms: 8.653581
+  type: 'test'
+  ...
+# Subtest: indexes cannot be reused with a different deployment
+ok 38 - indexes cannot be reused with a different deployment
+  ---
+  duration_ms: 6.340777
+  type: 'test'
+  ...
+# Subtest: atomic journal replacement preserves complete bigint values with private permissions
+ok 39 - atomic journal replacement preserves complete bigint values with private permissions
+  ---
+  duration_ms: 9.107831
+  type: 'test'
+  ...
+# Subtest: an active process owns the scope until explicitly released
+ok 40 - an active process owns the scope until explicitly released
+  ---
+  duration_ms: 4.59802
+  type: 'test'
+  ...
+# Subtest: a dead owner permits a new scope mutex while preserving its transaction journal
+ok 41 - a dead owner permits a new scope mutex while preserving its transaction journal
+  ---
+  duration_ms: 4.431937
+  type: 'test'
+  ...
+# Subtest: an unreadable owner is not silently treated as a stale mutex
+ok 42 - an unreadable owner is not silently treated as a stale mutex
+  ---
+  duration_ms: 2.218378
+  type: 'test'
+  ...
+# Subtest: role tool union covers required tools and interactive tools without exposing evaluator decisions to Provider
+ok 43 - role tool union covers required tools and interactive tools without exposing evaluator decisions to Provider
+  ---
+  duration_ms: 1.270279
+  type: 'test'
+  ...
+# Subtest: real SDK stdio initialization, tool enumeration, read-only call and role denial
+ok 44 - real SDK stdio initialization, tool enumeration, read-only call and role denial # SKIP
+  ---
+  duration_ms: 0.176001
+  type: 'test'
+  ...
+# Subtest: per-run control serializes concurrent launch/cancel metadata actions and releases after errors
+ok 45 - per-run control serializes concurrent launch/cancel metadata actions and releases after errors
+  ---
+  duration_ms: 50.81268
+  type: 'test'
+  ...
+# Subtest: HTTP public run keeps navigation/recovery metadata and strips private journal and model invocation files
+ok 46 - HTTP public run keeps navigation/recovery metadata and strips private journal and model invocation files
+  ---
+  duration_ms: 2.822228
+  type: 'test'
+  ...
+# Subtest: HTTP errors disclose structured safe errors without original exception paths or schema values
+ok 47 - HTTP errors disclose structured safe errors without original exception paths or schema values
+  ---
+  duration_ms: 3.101316
+  type: 'test'
+  ...
+# Subtest: bounded storage response checks stream bytes and rejects oversized or empty bodies
+ok 48 - bounded storage response checks stream bytes and rejects oversized or empty bodies
+  ---
+  duration_ms: 5.868578
+  type: 'test'
+  ...
+# Subtest: template catalog describes only actual frozen templates
+ok 49 - template catalog describes only actual frozen templates
+  ---
+  duration_ms: 0.296478
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 1298.147825

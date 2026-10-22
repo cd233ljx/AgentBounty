@@ -1,0 +1,18 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "npm",
+    "--prefix",
+    "relay",
+    "run",
+    "typecheck"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-22T07:40:18.598041+00:00",
+  "finishedAt": "2026-10-22T07:40:23.886493+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/repository-sync-20261022/checks/relay-typecheck.log",
+  "logSha256": "c96436972ea98acdd4f3fb1515852871715598f1752cd74dd6b883cae02a4117",
+  "environment": {}
+}

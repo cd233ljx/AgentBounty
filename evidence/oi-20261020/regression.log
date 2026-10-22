@@ -1,0 +1,280 @@
+TAP version 13
+# Subtest: verification CLI accepts legacy targets and explicit modes while rejecting ambiguous arguments
+ok 1 - verification CLI accepts legacy targets and explicit modes while rejecting ambiguous arguments
+  ---
+  duration_ms: 3.254342
+  type: 'test'
+  ...
+# Subtest: verification CLI rejects an explicit UUID mode mismatch before contacting chain or Kubo
+ok 2 - verification CLI rejects an explicit UUID mode mismatch before contacting chain or Kubo
+  ---
+  duration_ms: 408.295334
+  type: 'test'
+  ...
+# Subtest: controlled run loader finds both modes and rejects path traversal and duplicate identities
+ok 3 - controlled run loader finds both modes and rejects path traversal and duplicate identities
+  ---
+  duration_ms: 7.928426
+  type: 'test'
+  ...
+# Subtest: controlled run loader rejects live claims under the scripted root and symlinked evidence
+ok 4 - controlled run loader rejects live claims under the scripted root and symlinked evidence
+  ---
+  duration_ms: 3.258882
+  type: 'test'
+  ...
+# Subtest: live evidence checks reject invented calls, changed request bytes and redirected response files
+ok 5 - live evidence checks reject invented calls, changed request bytes and redirected response files
+  ---
+  duration_ms: 9.54994
+  type: 'test'
+  ...
+# Subtest: live candidate and final execution remain bound to the parsed CLI response
+ok 6 - live candidate and final execution remain bound to the parsed CLI response
+  ---
+  duration_ms: 72.007871
+  type: 'test'
+  ...
+# Subtest: canonical JSON binds key order consistently and rejects non-JSON primitives
+ok 7 - canonical JSON binds key order consistently and rejects non-JSON primitives
+  ---
+  duration_ms: 3.552007
+  type: 'test'
+  ...
+# Subtest: EIP-191 message freezes all scope fields and durable nonces survive restart
+ok 8 - EIP-191 message freezes all scope fields and durable nonces survive restart
+  ---
+  duration_ms: 23.637002
+  type: 'test'
+  ...
+# Subtest: changed request body, action, job, role and signer fail before consuming nonce
+ok 9 - changed request body, action, job, role and signer fail before consuming nonce
+  ---
+  duration_ms: 30.116423
+  type: 'test'
+  ...
+# Subtest: same requestId cannot be rebound and parallel consumption admits only one action
+ok 10 - same requestId cannot be rebound and parallel consumption admits only one action
+  ---
+  duration_ms: 13.077293
+  type: 'test'
+  ...
+# Subtest: done response is replayed after restart and expiry without a new nonce or work
+ok 11 - done response is replayed after restart and expiry without a new nonce or work
+  ---
+  duration_ms: 22.785562
+  type: 'test'
+  ...
+# Subtest: unused expired challenge rejects old signature and obtains a fresh monotonic nonce
+ok 12 - unused expired challenge rejects old signature and obtains a fresh monotonic nonce
+  ---
+  duration_ms: 19.866112
+  type: 'test'
+  ...
+# Subtest: pending run acceptance recovers original result without rerunning the action
+ok 13 - pending run acceptance recovers original result without rerunning the action
+  ---
+  duration_ms: 21.109852
+  type: 'test'
+  ...
+# Subtest: pending unknown request remains blocked and modified deployment rejects old authorization
+ok 14 - pending unknown request remains blocked and modified deployment rejects old authorization
+  ---
+  duration_ms: 17.301176
+  type: 'test'
+  ...
+# Subtest: unavailable private execution is preserved; successful retry is reused and tampering blocks recovery
+ok 15 - unavailable private execution is preserved; successful retry is reused and tampering blocks recovery
+  ---
+  duration_ms: 17.788601
+  type: 'test'
+  ...
+# Subtest: compiled ABI log decode deduplicates transaction/logIndex and preserves job scope
+ok 16 - compiled ABI log decode deduplicates transaction/logIndex and preserves job scope
+  ---
+  duration_ms: 41.906254
+  type: 'test'
+  ...
+# Subtest: checkpoint persistence avoids replay after restart and follows only new blocks
+ok 17 - checkpoint persistence avoids replay after restart and follows only new blocks
+  ---
+  duration_ms: 10.687799
+  type: 'test'
+  ...
+# Subtest: canonical hash replacement rebuilds stale chain facts and emits reset even for a job filter
+ok 18 - canonical hash replacement rebuilds stale chain facts and emits reset even for a job filter
+  ---
+  duration_ms: 13.934668
+  type: 'test'
+  ...
+# Subtest: head rewind rebuilds from deployment and keeps cursor monotonic
+ok 19 - head rewind rebuilds from deployment and keeps cursor monotonic
+  ---
+  duration_ms: 12.536928
+  type: 'test'
+  ...
+# Subtest: signed notices are idempotent and cannot masquerade as RPC chain events
+ok 20 - signed notices are idempotent and cannot masquerade as RPC chain events
+  ---
+  duration_ms: 6.624622
+  type: 'test'
+  ...
+# Subtest: invalid cursors, limits and job filters fail before any RPC access
+ok 21 - invalid cursors, limits and job filters fail before any RPC access
+  ---
+  duration_ms: 4.208379
+  type: 'test'
+  ...
+# Subtest: replaced sampled head never commits an inconsistent checkpoint
+ok 22 - replaced sampled head never commits an inconsistent checkpoint
+  ---
+  duration_ms: 7.25606
+  type: 'test'
+  ...
+# Subtest: indexes cannot be reused with a different deployment
+ok 23 - indexes cannot be reused with a different deployment
+  ---
+  duration_ms: 4.195109
+  type: 'test'
+  ...
+# Subtest: atomic journal replacement preserves complete bigint values with private permissions
+ok 24 - atomic journal replacement preserves complete bigint values with private permissions
+  ---
+  duration_ms: 9.720703
+  type: 'test'
+  ...
+# Subtest: an active process owns the scope until explicitly released
+ok 25 - an active process owns the scope until explicitly released
+  ---
+  duration_ms: 5.900433
+  type: 'test'
+  ...
+# Subtest: a dead owner permits a new scope mutex while preserving its transaction journal
+ok 26 - a dead owner permits a new scope mutex while preserving its transaction journal
+  ---
+  duration_ms: 5.637898
+  type: 'test'
+  ...
+# Subtest: an unreadable owner is not silently treated as a stale mutex
+ok 27 - an unreadable owner is not silently treated as a stale mutex
+  ---
+  duration_ms: 2.680453
+  type: 'test'
+  ...
+# Subtest: role tool union covers required tools and interactive tools without exposing evaluator decisions to Provider
+ok 28 - role tool union covers required tools and interactive tools without exposing evaluator decisions to Provider
+  ---
+  duration_ms: 1.551114
+  type: 'test'
+  ...
+# Subtest: real SDK stdio initialization, tool enumeration, read-only call and role denial
+ok 29 - real SDK stdio initialization, tool enumeration, read-only call and role denial
+  ---
+  duration_ms: 3657.197243
+  type: 'test'
+  ...
+# Subtest: per-run control serializes concurrent launch/cancel metadata actions and releases after errors
+ok 30 - per-run control serializes concurrent launch/cancel metadata actions and releases after errors
+  ---
+  duration_ms: 40.248353
+  type: 'test'
+  ...
+# Subtest: HTTP public run keeps navigation/recovery metadata and strips private journal and model invocation files
+ok 31 - HTTP public run keeps navigation/recovery metadata and strips private journal and model invocation files
+  ---
+  duration_ms: 2.802187
+  type: 'test'
+  ...
+# Subtest: HTTP errors disclose structured safe errors without original exception paths or schema values
+ok 32 - HTTP errors disclose structured safe errors without original exception paths or schema values
+  ---
+  duration_ms: 2.244152
+  type: 'test'
+  ...
+# Subtest: bounded storage response checks stream bytes and rejects oversized or empty bodies
+ok 33 - bounded storage response checks stream bytes and rejects oversized or empty bodies
+  ---
+  duration_ms: 5.841905
+  type: 'test'
+  ...
+# Subtest: template catalog describes only actual frozen templates
+ok 34 - template catalog describes only actual frozen templates
+  ---
+  duration_ms: 0.269868
+  type: 'test'
+  ...
+# Subtest: artifact verification binds exact bytes to CID, content hash, commitment and size
+ok 35 - artifact verification binds exact bytes to CID, content hash, commitment and size
+  ---
+  duration_ms: 13.501161
+  type: 'test'
+  ...
+# Subtest: logical paths reject traversal, absolute paths, ambiguous separators and unsafe characters
+ok 36 - logical paths reject traversal, absolute paths, ambiguous separators and unsafe characters
+  ---
+  duration_ms: 11.203161
+  type: 'test'
+  ...
+# Subtest: task, delivery, report and run contracts reject unknown versions and inconsistent mode claims
+ok 37 - task, delivery, report and run contracts reject unknown versions and inconsistent mode claims
+  ---
+  duration_ms: 7.672176
+  type: 'test'
+  ...
+# Subtest: live run contract preserves every CLI attempt and prevents scripted relabeling
+ok 38 - live run contract preserves every CLI attempt and prevents scripted relabeling
+  ---
+  duration_ms: 2.814829
+  type: 'test'
+  ...
+# Subtest: live delivery requires matching agy controller and nonzero generation attempts
+ok 39 - live delivery requires matching agy controller and nonzero generation attempts
+  ---
+  duration_ms: 1.60105
+  type: 'test'
+  ...
+# Subtest: Kubo configuration accepts only credential-free HTTP 127.0.0.1 endpoints
+ok 40 - Kubo configuration accepts only credential-free HTTP 127.0.0.1 endpoints
+  ---
+  duration_ms: 0.471291
+  type: 'test'
+  ...
+# Subtest: Kubo put uses the frozen import parameters and independently retrieves exact bytes
+ok 41 - Kubo put uses the frozen import parameters and independently retrieves exact bytes
+  ---
+  duration_ms: 53.195251
+  type: 'test'
+  ...
+# Subtest: Kubo refuses redirect responses without requesting the redirect target
+ok 42 - Kubo refuses redirect responses without requesting the redirect target
+  ---
+  duration_ms: 9.767566
+  type: 'test'
+  ...
+# Subtest: Kubo upload CID substitution and retrieved content tampering stop packaging
+ok 43 - Kubo upload CID substitution and retrieved content tampering stop packaging
+  ---
+  duration_ms: 19.516204
+  type: 'test'
+  ...
+# Subtest: Kubo rejects empty or oversized uploads before any request and limits streamed downloads
+ok 44 - Kubo rejects empty or oversized uploads before any request and limits streamed downloads
+  ---
+  duration_ms: 6.365089
+  type: 'test'
+  ...
+# Subtest: archived recovery refuses changed bytes and symbolic links
+ok 45 - archived recovery refuses changed bytes and symbolic links
+  ---
+  duration_ms: 17.384987
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4387.185508

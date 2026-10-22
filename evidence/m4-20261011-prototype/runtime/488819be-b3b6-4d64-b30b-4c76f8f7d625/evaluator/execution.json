@@ -1,0 +1,82 @@
+{
+  "candidateHash": "sha256:b3389419cb542e59a63a0f8225018d2275e29cb2d3181e2f3e3cc4daa9cc1bf7",
+  "cases": [
+    {
+      "caseId": "private-1",
+      "durationMs": 401,
+      "exitCode": 0,
+      "expectedOutputHash": "sha256:51bda7ab4e44726cde71fcb6e4b515357059bb6b6dd5146d1fc50f73f11678c6",
+      "observedOutput": [
+        1,
+        2,
+        3
+      ],
+      "observedOutputHash": "sha256:a615eeaee21de5179de080de8c3052c8da901138406ba71c38c032845f7d54f4",
+      "result": "mismatch",
+      "stderrBytes": 0,
+      "stdoutBytes": 8
+    }
+  ],
+  "finishedAt": "2026-10-19T16:17:03.591Z",
+  "hashAlgorithm": "sha256",
+  "imageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "policyHash": "sha256:a98f4ac8736c9b260d439c9478b6b704ff2cba9c9469bff0fa325c32964aaab9",
+  "sandbox": {
+    "capDrop": [
+      "ALL"
+    ],
+    "environmentNames": [
+      "GPG_KEY",
+      "LANG",
+      "PATH",
+      "PYTHON_SHA256",
+      "PYTHON_VERSION"
+    ],
+    "memoryBytes": 536870912,
+    "memorySwapBytes": 536870912,
+    "mounts": [
+      {
+        "destination": "/candidate/solution.py",
+        "readOnly": true,
+        "type": "bind"
+      }
+    ],
+    "nanoCpus": 1000000000,
+    "network": "none",
+    "pids": 64,
+    "privileged": false,
+    "readOnlyRoot": true,
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=33554432,mode=1777"
+    },
+    "ulimits": [
+      {
+        "Hard": 1048576,
+        "Name": "fsize",
+        "Soft": 1048576
+      },
+      {
+        "Hard": 128,
+        "Name": "nofile",
+        "Soft": 128
+      }
+    ],
+    "user": "65534:65534"
+  },
+  "schemaVersion": "agentbounty.executor-report.v1",
+  "startedAt": "2026-10-19T16:17:03.117Z",
+  "suite": "private",
+  "summary": {
+    "failed": 1,
+    "infrastructureErrors": 0,
+    "passed": 0,
+    "timedOut": 0,
+    "total": 1
+  },
+  "templateId": "custom-362e7016-3a37-42e7-8ad5-385b4e7df1f4",
+  "verdict": "fail",
+  "verifierVersion": "agentbounty.executor.v1"
+}

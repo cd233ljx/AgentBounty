@@ -1,0 +1,26 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "--test",
+    "plugin/dist/local/custom-task.test.js",
+    "plugin/dist/local/agy.test.js",
+    "plugin/dist/local/live-evidence.test.js",
+    "plugin/dist/local/fund-attribution.test.js",
+    "plugin/dist/local/prototype/auth.test.js",
+    "plugin/dist/local/prototype/indexer.test.js",
+    "plugin/dist/local/prototype/execution-cache.test.js",
+    "plugin/dist/local/prototype/journal.test.js",
+    "plugin/dist/local/prototype/server.test.js",
+    "plugin/dist/local/prototype/runtime-control.test.js",
+    "plugin/dist/local/prototype/mcp.stdio.test.js"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-22T07:41:58.882301+00:00",
+  "finishedAt": "2026-10-22T07:42:00.248546+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/repository-sync-20261022/checks/backend-controls.log",
+  "logSha256": "99afe7acfcd4d8d91e8df3328de849466d3d2b51ac26c9d3177e571eb7ed8511",
+  "environment": {}
+}

@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-10-22T07:50:36.210Z",
+  "status": "PASS",
+  "baselineCommit": "6bf174a1fc45564ddc39551cb9225dd8abba0b81",
+  "unchangedUpstreamFiles": [
+    "contracts/src/AgenticJobEscrow.sol",
+    "contracts/src/SigilGateHook.sol",
+    "contracts/test/AgenticJobEscrow.t.sol",
+    "contracts/test/SigilGateHook.t.sol",
+    "frontend/package-lock.json",
+    "plugin/package-lock.json",
+    "relay/package-lock.json"
+  ],
+  "originalSpecUnchanged": true,
+  "scannedFiles": 1075,
+  "scannedBytes": 67340938,
+  "build": "frontend/.next-demo/static",
+  "issues": [],
+  "limitations": [
+    "Targeted known-development-key and token-pattern scan of pending repository files and public build; binary containers are not unpacked. This does not complete original AC-26.",
+    "No host authentication files, credential stores or ignored private runtime directories were accessed."
+  ]
+}

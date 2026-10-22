@@ -1,0 +1,17 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "python",
+    "evidence/repository-sync-20261022/tools/check_executor.py"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-22T07:40:18.597372+00:00",
+  "finishedAt": "2026-10-22T07:40:44.765399+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/repository-sync-20261022/checks/executor.log",
+  "logSha256": "8c9268aa80caa90e842fea9a2b59487b380cca94404a16a5c141abc44e55a49a",
+  "environment": {
+    "RUN_EXECUTOR_DOCKER_TESTS": "1"
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "date": "2026-10-21",
+  "tasks": [
+    {
+      "jobId": "60",
+      "stage": "Completed",
+      "mode": "interactive",
+      "public": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "private": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "settlementVerified": true,
+      "gas": [
+        {
+          "command": "create",
+          "gas": 151809
+        },
+        {
+          "command": "set-budget",
+          "gas": 55447
+        },
+        {
+          "command": "approve",
+          "gas": 45921
+        },
+        {
+          "command": "fund",
+          "gas": 76007
+        },
+        {
+          "command": "submit",
+          "gas": 58766
+        },
+        {
+          "command": "complete",
+          "gas": 82433
+        }
+      ]
+    },
+    {
+      "jobId": "61",
+      "stage": "Rejected",
+      "mode": "interactive",
+      "public": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "private": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "timedOut": 0
+      },
+      "settlementVerified": true,
+      "gas": [
+        {
+          "command": "create",
+          "gas": 151809
+        },
+        {
+          "command": "set-budget",
+          "gas": 55447
+        },
+        {
+          "command": "approve",
+          "gas": 45921
+        },
+        {
+          "command": "fund",
+          "gas": 76007
+        },
+        {
+          "command": "submit",
+          "gas": 58766
+        },
+        {
+          "command": "reject",
+          "gas": 58908
+        }
+      ]
+    },
+    {
+      "jobId": "62",
+      "stage": "Completed",
+      "mode": "interactive",
+      "public": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "private": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "timedOut": 0
+      },
+      "settlementVerified": true,
+      "gas": [
+        {
+          "command": "create",
+          "gas": 151809
+        },
+        {
+          "command": "set-budget",
+          "gas": 55447
+        },
+        {
+          "command": "approve",
+          "gas": 45921
+        },
+        {
+          "command": "fund",
+          "gas": 76007
+        },
+        {
+          "command": "submit",
+          "gas": 58766
+        },
+        {
+          "command": "complete",
+          "gas": 82433
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "evidence/m4-20261011-prototype/runtime/bbaa46d3-a0b9-48ea-8406-0d2a6d262d45/evidence.json": "26627ad234cb8de910e46eb0b0ec7d7fddee857fba29aa4577261550ef780b1f",
+    "evidence/m4-20261011-prototype/runtime/488819be-b3b6-4d64-b30b-4c76f8f7d625/evidence.json": "5de1ad9a47ec51975722a7a7984f19f191fceb3204fc8a42db61efbd749408e5",
+    "evidence/m4-20261011-prototype/runtime/41a6b567-f540-4fed-8e33-527be13c1d25/evidence.json": "147abb92bddd1df5d7b147e71317800f5967687b6f6b230e94187db0eb6a36dc",
+    "evidence/m4-20261011-prototype/performance-final/summary.json": "16e64edbfda552342cbfb6641b6ce269e536f4814291a08679ccc74716228f85",
+    "evidence/design-demo-20261020/browser-final/create-1440.png": "df8db223b6ec6db471f1d0a9b48594f869df88bd8203e54b8ebcd94d3186d217",
+    "evidence/design-demo-20261020/browser-final/task-1440.png": "d82c3364673c8cae294797ba78ac33be7e82e76fbbc09eb04c01537ed732943c",
+    "evidence/design-demo-20261020/browser-final/refund-1440.png": "607feaa02ebef67e67f68282b682a4cf690bb88e9e81880bf5c0c42e0f2774b6",
+    "evidence/oi-20261020/summary.json": "a1e98030f7182386f66a01324a33cec94cc2db5582a1f6b5620df4e73713f962",
+    "evidence/design-demo-20261020/summary.json": "952cb53f00718447f6a97f7bd058b4012bcd253d386a36beab569aadf2485058",
+    "evidence/design-demo-20261020/browser-final/report.json": "aedc2289700206d852bd5e51f594a8591de79ab67c083d0083c01837eadf700a",
+    "docs/thesis/prototype-experiment-data.json": "48e60a9616c4f6b5168178c1ae8c086c5191c434d7bcf200977d106a03afbe74"
+  },
+  "performance": {
+    "startedAt": "2026-10-11T10:30:25.751935+00:00",
+    "finishedAt": "2026-10-11T10:32:28.502750+00:00",
+    "machine": {
+      "platform": "Linux-7.0.0-30-generic-x86_64-with-glibc2.43",
+      "cpuModel": "AMD Ryzen 7 4800H with Radeon Graphics",
+      "logicalCpuCount": 16,
+      "memory": {
+        "MemTotal": "15709664 kB",
+        "MemAvailable": "10077824 kB"
+      },
+      "gitHead": "297b2a9a0f6cdf83c7c2fa4afdcc62fd4a193f11"
+    },
+    "base": "http://127.0.0.1:8787",
+    "jobId": "51",
+    "runId": "cacbc94c-22c3-484a-82c7-0bac351cafe6",
+    "warmupPerRoute": 10,
+    "samplesPerRouteAndLoad": 100,
+    "p95Method": "nearest rank: ordered successful latency at ceil(0.95*n); failures reported separately",
+    "cache": "HTTP requests no-cache; production server settings retained",
+    "sourceSha256": {
+      "scripts/prototype-measure.py": "68a39d126086fe4d481c7bb6b0ab350963718c8cc2ccd15a168aff4e0cef5bd9",
+      "plugin/src/local/prototype/runtime.ts": "5857a7bee921c64ab0b3c76aacab825fad9be6b273dc8acae60c67ecab6adda5",
+      "plugin/src/local/prototype/server.ts": "988393ed412d7ddf77a54f4094c4fe35cf84dfc2d0163d587ad8965cb2e38b2f",
+      "plugin/src/local/verify-scripted.ts": "582772a93e53a88e484f26d9809fce3ebb1d8ae467311cfacefb9b5fe2fd2aaf",
+      "plugin/dist/local/prototype/runtime.js": "2072616b85db4d60b7ab5c406c7a0d9c6ad0f328b84843e27a4774a608fab19a",
+      "plugin/dist/local/prototype/server.js": "c73f4cd492ce8e7aa605246e63b3be87f23b0ebb548a90f93695d5a15db76b56",
+      "plugin/dist/local/verify-scripted.js": "da65c62ed8e29510288db50db3273d00980a02413fdc038b7cf95c2adbae3db1"
+    },
+    "results": [
+      {
+        "path": "/relay/jobs?limit=20",
+        "concurrency": 1,
+        "requests": 100,
+        "success": 100,
+        "errors": 0,
+        "medianMs": 196.73244701698422,
+        "p95Ms": 240.40840519592166,
+        "maxMs": 335.1625590585172,
+        "meanMs": 202.36469907686114,
+        "windowSeconds": 20.244043325074017,
+        "observedRequestsPerSecond": 4.939724658469845,
+        "p95TargetUnder1000Ms": true
+      },
+      {
+        "path": "/relay/jobs?limit=20",
+        "concurrency": 5,
+        "requests": 100,
+        "success": 100,
+        "errors": 0,
+        "medianMs": 356.6270610317588,
+        "p95Ms": 388.30897491425276,
+        "maxMs": 402.6267910376191,
+        "meanMs": 354.1863557510078,
+        "windowSeconds": 7.197054074611515,
+        "observedRequestsPerSecond": 13.894573941407803,
+        "p95TargetUnder1000Ms": true
+      },
+      {
+        "path": "/relay/jobs/51",
+        "concurrency": 1,
+        "requests": 100,
+        "success": 100,
+        "errors": 0,
+        "medianMs": 79.83975112438202,
+        "p95Ms": 96.71446913853288,
+        "maxMs": 203.31243705004454,
+        "meanMs": 82.32004588935524,
+        "windowSeconds": 8.23827189905569,
+        "observedRequestsPerSecond": 12.138468021608086,
+        "p95TargetUnder1000Ms": true
+      },
+      {
+        "path": "/relay/jobs/51",
+        "concurrency": 5,
+        "requests": 100,
+        "success": 100,
+        "errors": 0,
+        "medianMs": 198.40257009491324,
+        "p95Ms": 222.49870374798775,
+        "maxMs": 332.1579718030989,
+        "meanMs": 204.63303478900343,
+        "windowSeconds": 4.115669673774391,
+        "observedRequestsPerSecond": 24.29738242532282,
+        "p95TargetUnder1000Ms": true
+      },
+      {
+        "path": "/evidence/jobs/51",
+        "concurrency": 1,
+        "requests": 100,
+        "success": 100,
+        "errors": 0,
+        "medianMs": 215.16330679878592,
+        "p95Ms": 244.8422322049737,
+        "maxMs": 350.31526209786534,
+        "meanMs": 219.2707223398611,
+        "windowSeconds": 21.936479897703975,
+        "observedRequestsPerSecond": 4.558616535849341,
+        "p95TargetUnder1000Ms": true
+      },
+      {
+        "path": "/evidence/jobs/51",
+        "concurrency": 5,
+        "requests": 100,
+        "success": 100,
+        "errors": 0,
+        "medianMs": 603.8181376643479,
+        "p95Ms": 648.6496953293681,
+        "maxMs": 806.3007858581841,
+        "meanMs": 601.8801805563271,
+        "windowSeconds": 12.21093857800588,
+        "observedRequestsPerSecond": 8.189378675617792,
+        "p95TargetUnder1000Ms": true
+      },
+      {
+        "path": "/runs/cacbc94c-22c3-484a-82c7-0bac351cafe6",
+        "concurrency": 1,
+        "requests": 100,
+        "success": 100,
+        "errors": 0,
+        "medianMs": 215.2326600626111,
+        "p95Ms": 227.16803709045053,
+        "maxMs": 359.2951511964202,
+        "meanMs": 218.861247128807,
+        "windowSeconds": 21.89390722801909,
+        "observedRequestsPerSecond": 4.567480758848898,
+        "p95TargetUnder1000Ms": true
+      },
+      {
+        "path": "/runs/cacbc94c-22c3-484a-82c7-0bac351cafe6",
+        "concurrency": 5,
+        "requests": 100,
+        "success": 100,
+        "errors": 0,
+        "medianMs": 946.963107213378,
+        "p95Ms": 1078.089740127325,
+        "maxMs": 1353.6006226204336,
+        "meanMs": 950.9615315543488,
+        "windowSeconds": 19.19590524211526,
+        "observedRequestsPerSecond": 5.209444344442944,
+        "p95TargetUnder1000Ms": false
+      }
+    ],
+    "allHttpPassed": true,
+    "allP95TargetsPassed": false
+  }
+}

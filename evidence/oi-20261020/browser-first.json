@@ -1,0 +1,7 @@
+{
+  "mode": "Node-signed EIP1193 browser fixture; no installed extension or model",
+  "checks": [],
+  "errors": [],
+  "ok": false,
+  "error": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('标题', { exact: true })\u001b[22m\n\n    at /home/cd233/CODE/AgentBounty/scripts/oi-browser-check.mjs:34:43"
+}

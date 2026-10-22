@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "agentbounty.delivery.v1",
+  "scope": {
+    "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+    "chainId": 31337,
+    "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+    "jobId": "58"
+  },
+  "taskManifestCid": "bafkreigshgmvs4xw6g4oxfky7zofadyajrgksptzhp57o23s4wzhc76gy4",
+  "provider": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "runId": "9bb3ba3c-daa1-4c0b-b51d-6953521b0833",
+  "mode": "interactive",
+  "files": [
+    {
+      "cid": "bafkreid2s2f3khmgbvilrbfqr45pncrklu3tzln777ybfwo4bvg5u6xbge",
+      "contentHash": "0x04123122500fe1f3c2b86bb072ba6adc845ee6dcea4a8f7e775dce5a6aec6d40",
+      "hashAlgorithm": "keccak256",
+      "byteLength": 255,
+      "mediaType": "text/x-python",
+      "logicalPath": "src/solution.py"
+    }
+  ],
+  "publicTestSummary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "timedOut": 0,
+    "durationMs": 1659
+  },
+  "agentMetadata": {
+    "controllerVersion": "interactive.v1",
+    "modelLabel": "interactive; model usage unknown",
+    "attempts": 1,
+    "modelCalls": 0
+  },
+  "createdAt": "2026-10-19T15:06:37.869Z"
+}

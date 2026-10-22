@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-10-21",
+  "gitHead": "e67aad17d3faa6d61433e764a2e78e122049ec4d",
+  "workingTreeSources": {
+    "contracts/src/AgenticJobEscrow.sol": "8e2f405821273dd193455bbf765e94358ac1897319791af9a1db3d9c745d4e7e",
+    "plugin/src/local/custom-task.ts": "f17766acfab4505209036c514011523f111480314faa35a70b25953cc7872611",
+    "plugin/src/local/prototype/runtime.ts": "6ba145899c6c38a8670aed04565d9715be60dd6579abab5058847ccd3c361425",
+    "plugin/src/local/prototype/server.ts": "57799328124679562c811c6249901b20e265ee37c1e22b65be27020f41667bbb",
+    "plugin/src/local/prototype/indexer.ts": "d785f3f22433f3639dab5c10f9a2c65e4f8b067c46e697514cfc4c3d38349fb4",
+    "plugin/src/local/prototype/auth.ts": "e501e054c1d829c6c3be76d0e681b8e248cabd761bd26399f9552b711779eea3",
+    "plugin/src/local/prototype/mcp.ts": "eeab7815d9c1e41232c858ec977b794411b0d644a0cb8cc6cc77e4627ecc28ba",
+    "frontend/src/components/interactive-workspace.tsx": "4e9a65f319afc05b770f3f7dd40ce48cee89e8401d7abc4c1478964f6e1d19b8",
+    "frontend/src/components/custom-task-form.tsx": "bd05603ff99454f4025885d5956e5ea74cfe5cbf8cc36174ffaf918eb54baf77",
+    "frontend/src/components/prototype-app.tsx": "95df6ec2ac1d909c3f2ef6eca05b6921ae4c907f87772839684657b321305475",
+    "docs/INTERACTIVE_DEMO.md": "b1fcbad704f6def2a46df2fc828d81a64f124d0ec2b9d484cd7029afcd4bdd1c",
+    "docs/PROTOTYPE.md": "c782686819ef8f0105b04ab29bc4348720ffbd7b916c19b6f52e6b60b199ed62",
+    "docs/TASKS.md": "53699476b0841e3179168d15aea5aea960a29ff1bbe41bf3bb033f85e479c69d",
+    "docs/UPSTREAM_DIFF.md": "ab6a73b48b35b610487918c08871770ba9cd15b3e9232db80d0b0156e0d648de"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "base": "http://127.0.0.1:3000",
+  "scope": "checkout",
+  "startedAt": "2026-10-20T10:19:17.996Z",
+  "checks": [
+    {
+      "name": "Read-only Client wallet fixture enables preparation without signing",
+      "status": "PASS"
+    },
+    {
+      "name": "Restored creation displays the frozen title and correct next wallet step",
+      "status": "PASS"
+    },
+    {
+      "name": "Read-only fixtures: Provider enables submit; wrong role/network disables it; zero signing or sends",
+      "status": "PASS"
+    },
+    {
+      "name": "No browser exceptions or failed requests",
+      "status": "PASS"
+    }
+  ],
+  "layouts": [],
+  "fonts": [],
+  "screenshots": [],
+  "errors": [],
+  "failures": [],
+  "ok": true,
+  "finishedAt": "2026-10-20T10:19:20.707Z"
+}

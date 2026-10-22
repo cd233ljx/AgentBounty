@@ -1,0 +1,19 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "env",
+    "AGENTBOUNTY_BUILD_DIR=.next-design",
+    "npm",
+    "--prefix",
+    "frontend",
+    "run",
+    "build"
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty",
+  "startedAt": "2026-10-19T08:37:04.212852+00:00",
+  "finishedAt": "2026-10-19T08:37:26.543286+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/design-20261019/checks/build.log",
+  "sha256": "87569d2e40dea97e2fab4d5fe8ce4a3d806ce8be4aee63d7ac905990e9cf1efa"
+}

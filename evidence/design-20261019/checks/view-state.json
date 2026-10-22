@@ -1,0 +1,14 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "node",
+    "scripts/prototype-view-state-check.mjs"
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty",
+  "startedAt": "2026-10-19T08:36:52.473764+00:00",
+  "finishedAt": "2026-10-19T08:36:52.581246+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/design-20261019/checks/view-state.log",
+  "sha256": "1669cae1219d939b073a865beeb934993ca8c1eb165f2dbd4e35f64c5bd00b15"
+}

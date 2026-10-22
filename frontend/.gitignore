@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-design/
 /out/
 
 # production
@@ -39,3 +40,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/.next-interactive/
+
+/.next-oi/
+
+/.next-oi-final/
+/.next-google/
+
+/.next-demo/
+
+/.next-feedback/

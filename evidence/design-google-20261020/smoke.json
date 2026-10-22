@@ -1,0 +1,17 @@
+{
+  "/": {
+    "status": 200,
+    "contentType": "text/html; charset=utf-8"
+  },
+  "/api/prototype/config": {
+    "status": 200,
+    "contentType": "application/json; charset=utf-8"
+  },
+  "/fonts/google/google-sans-024.woff2": {
+    "status": 200,
+    "contentType": "font/woff2"
+  },
+  "chainId": "0x7a69",
+  "listeners": "State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                       \nLISTEN 0      511        127.0.0.1:3000      0.0.0.0:*    users:((\"next-server (v1\",pid=4170481,fd=21))\nLISTEN 0      4096       127.0.0.1:8545      0.0.0.0:*                                                 \nLISTEN 0      511        127.0.0.1:8787      0.0.0.0:*    users:((\"node\",pid=4094815,fd=29))           \n",
+  "ok": true
+}

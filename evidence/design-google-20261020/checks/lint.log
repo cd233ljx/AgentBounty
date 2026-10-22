@@ -1,0 +1,7 @@
+
+> frontend@0.1.0 lint
+> eslint
+
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-google/server/chunks/ssr/[root-of-the-server]__0k-k-6n._.js as it exceeds the max of 500KB.
+[BABEL] Note: The code generator has deoptimised the styling of /home/cd233/CODE/AgentBounty/frontend/.next-google/server/chunks/ssr/[root-of-the-server]__13~0x._._.js as it exceeds the max of 500KB.
+Terminated

@@ -1,0 +1,7 @@
+Error: {"code":-32000,"message":"Object reference chain is too long"}
+    at Socket.<anonymous> (file:///home/cd233/CODE/AgentBounty/.runtime/design-google/browser-check.mjs:11:332)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)

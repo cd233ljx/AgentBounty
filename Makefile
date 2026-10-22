@@ -146,3 +146,10 @@ prototype-http:
 
 prototype-recovery:
 	$(ENV) node scripts/prototype-recovery-check.mjs
+
+.PHONY: prototype-evaluator prototype-oi-web
+prototype-evaluator:
+	$(ENV) node plugin/dist/local/prototype/runtime.js watch-evaluator
+
+prototype-oi-web:
+	AGENTBOUNTY_BUILD_DIR=.next-demo $(ENV) npm --prefix frontend run start -- --hostname 127.0.0.1 --port 3000

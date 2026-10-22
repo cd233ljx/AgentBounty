@@ -1,0 +1,196 @@
+{
+  "status": "PASS",
+  "createdAt": "2026-10-19T16:27:35.135411+00:00",
+  "integration": {
+    "ok": true,
+    "results": [
+      {
+        "scenario": "pass",
+        "jobId": "60",
+        "runId": "bbaa46d3-a0b9-48ea-8406-0d2a6d262d45",
+        "templateId": "custom-a33f96ec-bb9a-4bd6-baf8-6559ccd913a9"
+      },
+      {
+        "scenario": "fail",
+        "jobId": "61",
+        "runId": "488819be-b3b6-4d64-b30b-4c76f8f7d625",
+        "templateId": "custom-362e7016-3a37-42e7-8ad5-385b4e7df1f4"
+      }
+    ],
+    "checks": [
+      "Client custom task freeze",
+      "Hidden cases not in preparation response",
+      "Client submission forbidden",
+      "Stale preview rejected",
+      "Public tests do not submit",
+      "Frozen version survives edit and retry",
+      "Provider signs real submit",
+      "Watcher automatic pass/payment and fail/refund",
+      "Evidence verified"
+    ],
+    "provenance": "Deterministic test candidates; no model invoked; Node wallets, browser tested separately"
+  },
+  "browser": {
+    "mode": "Node-signed EIP1193 browser fixture; no installed extension or model",
+    "checks": [
+      "Client creates custom question and funds with four browser transactions",
+      "Client cannot submit",
+      "Candidate filesystem changes appear automatically",
+      "Provider public self-test",
+      "Rejected wallet submission does not broadcast",
+      "Reload after rejection resubmits same frozen version exactly once",
+      "Watcher evaluates and settles without manual evaluate",
+      "UI automatically displays verdict"
+    ],
+    "errors": [],
+    "jobId": "62",
+    "runId": "41a6b567-f540-4fed-8e33-527be13c1d25",
+    "ok": true,
+    "transactions": [
+      {
+        "role": "provider",
+        "method": "submit",
+        "hash": "0x9b3147dc669aa09f2b14e47fb62d52f85f87491e21067acd37e438f2d98f697d"
+      }
+    ]
+  },
+  "preview": {
+    "ok": true,
+    "errors": [],
+    "checks": [
+      "Concise creation form",
+      "Completed custom verdict",
+      "Mobile no horizontal overflow"
+    ]
+  },
+  "checks": {
+    "pluginBuild": "PASS",
+    "frontendBuild": "PASS",
+    "typecheck": "PASS",
+    "lint": "PASS (4 existing warnings)",
+    "finalBackendControls": 30,
+    "earlierBackendStorageLiveRegression": 45,
+    "dockerExecutor": 11,
+    "contracts": 120,
+    "uiControls": 7,
+    "historicalJob59": "verified",
+    "duplicateEvaluation": "no new transaction"
+  },
+  "notRun": [
+    "Human MetaMask rehearsal of new OI workflow",
+    "Actual agy session for new custom task",
+    "Original AC-23/26/34 full acceptance"
+  ],
+  "notes": [
+    "Test counts overlap; do not sum.",
+    "Task60/61 use deterministic candidates, task62 uses Node-signed EIP1193 test wallet.",
+    "Historical failures retained; browser resumed same task62.",
+    "Hidden test snapshots remain private under .runtime/custom-tasks; retain them for independent verification."
+  ],
+  "services": {
+    "web": "http://127.0.0.1:3000",
+    "api": "http://127.0.0.1:8787",
+    "evaluator": "watch-evaluator running"
+  },
+  "logs": {
+    "frontend-build-final.log": {
+      "sha256": "0c03b2cba2981aaf34d3a654c442135911afc9294566cd57837b5b0fa7ad223a"
+    },
+    "lint-compact.log": {
+      "sha256": "02bad4d694b18fc4e09f7b8c6b2109ad874486712e0a88ece59421baa1698e4a"
+    },
+    "browser-resume.log": {
+      "sha256": "61b70b2adb0bb9de5c84b494eedb9350c3eb28bf1130ccd1630b4e22e4c91a67"
+    },
+    "integration-second.log": {
+      "sha256": "4d05c0465f55498f224a42207fd0d0cf6278e69c50e69d2a0bd214f1469d0611"
+    },
+    "integration.log": {
+      "sha256": "e2b85469eeb9472bff2c1c6c50a5d3f1a346a927f5f42ee98c212d207441cb90"
+    },
+    "frontend-build.log": {
+      "sha256": "922fd7f95b281892cee842650073a8b164572a81baba9ce150c8ff080a3bfc55"
+    },
+    "browser-watcher.log": {
+      "sha256": "a12585878d9080d95192210b370a208c351036f1c56a6ff90863a55b46e0510c"
+    },
+    "type-initial.log": {
+      "sha256": "8dd0b2ef93dbd537cb622e3ae1c04dd15d5c9fa73f37e623f0afbb4ab20b3b6a"
+    },
+    "ui-controls.log": {
+      "sha256": "81c21817a618d45daa112c0a2bca69fbfa5ac096bef94a840c181f9f745e3a28"
+    },
+    "fail-watcher.log": {
+      "sha256": "5a58d8b3affe210aa6dd8c5431e86a10c28853c123b27e2f822e1072be6325f0"
+    },
+    "preview.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-final.log": {
+      "sha256": "c3109f3a8085c2e108f078396344d07de5e7f533eab7fa71f303d627abeed5c7"
+    },
+    "executor.log": {
+      "sha256": "47c89fcba3582ae0dbd5e4391502b22ab40f6844693d2571982a1a2770618d7c"
+    },
+    "type-final.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "legacy-and-idempotency.log": {
+      "sha256": "668514a1591f320e3789be517b0166edc3daee657c912cd1011a9da94c5d604c"
+    },
+    "lint-final.log": {
+      "sha256": "02bad4d694b18fc4e09f7b8c6b2109ad874486712e0a88ece59421baa1698e4a"
+    },
+    "browser-final.log": {
+      "sha256": "0321e9d80a2e942e9c5317096369b9d0deae793b5e58ee9eadc695318526cb02"
+    },
+    "browser.log": {
+      "sha256": "f3e3074b1a70aa503f85a3e344f8e702680182767c8de5deaf7bd82a623b2544"
+    },
+    "type-release.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frontend-build-compact.log": {
+      "sha256": "573a69843c7cbf649d56cad36af1e15d6dad791c68e8a2fb4d8795c4b52d9ae2"
+    },
+    "lint-release.log": {
+      "sha256": "02bad4d694b18fc4e09f7b8c6b2109ad874486712e0a88ece59421baa1698e4a"
+    },
+    "integration-resume.log": {
+      "sha256": "7b0f5fadc9ca2f77db65dacf61e61576f0cb03aa96c732d9c9acf8eace5e246e"
+    },
+    "regression.log": {
+      "sha256": "d2291713140c912ac293942272606952aa51afffab38964853e2a90e60331e30"
+    },
+    "lint.log": {
+      "sha256": "c74dd90fd0f73c7a61df677449e7eef97aa378c07f34f63d67e727e8e77f2ba3"
+    },
+    "frontend-build-release.log": {
+      "sha256": "bda4b4dfcdb83d6d17a6f5cab3d5774be85f522aaf5980f7b4805a1e6dcf312a"
+    },
+    "pass-watcher.log": {
+      "sha256": "5e14efed938536b486d50f0104ebb021c25c2a800c12b9ec95b04456a602a24b"
+    },
+    "plugin-build-final.log": {
+      "sha256": "c3109f3a8085c2e108f078396344d07de5e7f533eab7fa71f303d627abeed5c7"
+    },
+    "contracts.log": {
+      "sha256": "c57bc9982900a891310a037e907b5bb280266ba378673e51c873cf85ac1260b8"
+    },
+    "controls-final.log": {
+      "sha256": "c5ad22d03e2a67856a3600756f4cb50fe5ff2d18a80cd2670a60097eefdfa427"
+    },
+    "browser-second.log": {
+      "sha256": "967ad71cbaf3ce4ca5baf82885483d6193b5aedeae8a8505cf2fa7fb8b6264f3"
+    },
+    "services-start.log": {
+      "sha256": "13685fd4d10de37dd5ff8cc1653df77346336c90901fcc3d1185016d1da5f6b7"
+    },
+    "preview-release.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build.log": {
+      "sha256": "c3109f3a8085c2e108f078396344d07de5e7f533eab7fa71f303d627abeed5c7"
+    }
+  }
+}

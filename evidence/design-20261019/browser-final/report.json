@@ -1,0 +1,482 @@
+{
+  "startedAt": "2026-10-19T08:43:22.866Z",
+  "base": "http://127.0.0.1:3001",
+  "mode": "read-only-real-local-api",
+  "checks": [
+    {
+      "name": "home content and market navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "real state filter, search, empty state and pagination",
+      "status": "PASS"
+    },
+    {
+      "name": "creation form and disconnected-wallet guard",
+      "status": "PASS"
+    },
+    {
+      "name": "task data, disclosure, clipboard and keyboard tabs",
+      "status": "PASS"
+    },
+    {
+      "name": "run timeline and real evidence export",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive layout and visible text contrast across eight routes",
+      "status": "PASS"
+    },
+    {
+      "name": "reduced motion and skip navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "API failure preserves home and retry recovers",
+      "status": "PASS"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01-home-desktop",
+      "file": "/home/cd233/CODE/AgentBounty/evidence/design-20261019/browser-final/01-home-desktop.png",
+      "url": "http://127.0.0.1:3001/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": true
+    },
+    {
+      "name": "02-market-empty",
+      "file": "/home/cd233/CODE/AgentBounty/evidence/design-20261019/browser-final/02-market-empty.png",
+      "url": "http://127.0.0.1:3001/jobs",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false
+    },
+    {
+      "name": "03-market-desktop",
+      "file": "/home/cd233/CODE/AgentBounty/evidence/design-20261019/browser-final/03-market-desktop.png",
+      "url": "http://127.0.0.1:3001/jobs",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false
+    },
+    {
+      "name": "04-create-desktop",
+      "file": "/home/cd233/CODE/AgentBounty/evidence/design-20261019/browser-final/04-create-desktop.png",
+      "url": "http://127.0.0.1:3001/create",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": true
+    },
+    {
+      "name": "05-task-candidate",
+      "file": "/home/cd233/CODE/AgentBounty/evidence/design-20261019/browser-final/05-task-candidate.png",
+      "url": "http://127.0.0.1:3001/jobs/19",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false
+    },
+    {
+      "name": "06-task-desktop",
+      "file": "/home/cd233/CODE/AgentBounty/evidence/design-20261019/browser-final/06-task-desktop.png",
+      "url": "http://127.0.0.1:3001/jobs/19",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": true
+    },
+    {
+      "name": "07-run-desktop",
+      "file": "/home/cd233/CODE/AgentBounty/evidence/design-20261019/browser-final/07-run-desktop.png",
+      "url": "http://127.0.0.1:3001/runs/ab7f2ab9-d608-48e3-9362-0623a54089f8",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": true
+    },
+    {
+      "name": "08-evidence-desktop",
+      "file": "/home/cd233/CODE/AgentBounty/evidence/design-20261019/browser-final/08-evidence-desktop.png",
+      "url": "http://127.0.0.1:3001/evidence/jobs/19",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": true
+    },
+    {
+      "name": "mobile-home",
+      "file": "/home/cd233/CODE/AgentBounty/evidence/design-20261019/browser-final/mobile-home.png",
+      "url": "http://127.0.0.1:3001/",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "fullPage": true
+    },
+    {
+      "name": "mobile-market",
+      "file": "/home/cd233/CODE/AgentBounty/evidence/design-20261019/browser-final/mobile-market.png",
+      "url": "http://127.0.0.1:3001/jobs",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "fullPage": false
+    },
+    {
+      "name": "mobile-create",
+      "file": "/home/cd233/CODE/AgentBounty/evidence/design-20261019/browser-final/mobile-create.png",
+      "url": "http://127.0.0.1:3001/create",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "fullPage": false
+    },
+    {
+      "name": "mobile-detail",
+      "file": "/home/cd233/CODE/AgentBounty/evidence/design-20261019/browser-final/mobile-detail.png",
+      "url": "http://127.0.0.1:3001/jobs/19",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "fullPage": false
+    },
+    {
+      "name": "mobile-agents",
+      "file": "/home/cd233/CODE/AgentBounty/evidence/design-20261019/browser-final/mobile-agents.png",
+      "url": "http://127.0.0.1:3001/agents",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "fullPage": false
+    },
+    {
+      "name": "mobile-demo",
+      "file": "/home/cd233/CODE/AgentBounty/evidence/design-20261019/browser-final/mobile-demo.png",
+      "url": "http://127.0.0.1:3001/demo",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "fullPage": false
+    },
+    {
+      "name": "mobile-run",
+      "file": "/home/cd233/CODE/AgentBounty/evidence/design-20261019/browser-final/mobile-run.png",
+      "url": "http://127.0.0.1:3001/runs/ab7f2ab9-d608-48e3-9362-0623a54089f8",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "fullPage": false
+    },
+    {
+      "name": "mobile-evidence",
+      "file": "/home/cd233/CODE/AgentBounty/evidence/design-20261019/browser-final/mobile-evidence.png",
+      "url": "http://127.0.0.1:3001/evidence/jobs/19",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "fullPage": false
+    }
+  ],
+  "pageErrors": [],
+  "blockedRequests": [],
+  "writes": [],
+  "layouts": [
+    {
+      "name": "home",
+      "width": 360,
+      "scroll": 360,
+      "h1": 1
+    },
+    {
+      "name": "market",
+      "width": 360,
+      "scroll": 360,
+      "h1": 1
+    },
+    {
+      "name": "create",
+      "width": 360,
+      "scroll": 360,
+      "h1": 1
+    },
+    {
+      "name": "detail",
+      "width": 360,
+      "scroll": 360,
+      "h1": 1
+    },
+    {
+      "name": "agents",
+      "width": 360,
+      "scroll": 360,
+      "h1": 1
+    },
+    {
+      "name": "demo",
+      "width": 360,
+      "scroll": 360,
+      "h1": 1
+    },
+    {
+      "name": "run",
+      "width": 360,
+      "scroll": 360,
+      "h1": 1
+    },
+    {
+      "name": "evidence",
+      "width": 360,
+      "scroll": 360,
+      "h1": 1
+    },
+    {
+      "name": "home",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1
+    },
+    {
+      "name": "market",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1
+    },
+    {
+      "name": "create",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1
+    },
+    {
+      "name": "detail",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1
+    },
+    {
+      "name": "agents",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1
+    },
+    {
+      "name": "demo",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1
+    },
+    {
+      "name": "run",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1
+    },
+    {
+      "name": "evidence",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1
+    },
+    {
+      "name": "home",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1
+    },
+    {
+      "name": "market",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1
+    },
+    {
+      "name": "create",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1
+    },
+    {
+      "name": "detail",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1
+    },
+    {
+      "name": "agents",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1
+    },
+    {
+      "name": "demo",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1
+    },
+    {
+      "name": "run",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1
+    },
+    {
+      "name": "evidence",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1
+    },
+    {
+      "name": "home",
+      "width": 1366,
+      "scroll": 1366,
+      "h1": 1
+    },
+    {
+      "name": "market",
+      "width": 1366,
+      "scroll": 1366,
+      "h1": 1
+    },
+    {
+      "name": "create",
+      "width": 1366,
+      "scroll": 1366,
+      "h1": 1
+    },
+    {
+      "name": "detail",
+      "width": 1366,
+      "scroll": 1366,
+      "h1": 1
+    },
+    {
+      "name": "agents",
+      "width": 1366,
+      "scroll": 1366,
+      "h1": 1
+    },
+    {
+      "name": "demo",
+      "width": 1366,
+      "scroll": 1366,
+      "h1": 1
+    },
+    {
+      "name": "run",
+      "width": 1366,
+      "scroll": 1366,
+      "h1": 1
+    },
+    {
+      "name": "evidence",
+      "width": 1366,
+      "scroll": 1366,
+      "h1": 1
+    },
+    {
+      "name": "home",
+      "width": 1920,
+      "scroll": 1920,
+      "h1": 1
+    },
+    {
+      "name": "market",
+      "width": 1920,
+      "scroll": 1920,
+      "h1": 1
+    },
+    {
+      "name": "create",
+      "width": 1920,
+      "scroll": 1920,
+      "h1": 1
+    },
+    {
+      "name": "detail",
+      "width": 1920,
+      "scroll": 1920,
+      "h1": 1
+    },
+    {
+      "name": "agents",
+      "width": 1920,
+      "scroll": 1920,
+      "h1": 1
+    },
+    {
+      "name": "demo",
+      "width": 1920,
+      "scroll": 1920,
+      "h1": 1
+    },
+    {
+      "name": "run",
+      "width": 1920,
+      "scroll": 1920,
+      "h1": 1
+    },
+    {
+      "name": "evidence",
+      "width": 1920,
+      "scroll": 1920,
+      "h1": 1
+    }
+  ],
+  "contrast": [
+    {
+      "name": "home",
+      "failures": []
+    },
+    {
+      "name": "market",
+      "failures": []
+    },
+    {
+      "name": "create",
+      "failures": []
+    },
+    {
+      "name": "detail",
+      "failures": []
+    },
+    {
+      "name": "agents",
+      "failures": []
+    },
+    {
+      "name": "demo",
+      "failures": []
+    },
+    {
+      "name": "run",
+      "failures": []
+    },
+    {
+      "name": "evidence",
+      "failures": []
+    }
+  ],
+  "status": "PASS",
+  "finishedAt": "2026-10-19T08:43:46.907Z"
+}

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "python3",
+    "evidence/design-demo-20261020/tools/smoke.py"
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty",
+  "startedAt": "2026-10-20T10:19:51.554785+00:00",
+  "finishedAt": "2026-10-20T10:19:51.801437+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/design-demo-20261020/checks/serving.log",
+  "sha256": "246fe0b4f3dbb00aa973a0bc76f63dd09f8ed6cad8ebcc7f9b7cdfc71a7577d7"
+}

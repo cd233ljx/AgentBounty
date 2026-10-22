@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "agentbounty.verification.v1",
+  "scope": {
+    "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
+    "chainId": 31337,
+    "escrowAddress": "0x2910E325cf29dd912E3476B61ef12F49cb931096",
+    "jobId": "61"
+  },
+  "evaluator": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "taskManifestCid": "bafkreieqoxd7zbwo2l447vhl6nl3omxfaowuxvf3w3hmbwgh7i6huz75mu",
+  "deliveryManifestCid": "bafkreial266squvw423cz4enieblre2eqcikutetsuigd2lvaqcqxzq4iy",
+  "deliveryCommitment": "0x9e46e35103d2ae1890cc4f0cd955c3e08808c1c1f15f0e8c2310f34dcea9ab18",
+  "evaluationPolicyHash": "0xf7c6933e701698dd7ae6cb47655806b924449a54dd26eeda6cee59a433d3c4f6",
+  "runtimeImageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "verifierVersion": "container-json.v1",
+  "verdict": "fail",
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "timedOut": 0
+  },
+  "cases": [
+    {
+      "caseId": "private-1",
+      "result": "mismatch",
+      "durationMs": 401,
+      "observedOutputHash": "0x26d578190a159971a9b51131db609a7f0bb5f3ddc3ce1b36f2142f89b25c9c28",
+      "expectedOutputHash": "0x78a547797d139e5ebca797060de8a1c311a01fb8c9015b779734feaa87a6b4f6"
+    }
+  ],
+  "startedAt": "2026-10-19T16:17:03.117Z",
+  "finishedAt": "2026-10-19T16:17:03.591Z"
+}

@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "jobId": "58",
+  "runId": "9bb3ba3c-daa1-4c0b-b51d-6953521b0833",
+  "checks": [
+    "prepare idempotency",
+    "bad public candidate not submitted",
+    "submit stops before evaluation",
+    "duplicate submit unchanged",
+    "independent evaluation and evidence verification"
+  ],
+  "provenance": "Test harness supplied reference candidate; no agy/model invoked. Not a human interactive rehearsal."
+}

@@ -1,0 +1,14 @@
+PASS 9 routes × 4 widths: no horizontal page overflow
+PASS Navigation and status filter retain a six-task ledger
+PASS Pagination opens the real completed task with 90/5/5 and no inactive submission controls
+PASS Keyboard source switch and polling preserve the selected code panel
+PASS Local Google Latin, Chinese, and monospace fonts render
+PASS Settlement receipt opens on demand with the actual transaction
+PASS Real rejected task shows failed tests and 100 BOUNTY refund
+PASS Public/private test editors, example, and wallet guard remain functional
+PASS Reduced motion disables entrance, switches, and disclosures
+PASS All production assets, fonts, and APIs use the local origin
+PASS Read-only Client wallet fixture enables preparation without signing
+PASS Restored creation displays the frozen title and correct next wallet step
+PASS Read-only fixtures: Provider enables submit; wrong role/network disables it; zero signing or sends
+PASS No browser exceptions or failed requests

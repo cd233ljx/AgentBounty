@@ -1,0 +1,19 @@
+{
+  "command": [
+    "env",
+    "AGENTBOUNTY_BUILD_DIR=.next-google",
+    "./scripts/with-env.sh",
+    "npm",
+    "--prefix",
+    "frontend",
+    "run",
+    "build"
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty",
+  "startedAt": "2026-10-20T09:30:59.337323+00:00",
+  "finishedAt": "2026-10-20T09:31:23.995824+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/design-google-20261020/checks/build-final.log",
+  "sha256": "b3928d9c17d6f8cb7a3a7ac64c4a149448f4e6ed602da98f0e92f85a3757ac2d"
+}

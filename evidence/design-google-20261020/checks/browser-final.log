@@ -1,0 +1,11 @@
+PASS 9 routes at 4 viewport widths: no horizontal page overflow
+PASS Rendered Latin, Chinese and code use bundled Google fonts
+PASS Chain environment also uses Google typography
+PASS Original and delivery code switches retain real source
+PASS Task selection loads the chosen chain record
+PASS Navigation, example form and disconnected-wallet guard remain usable
+PASS Keyboard tab change has a short content transition
+PASS Background polling does not replay content transitions
+PASS Reduced motion disables content, indicator and disclosure motion
+PASS All page and font requests stay on the local origin
+PASS No browser exceptions or failed asset requests

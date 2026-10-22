@@ -1,0 +1,14 @@
+{
+  "command": [
+    "make",
+    "typecheck"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-10-22T07:41:58.884268+00:00",
+  "finishedAt": "2026-10-22T07:42:15.771388+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/repository-sync-20261022/checks/typecheck.log",
+  "logSha256": "02c9f85f8726fc02726dc00d420e6caa88af61bea022e0fa270ba6911010e4df",
+  "environment": {}
+}

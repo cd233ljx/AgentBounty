@@ -1,0 +1,18 @@
+{
+  "command": [
+    "./scripts/with-env.sh",
+    "forge",
+    "test",
+    "--root",
+    "contracts",
+    "--offline",
+    "-vv"
+  ],
+  "cwd": "/home/cd233/CODE/AgentBounty",
+  "startedAt": "2026-10-19T08:40:42.661574+00:00",
+  "finishedAt": "2026-10-19T08:40:43.003072+00:00",
+  "exitCode": 0,
+  "status": "PASS",
+  "log": "evidence/design-20261019/checks/contracts.log",
+  "sha256": "9e5d057cbaf8e5f1e2c0c5297ec3eae909ce2b7da60eb65e1f5644063dcfed02"
+}

@@ -1,0 +1,14 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.fill: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByLabel('标题', { exact: true })[22m
+
+    at /home/cd233/CODE/AgentBounty/scripts/oi-browser-check.mjs:34:43 {
+  log: [ "  - waiting for getByLabel('标题', { exact: true })" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.2

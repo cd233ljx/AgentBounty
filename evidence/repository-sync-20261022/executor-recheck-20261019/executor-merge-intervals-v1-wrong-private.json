@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "agentbounty.executor-report.v1",
+  "verifierVersion": "agentbounty.executor.v1",
+  "templateId": "merge-intervals-v1",
+  "suite": "private",
+  "verdict": "fail",
+  "summary": {
+    "total": 6,
+    "passed": 1,
+    "failed": 5,
+    "timedOut": 0,
+    "infrastructureErrors": 0
+  },
+  "cases": [
+    {
+      "caseId": "nested",
+      "result": "mismatch",
+      "expectedOutputHash": "sha256:1425c5e9b346891218e3ef82838e0cf29163135538ccbce00dc9a19bea047e36",
+      "observedOutputHash": "sha256:1529ad638d7fad476f0b5af6323e4ad6dba67d7adcb435439b11fa52123ea7d9",
+      "observedOutput": [
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "durationMs": 415,
+      "exitCode": 0,
+      "stdoutBytes": 14,
+      "stderrBytes": 0
+    },
+    {
+      "caseId": "duplicates",
+      "result": "pass",
+      "expectedOutputHash": "sha256:420646e904a74bde4bed6739d5e28ed172620bda16ae9856fe294f1a0bbd7e4a",
+      "observedOutputHash": "sha256:420646e904a74bde4bed6739d5e28ed172620bda16ae9856fe294f1a0bbd7e4a",
+      "observedOutput": [
+        [
+          4,
+          6
+        ]
+      ],
+      "durationMs": 414,
+      "exitCode": 0,
+      "stdoutBytes": 8,
+      "stderrBytes": 0
+    },
+    {
+      "caseId": "negative-and-points",
+      "result": "mismatch",
+      "expectedOutputHash": "sha256:9e8658c1193a038cfc7c459e0be89dbf29375281dca3013454b3c44f11620b53",
+      "observedOutputHash": "sha256:57faea712c7b55c22f15677e57a9960e4f153fe394376971f9c64e3b875bd8c3",
+      "observedOutput": [
+        [
+          0,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "durationMs": 409,
+      "exitCode": 0,
+      "stdoutBytes": 22,
+      "stderrBytes": 0
+    },
+    {
+      "caseId": "positive-gap",
+      "result": "mismatch",
+      "expectedOutputHash": "sha256:03a4cc702aa6e4f169ff34dd055714141eae3d2d7c50f6f053150cc72ef12638",
+      "observedOutputHash": "sha256:11b8fdac1a63a8bac69ae8bb2e7d45da5233eee87403861f14c17e9e6d9c0f6c",
+      "observedOutput": [
+        [
+          3,
+          2
+        ]
+      ],
+      "durationMs": 383,
+      "exitCode": 0,
+      "stdoutBytes": 8,
+      "stderrBytes": 0
+    },
+    {
+      "caseId": "bridge",
+      "result": "mismatch",
+      "expectedOutputHash": "sha256:9976d5b5fdc94815f14a667ba215f31f219d1d550d67e95346ffa5c4cabe2df2",
+      "observedOutputHash": "sha256:36d369418d79938d1a211007d055f330d39295cc804fb5f7f686d1535a0ce5b6",
+      "observedOutput": [
+        [
+          7,
+          3
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "durationMs": 381,
+      "exitCode": 0,
+      "stdoutBytes": 22,
+      "stderrBytes": 0
+    },
+    {
+      "caseId": "same-start",
+      "result": "mismatch",
+      "expectedOutputHash": "sha256:bcb0d9bf802f6a65ad486f3fddbb6e76a4a12a6847e36ae6e6c46741246e992f",
+      "observedOutputHash": "sha256:b4fa283f41fdb90e3b7242cf514d89d0b655c8da143b3fb583fad3c4d0c83daa",
+      "observedOutput": [
+        [
+          2,
+          3
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "durationMs": 431,
+      "exitCode": 0,
+      "stdoutBytes": 16,
+      "stderrBytes": 0
+    }
+  ],
+  "imageDigest": "python@sha256:9c900dea9e8fb7e16277c179b555cc72d29a352dbc33cff48ad5a0412fd5bfc7",
+  "policyHash": "sha256:2a216d58b70b240a7157056a368d6539227515daef92edc1c0c15b49ff83f8de",
+  "candidateHash": "sha256:8e25d90653582c81c141022bc9e58275fcab0ddf0e958a3b54156e1f8d475399",
+  "hashAlgorithm": "sha256",
+  "startedAt": "2026-10-19T16:21:17.592Z",
+  "finishedAt": "2026-10-19T16:21:20.110Z",
+  "sandbox": {
+    "network": "none",
+    "user": "65534:65534",
+    "readOnlyRoot": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "nanoCpus": 1000000000,
+    "memoryBytes": 536870912,
+    "memorySwapBytes": 536870912,
+    "pids": 64,
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=33554432,mode=1777"
+    },
+    "ulimits": [
+      {
+        "Name": "fsize",
+        "Hard": 1048576,
+        "Soft": 1048576
+      },
+      {
+        "Name": "nofile",
+        "Hard": 128,
+        "Soft": 128
+      }
+    ],
+    "privileged": false,
+    "environmentNames": [
+      "GPG_KEY",
+      "LANG",
+      "PATH",
+      "PYTHON_SHA256",
+      "PYTHON_VERSION"
+    ],
+    "mounts": [
+      {
+        "destination": "/candidate/solution.py",
+        "readOnly": true,
+        "type": "bind"
+      }
+    ]
+  }
+}

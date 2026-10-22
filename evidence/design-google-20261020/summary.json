@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "completedAt": "2026-10-20T09:35:26.527565+00:00",
+  "scope": "Simplify the existing AgentBounty UI, Google typography, restrained motion, local preview on port 3000",
+  "preview": "http://127.0.0.1:3000",
+  "buildDirectory": "frontend/.next-google",
+  "startCommand": "make prototype-oi-web",
+  "checks": {
+    "build-final": {
+      "status": "PASS",
+      "exitCode": 0,
+      "metadata": "checks/build-final.json"
+    },
+    "typecheck-final": {
+      "status": "PASS",
+      "exitCode": 0,
+      "metadata": "checks/typecheck-final.json"
+    },
+    "lint-verified": {
+      "status": "PASS",
+      "exitCode": 0,
+      "metadata": "checks/lint-verified.json"
+    },
+    "view-state": {
+      "status": "PASS",
+      "exitCode": 0,
+      "metadata": "checks/view-state.json"
+    },
+    "browser-final": {
+      "status": "PASS",
+      "exitCode": 0,
+      "metadata": "checks/browser-final.json"
+    },
+    "whitespace": {
+      "status": "PASS",
+      "exitCode": 0,
+      "metadata": "checks/whitespace.json"
+    },
+    "smoke": {
+      "status": "PASS",
+      "exitCode": 0,
+      "metadata": "checks/smoke.json"
+    }
+  },
+  "browser": {
+    "status": "PASS",
+    "checks": 11,
+    "layoutSamples": 36,
+    "widths": [
+      1440,
+      1366,
+      768,
+      390
+    ],
+    "pageExceptions": 0,
+    "failedRequests": 0,
+    "report": "browser-final/report.json",
+    "screenshots": [
+      "home-1440.png",
+      "jobs-1440.png",
+      "create-1440.png",
+      "task-1440.png",
+      "agents-1440.png",
+      "provider-1440.png",
+      "run-1440.png",
+      "evidence-1440.png",
+      "demo-1440.png",
+      "home-390.png",
+      "jobs-390.png",
+      "create-390.png",
+      "task-390.png",
+      "agents-390.png",
+      "provider-390.png",
+      "run-390.png",
+      "evidence-390.png",
+      "demo-390.png"
+    ]
+  },
+  "fonts": {
+    "families": [
+      "Google Sans",
+      "Noto Sans SC",
+      "Google Sans Code"
+    ],
+    "woff2Files": 137,
+    "woff2Bytes": 6096324,
+    "sourceManifest": "../../frontend/public/fonts/google/sources.json",
+    "licenses": "../../frontend/public/fonts/google/",
+    "hashesVerified": true,
+    "externalBrowserFontRequests": 0
+  },
+  "stateControls": {
+    "passed": 7,
+    "failed": 0
+  },
+  "contracts": "NOT_RUN: no contract changes; earlier 120-test result is not counted in this revision",
+  "notRun": [
+    "Real MetaMask extension on the revised UI",
+    "New interactive agy demo recording",
+    "Firefox/Safari",
+    "Physical devices",
+    "Full accessibility audit"
+  ],
+  "preservedAcceptanceNotRun": [
+    "AC-23",
+    "AC-26",
+    "AC-34"
+  ],
+  "processRecords": [
+    {
+      "path": "browser-attempt-1/report.json",
+      "note": "Initial CDP probe tried to serialize a DOM object; probe corrected to return a Boolean."
+    },
+    {
+      "path": "checks/lint.json",
+      "note": "Initial lint scanned the new build output; stopped it, added the output directory ignore and reran successfully."
+    },
+    {
+      "path": "home-initial.png",
+      "note": "CLI screenshot captured a transition in progress; final screenshots wait for fonts and completed transitions."
+    }
+  ],
+  "notes": [
+    "Read-only UI checks; no model calls, wallet signatures or new chain transactions.",
+    "Four existing lint warnings and upstream PrivyProvider build notices remain.",
+    "API and evaluator are running; temporary preview port 3001 has been stopped.",
+    "Old .next-oi-final build remains available for rollback."
+  ]
+}

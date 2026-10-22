@@ -1,0 +1,8 @@
+[2026-10-19T16:16:43.686Z] RUN bbaa46d3-a0b9-48ea-8406-0d2a6d262d45 PublicSelfTest | 公开自测 1/1；未提交链上交易。
+[2026-10-19T16:16:45.269Z] RUN bbaa46d3-a0b9-48ea-8406-0d2a6d262d45 Packaging | 公开结果已记录，正在打包固定候选。
+[2026-10-19T16:16:45.303Z] RUN bbaa46d3-a0b9-48ea-8406-0d2a6d262d45 ReadyForSubmission | 代码版本已固定；等待Provider浏览器钱包签名提交。
+[2026-10-19T16:16:58.639Z] RUN 488819be-b3b6-4d64-b30b-4c76f8f7d625 Queued | 运行已保存，等待受控Worker。
+[2026-10-19T16:16:59.589Z] RUN 488819be-b3b6-4d64-b30b-4c76f8f7d625 PublicSelfTest | 公开自测 1/1；未提交链上交易。
+[2026-10-19T16:17:01.219Z] RUN 488819be-b3b6-4d64-b30b-4c76f8f7d625 Packaging | 公开结果已记录，正在打包固定候选。
+[2026-10-19T16:17:01.262Z] RUN 488819be-b3b6-4d64-b30b-4c76f8f7d625 ReadyForSubmission | 代码版本已固定；等待Provider浏览器钱包签名提交。
+[{"scenario":"pass","jobId":"60","runId":"bbaa46d3-a0b9-48ea-8406-0d2a6d262d45","templateId":"custom-a33f96ec-bb9a-4bd6-baf8-6559ccd913a9"},{"scenario":"fail","jobId":"61","runId":"488819be-b3b6-4d64-b30b-4c76f8f7d625","templateId":"custom-362e7016-3a37-42e7-8ad5-385b4e7df1f4"}]

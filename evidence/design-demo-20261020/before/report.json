@@ -1,0 +1,12 @@
+{
+  "base": "http://127.0.0.1:3000",
+  "startedAt": "2026-10-20T09:53:32.415Z",
+  "checks": [],
+  "layouts": [],
+  "fonts": [],
+  "screenshots": [],
+  "errors": [],
+  "failures": [],
+  "ok": true,
+  "finishedAt": "2026-10-20T09:53:37.440Z"
+}

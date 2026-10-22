@@ -10,13 +10,14 @@ import { loadDeployment } from '../manifest.js';
 import { KuboStorage } from '../storage.js';
 import { loadRun, listRunIds } from '../evaluate.js';
 import { cidSchema, templateIdSchema } from '../demo-schema.js';
+import { prepareInteractive, submitInteractive } from './runtime.js';
 import { loadRuntimeAdapter } from './server.js';
 import { JOB_STATES, PrototypeError, jsonSafe, type PrototypeRole, type RuntimeAdapter, type Scope } from './types.js';
 
 const COMMON = ['get_wallet_info', 'get_job', 'list_jobs', 'claim_refund', 'read_deliverable', 'get_notifications'];
 export function toolNamesForRole(role: PrototypeRole): string[] {
   return [...COMMON, ...(role === 'client' ? ['create_job', 'set_provider', 'set_budget', 'fund_job', 'reject_job'] : []),
-    ...(role === 'provider' ? ['set_budget', 'submit_work'] : []), ...(role === 'evaluator' ? ['complete_job', 'reject_job'] : [])];
+    ...(role === 'provider' ? ['set_budget', 'submit_work', 'prepare_interactive_task', 'submit_interactive_work'] : []), ...(role === 'evaluator' ? ['complete_job', 'reject_job'] : [])];
 }
 const decimal = z.string().regex(/^[1-9]\d*$/);
 export async function createLocalMcp(options: { role: PrototypeRole; runtime: RuntimeAdapter; manifestPath?: string }) {
@@ -49,7 +50,7 @@ export async function createLocalMcp(options: { role: PrototypeRole; runtime: Ru
   register('get_wallet_info', 'Read the fixed local role, deployment and valueless BOUNTY balances. No keys are returned.', {}, async () => ({ role, address: await wallet.getAddress(), environmentId: manifest.environmentId, chainId: 31337, tokenSymbol: 'BOUNTY', tokenDecimals: 6, balances: await wallet.balances() }));
   register('create_job', 'Client prepares a frozen template and creates a real local task. Does not fund it.', { templateId: templateIdSchema, expiresInHours: z.number().int().min(1).max(24 * 365).default(1), assignProvider: z.boolean().default(true) }, async args => {
     const preparation = await runtime.prepareTask({ templateId: String(args.templateId) }); const block = await wallet.publicClient.getBlock();
-    const submission = await wallet.createJob({ expiredAt: block.timestamp + BigInt(Number(args.expiresInHours) * 3600), description: preparation.taskCommitment,
+    const submission = await wallet.createJob({ expiredAt: (block.timestamp > BigInt(Math.floor(Date.now() / 1000)) ? block.timestamp : BigInt(Math.floor(Date.now() / 1000))) + BigInt(Number(args.expiresInHours) * 3600), description: preparation.taskCommitment,
       provider: args.assignProvider ? manifest.roles.provider : zeroAddress });
     const result = await confirmed(submission); const receipt = result.receipt;
     const event = receipt.logs.map((log: { address: string; data: Hex; topics: readonly Hex[] }) => {
@@ -78,6 +79,8 @@ export async function createLocalMcp(options: { role: PrototypeRole; runtime: Ru
     if (value.status !== 1 || value.provider.toLowerCase() !== (await wallet.getAddress()).toLowerCase() || block.timestamp >= value.expiredAt) throw new PrototypeError('CHAIN_STATE_MISMATCH', 'Provider requires its own unexpired Funded job', 409);
     return runtime.startRun({ scope: scopeFor(id), mode: args.mode as 'scripted' | 'live', preparationId: args.preparationId as string | undefined, requestId: String(args.requestId ?? randomUUID()) });
   });
+  register('prepare_interactive_task', 'Prepare public inputs for the current interactive agent. Does not invoke another model.', { jobId: decimal }, async args => prepareInteractive(String(args.jobId)));
+  register('submit_interactive_work', 'Test and submit the current interactive workspace candidate. Stops at Submitted; operator starts independent evaluation.', { runId: z.string().uuid() }, async args => submitInteractive(String(args.runId)));
   async function verdictReason(args: Record<string, unknown>, expected: 'pass' | 'fail') {
     const run = await record(String(args.runId)); const scope = run.scope as Scope; const report = run.verification as { verdict?: string; scope?: Scope } | undefined;
     const refs = run.artifacts as { kind: string; cid: string; cidCommitment: Hex }[];

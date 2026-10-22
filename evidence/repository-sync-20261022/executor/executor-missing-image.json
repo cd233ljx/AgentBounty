@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "agentbounty.executor-report.v1",
+  "verifierVersion": "agentbounty.executor.v1",
+  "templateId": "dedupe-stable-v1",
+  "suite": "private",
+  "verdict": "infrastructure_error",
+  "summary": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0,
+    "timedOut": 0,
+    "infrastructureErrors": 1
+  },
+  "cases": [],
+  "imageDigest": "python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "policyHash": "sha256:7e80385912775b2f683a8569e1a40f572273628b9d2ad62b02f1ac6a298328e0",
+  "candidateHash": "sha256:7a968bb51d860d50b884b08f3af68a2a5d373cadbffff012d9dc0d4dda7ae131",
+  "hashAlgorithm": "sha256",
+  "startedAt": "2026-10-22T07:40:38.805Z",
+  "finishedAt": "2026-10-22T07:40:38.830Z",
+  "diagnostic": "Docker command failed: Error response from daemon: No such image: python@sha256:0000000000000000000000000000000000000000000000000000000000000000\n",
+  "testOnlyOverride": "Harness substitutes an absent image digest after policy validation; Docker image inspect is real. Production CLI permits no image override."
+}

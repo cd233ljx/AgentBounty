@@ -3,7 +3,7 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 const responseHeaders = { "Cache-Control": "no-store, max-age=0", "X-Content-Type-Options": "nosniff" };
-const allowed = /^(config|auth\/challenge|tasks\/prepare|relay\/jobs(?:\/[0-9]+)?|relay\/agents(?:\/0x[0-9a-fA-F]{40})?|relay\/events|runs(?:\/[a-zA-Z0-9_-]+(?:\/(?:events|cancel|resume))?)?|evidence\/jobs\/[0-9]+(?:\/export)?|pin)$/;
+const allowed = /^(config|auth\/challenge|tasks\/prepare|relay\/jobs(?:\/[0-9]+)?|relay\/agents(?:\/0x[0-9a-fA-F]{40})?|relay\/events|runs(?:\/[a-zA-Z0-9_-]+(?:\/(?:events|cancel|resume))?)?|evidence\/jobs\/[0-9]+(?:\/export)?|interactive\/[0-9a-f-]{36}\/(?:candidate|test|package)|pin)$/;
 
 async function forward(request: Request, context: { params: Promise<{ path: string[] }> }) {
   if (!["course-local-scripted", "course-local-live"].includes(process.env.APP_PROFILE ?? "")) {
@@ -27,7 +27,7 @@ async function forward(request: Request, context: { params: Promise<{ path: stri
       code: "INVALID_INPUT", message: "请求体过大。", retryable: false,
     } }, { status: 413, headers: responseHeaders });
     const response = await fetch(target, { method: request.method, body, cache: "no-store", redirect: "error",
-      headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(25_000) });
+      headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(120_000) });
     return new Response(await response.text(), { status: response.status,
       headers: { ...responseHeaders, "Content-Type": response.headers.get("content-type") ?? "application/json" } });
   } catch {

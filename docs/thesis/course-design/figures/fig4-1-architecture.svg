@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="467.716535pt" height="325.984252pt" viewBox="0 0 467.716535 325.984252" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-21T15:28:09.537568</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 325.984252 
+L 467.716535 325.984252 
+L 467.716535 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 7.086614 79.370079 
+L 460.629921 79.370079 
+L 460.629921 24.094488 
+L 7.086614 24.094488 
+L 7.086614 79.370079 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: none; stroke: #999999; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 56.692913 68.031496 
+L 177.165354 68.031496 
+L 177.165354 35.433071 
+L 56.692913 35.433071 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: #f7f7f7; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 191.338583 68.031496 
+L 311.811024 68.031496 
+L 311.811024 35.433071 
+L 191.338583 35.433071 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: #f7f7f7; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 325.984252 68.031496 
+L 446.456693 68.031496 
+L 446.456693 35.433071 
+L 325.984252 35.433071 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: #f7f7f7; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 7.086614 151.653543 
+L 460.629921 151.653543 
+L 460.629921 96.377953 
+L 7.086614 96.377953 
+L 7.086614 151.653543 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: none; stroke: #999999; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 56.692913 140.314961 
+L 177.165354 140.314961 
+L 177.165354 107.716535 
+L 56.692913 107.716535 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: #f7f7f7; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 191.338583 140.314961 
+L 311.811024 140.314961 
+L 311.811024 107.716535 
+L 191.338583 107.716535 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: #f7f7f7; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 325.984252 140.314961 
+L 446.456693 140.314961 
+L 446.456693 107.716535 
+L 325.984252 107.716535 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: #f7f7f7; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 7.086614 223.937008 
+L 460.629921 223.937008 
+L 460.629921 168.661417 
+L 7.086614 168.661417 
+L 7.086614 223.937008 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: none; stroke: #999999; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 56.692913 212.598425 
+L 177.165354 212.598425 
+L 177.165354 180 
+L 56.692913 180 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: #f7f7f7; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 191.338583 212.598425 
+L 311.811024 212.598425 
+L 311.811024 180 
+L 191.338583 180 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: #f7f7f7; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 325.984252 212.598425 
+L 446.456693 212.598425 
+L 446.456693 180 
+L 325.984252 180 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: #f7f7f7; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 7.086614 296.220472 
+L 460.629921 296.220472 
+L 460.629921 240.944882 
+L 7.086614 240.944882 
+L 7.086614 296.220472 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: none; stroke: #999999; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 56.692913 284.88189 
+L 177.165354 284.88189 
+L 177.165354 252.283465 
+L 56.692913 252.283465 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: #f7f7f7; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 191.338583 284.88189 
+L 311.811024 284.88189 
+L 311.811024 252.283465 
+L 191.338583 252.283465 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: #f7f7f7; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 325.984252 284.88189 
+L 446.456693 284.88189 
+L 446.456693 252.283465 
+L 325.984252 252.283465 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: #f7f7f7; stroke: #222222; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 233.858268 79.370079 
+Q 233.858268 87.874016 233.858268 95.427624 
+" clip-path="url(#p8e20ad3872)" style="fill: none; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 235.658268 91.827624 
+L 233.858268 95.427624 
+L 232.058268 91.827624 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: #222222; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 233.858268 151.653543 
+Q 233.858268 160.15748 233.858268 167.711088 
+" clip-path="url(#p8e20ad3872)" style="fill: none; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 235.658268 164.111088 
+L 233.858268 167.711088 
+L 232.058268 164.111088 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: #222222; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 233.858268 223.937008 
+Q 233.858268 232.440945 233.858268 239.994553 
+" clip-path="url(#p8e20ad3872)" style="fill: none; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 235.658268 236.394553 
+L 233.858268 239.994553 
+L 232.058268 236.394553 
+z
+" clip-path="url(#p8e20ad3872)" style="fill: #222222; stroke: #222222; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="29.76378" y="55.27532" transform="rotate(-0 29.76378 55.27532)">交互层</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="116.929134" y="54.566658" transform="rotate(-0 116.929134 54.566658)">网页工作台</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="251.574803" y="54.566658" transform="rotate(-0 251.574803 54.566658)">浏览器钱包</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="386.220472" y="54.597127" transform="rotate(-0 386.220472 54.597127)">命令行 / MCP</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="29.76378" y="127.558784" transform="rotate(-0 29.76378 127.558784)">业务层</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="116.929134" y="126.850123" transform="rotate(-0 116.929134 126.850123)">API 与角色认证</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="251.574803" y="127.060279" transform="rotate(-0 251.574803 127.060279)">题目准备 / Relay</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="386.220472" y="126.850123" transform="rotate(-0 386.220472 126.850123)">事件索引</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="29.76378" y="199.842249" transform="rotate(-0 29.76378 199.842249)">执行层</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="116.929134" y="199.133588" transform="rotate(-0 116.929134 199.133588)">运行控制器</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="251.574803" y="199.133588" transform="rotate(-0 251.574803 199.133588)">候选执行器</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="386.220472" y="199.133588" transform="rotate(-0 386.220472 199.133588)">自动验收服务</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="29.76378" y="272.125714" transform="rotate(-0 29.76378 272.125714)">数据层</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="116.929134" y="271.417052" transform="rotate(-0 116.929134 271.417052)">Anvil 与合约</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="251.574803" y="271.417052" transform="rotate(-0 251.574803 271.417052)">Kubo 公开工件</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="386.220472" y="271.417052" transform="rotate(-0 386.220472 271.417052)">运行记录 / 隐藏测试</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="233.858268" y="314.07874" transform="rotate(-0 233.858268 314.07874)">钱包交易直接访问 Anvil；层间箭头表示主要调用方向。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8e20ad3872">
+   <rect x="0" y="0" width="467.716535" height="325.984252"/>
+  </clipPath>
+ </defs>
+</svg>
