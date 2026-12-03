@@ -1,0 +1,45 @@
+{
+  "mode": "Node-signed EIP1193 browser fixture; no installed extension or model",
+  "checks": [
+    "Client creates custom question and funds with four browser transactions",
+    "Client cannot submit",
+    "Provider signs to preview the edited file",
+    "Provider public self-test",
+    "Rejected wallet submission does not broadcast",
+    "Reload after rejection resubmits same frozen version exactly once",
+    "Watcher evaluates and settles without manual evaluate",
+    "UI automatically displays verdict",
+    "Client downloads the tested bytes after settlement"
+  ],
+  "errors": [],
+  "jobId": "68",
+  "runId": "ce0e53b2-c919-45ca-ba54-5d0d7f4438ce",
+  "ok": true,
+  "transactions": [
+    {
+      "role": "client",
+      "method": "createJob",
+      "hash": "0x8af5b886e53815808b65ca3fd5d6fa2f7daa2208561ccce94a2f8fd6c1fd671f"
+    },
+    {
+      "role": "client",
+      "method": "setBudget",
+      "hash": "0x3eb433b5204b8d3a5aa72247f573b51bcddd54b01bb3e078e076cfb0b5ad87dd"
+    },
+    {
+      "role": "client",
+      "method": "approve",
+      "hash": "0xf704667ce6afc45125a15992dcdc86b63ddfd8935307ced6f0d6d44893075932"
+    },
+    {
+      "role": "client",
+      "method": "fund",
+      "hash": "0x8a219f67acc5df4bd9c32b2698a52b053a7ab9440ec68e0c3e458ba750a327b1"
+    },
+    {
+      "role": "provider",
+      "method": "submit",
+      "hash": "0xcce48c5d71c1d1411eb6e698ff0804d36a54ac42d9a720b993fb062a73bec039"
+    }
+  ]
+}

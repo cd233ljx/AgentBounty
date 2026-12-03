@@ -1,0 +1,9 @@
+[2026-12-03T07:34:21.358Z] RUN 795101c0-c344-44d5-a023-14cd5fdf6efb Queued | 运行已保存，等待受控Worker。
+[2026-12-03T07:34:22.685Z] RUN 795101c0-c344-44d5-a023-14cd5fdf6efb PublicSelfTest | 公开自测 1/1；未提交链上交易。
+[2026-12-03T07:34:24.440Z] RUN 795101c0-c344-44d5-a023-14cd5fdf6efb Packaging | 公开结果已记录，正在打包固定候选。
+[2026-12-03T07:34:24.475Z] RUN 795101c0-c344-44d5-a023-14cd5fdf6efb ReadyForSubmission | 代码版本已固定；等待Provider浏览器钱包签名提交。
+[2026-12-03T07:34:35.638Z] RUN 32ccc660-e770-4ec1-b6cd-fd58f2c2a4bb Queued | 运行已保存，等待受控Worker。
+[2026-12-03T07:34:36.736Z] RUN 32ccc660-e770-4ec1-b6cd-fd58f2c2a4bb PublicSelfTest | 公开自测 1/1；未提交链上交易。
+[2026-12-03T07:34:38.613Z] RUN 32ccc660-e770-4ec1-b6cd-fd58f2c2a4bb Packaging | 公开结果已记录，正在打包固定候选。
+[2026-12-03T07:34:38.669Z] RUN 32ccc660-e770-4ec1-b6cd-fd58f2c2a4bb ReadyForSubmission | 代码版本已固定；等待Provider浏览器钱包签名提交。
+[{"scenario":"pass","jobId":"65","runId":"795101c0-c344-44d5-a023-14cd5fdf6efb","templateId":"custom-ab9bb8f8-8604-4fa1-89a2-fb67e44c56cf"},{"scenario":"fail","jobId":"66","runId":"32ccc660-e770-4ec1-b6cd-fd58f2c2a4bb","templateId":"custom-2e5261d9-e880-4e6d-8cf2-33b24cc4e990"}]

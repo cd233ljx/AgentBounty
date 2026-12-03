@@ -1,0 +1,5 @@
+Evaluator ready: polling canonical interactive submissions on Anvil 31337
+Evaluator detected job #66, run 32ccc660-e770-4ec1-b6cd-fd58f2c2a4bb
+[2026-12-03T07:34:41.608Z] RUN 32ccc660-e770-4ec1-b6cd-fd58f2c2a4bb Evaluating | 独立Evaluator从Kubo取回固定候选，运行私有案例。
+[2026-12-03T07:34:42.828Z] RUN 32ccc660-e770-4ec1-b6cd-fd58f2c2a4bb TransactionConfirmed | reject 已确认。 tx=0x11ec996e458ecd1132adce241ba851433d96a7f52d82276ab132f04cc066bcea
+[2026-12-03T07:34:42.864Z] RUN 32ccc660-e770-4ec1-b6cd-fd58f2c2a4bb Rejected | 独立结算已确认；报告与真实交易输入绑定。

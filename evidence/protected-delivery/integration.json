@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "scenario": "pass",
+      "jobId": "65",
+      "runId": "795101c0-c344-44d5-a023-14cd5fdf6efb",
+      "templateId": "custom-ab9bb8f8-8604-4fa1-89a2-fb67e44c56cf"
+    },
+    {
+      "scenario": "fail",
+      "jobId": "66",
+      "runId": "32ccc660-e770-4ec1-b6cd-fd58f2c2a4bb",
+      "templateId": "custom-2e5261d9-e880-4e6d-8cf2-33b24cc4e990"
+    }
+  ],
+  "checks": [
+    "Client custom task freeze",
+    "Hidden cases not in preparation response",
+    "Client submission forbidden",
+    "Stale preview rejected",
+    "Public tests do not submit",
+    "Frozen version survives edit and retry",
+    "Provider signs real submit",
+    "Watcher automatic pass/payment and fail/refund",
+    "Evidence verified",
+    "Signed preview only",
+    "Ciphertext in Kubo",
+    "No public candidate",
+    "No early or refunded download",
+    "Client receives identical bytes after completion"
+  ],
+  "provenance": "Deterministic test candidates; no model invoked; Node wallets, browser tested separately"
+}

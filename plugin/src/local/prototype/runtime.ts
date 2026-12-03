@@ -1,4 +1,5 @@
-import { constants } from 'node:fs';
+import { SEALED_SOURCE, sealSource, openSource } from '../sealed-source.js';
+import { constants, existsSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { randomUUID, createHash } from 'node:crypto';
 import { mkdir, open, readFile, readdir, writeFile, lstat } from 'node:fs/promises';
@@ -9,7 +10,7 @@ import { PROJECT_ROOT, loadDeployment, DEFAULT_MANIFEST_PATH } from '../manifest
 import { LocalWalletAdapter, type ValidatedContractCall } from '../wallet.js';
 import { KuboStorage } from '../storage.js';
 import { taskSchema, deliverySchema, reportSchema, runSchema, templateIdSchema, jsonBytes, type DemoRun, type StoredArtifact } from '../demo-schema.js';
-import { PROTOTYPE_RUNS_ROOT, fixtureDir, artifactRef, executeCandidate, recordTransaction, generateLiveCandidate, jsonValue } from '../scripted.js';
+import { PRIVATE_RUNS_ROOT, PROTOTYPE_RUNS_ROOT, fixtureDir, artifactRef, executeCandidate, recordTransaction, generateLiveCandidate, jsonValue } from '../scripted.js';
 import { freezeCustomTask, type CustomTask } from '../custom-task.js';
 import { loadAgyConfig } from '../agy.js';
 import { balancesAt, verifyScriptedRun, verifyExecution } from '../verify-scripted.js';
@@ -24,7 +25,7 @@ const PREPARATIONS = join(PROJECT_ROOT, 'evidence/m4-20261011-prototype/preparat
 const SCRIPT = fileURLToPath(import.meta.url);
 const requestPath = (requestId: string) => join(PRIVATE_ROOT, 'requests', createHash('sha256').update(requestId).digest('hex') + '.json');
 const uuid = (value: string) => { if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)) throw new PrototypeError('INVALID_INPUT', 'Invalid runtime identifier'); return value; };
-const directory = (runId: string) => join(RUNTIME_ROOT, uuid(runId));
+const directory = (runId: string) => join(existsSync(join(PRIVATE_RUNS_ROOT, uuid(runId))) ? PRIVATE_RUNS_ROOT : RUNTIME_ROOT, runId);
 const now = () => new Date().toISOString();
 interface PreparedTask extends Preparation { taskArtifact: StoredArtifact; artifacts: StoredArtifact[]; environmentId: string; }
 interface RuntimeState { preparationId: string; bootstrap: boolean; requestId: string; workerPid: number | null; evaluatorPid?: number;
@@ -97,7 +98,7 @@ export async function findPreparationByCommitment(commitment: string): Promise<P
 }
 async function initialize(prep: PreparedTask, mode: 'scripted' | 'live' | 'interactive', requestId: string, bootstrap: boolean, scope: Scope | null,
   scenario: 'success' | 'reject' = 'success') {
-  const runId = randomUUID(); const dir = directory(runId); await mkdir(dir, { recursive: true });
+  const runId = randomUUID(); const dir = join(mode === 'interactive' ? PRIVATE_RUNS_ROOT : RUNTIME_ROOT, runId); await mkdir(dir, { recursive: true, mode: 0o700 });
   const model = mode === 'live' ? await loadAgyConfig() : null;
   const run: DemoRun = { schemaVersion: 'agentbounty.scripted-run.v1', runId, scope, templateId: templateIdSchema.parse(prep.templateId),
     mode, modelCalls: 0, scenario, title: String(prep.taskManifest?.title), status: 'IN_PROGRESS', stage: 'Preparing', startedAt: now(),
@@ -191,7 +192,9 @@ export async function findRunByRequestId(requestId: string) {
   return { runId: run.runId, status: run.status, stage: run.stage, ...(run.scope ? { scope: run.scope as Scope } : {}) };
 }
 export async function listRuns(input: { jobId?: string } = {}): Promise<(DemoRun & { workerActive: boolean; cancelled: boolean })[]> {
-  let entries: string[]; try { entries = await readdir(RUNTIME_ROOT); } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return []; throw error; }
+  const entries = (await Promise.all([RUNTIME_ROOT, PRIVATE_RUNS_ROOT].map(async root => {
+    try { return await readdir(root); } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return []; throw error; }
+  }))).flat();
   const runs: (DemoRun & { workerActive: boolean; cancelled: boolean })[] = [];
   for (const entry of entries.filter(item => /^[0-9a-f-]{36}$/i.test(item))) {
     const run = await load(entry);
@@ -209,6 +212,7 @@ export async function getRun(runId: string, options: { publicView?: boolean } = 
   const journal = await readJournal(runId);
   const publicJournal = journal.map(({ key, role, state, hash, nonce, blockNumber, recovered }) => ({ key, role, state, hash, nonce, blockNumber, recovered }));
   const result = { ...run, verified, cancelled: state.cancelled, workerActive: !!state.workerPid && alive(state.workerPid), journal: publicJournal };
+  if (options.publicView && run.mode === 'interactive') result.source = { initial: run.source.initial, candidate: '' };
   if (options.publicView && run.failure) result.failure = '运行暂停；请检查工件、执行环境或原交易状态，再请求恢复。';
   return result;
 }
@@ -355,7 +359,11 @@ async function providerWorker(runId: string, signal: AbortSignal, packageOnly = 
     await verifyExecution(jsonBytes(publicReport), 'public', run.templateId, candidate, policyBytes, versions.images.pythonSandbox);
     if (publicReport.verdict === 'infrastructure_error' || run.mode !== 'interactive' && run.scenario === 'success' && publicReport.verdict !== 'pass') throw new Error('Public tests did not permit submission');
     run.publicTests = publicReport.summary; run.source.candidate = candidate.toString('utf8'); await log(run, 'Packaging', '公开结果已记录，正在打包固定候选。'); checkCancel();
-    const solution = await put(run, candidate, 'candidate', 'src/solution.py', 'text/x-python');
+    const sealed = run.mode === 'interactive' && directory(runId) === join(PRIVATE_RUNS_ROOT, runId);
+    const previous = run.artifacts.find(a => a.kind === 'candidate');
+    const payload = sealed && !previous ? await sealSource(runId, candidate) : candidate;
+    const solution = await put(run, payload, 'candidate', 'src/solution.py', sealed ? SEALED_SOURCE : 'text/x-python');
+    if (sealed && (solution.mediaType !== SEALED_SOURCE || !(await openSource(runId, await new KuboStorage().get(solution))).equals(candidate))) throw new Error('Sealed source verification failed');
     const delivery = deliverySchema.parse({ schemaVersion: 'agentbounty.delivery.v1', scope: run.scope, taskManifestCid: prep.taskManifestCid,
       provider: manifest.roles.provider, runId, mode: run.mode, files: [artifactRef(solution)],
       publicTestSummary: { ...publicReport.summary, durationMs: Date.parse(publicReport.finishedAt) - Date.parse(publicReport.startedAt) },
@@ -400,7 +408,8 @@ async function evaluatorWorker(runId: string, signal: AbortSignal) {
     const inputBytes = await store.get({ ...input, kind: 'input', cidCommitment: keccak256(toHex(input.cid)) });
     if (!inputBytes.equals(await readFile(join(fixtureDir(run.templateId), fixturePath)))) throw new Error('Independent task input differs from the frozen template');
   }
-  const candidate = await store.get(candidateRef);
+  const stored = await store.get(candidateRef);
+  const candidate = candidateRef.mediaType === SEALED_SOURCE ? await openSource(runId, stored) : stored;
   if (candidate.toString('utf8') !== run.source.candidate) throw new Error('Independent candidate differs from saved source');
   if (run.mode === 'live') {
     if (!run.model || delivery.agentMetadata.modelLabel !== run.model.label || delivery.agentMetadata.attempts !== run.model.attempts.length) throw new Error('Independent live metadata mismatch');
@@ -554,6 +563,7 @@ export async function prepareInteractive(jobId: string) {
   const result = await startRun({ scope: { environmentId: manifest.environmentId, chainId: 31337, escrowAddress: manifest.escrowAddress, jobId }, mode: 'interactive', requestId: 'interactive-' + manifest.environmentId + '-' + jobId });
   const run = await load(result.runId); const state = await metadata(run.runId); const prep = await preparation(state.preparationId);
   const workspace = join(PROJECT_ROOT, '.runtime/interactive', run.runId);
+  await mkdir(workspace, { recursive: true, mode: 0o700 });
   await mkdir(join(workspace, 'src'), { recursive: true });
   for (const [name, artifact] of [['src/solution.py', prep.inputArtifacts[0]], ['public-cases.json', prep.inputArtifacts[1]]] as const) {
     try { await writeFile(join(workspace, name), await new KuboStorage().get(artifact), { flag: 'wx' }); }
