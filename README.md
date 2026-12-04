@@ -6,7 +6,7 @@
 
 ## 当前演示主线
 
-需求方自定义题目、初始 Python 函数以及公开/隐藏 JSON 测试，连接 Client 钱包逐步创建任务、设置预算、授权和托管。交互式 agy 在工作目录生成代码；Provider 在网页预览、自测并用浏览器钱包提交固定交付。常驻 Evaluator 独立测试，通过后结算，明确失败则退款。
+需求方自定义题目、初始 Python 函数以及公开/隐藏 JSON 测试，连接 Client 钱包逐步创建任务、设置预算、授权和托管。交互式 agy 在工作目录生成代码；Provider 签名预览、自测并提交固定版本。新交互任务的候选代码加密存入 Kubo。Evaluator 独立测试，通过并结算后，Client 在任务页签名下载 solution.py；明确失败则退款。请私下备份 .runtime/source-keys 和私有运行记录，详见 [源码交付说明](docs/adr/0006-private-interactive-delivery.md)。
 
 - 核心托管合约保留 Souq 六态与角色权限；预算为无价值的 100 BOUNTY，通过后 Provider / Evaluator / Treasury 分账 90 / 5 / 5。
 - 任务、交付和报告使用 Kubo CID、内容哈希及链上承诺绑定；回执、交易输入和资金归属可以核对并导出。

@@ -57,7 +57,7 @@ export interface LocalRun {
   } | null;
   artifacts: {
     kind: string; cid: string; contentHash: string; cidCommitment: string;
-    logicalPath: string; byteLength: number;
+    logicalPath: string; byteLength: number; mediaType?: string;
   }[];
   transactions: { role: string; command: string; hash: string; blockNumber: string; status: "success" }[];
   balanceBefore: Balances | null;

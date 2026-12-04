@@ -1,3 +1,4 @@
+import { SEALED_SOURCE, openSource } from './sealed-source.js';
 import { constants } from 'node:fs';
 import { readFile, lstat, open } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -300,7 +301,7 @@ export async function verifyScriptedRun(runId: string, options: { wallet?: Local
     check(!bytes.has(ref.kind), 'Duplicate artifact kind');
     const original = await readArchivedArtifact(dir, ref);
     if (storage) check((await storage.get(ref)).equals(original), 'Kubo differs from archived artifact');
-    bytes.set(ref.kind, original);
+    bytes.set(ref.kind, ref.kind === 'candidate' && ref.mediaType === SEALED_SOURCE ? await openSource(runId, original) : original);
   }
   const ref = (kind: string) => { const found = run.artifacts.find(item => item.kind === kind); check(found, `Missing ${kind} reference`); return found; };
   const task = taskSchema.parse(JSON.parse(bytes.get('task')!.toString('utf8')));

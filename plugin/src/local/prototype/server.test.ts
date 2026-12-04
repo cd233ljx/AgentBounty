@@ -5,7 +5,7 @@ import { boundedBody, errorResponse, publicRun, TEMPLATE_SUMMARIES } from './ser
 import { PrototypeError } from './types.js';
 
 test('HTTP public run keeps navigation/recovery metadata and strips private journal and model invocation files', () => {
-  const result = publicRun({ runId: 'run', scope: { jobId: '7' }, cancelled: true, workerActive: false,
+  const result = publicRun({ runId: 'run', mode: 'interactive', source: { candidate: 'sensitive solution' }, scope: { jobId: '7' }, cancelled: true, workerActive: false,
     failure: '/private/credentials/token: sensitive diagnostics', rawResponse: 'private response', workerPid: 123,
     journal: [{ key: 'submit', role: 'provider', state: 'confirmed', hash: '0x123', nonce: 7, recovered: true,
       prepared: { rawTransaction: 'signed transaction' }, call: { privateKey: 'secret' } }],

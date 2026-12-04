@@ -77,7 +77,7 @@ Evaluator 终端启动一次：
 scripts/demo-interactive.sh watch
 ```
 
-流程：Client 发布并托管 → Agent 终端 `prepare JOB_ID` / `agent RUN_UUID` → agy 只写代码并停止 → 网页切换 Provider 钱包 → 自测 → 提交评测（消息签名固定版本，再由浏览器钱包签名 submit 交易）→ 常驻 Evaluator 自动评测、结算 → 网页自动更新。
+流程：Client 发布并托管 → Agent 终端 `prepare JOB_ID` / `agent RUN_UUID` → agy 只写代码并停止 → 网页切换 Provider 钱包 → 签名预览代码（改动后点击刷新） → 自测 → 提交评测（消息签名固定版本，再由浏览器钱包签名 submit 交易）→ 常驻 Evaluator 自动评测、结算 → 成功后 Client 切回自己的钱包，点击「下载源码」签名领取。退款后不能领取。新交互任务的 Kubo 工件为密文，密钥和运行记录保存在本机私有目录，见 [ADR-0006](adr/0006-private-interactive-delivery.md)。
 
 Provider 是同一公开测试助记词的第二个以太坊账户，地址 `0x70997970C51812dc3A010C7d01b50e0d17dc79C8`。不向浏览器提供服务端私钥。Windows 仍只需转发3000、8545。
 

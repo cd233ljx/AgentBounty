@@ -1,3 +1,4 @@
+import { SEALED_SOURCE, openSource } from '../sealed-source.js';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { randomUUID } from 'node:crypto';
 import { dirname, join } from 'node:path';
@@ -9,7 +10,7 @@ import { LocalWalletAdapter, type Job } from '../wallet.js';
 import { KuboStorage } from '../storage.js';
 import { listRunIds, loadRun } from '../evaluate.js';
 import { verifyScriptedRun, type FundAttribution } from '../verify-scripted.js';
-import { templateIdSchema, taskSchema, cidSchema, type StoredArtifact } from '../demo-schema.js';
+import { templateIdSchema, taskSchema, deliverySchema, cidSchema, type StoredArtifact } from '../demo-schema.js';
 import { customTaskSchema } from '../custom-task.js';
 import { AuthStore } from './auth.js';
 import { LocalIndexer, type IndexBackend } from './indexer.js';
@@ -27,12 +28,13 @@ export const TEMPLATE_SUMMARIES = [
   { id: 'merge-intervals-v1', title: '闭区间合并', description: '合并重叠与端点相接的整数区间', expirySeconds: 3600, publicCaseCount: 4, privateCaseCount: 6 },
 ];
 const publicFields = ['schemaVersion', 'runId', 'scope', 'templateId', 'mode', 'modelCalls', 'scenario', 'title', 'status', 'stage',
-  'startedAt', 'finishedAt', 'failure', 'logs', 'artifacts', 'transactions', 'source', 'publicTests', 'verification',
+  'startedAt', 'finishedAt', 'failure', 'logs', 'artifacts', 'transactions', 'publicTests', 'verification',
   'balanceBefore', 'balanceAfter', 'balanceBeforeBlock', 'balanceAfterBlock', 'settlement', 'model', 'verified', 'verificationError',
   'cancelled', 'workerActive', 'journal'];
 /** Explicit top-level allowlist; raw invocation stderr, credentials and worker state never leave this service. */
 export function publicRun(value: Record<string, unknown>): Record<string, unknown> {
   const output = Object.fromEntries(publicFields.filter(key => value[key] !== undefined).map(key => [key, value[key]]));
+  if (value.mode === 'scripted' || value.mode === 'live') output.source = value.source;
   if (Array.isArray(output.transactions)) output.transactions = output.transactions.map(item => {
     const tx = item as Record<string, unknown>; return Object.fromEntries(['role', 'command', 'hash', 'blockNumber', 'status'].filter(key => tx[key] !== undefined).map(key => [key, tx[key]]));
   });
@@ -206,7 +208,10 @@ export async function createPrototypeApp(options: PrototypeOptions) {
       if (parsed.data.requestId !== undefined && parsed.data.requestId !== lease.challenge.requestId) throw new PrototypeError('UNAUTHORIZED', 'requestId不匹配', 403);
       response = { status: 200, body: await work(parsed.data, lease.challenge.address, lease.challenge.requestId) };
     } catch (error) { response = errorResponse(error, lease.challenge.requestId); }
-    await lease.finish(response); return response;
+    // Never put plaintext reads in the persistent idempotency/replay cache.
+    const privateRead = action === 'interactive.candidate' || action === 'interactive.download';
+    await lease.finish(privateRead ? { status: 403, body: { error: { code: 'FORBIDDEN', message: '请重新签名读取。' } } } : response);
+    return response;
   }
   async function dispatch(method: string, path: string, body?: unknown): Promise<ApiResponse> {
     try {
@@ -261,13 +266,34 @@ export async function createPrototypeApp(options: PrototypeOptions) {
           return runtime.startRun({ scope: scopeFor(id), mode: data.mode, requestId: reqId, preparationId: data.preparationId });
         });
       }
-      const interactiveRoute = pathname.match(/^\/interactive\/([0-9a-f-]{36})\/(candidate|test|package)$/i);
+      const interactiveRoute = pathname.match(/^\/interactive\/([0-9a-f-]{36})\/(candidate|test|package|download)$/i);
       if (interactiveRoute) {
         const id = interactiveRoute[1]; const action = interactiveRoute[2];
         const record = await run(id); const scope = record.scope as Scope;
         if (!scope || record.mode !== 'interactive') throw new PrototypeError('INVALID_INPUT', '不是交互式任务');
         const module = await import('./runtime.js');
-        if (method === 'GET' && action === 'candidate') return { status: 200, body: await module.candidatePreview(id) };
+        if (method === 'POST' && (action === 'candidate' || action === 'download')) {
+          const role = action === 'download' ? 'client' : 'provider';
+          return authenticated(body, 'interactive.' + action, scope.jobId, [role], async (input, identity) => {
+            z.object({ runId: z.literal(id) }).strict().parse(input);
+            const current = await job(scope.jobId);
+            if (scope.environmentId !== manifest.environmentId || scope.chainId !== 31337 ||
+                scope.escrowAddress.toLowerCase() !== manifest.escrowAddress.toLowerCase() ||
+                current[role].toLowerCase() !== identity.toLowerCase()) throw new PrototypeError('FORBIDDEN', '钱包与任务不匹配。', 403);
+            if (action === 'candidate') return module.candidatePreview(id);
+            const refs = record.artifacts as StoredArtifact[];
+            const delivery = refs.find(a => a.kind === 'delivery');
+            if (current.status !== 'Completed' || !delivery || current.deliverable !== delivery.cidCommitment)
+              throw new PrototypeError('FORBIDDEN', '仅已成功结算的交付可以下载。', 403);
+            const fixed = deliverySchema.parse(JSON.parse((await storage.get(delivery)).toString('utf8')));
+            const file = fixed.files[0];
+            if (fixed.runId !== id || fixed.scope.jobId !== current.jobId || fixed.provider.toLowerCase() !== current.provider.toLowerCase() ||
+                file.mediaType !== SEALED_SOURCE || file.logicalPath !== 'src/solution.py') throw new PrototypeError('ARTIFACT_MISMATCH', '交付版本不匹配。', 409);
+            const ref = refs.find(a => a.kind === 'candidate' && a.cid === file.cid && a.contentHash === file.contentHash);
+            if (!ref) throw new PrototypeError('ARTIFACT_MISMATCH', '未找到已提交的源码工件。', 409);
+            return { bytesBase64: (await openSource(id, await storage.get(ref))).toString('base64') };
+          });
+        }
         if (method === 'POST' && (action === 'test' || action === 'package')) {
           return authenticated(body, `interactive.${action}`, scope.jobId, ['provider'], async (input, identity) => {
             const data = z.object({ candidateHash: hash, requestId: requestId.optional() }).strict().parse(input);

@@ -1,8 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { createWalletClient, custom, decodeFunctionData, type Address, type Hex } from "viem";
 import { foundry } from "viem/chains";
-import { apiGet, apiSigned, type PrototypeConfig, type PrototypeRun } from "@/lib/prototype-api";
+import { apiSigned, type PrototypeConfig, type PrototypeRun } from "@/lib/prototype-api";
 import { checkWallet, localPublicClient, walletError, type InjectedWallet } from "@/lib/prototype-wallet";
 import type { LocalJob } from "@/lib/local-demo";
 import { TaskResults } from "./task-results";
@@ -10,17 +10,27 @@ import { TaskCode } from "./task-code";
 type Candidate = { source:string; initial:string; hash:Hex; frozen:boolean; stage:string };
 type Pending = { nonce:number; commitment:Hex; hash?:Hex };
 export function InteractiveWorkspace({config,wallet,job,run,onChange}:{config:PrototypeConfig;wallet:{provider:InjectedWallet|null;address:Address|null;chainId:number|null};job:LocalJob;run:PrototypeRun;onChange:()=>void}) {
-  const [candidate,setCandidate]=useState<Candidate|null>(()=>{const artifact=run.artifacts.find(a=>a.kind==="candidate");return artifact&&run.source.candidate?{source:run.source.candidate,initial:run.source.initial,hash:artifact.contentHash as Hex,frozen:run.artifacts.some(a=>a.kind==="delivery"),stage:run.stage}:null;}); const [error,setError]=useState(""); const [busy,setBusy]=useState("");
+  const [candidate,setCandidate]=useState<Candidate|null>(null); const [error,setError]=useState(""); const [busy,setBusy]=useState("");
   const [result,setResult]=useState<{summary:{passed:number;total:number;failed:number;timedOut:number};previewHash:string}|null>(null);
   const [notice,setNotice]=useState("");
   const [testPhase,setTestPhase]=useState("");
   const canWrite=wallet.chainId===31337&&wallet.address?.toLowerCase()===job.provider.toLowerCase()&&job.status==="Funded";
   const key=`agentbounty:submission:${config.deployment.environmentId}:${run.runId}`;
-  useEffect(()=>{
-    const abort=new AbortController(); let timer:ReturnType<typeof setTimeout>;
-    const poll=async()=>{try { const data=await apiGet<Candidate>(`/interactive/${run.runId}/candidate`,abort.signal); if(!abort.signal.aborted)setCandidate(data); } catch(e){if(!abort.signal.aborted)setError(walletError(e));} finally{if(!abort.signal.aborted)timer=setTimeout(poll,2000);} };
-    void poll();return()=>{abort.abort();clearTimeout(timer);};
-  },[run.runId]);
+  const isProvider=wallet.chainId===31337 && wallet.address?.toLowerCase()===job.provider.toLowerCase();
+  const canDownload=wallet.chainId===31337 && wallet.address?.toLowerCase()===job.client.toLowerCase() && job.status==="Completed" && run.artifacts.some(a=>a.mediaType==="application/vnd.agentbounty.source.aes-256-gcm");
+  async function read(action:"candidate"|"download") {
+    if (!wallet.provider || !wallet.address) return;
+    setBusy(action); setError("");
+    try {
+      const request={path:`/interactive/${run.runId}/${action}`,action:`interactive.${action}`,jobId:job.jobId,data:{runId:run.runId},wallet:wallet.provider,address:wallet.address,config};
+      if(action==="candidate") { setCandidate(await apiSigned<Candidate>(request)); setResult(null); }
+      else {
+        const {bytesBase64}=await apiSigned<{bytesBase64:string}>(request);
+        const url=URL.createObjectURL(new Blob([Uint8Array.from(atob(bytesBase64), c=>c.charCodeAt(0))]));
+        const link=document.createElement("a"); link.href=url; link.download="solution.py"; link.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+      }
+    } catch(e){setError(walletError(e));} finally{setBusy("");}
+  }
   async function signed<T>(action:string) {
     if(!wallet.provider||!wallet.address||!candidate)throw new Error("请连接服务方钱包");
     return apiSigned<T>({path:`/interactive/${run.runId}/${action}`,action:`interactive.${action}`,jobId:job.jobId,data:{candidateHash:candidate.hash},wallet:wallet.provider,address:wallet.address,config,onSigned:action==="test"?()=>setTestPhase("正在运行公开测试…"):undefined});
@@ -64,8 +74,9 @@ export function InteractiveWorkspace({config,wallet,job,run,onChange}:{config:Pr
     setBusy(action);setError("");if(action==="test"){setResult(null);setTestPhase("等待钱包签名…");}try{if(action==="test")setResult(await signed("test"));else await submit();}catch(e){setError(walletError(e));}finally{setBusy("");setTestPhase("");}
   }
   return <section className="oi-workspace" aria-label="代码与提交">
-    <TaskCode initial={candidate?.initial} candidate={candidate?.source} live={!candidate?.frozen} />
-    {job.status==="Funded"&&<div className="workspace-submit"><p className="workspace-hint" role="status">{busy==="submit" ? "等待钱包确认" : result ? `公开测试 ${result.summary.passed}/${result.summary.total}${result.previewHash!==candidate?.hash?" · 代码已更新":""}` : !canWrite ? "切换至服务方钱包后提交" : candidate?.frozen ? "交付版本已固定" : "代码自动同步"}</p><div className="prototype-actions"><button className="secondary" disabled={!canWrite||!!busy||!candidate||candidate.frozen} onClick={()=>act("test")}>{busy==="test"?"自测中…":"自测"}</button><button disabled={!canWrite||!!busy||!candidate} onClick={()=>act("submit")}>{busy==="submit"?"提交中…":"提交评测"}</button></div></div>}
+    {isProvider && <><button disabled={!!busy} onClick={()=>read("candidate")}>{candidate?"刷新代码":"预览代码"}</button><TaskCode initial={candidate?.initial} candidate={candidate?.source} /></>}
+    {canDownload && <button disabled={!!busy} onClick={()=>read("download")}>下载源码</button>}
+    {job.status==="Funded"&&<div className="workspace-submit"><p className="workspace-hint" role="status">{busy==="submit" ? "等待钱包确认" : result ? `公开测试 ${result.summary.passed}/${result.summary.total}${result.previewHash!==candidate?.hash?" · 代码已更新":""}` : !canWrite ? "切换至服务方钱包后提交" : candidate?.frozen ? "交付版本已固定" : "修改后请刷新预览"}</p><div className="prototype-actions"><button className="secondary" disabled={!canWrite||!!busy||!candidate||candidate.frozen} onClick={()=>act("test")}>{busy==="test"?"自测中…":"自测"}</button><button disabled={!canWrite||!!busy||!candidate} onClick={()=>act("submit")}>{busy==="submit"?"提交中…":"提交评测"}</button></div></div>}
     {busy==="test" && <p className="prototype-notice" role="status">{testPhase}</p>}
     {result && <p className={`prototype-notice ${result.summary.passed===result.summary.total && result.summary.total>0 ? "" : "is-error"}`} role="status">{result.previewHash!==candidate?.hash ? "代码已更新，请重新自测" : `自测${result.summary.passed===result.summary.total && result.summary.total>0 ? "通过" : "未通过"} · ${result.summary.passed}/${result.summary.total}`}</p>}
     <TaskResults run={result && result.previewHash===candidate?.hash ? {...run,publicTests:result.summary} : run} status={job.status} />

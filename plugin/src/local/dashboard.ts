@@ -29,7 +29,7 @@ async function main() {
       try { await verifyScriptedRun(record.runId, { wallet, blockNumber: block.number }); verified = true; }
       catch { verificationError = '工件、链上承诺或回执核验未通过；执行证据暂不展示。'; }
       run = { ...record, verified, verificationError, transactions: record.transactions.map(({ role, command, hash, blockNumber, status }) => ({ role, command, hash, blockNumber, status })),
-        source: verified ? record.source : { initial: '', candidate: '' }, verification: verified ? record.verification : null,
+        source: verified && record.mode !== 'interactive' ? record.source : { initial: '', candidate: '' }, verification: verified ? record.verification : null,
         publicTests: verified ? record.publicTests : null, settlement: verified ? record.settlement : null,
         balanceBefore: verified ? record.balanceBefore : null, balanceAfter: verified ? record.balanceAfter : null };
     }
