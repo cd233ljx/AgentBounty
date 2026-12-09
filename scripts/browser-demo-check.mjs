@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Uses the existing locked ws dependency and an installed browser; installs nothing.
+import { homedir } from 'node:os';
 import { spawn } from 'node:child_process';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -17,7 +18,7 @@ if (!evidence.startsWith(resolve(root, 'evidence') + '/')) throw new Error('Evid
 const shots = resolve(evidence, 'screenshots');
 const profile = resolve(root, `.runtime/browser-demo-${process.pid}`);
 const origin = 'http://127.0.0.1:3000';
-const chromium = '~/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell';
+const chromium = `${homedir()}/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell`;
 const runStamp = new Date().toISOString().replace(/[:.]/g, '-');
 await Promise.all([mkdir(profile, { recursive: true }), mkdir(shots, { recursive: true })]);
 

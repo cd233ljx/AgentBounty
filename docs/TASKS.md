@@ -233,7 +233,7 @@ scripted 退款回归新建 job 9、run `d0830c6e-f2ab-4441-ab73-c258757eff93`�
 | T-024—T-026 | IN_PROGRESS | 原型负向控制、六交易恢复、证据导出、十次 scripted 与复现文档已交付；AC-23/26/34 及完整 P0 完成定义仍有缺口，没有执行删卷或完整新环境 reset |
 | X-001—X-005 | NOT_STARTED | P1 开放竞价、注册表、加密、公网等扩展不在本轮轻量原型范围 |
 
-最终入口为 [`final-summary.json`](../evidence/m4-20261011-prototype/final-summary.json)，启动与检查命令见 [PROTOTYPE.md](PROTOTYPE.md)。下表的路径均相对 `evidence/m4-20261011-prototype/`；不同检查入口可能覆盖同一行为，不相加为独立业务任务数。
+最终入口为 `final-summary.json`（本地归档 `evidence/m4-20261011-prototype/final-summary.json`），启动与检查命令见 [PROTOTYPE.md](PROTOTYPE.md)。下表的路径均相对 `evidence/m4-20261011-prototype/`；不同检查入口可能覆盖同一行为，不相加为独立业务任务数。
 
 | 实际验证 | 最终结果 | 证据路径 |
 | --- | --- | --- |
@@ -267,7 +267,7 @@ live 失败样本 job36 / run `819a7ac7-6d03-4d7c-9f40-1c227ba34715` 因实际 C
 
 按用户最新方向，将首页改为真实任务档案，统一暖白、衬线标题、深色按钮和克制的交互反馈；市场使用逐行记录，移除前一版叠卡插画及宣传区。此节及 PROTOTYPE.md 的“Claude 风格任务档案”取代前一轮的当前设计描述，旧截图和结果保留为迭代记录。
 
-当前范围完成：生产构建、类型检查、lint（原 4 warning）、7 项状态控制通过；最终浏览器 10 项检查、8 页 × 5 宽度共 40 组布局与文字对比度检查通过，17 张截图已目视复核。结果在 [revision/summary.json](../evidence/design-20261019-revision/summary.json)，截图和八维自检见 [PROTOTYPE.md](PROTOTYPE.md#2026-10-19-claude-风格任务档案当前设计)。开发阶段失败记录保留。
+当前范围完成：生产构建、类型检查、lint（原 4 warning）、7 项状态控制通过；最终浏览器 10 项检查、8 页 × 5 宽度共 40 组布局与文字对比度检查通过，17 张截图已目视复核。结果在 revision/summary.json（本地归档 `evidence/design-20261019-revision/summary.json`），截图和八维自检见 [PROTOTYPE.md](PROTOTYPE.md#2026-10-19-claude-风格任务档案当前设计)。开发阶段失败记录保留。
 
 预览为 http://127.0.0.1:3001；本轮只读取真实任务数据，未发起模型调用或交易。合约未修改，120 项测试沿用前一轮原始证据，未在本次重跑。原规格 AC-23/26/34 及 Safari/Firefox、真机和屏幕阅读器仍为 NOT_RUN。
 
@@ -292,7 +292,7 @@ live 失败样本 job36 / run `819a7ac7-6d03-4d7c-9f40-1c227ba34715` 因实际 C
 
 按用户“只保留演示必要 UI”的要求完成两轮结构与视觉精简。首页与市场共用六行任务清单；主要导航只保留任务、发布；任务页集中题目、代码、公开/隐藏评测与真实资金结算，技术记录按需展开。发布表单区分公开/隐藏测试，准备后展示冻结题目与真实截止时间、仅突出下一笔钱包交易。已结束任务移除无效操作，保留原 Fault 复核能力。
 
-本轮生产构建、TypeScript、lint（原 4 warning）、7 项状态控制、完整浏览器 14 项及 36 组页面宽度检查通过；最终发布恢复与钱包状态补查 4 项通过。证据与八维自检位于 [design-demo-20261020/summary.json](../evidence/design-demo-20261020/summary.json) 和 [REVIEW.md](../evidence/design-demo-20261020/REVIEW.md)。QA 脚本过程失败保留，未覆盖为成功。
+本轮生产构建、TypeScript、lint（原 4 warning）、7 项状态控制、完整浏览器 14 项及 36 组页面宽度检查通过；最终发布恢复与钱包状态补查 4 项通过。证据与八维自检位于 design-demo-20261020/summary.json（本地归档 `evidence/design-demo-20261020/summary.json`） 和 REVIEW.md（本地归档 `evidence/design-demo-20261020/REVIEW.md`）。QA 脚本过程失败保留，未覆盖为成功。
 
 当前前端为 `.next-demo`，`make prototype-oi-web` 继续监听 127.0.0.1:3000；临时 3001 已停止。API/Evaluator/Anvil/Kubo 保持原运行与数据，没有新交易、模型调用或链重置。真实钱包扩展/agy 新流程录制、本轮合约重跑和原 SPEC 未验收项继续 NOT_RUN。
 
@@ -302,7 +302,7 @@ live 失败样本 job36 / run `819a7ac7-6d03-4d7c-9f40-1c227ba34715` 因实际 C
 
 当前授权的本地课设原型仓库交付为 DONE；不改变原规格逐项任务及验收结论。完整原规格继续为 37 PASS / 0 FAIL / 3 NOT_RUN，AC-23/26/34、真实 MetaMask 与新交互式 agy 全流程录制、P1 和生产扩展未提升状态。
 
-本次实际执行：plugin build、前端 `.next-demo` 生产构建、`make typecheck`、lint（0 error / 原 4 warning）、120 项合约测试、11 项实际 Docker 执行器测试、48 项后端控制及 7 项界面控制全部通过。后端套件中的 1 项标准 MCP 在线握手依赖运行中的 RPC，本次未启动服务，明确 SKIP；没有把它计入通过数。原日志、命令、退出码及范围见 [`repository-sync-20261022/summary.json`](../evidence/repository-sync-20261022/summary.json)。
+本次实际执行：plugin build、前端 `.next-demo` 生产构建、`make typecheck`、lint（0 error / 原 4 warning）、120 项合约测试、11 项实际 Docker 执行器测试、48 项后端控制及 7 项界面控制全部通过。后端套件中的 1 项标准 MCP 在线握手依赖运行中的 RPC，本次未启动服务，明确 SKIP；没有把它计入通过数。原日志、命令、退出码及范围见 `repository-sync-20261022/summary.json`（本地归档 `evidence/repository-sync-20261022/summary.json`）。
 
 入库前发现 M2 的 15 份执行器结果已被 10 月 19 日复跑覆盖。本次将复跑字节完整保存到 `evidence/repository-sync-20261022/executor-recheck-20261019/`，原路径恢复为已有提交 `e67aad17d3faa6d61433e764a2e78e122049ec4d` 中的原始快照，映射与双方 SHA-256 见该目录 `provenance.json`。本次新执行器结果写入独立 `executor/`，不再覆盖历史原件。
 

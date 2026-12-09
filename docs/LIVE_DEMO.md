@@ -7,7 +7,7 @@
 ## 入口与先决条件
 
 ```bash
-cd ~/CODE/AgentBounty
+# 在仓库根目录运行
 make up PROFILE=course-local-live
 make test-live
 make web
@@ -19,7 +19,7 @@ make web
 
 `PROFILE=course-local-live` 仅复用本项目基础设施，不自动请求模型、不重置已有链。只有 `test-live` 或显式 `MODE=live` 请求真实模型。每次新建任务并保存 `evidence/m3-20261010-agy/runs/<UUID>/`；scripted 原件与 `evidence/m2-20261010-demo/runs/` 保留。稳定备用使用 `make test-scripted`，模式持续明确标记，不能将模型失败暗中替换成 scripted 成功。
 
-本机命令入口 `~/.local/bin/agy` 是已有代理 wrapper，执行 `~/.local/lib/antigravity/agy`。实际探测版本 1.3.3；服务器历史运行文档仍写 1.1.14。使用已有 CLI 正常环境和登录状态，未读取、复制、修改认证文件，不改变代理、宿主工具链或 CLI 配置。live 适配器默认请求 `gemini-3.8-flash-low`，可用 `AGENTBOUNTY_AGY_MODEL` 显式覆盖；记录 `requestedModel`，而未在 CLI 返回值中取得的实际身份 `reportedModel` 保持 null。页面的请求模型标签不作为供应商实际返回身份的证明。第二次纯文本 smoke 使用 CLI 默认选择，与正式 live 适配器的请求配置分开记录。
+历史实测通过已配置的 `agy` CLI 启动。实际探测版本 1.3.3；服务器历史运行文档仍写 1.1.14。使用已有 CLI 正常环境和登录状态，未读取、复制、修改认证文件，不改变代理、宿主工具链或 CLI 配置。live 适配器默认请求 `gemini-3.8-flash-low`，可用 `AGENTBOUNTY_AGY_MODEL` 显式覆盖；记录 `requestedModel`，而未在 CLI 返回值中取得的实际身份 `reportedModel` 保持 null。页面的请求模型标签不作为供应商实际返回身份的证明。第二次纯文本 smoke 使用 CLI 默认选择，与正式 live 适配器的请求配置分开记录。
 
 ## 已验证的 CLI 行为
 

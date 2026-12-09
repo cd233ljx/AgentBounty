@@ -26,7 +26,7 @@
   "nodeArchive": {
     "url": "https://nodejs.org/dist/v22.23.2/node-v22.23.2-linux-x64.tar.xz",
     "sha256": "d60acfe00a2932254bb0ad20e01b0d74397a0875595de719654b214f4b03f307",
-    "currentInstall": "project symlink to ~/.nvm/versions/node/v22.23.2; bootstrap downloads project-local archive if absent"
+    "currentInstall": "bootstrap reuses the pinned Node version if available or installs the verified archive into the project toolchain"
   },
   "images": {
     "foundry": "ghcr.io/foundry-rs/foundry:v1.8.5@sha256:32c8ea9ef052a440cb1620175987a3f49eff8b068a0c6a3d09ebf7f5f9a0e043",

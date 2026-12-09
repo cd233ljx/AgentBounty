@@ -1,21 +1,21 @@
 # AgentBounty
 
-基于以太坊的 AI Agent 任务交易课程设计，派生自 [Souq](https://github.com/s0nderlabs/souq) 固定提交 `6bf174a1fc45564ddc39551cb9225dd8abba0b81`，保留上游 Git 历史和 Apache-2.0 许可证。
+基于以太坊的 AI Agent 任务交易课程设计。需求方发布 Python 任务并托管测试代币，Agent 提交代码，独立验收服务运行测试并触发结算或退款。
+
+项目派生自 Souq 的固定提交 `6bf174a1fc45564ddc39551cb9225dd8abba0b81`，保留上游署名和 Apache-2.0 许可证。[Souq](https://github.com/s0nderlabs/souq)
 
 ## 本机启动
 
-支持环境为已验证的 Linux x86_64 开发机。工具版本锁定在 [versions.json](versions.json)；命令通过 `scripts/with-env.sh` 选择项目工具链，不修改宿主默认 Node/Python。缺失依赖时使用 `make bootstrap`。
+在 Linux x86_64 上，从仓库根目录运行。工具版本见 [versions.json](versions.json)。首次使用 `make bootstrap` 安装项目依赖。
 
-以下针对**已有部署与保留数据的课程环境**。所有应用和基础设施均停止时，先构建，再启动：
-
-```bash
-make local-build
-AGENTBOUNTY_BUILD_DIR=.next-demo ./scripts/with-env.sh npm --prefix frontend run build
+```sh
 make up PROFILE=course-local-scripted
 make check-services
+make seed-demo
+AGENTBOUNTY_BUILD_DIR=.next-demo ./scripts/with-env.sh npm --prefix frontend run build
 ```
 
-分别在三个前台终端运行：
+首次部署时，`make seed-demo` 生成本机的 `deployments/course-local.json` 并充值无价值测试代币；已有有效部署会复用。然后在三个前台终端中分别运行以下命令。
 
 ```bash
 # 终端一：本地 API 与查询索引
@@ -35,52 +35,25 @@ make prototype-oi-web
 | Anvil RPC | `http://127.0.0.1:8545` |
 | Kubo 管理 API / gateway | `http://127.0.0.1:5001` / `http://127.0.0.1:18081` |
 
-本地链、Kubo 卷、私有交易恢复日志、模型登录态及 `.runtime/custom-tasks/` 隐藏测试快照不进入 Git。远程仓库不包含现有运行环境的完整备份；历史自定义任务重新验收依赖私下保留的冻结测试。新部署必须生成自己的清单并核对环境，空白 VM / Windows 的完整重建尚未验收。
+演示流程见 [交互式演示指南](docs/INTERACTIVE_DEMO.md#2026-10-20-oi-式出题与自动评测当前主线)。结束时在三个应用终端分别按 Ctrl+C，再运行 `make stop`，保留链数据和 Kubo 卷。
 
-结束时在三个应用终端分别按 Ctrl+C，再运行 `make stop`。`make down` 是同一安全停止入口的兼容别名；保留容器、链数据、Kubo 卷、备份和历史证据。
+## 验证
 
-## 验证与证据
-
-本次同步的检查、真实退出码和原始日志见 [收尾复核](evidence/repository-sync-20261022/summary.json)。常规检查入口：
-
-```bash
+```sh
 make typecheck
 make lint
 make test
 ```
 
-| 已有实测 | 证据入口 |
-| --- | --- |
-| 自定义题目成功、失败退款、浏览器 Provider 提交与自动结算 | [OI 集成记录](evidence/oi-20261020/summary.json)，任务 #60 / #61 / #62 |
-| 最终界面 14 项浏览器检查、36 组页面宽度检查及 4 项发布状态补查 | [界面收尾](evidence/design-demo-20261020/summary.json) |
-| 连续 scripted 10/10，历史真实 CLI 19/20，恢复与平台退出 | [M4 最终记录](evidence/m4-20261011-prototype/final-summary.json) |
-| 课程设计论文排版与来源核对 | [质量报告](docs/thesis/course-design/review/quality-report.json) |
+原规格历史验收为 37 PASS、0 FAIL、3 NOT_RUN。原始运行输出保存在本机。真实 MetaMask 和新交互式 agy 全流程录制仍待验收。[验收状态](docs/ACCEPTANCE_STATUS.json) · [本地运行记录](evidence/README.md)
 
-不同检查可能覆盖同一行为，数量不合并为独立任务数。任务 #60—#62 使用确定性候选与自动化开发钱包；真实 MetaMask 和新交互式 agy 全流程录制仍未验收。历史 live、scripted、interactive 来源分别标记；交互式会话的模型用量未知，不将其写成零调用。
-
-原规格 AC-23（全面测试篡改/路径越界）、AC-26（完整角色及模型密钥泄漏）、AC-34（新环境重置隔离）继续为 NOT_RUN。保留历史超时、失败及性能未达标结果；当前课设范围收尾不改变这些结果，也不表示生产安全或全部原规格通过。
-
-## 课程设计论文与文档
-
-当前提交稿为 2026-10-21 的课程设计规范重写版：45 页，正文约 2 万汉字，15 幅图、20 张表、16 条参考文献。
-
-- [Word 提交稿](docs/thesis/output/AgentBounty_课程设计论文_规范重写版.docx)
-- [PDF 固定版面预览](docs/thesis/output/AgentBounty_课程设计论文_规范重写版.pdf)
-- [章节、图源、证据与重建方法](docs/thesis/course-design/README.md)
-
-封面个人信息留空，由作者填写。历史系统设计长稿及其源文件保留在 [论文历史说明](docs/thesis/README.md)。
+## 文档
 
 | 文档 | 用途 |
 | --- | --- |
-| [TASKS.md](docs/TASKS.md) | 各阶段交接与本次收尾范围 |
-| [UPSTREAM_DIFF.md](docs/UPSTREAM_DIFF.md) | 上游复用、适配与新增实现 |
-| [SPEC.md](docs/SPEC.md)、[原始交接包](docs/spec-bundle/) | 冻结的原始完整规格，保留初始表述 |
-| [ADR](docs/adr/) | 演示范围、本地原型及自定义题目决策 |
-| [M1](docs/M1_DEMO.md)、[scripted](docs/SCRIPTED_DEMO.md)、[live](docs/LIVE_DEMO.md) | 历史独立链上、脚本与真实模型演示 |
+| [原型说明](docs/PROTOTYPE.md) | 系统实现、演示和恢复流程 |
+| [规格](docs/SPEC.md)与[工程决策](docs/adr/) | 功能边界和技术取舍 |
+| [上游差异](docs/UPSTREAM_DIFF.md) | 上游复用、本地适配和新增实现 |
 | [上游原说明](docs/upstream/README.md)、[第三方说明](THIRD_PARTY_NOTICES.md) | 来源、许可与署名 |
 
-## 仓库边界
-
-`origin` 为本项目 [cd233ljx/AgentBounty](https://github.com/cd233ljx/AgentBounty)，`upstream` 仅作 Souq 来源对照。最终交付同步到 `main` 与 `codex/agy-live-demo`；既有阶段分支和上游历史保留。
-
-本项目仅运行在 127.0.0.1、本地 Anvil 与无价值测试资产上。P1 开放竞价、ERC-8004 注册表、加密交付、公开测试网和生产部署不属于本次课设仓库交付范围。依赖告警及 Privy 构建提示按历史记录保留，未做批量升级；宿主交互式 Agent 不具备操作系统级文件隔离。
+本项目使用 127.0.0.1、本地 Anvil 和无价值测试资产。交互式 Agent 以操作者权限运行。

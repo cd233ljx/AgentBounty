@@ -1,3 +1,4 @@
+import { homedir } from 'node:os';
 import assert from 'node:assert/strict';
 import {writeFile,readFile} from 'node:fs/promises';
 import {spawn} from 'node:child_process';
@@ -8,7 +9,7 @@ import {localAccount} from '../plugin/dist/local/roles.js';
 import {prepareInteractive,getRun} from '../plugin/dist/local/prototype/runtime.js';
 const out=process.env.AGENTBOUNTY_EVIDENCE_DIR ?? 'evidence/protected-delivery'; const web='http://127.0.0.1:3000',rpc='http://127.0.0.1:8545';
 const config=await (await fetch(web+'/api/prototype/config')).json();
-const browser=await chromium.launch({executablePath:'~/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell',headless:true,args:['--no-sandbox','--no-proxy-server']});
+const browser=await chromium.launch({executablePath:`${homedir()}/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell`,headless:true,args:['--no-sandbox','--no-proxy-server']});
 let watcher;let activePage;const sent=[];let role='client';let rejectNext=false;const report={mode:'Node-signed EIP1193 browser fixture; no installed extension or model',checks:[],errors:[]};
 try{
  const context=await browser.newContext({viewport:{width:1440,height:1000}});

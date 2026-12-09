@@ -1,3 +1,4 @@
+import { homedir } from 'node:os';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -29,7 +30,7 @@ report.api = { jobStatus: details.job.status, runId: run.runId, status: run.stat
   settlement: evidence.settlement, attribution: evidence.balances.attribution, missing: evidence.missing };
 report.checks.push({ name: 'actual original Fault has no verified settlement or attribution', status: 'PASS' });
 const { chromium } = await import(pathToFileURL(resolve(root, '.runtime/prototype-browser/node_modules/playwright-core/index.mjs')).href);
-const browser = await chromium.launch({ executablePath: '~/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell',
+const browser = await chromium.launch({ executablePath: `${homedir()}/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell`,
   headless: true, args: ['--no-sandbox', '--disable-gpu', '--disable-background-networking', '--no-proxy-server'] });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1150 }, locale: 'zh-CN', timezoneId: 'Asia/Shanghai' });
 await context.addInitScript(({ account }) => {

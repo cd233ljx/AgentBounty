@@ -1,3 +1,4 @@
+import { homedir } from 'node:os';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -11,7 +12,7 @@ assert.equal(new URL(base).hostname, '127.0.0.1');
 const output = resolve(root, process.env.DESIGN_OUTPUT || `evidence/design-20261019/browser-${new Date().toISOString().replace(/[:.]/g, '-')}`);
 await mkdir(output, { recursive: true });
 const { chromium } = await import(pathToFileURL(resolve(root, '.runtime/prototype-browser/node_modules/playwright-core/index.mjs')).href);
-const browser = await chromium.launch({ executablePath: '~/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell', headless: true, args: ['--no-sandbox', '--disable-gpu', '--disable-background-networking', '--no-proxy-server'] });
+const browser = await chromium.launch({ executablePath: `${homedir()}/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell`, headless: true, args: ['--no-sandbox', '--disable-gpu', '--disable-background-networking', '--no-proxy-server'] });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'zh-CN', timezoneId: 'Asia/Shanghai', permissions: ['clipboard-read', 'clipboard-write'] });
 const report = { startedAt: new Date().toISOString(), base, mode: 'read-only-real-local-api', checks: [], screenshots: [], pageErrors: [], blockedRequests: [], writes: [], layouts: [], contrast: [] };
 await context.route('**/*', route => {

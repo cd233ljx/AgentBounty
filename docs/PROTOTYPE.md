@@ -4,7 +4,7 @@
 
 本轮按“完整原型即可，不用太复杂”实现，范围依据 [ADR-0004](adr/0004-complete-local-prototype.md)。保留 Souq 托管合约、角色及资金语义，使用项目内文件原子保存查询投影、一次性签名挑战、运行事件和交易恢复日志。无需云 Relay、SQL 数据库或作者服务。新记录位于 `evidence/m4-20261011-prototype/`，已有 M0—M3 材料保留。
 
-截至 2026-10-11，完整轻量本地原型已交付，所有本任务服务已停止且数据保留。最终结果见 [final-summary.json](../evidence/m4-20261011-prototype/final-summary.json)。原 SPEC 为 37 PASS / 0 FAIL / 3 NOT_RUN，剩余 AC-23/26/34 明列于文末；本地原型完成不代表生产交付或全部验收通过。
+截至 2026-10-11，完整轻量本地原型已交付，所有本任务服务已停止且数据保留。最终结果见 final-summary.json（本地归档 `evidence/m4-20261011-prototype/final-summary.json`）。原 SPEC 为 37 PASS / 0 FAIL / 3 NOT_RUN，剩余 AC-23/26/34 明列于文末；本地原型完成不代表生产交付或全部验收通过。
 
 ## 启动与操作
 
@@ -144,18 +144,18 @@ AGENTBOUNTY_BUILD_DIR=.next-design ./scripts/with-env.sh npm --prefix frontend r
 
 ### 流程复核与截图
 
-以下步骤使用保留的真实任务 #19、已有运行和本地角色；创建页面只检查表单与未连接钱包限制。截图来自本轮运行的浏览器，完整路径与交互检查见 [生产浏览器报告](../evidence/design-20261019/browser-production/report.json)。
+以下步骤使用保留的真实任务 #19、已有运行和本地角色；创建页面只检查表单与未连接钱包限制。截图来自本轮运行的浏览器，完整路径与交互检查见 生产浏览器报告（本地归档 `evidence/design-20261019/browser-production/report.json`）。
 
 | 步骤 | 页面与检查结果 | 截图 |
 | --- | --- | --- |
-| 1 | 首页：独立产品介绍、环境配置状态、市场入口；通过 | [桌面](../evidence/design-20261019/browser-production/01-home-desktop.png) / [手机](../evidence/design-20261019/browser-production/mobile-home.png) |
-| 2 | 市场：状态筛选、当前页搜索、空结果与分页；通过 | [桌面](../evidence/design-20261019/browser-production/03-market-desktop.png) / [手机](../evidence/design-20261019/browser-production/mobile-market.png) |
-| 3 | 创建：模板、期限、四步交易说明与未连接钱包禁用；通过 | [桌面](../evidence/design-20261019/browser-production/04-create-desktop.png) / [手机](../evidence/design-20261019/browser-production/mobile-create.png) |
-| 4 | 详情：三栏工作台、真实链上状态、按需展开清单、复制与方向键切换；通过 | [桌面](../evidence/design-20261019/browser-production/06-task-desktop.png) / [手机](../evidence/design-20261019/browser-production/mobile-detail.png) |
-| 5 | 运行：时间线、测试数据、控制卡与运行信息；通过。最终截图补等父任务读取完成 | [桌面](../evidence/design-20261019/browser-final/07-run-desktop.png) / [手机](../evidence/design-20261019/browser-final/mobile-run.png) |
-| 6 | 证据：独立报告、真实资金归因与 JSON 导出；通过 | [桌面](../evidence/design-20261019/browser-production/08-evidence-desktop.png) / [手机](../evidence/design-20261019/browser-production/mobile-evidence.png) |
-| 7 | 目录：角色卡片、履约数据和手机布局；通过 | [手机](../evidence/design-20261019/browser-production/mobile-agents.png) |
-| 8 | 运行模式：live/scripted 说明和操作入口；通过 | [手机](../evidence/design-20261019/browser-production/mobile-demo.png) |
+| 1 | 首页：独立产品介绍、环境配置状态、市场入口；通过 | 桌面（本地归档 `evidence/design-20261019/browser-production/01-home-desktop.png`） / 手机（本地归档 `evidence/design-20261019/browser-production/mobile-home.png`） |
+| 2 | 市场：状态筛选、当前页搜索、空结果与分页；通过 | 桌面（本地归档 `evidence/design-20261019/browser-production/03-market-desktop.png`） / 手机（本地归档 `evidence/design-20261019/browser-production/mobile-market.png`） |
+| 3 | 创建：模板、期限、四步交易说明与未连接钱包禁用；通过 | 桌面（本地归档 `evidence/design-20261019/browser-production/04-create-desktop.png`） / 手机（本地归档 `evidence/design-20261019/browser-production/mobile-create.png`） |
+| 4 | 详情：三栏工作台、真实链上状态、按需展开清单、复制与方向键切换；通过 | 桌面（本地归档 `evidence/design-20261019/browser-production/06-task-desktop.png`） / 手机（本地归档 `evidence/design-20261019/browser-production/mobile-detail.png`） |
+| 5 | 运行：时间线、测试数据、控制卡与运行信息；通过。最终截图补等父任务读取完成 | 桌面（本地归档 `evidence/design-20261019/browser-final/07-run-desktop.png`） / 手机（本地归档 `evidence/design-20261019/browser-final/mobile-run.png`） |
+| 6 | 证据：独立报告、真实资金归因与 JSON 导出；通过 | 桌面（本地归档 `evidence/design-20261019/browser-production/08-evidence-desktop.png`） / 手机（本地归档 `evidence/design-20261019/browser-production/mobile-evidence.png`） |
+| 7 | 目录：角色卡片、履约数据和手机布局；通过 | 手机（本地归档 `evidence/design-20261019/browser-production/mobile-agents.png`） |
+| 8 | 运行模式：live/scripted 说明和操作入口；通过 | 手机（本地归档 `evidence/design-20261019/browser-production/mobile-demo.png`） |
 
 ### 八个设计维度自检
 
@@ -172,7 +172,7 @@ AGENTBOUNTY_BUILD_DIR=.next-design ./scripts/with-env.sh npm --prefix frontend r
 
 ### 验证证据与边界
 
-构建、TypeScript、lint、7 项状态控制测试及 120 项合约回归均实际运行通过。命令、时间、退出码、原始日志及 SHA-256 存于 [checks](../evidence/design-20261019/checks/)。生产浏览器的 8 项检查通过，页面脚本错误为 0，未发出业务写请求，也没有外部请求。
+构建、TypeScript、lint、7 项状态控制测试及 120 项合约回归均实际运行通过。命令、时间、退出码、原始日志及 SHA-256 存于 checks（本地归档 `evidence/design-20261019/checks/`）。生产浏览器的 8 项检查通过，页面脚本错误为 0，未发出业务写请求，也没有外部请求。
 
 首次 lint 误扫描新增预览生成目录，主动中止后补齐 `.next-design/**` 忽略规则；首次开发模式检查出现热更新前后首页文案不同，以及开发工具干扰焦点的问题。原始记录保留在 `checks/lint.*` 和 `browser-iteration-2/`；重新构建并切换生产预览后，水合与焦点检查均通过。`browser-production/07-run-desktop.png` 截于父任务数据返回前，不作为控制卡完整截图；最终捕获在 `browser-final/` 等待控制卡后完成。
 
@@ -201,16 +201,16 @@ AGENTBOUNTY_BUILD_DIR=.next-design ./scripts/with-env.sh npm --prefix frontend r
 
 ### 验证与截图
 
-生产浏览器 10 项检查和 40 组页面/宽度检查全部 PASS，页面脚本错误、业务写请求与对比度抽检失败均为 0；17 张截图已逐一目视复核。最终验证结果见 [浏览器报告](../evidence/design-20261019-revision/browser-final/report.json) 与 [汇总](../evidence/design-20261019-revision/summary.json)。以下为生产版本的真实截图，故障与空报告检查单独标记为注入测试，不写入业务存储。
+生产浏览器 10 项检查和 40 组页面/宽度检查全部 PASS，页面脚本错误、业务写请求与对比度抽检失败均为 0；17 张截图已逐一目视复核。最终验证结果见 浏览器报告（本地归档 `evidence/design-20261019-revision/browser-final/report.json`） 与 汇总（本地归档 `evidence/design-20261019-revision/summary.json`）。以下为生产版本的真实截图，故障与空报告检查单独标记为注入测试，不写入业务存储。
 
 | 步骤 | 桌面 | 手机 |
 | --- | --- | --- |
-| 1. 选择任务并阅读交付 | [任务档案](../evidence/design-20261019-revision/browser-final/01-home-desktop.png) | [任务档案](../evidence/design-20261019-revision/browser-final/mobile-home.png) |
-| 2. 筛选市场记录 | [市场](../evidence/design-20261019-revision/browser-final/03-market-desktop.png) | [市场](../evidence/design-20261019-revision/browser-final/mobile-market.png) |
-| 3. 设置任务与钱包确认 | [创建](../evidence/design-20261019-revision/browser-final/04-create-desktop.png) | [创建](../evidence/design-20261019-revision/browser-final/mobile-create.png) |
-| 4. 阅读任务约定 | [详情](../evidence/design-20261019-revision/browser-final/06-task-desktop.png) | [详情](../evidence/design-20261019-revision/browser-final/mobile-detail.png) |
-| 5. 检查执行与测试 | [运行](../evidence/design-20261019-revision/browser-final/07-run-desktop.png) | [运行](../evidence/design-20261019-revision/browser-final/mobile-run.png) |
-| 6. 核对和导出凭据 | [证据](../evidence/design-20261019-revision/browser-final/08-evidence-desktop.png) | [证据](../evidence/design-20261019-revision/browser-final/mobile-evidence.png) |
+| 1. 选择任务并阅读交付 | 任务档案（本地归档 `evidence/design-20261019-revision/browser-final/01-home-desktop.png`） | 任务档案（本地归档 `evidence/design-20261019-revision/browser-final/mobile-home.png`） |
+| 2. 筛选市场记录 | 市场（本地归档 `evidence/design-20261019-revision/browser-final/03-market-desktop.png`） | 市场（本地归档 `evidence/design-20261019-revision/browser-final/mobile-market.png`） |
+| 3. 设置任务与钱包确认 | 创建（本地归档 `evidence/design-20261019-revision/browser-final/04-create-desktop.png`） | 创建（本地归档 `evidence/design-20261019-revision/browser-final/mobile-create.png`） |
+| 4. 阅读任务约定 | 详情（本地归档 `evidence/design-20261019-revision/browser-final/06-task-desktop.png`） | 详情（本地归档 `evidence/design-20261019-revision/browser-final/mobile-detail.png`） |
+| 5. 检查执行与测试 | 运行（本地归档 `evidence/design-20261019-revision/browser-final/07-run-desktop.png`） | 运行（本地归档 `evidence/design-20261019-revision/browser-final/mobile-run.png`） |
+| 6. 核对和导出凭据 | 证据（本地归档 `evidence/design-20261019-revision/browser-final/08-evidence-desktop.png`） | 证据（本地归档 `evidence/design-20261019-revision/browser-final/mobile-evidence.png`） |
 
 类型检查、lint、构建与状态控制的真实日志位于 `evidence/design-20261019-revision/checks/`。最后构建为 `build-verified.json`，其余同名早期构建属于过程记录。开发检查曾发现旧热更新文案水合不一致、行号对比度不足，原 FAIL 留在 `browser-dev/report.json`；生产版本重新核验。
 
@@ -247,6 +247,6 @@ AGENTBOUNTY_BUILD_DIR=.next-design ./scripts/with-env.sh npm --prefix frontend r
 
 本轮按“只保留演示必要 UI”重新组织主要页面，取代前文历史视觉方案。首页显示六项任务、状态与预算；发布页只展示题目、初始代码、公开/隐藏测试、预算期限和当前钱包动作；工作台集中题目、代码、评测结果与分账/退款。服务目录和模式页不再进入主导航，地址、哈希、工件和回执按需展开。字体沿用本地 Google 字体，页面动效不受轮询触发，支持减少动态效果。
 
-运行入口仍是 `make prototype-oi-web`，当前构建 `.next-demo`、端口 3000；Windows 转发和同源 API 方式不变。旧 `.next-google` 构建保留。主要实际截图：[任务](../evidence/design-demo-20261020/browser-final/home-1440.png)、[发布](../evidence/design-demo-20261020/browser-final/create-1440.png)、[工作台](../evidence/design-demo-20261020/browser-final/task-1440.png)、[手机](../evidence/design-demo-20261020/browser-final/task-390.png)。
+运行入口仍是 `make prototype-oi-web`，当前构建 `.next-demo`、端口 3000；Windows 转发和同源 API 方式不变。旧 `.next-google` 构建保留。主要实际截图：任务（本地归档 `evidence/design-demo-20261020/browser-final/home-1440.png`）、发布（本地归档 `evidence/design-demo-20261020/browser-final/create-1440.png`）、工作台（本地归档 `evidence/design-demo-20261020/browser-final/task-1440.png`）、手机（本地归档 `evidence/design-demo-20261020/browser-final/task-390.png`）。
 
-[八维自检](../evidence/design-demo-20261020/REVIEW.md)记录两轮调整；[验证摘要](../evidence/design-demo-20261020/summary.json)包含真实构建、类型/lint、7 项状态测试、14 项浏览器检查、36 组响应式布局检查和最终恢复/钱包 4 项补查。真实 Chrome 扩展与交互 agy 新录制尚未重跑；没有模型调用或新交易。原完整验收 NOT_RUN 状态不变。
+八维自检（本地归档 `evidence/design-demo-20261020/REVIEW.md`）记录两轮调整；验证摘要（本地归档 `evidence/design-demo-20261020/summary.json`）包含真实构建、类型/lint、7 项状态测试、14 项浏览器检查、36 组响应式布局检查和最终恢复/钱包 4 项补查。真实 Chrome 扩展与交互 agy 新录制尚未重跑；没有模型调用或新交易。原完整验收 NOT_RUN 状态不变。

@@ -1,7 +1,8 @@
+import { homedir } from 'node:os';
 import {chromium} from '../.runtime/prototype-browser/node_modules/playwright-core/index.mjs';
 import {writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const b=await chromium.launch({executablePath:'~/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell',headless:true,args:['--no-sandbox']});
+const b=await chromium.launch({executablePath:`${homedir()}/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell`,headless:true,args:['--no-sandbox']});
 const p=await b.newPage({viewport:{width:1440,height:1000}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
 try{
  for(const [path,name] of [['/create','create-compact'],['/jobs/62','completed-compact']]){

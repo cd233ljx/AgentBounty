@@ -25,7 +25,7 @@
 | CLI 读取 job 0 / 超范围 ID，使用 wrapper | 两次 exit 1，不返回默认 Open | `invalid-job-reads.json` |
 | `make stop` → `make up` → CLI status / 证据复核 → 复用部署 → `make stop` | 链 ID、原部署、3 个 job、历史回执 / 余额均保留；最终停止成功 | `restart-*.json`、`verify-after-restart.json`、`deploy-reuse.json`、`final-stop.json` |
 
-以上短文件名均位于 `evidence/m1-20261010-chain/`。主运行原始证据为 [evidence.json](../evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json)，保存每步回执、交易输入、余额、allowance、六态和合成内容。部署清单的 `projectCommit` 指向实施提交 `6989a2e6b61f12540eb4e8cd9feb82f3a36b9c75`；交付源文件和证据另由 `SOURCE_SHA256SUMS` / `EVIDENCE_SHA256SUMS` 绑定。
+以上短文件名均位于 `evidence/m1-20261010-chain/`。主运行原始证据为 evidence.json（本地归档 `evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json`），保存每步回执、交易输入、余额、allowance、六态和合成内容。部署清单的 `projectCommit` 指向实施提交 `6989a2e6b61f12540eb4e8cd9feb82f3a36b9c75`；交付源文件和证据另由 `SOURCE_SHA256SUMS` / `EVIDENCE_SHA256SUMS` 绑定。
 
 失败记录保留：初次类型检查中的 Address/Hex、事件类型及 schema 推断错误；首次独立复核发现 dev-time 记录遗漏 jobId。前者已修复构建，后者在生成器补齐字段；复核旧记录时严格要求前后同一 jobId / 同一任务，再读取历史链上状态，本轮旧证据未改写。修复后独立复核及停启复核均通过。`verify-evidence.log` / `.json` 是首失败，final 与 after-restart 为后续成功。
 
@@ -44,7 +44,7 @@
 ## 运行与下一步
 
 ```bash
-cd ~/CODE/AgentBounty
+# 在仓库根目录运行
 make up
 make test-e2e
 make stop

@@ -1,3 +1,4 @@
+import { homedir } from 'node:os';
 import assert from 'node:assert/strict';
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -15,7 +16,7 @@ const rpc = 'http://127.0.0.1:8545';
 const stamp = new Date().toISOString().replace(/[:.]/g, '-');
 const out = resolve(root, 'evidence/m4-20261011-prototype/browser', stamp);
 const playwrightPath = resolve(root, '.runtime/prototype-browser/node_modules/playwright-core/index.mjs');
-const chrome = '~/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell';
+const chrome = `${homedir()}/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell`;
 const writesEnabled = process.env.PROTOTYPE_BROWSER_TRANSACTIONS === '1';
 const report = { schemaVersion: 'agentbounty.prototype.browser.v1', startedAt: new Date().toISOString(),
   mode: writesEnabled ? 'real-local-transactions-and-scripted' : 'read-only',

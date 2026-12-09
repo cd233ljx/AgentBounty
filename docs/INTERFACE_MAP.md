@@ -10,7 +10,7 @@
 | MCP | 22 个已注册工具 | 13 个必需工具全部保留原名并适配；setup_wallet 另列 | 无新增必需 MCP 工具 |
 | 受限直接 CLI | 只有 MCP stdio 可执行入口 | 复用交易与读取能力 | CLI 入口及恢复操作待 T-007/T-023 |
 
-源码行号来自当前工作树；Relay/plugin 源码与固定上游一致，前端 handler 的 M0 差异已另记。结构化清单：[`http-interface-inventory.json`](../evidence/m0-20261009-closure/http-interface-inventory.json)、[`mcp-interface-inventory.json`](../evidence/m0-20261009-closure/mcp-interface-inventory.json)。
+源码行号来自当前工作树；Relay/plugin 源码与固定上游一致，前端 handler 的 M0 差异已另记。结构化清单：`http-interface-inventory.json`（本地归档 `evidence/m0-20261009-closure/http-interface-inventory.json`）、`mcp-interface-inventory.json`（本地归档 `evidence/m0-20261009-closure/mcp-interface-inventory.json`）。
 
 ## HTTP 接口（SPEC §15.2）
 

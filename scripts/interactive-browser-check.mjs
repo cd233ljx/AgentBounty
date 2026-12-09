@@ -1,8 +1,9 @@
+import { homedir } from 'node:os';
 import { chromium } from '../.runtime/prototype-browser/node_modules/playwright-core/index.mjs';
 import assert from 'node:assert/strict';
 import { readFile,writeFile } from 'node:fs/promises';
 const result=JSON.parse(await readFile('evidence/interactive-20261019/integration-final.log','utf8'));
-const browser=await chromium.launch({executablePath:'~/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell',headless:true,args:['--no-sandbox','--no-proxy-server']});
+const browser=await chromium.launch({executablePath:`${homedir()}/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell`,headless:true,args:['--no-sandbox','--no-proxy-server']});
 try {
  const page=await browser.newPage({viewport:{width:1440,height:1000}}); const errors=[];page.on('pageerror',e=>errors.push(e.message));
  for(const path of ['/jobs/'+result.jobId,'/runs/'+result.runId,'/evidence/jobs/'+result.jobId]) {

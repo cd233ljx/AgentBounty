@@ -7,7 +7,7 @@
 ## 运行
 
 ```bash
-cd ~/CODE/AgentBounty
+# 在仓库根目录运行
 make up
 make test-scripted
 make web

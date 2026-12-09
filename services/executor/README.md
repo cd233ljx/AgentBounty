@@ -5,7 +5,7 @@
 ```bash
 ./scripts/with-env.sh python services/executor/runner.py \
   --template dedupe-stable-v1 \
-  --candidate ~/CODE/AgentBounty/fixtures/python-function-repair/dedupe-stable-v1/reference.py \
+  --candidate "$PWD/fixtures/python-function-repair/dedupe-stable-v1/reference.py" \
   --suite private
 ```
 

@@ -29,14 +29,14 @@ make relay-bundle
 make doctor
 ```
 
-原始证据目录：[`evidence/m0-20261009-environment/`](../evidence/m0-20261009-environment/)。合约的 `contracts-build-result.json` / `contracts-test-result.json` 与应用的 `application-*.command.json` 记录精确 argv、cwd、时间和退出码；统一命令另见 `bootstrap.log` / `make-checks.log` 及相应 `.exit-code`。
+原始证据目录：`evidence/m0-20261009-environment/`。合约的 `contracts-build-result.json` / `contracts-test-result.json` 与应用的 `application-*.command.json` 记录精确 argv、cwd、时间和退出码；统一命令另见 `bootstrap.log` / `make-checks.log` 及相应 `.exit-code`。
 
 首次三个 npm 安装均发生 EIDLETIMEOUT，首次前端 Privy 预渲染与 lint 失败；重试安装和 7 个前端构建兼容修改后检查通过。原始失败、兼容补丁和最终成功均保留，见 `application-summary.md` 与 `application-results.json`。没有删除测试、关闭 lint 规则或伪造云凭据。
 
-本次收尾实际运行命令与结果保存在 [`evidence/m0-20261009-closure/`](../evidence/m0-20261009-closure/)。可重新执行只读复核：
+本次收尾实际运行命令与结果保存在 `evidence/m0-20261009-closure/`。可重新执行只读复核：
 
 ```bash
-cd ~/CODE/AgentBounty
+# 在仓库根目录运行
 make doctor
 ./scripts/with-env.sh python evidence/m0-20261009-closure/verify-closure.py
 sha256sum -c evidence/m0-20261009-closure/SOURCE_SHA256SUMS

@@ -3,6 +3,10 @@ dist/
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
 *.log
 .DS_Store
 .claude/
@@ -10,7 +14,8 @@ CLAUDE.md
 contracts/lib/
 contracts/out/
 contracts/cache/
-relay/.next/
+.next/
+.next-*/
 
 # AgentBounty project-local environment
 .tools/
@@ -20,10 +25,11 @@ relay/.next/
 .venv/
 __pycache__/
 relay/.wrangler/
-frontend/.next/
 *.tsbuildinfo
-!evidence/**/*.log
 
-# Incomplete local prototype run; retain files locally
-/evidence/m4-20261011-prototype/preparations/18f1ace2-e31f-4205-a3e9-a410a36df502/
-/evidence/m4-20261011-prototype/runtime/02103f43-637c-42d3-8293-dd351f21b821/
+# Local archives and generated deployment state
+/docs/thesis/
+/evidence/*
+!/evidence/README.md
+/recovery/
+/deployments/course-local.json

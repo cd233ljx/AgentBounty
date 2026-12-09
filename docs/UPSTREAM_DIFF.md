@@ -1,6 +1,6 @@
 # 上游基线与环境差异
 
-当前范围（2026-10-22）：按用户确认的本地课设原型完成仓库交付。已有本地 Relay、RPC 索引、角色 MCP、浏览器创建资助与持久恢复，并增加自定义题目、交互式工作区、Provider 钱包提交、常驻自动验收和精简中文界面。协调服务采用 Node 与项目内文件，无需云端服务或 SQL；取舍记录在 ADR-0004 / ADR-0005。当前操作见 [INTERACTIVE_DEMO.md](INTERACTIVE_DEMO.md)，本次复核见 [`repository-sync-20261022`](../evidence/repository-sync-20261022/summary.json)，课程设计论文见 [`thesis/course-design`](thesis/course-design/README.md)。下文保留各阶段范围和首次失败；原完整 SPEC 的未运行项仍在验收表中明列。
+当前范围（2026-10-22）：按用户确认的本地课设原型完成仓库交付。已有本地 Relay、RPC 索引、角色 MCP、浏览器创建资助与持久恢复，并增加自定义题目、交互式工作区、Provider 钱包提交、常驻自动验收和精简中文界面。协调服务采用 Node 与项目内文件，无需云端服务或 SQL；取舍记录在 ADR-0004 / ADR-0005。当前操作见 [INTERACTIVE_DEMO.md](INTERACTIVE_DEMO.md)，本次复核见 `repository-sync-20261022`（本地归档 `evidence/repository-sync-20261022/summary.json`），课程设计论文见 `thesis/course-design`（本地归档 `docs/thesis/course-design/README.md`）。下文保留各阶段范围和首次失败；原完整 SPEC 的未运行项仍在验收表中明列。
 
 - 来源：`https://github.com/s0nderlabs/souq.git`
 - 固定提交：`6bf174a1fc45564ddc39551cb9225dd8abba0b81`
@@ -168,7 +168,7 @@ Makefile 新增显式 `MODE=live`、`test-live`、`verify-live`，两个 local p
 
 持久化采用本机 JSON 文件及原子替换，不新增 SQL 数据库、多租户账户、生产集群或公网部署。公开 config/health/run/evidence 不返回角色私钥、已签原交易或 CLI 原始诊断；这些私有恢复材料留在项目 gitignored 路径。浏览器自动化的 EIP-1193 fixture 由 Node 侧公开开发账户签名，是真实本地交易测试，但不是已安装钱包扩展的兼容性认证。
 
-最终证据总入口为 [`evidence/m4-20261011-prototype/final-summary.json`](../evidence/m4-20261011-prototype/final-summary.json)。模块 34、adapter/wallet 29、UI 控制 7、HTTP 功能 14、运行控制 10、合约 120、实际 Docker 11、资源压力 3、索引 4、真实交易中断恢复 6、浏览器闭环 10 项均通过；入口可能重叠，不求和为独立业务样本。连续 scripted 10/10，真实 CLI 20 次中 19 次完成，原失败 job36 因 90 秒超时保持 Funded、托管 100、无结算，不恢复或替换该统计样本。两个交错任务 jobs52/53 的归属校验通过；job54 重复签名提交消息不启动验收，原 run 显式恢复后只验收一次并全额退款；对 job36 的伪造完成消息被拒绝。
+最终证据总入口为 `evidence/m4-20261011-prototype/final-summary.json`。模块 34、adapter/wallet 29、UI 控制 7、HTTP 功能 14、运行控制 10、合约 120、实际 Docker 11、资源压力 3、索引 4、真实交易中断恢复 6、浏览器闭环 10 项均通过；入口可能重叠，不求和为独立业务样本。连续 scripted 10/10，真实 CLI 20 次中 19 次完成，原失败 job36 因 90 秒超时保持 Funded、托管 100、无结算，不恢复或替换该统计样本。两个交错任务 jobs52/53 的归属校验通过；job54 重复签名提交消息不启动验收，原 run 显式恢复后只验收一次并全额退款；对 job36 的伪造完成消息被拒绝。
 
 对应原件为 `commands/modules-controls-final-102911116921.json`、`commands/adapter-wallet-controls-102636375572.json`、`commands/frontend-control-state-102224814493.json`、`http-controls-final/summary.json`、`runtime-control-concurrent-final/control-summary.json`、`contracts-test.log`、`executor-test.log`、`pressure/summary.json`、`indexer/summary.json`、`recovery-final/recovery-summary.json`、`browser/2026-10-11T09-39-30-439Z/browser-report.json`、`scripted-repetitions/summary.json`、`live-repetitions/summary.json`、`fund-attribution/summary.json` 与 `relay-refund-2026-10-11T10-21-46-357Z/summary.json`，路径均相对本轮证据根目录。工件离线恢复与平台退出分别在 `storage-recovery-final/summary.json`、`platform-exit/2026-10-11T10-08-17-128Z/summary.json`。各 command JSON 保存真实命令、cwd、时间、退出码及日志哈希；最终 plugin、前端类型/lint/build 均有独立成功记录。
 
@@ -190,7 +190,7 @@ Makefile 新增显式 `MODE=live`、`test-live`、`verify-live`，两个 local p
 
 本节更新上一节的视觉说明。`prototype-home.tsx` 改为读取最近真实任务及所选任务的交付记录，支持原始/候选代码切换、验收结果和结算入口；`prototype-resource.ts` 从已有组件提取共享请求状态，保留取消请求与过期响应保护。`prototype-app.tsx` 的市场改为行式列表，精简宣传文案和装饰标签；`prototype.css` 使用暖白、衬线标题、陶土链接、轻边框及移动任务选择。移除上一版首页插画和导航几何标记，保留项目字标与来源标注。没有引入外部品牌资产或新依赖。
 
-最终生产浏览器 10 项检查、40 组页面与宽度检查、构建、类型检查、lint 和 7 项状态控制通过；4 条原 lint warning 与原 PrivyProvider 提示保留。证据在 [design-20261019-revision/summary.json](../evidence/design-20261019-revision/summary.json)，包含真实截图、命令、日志和过程失败记录。零用例报告与网络失败场景是明确的浏览器注入测试，未改变业务数据。合约、后端、协议角色和资金规则没有修改，原 120 项合约测试不冒充本次重跑，原验收 NOT_RUN 状态不变。
+最终生产浏览器 10 项检查、40 组页面与宽度检查、构建、类型检查、lint 和 7 项状态控制通过；4 条原 lint warning 与原 PrivyProvider 提示保留。证据在 design-20261019-revision/summary.json（本地归档 `evidence/design-20261019-revision/summary.json`），包含真实截图、命令、日志和过程失败记录。零用例报告与网络失败场景是明确的浏览器注入测试，未改变业务数据。合约、后端、协议角色和资金规则没有修改，原 120 项合约测试不冒充本次重跑，原验收 NOT_RUN 状态不变。
 
 ## 2026-10-19 交互式交付
 
