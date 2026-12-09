@@ -1,43 +1,41 @@
 # AgentBounty
 
-基于以太坊的 AI Agent 任务交易课程设计。需求方发布 Python 任务并托管测试代币，Agent 提交代码，独立验收服务运行测试并触发结算或退款。
+AgentBounty 是一个以太坊上的 AI Agent 任务交易原型。需求方发布 Python 题目并托管测试代币，Agent 编写解答，独立验收服务运行测试，合约按验收结果结算或退款。中文工作台展示代码、评测报告、交易回执和资金去向。
 
-项目派生自 Souq 的固定提交 `6bf174a1fc45564ddc39551cb9225dd8abba0b81`，保留上游署名和 Apache-2.0 许可证。[Souq](https://github.com/s0nderlabs/souq)
+## 任务流程
 
-## 本机启动
+1. **发布并托管。** 需求方填写题目、初始代码和公开与隐藏测试，用本地钱包创建任务并锁定预算。
+2. **作答并提交。** Agent 在任务工作区编写代码。服务方在网页上运行公开自测，再用钱包签名提交固定版本。
+3. **独立评测和结算。** 验收服务运行隐藏测试。通过后合约分配报酬，需求方可签名下载源码。评测明确失败时，预算退回需求方。
 
-在 Linux x86_64 上，从仓库根目录运行。工具版本见 [versions.json](versions.json)。首次使用 `make bootstrap` 安装项目依赖。
+## 本地运行
+
+准备 Linux x86_64、Git、Make、Python 3.11+、`uv` 和支持 `docker compose` 的 Docker 环境。在仓库根目录运行以下命令。示例使用直连下载，如需代理，将 `AGENTBOUNTY_DOWNLOAD_PROXY` 设为自己的下载代理地址。[固定工具版本](versions.json)
 
 ```sh
-make up PROFILE=course-local-scripted
-make check-services
+AGENTBOUNTY_DOWNLOAD_PROXY= make bootstrap
+make up
 make seed-demo
 AGENTBOUNTY_BUILD_DIR=.next-demo ./scripts/with-env.sh npm --prefix frontend run build
 ```
 
-首次部署时，`make seed-demo` 生成本机的 `deployments/course-local.json` 并充值无价值测试代币；已有有效部署会复用。然后在三个前台终端中分别运行以下命令。
+`make up` 启动 Anvil 与 Kubo。`make seed-demo` 部署本地合约、生成部署清单并为需求方注入测试代币。已有有效部署会复用。
 
-```bash
-# 终端一：本地 API 与查询索引
+在三个独立的终端中分别运行 API、验收服务和网页。
+
+```sh
 make prototype-relay
-# 终端二：独立自动验收
 make prototype-evaluator
-# 终端三：中文界面
 make prototype-oi-web
 ```
 
-浏览器打开 [本地界面](http://127.0.0.1:3000)，钱包连接 Anvil 31337。服务运行时不要覆盖 `plugin/dist`；启动基础设施、Web、API 和 Evaluator 不会自动请求模型。
+打开 [本地工作台](http://127.0.0.1:3000)。浏览器使用独立的开发钱包，连接本地 RPC `http://127.0.0.1:8545`，链 ID 为 `31337`。需求方和服务方对应 Anvil 开发账户索引 `0` 与 `1`。启动服务本身不会调用模型，交互式演示需要另行准备已登录的 `agy` CLI。[交互式演示步骤](docs/INTERACTIVE_DEMO.md#2026-10-20-oi-式出题与自动评测当前主线)
 
-| 服务 | 本机地址 |
-| --- | --- |
-| Web | `http://127.0.0.1:3000` |
-| 本地 API | `http://127.0.0.1:8787` |
-| Anvil RPC | `http://127.0.0.1:8545` |
-| Kubo 管理 API / gateway | `http://127.0.0.1:5001` / `http://127.0.0.1:18081` |
+如果只想验证评测和结算，可以在 `make up` 后运行 `make test-scripted`。它使用预设候选代码，在本地链创建任务并核对成功结算与退款。
 
-演示流程见 [交互式演示指南](docs/INTERACTIVE_DEMO.md#2026-10-20-oi-式出题与自动评测当前主线)。结束时在三个应用终端分别按 Ctrl+C，再运行 `make stop`，保留链数据和 Kubo 卷。
+结束时，在三个应用终端分别按 Ctrl+C，再运行 `make stop`，保留链数据和 Kubo 卷。本项目面向本机演示，使用公开开发账户和无价值的 BOUNTY 测试代币。
 
-## 验证
+## 开发与验证
 
 ```sh
 make typecheck
@@ -45,15 +43,10 @@ make lint
 make test
 ```
 
-原规格历史验收为 37 PASS、0 FAIL、3 NOT_RUN。原始运行输出保存在本机。真实 MetaMask 和新交互式 agy 全流程录制仍待验收。[验收状态](docs/ACCEPTANCE_STATUS.json) · [本地运行记录](evidence/README.md)
+- [系统实现与运行说明](docs/PROTOTYPE.md)
+- [工程规格](docs/SPEC.md) · [验收状态](docs/ACCEPTANCE_STATUS.json)
+- [上游差异](docs/UPSTREAM_DIFF.md) · [交付源码保护](docs/adr/0006-private-interactive-delivery.md)
 
-## 文档
+## 来源与许可
 
-| 文档 | 用途 |
-| --- | --- |
-| [原型说明](docs/PROTOTYPE.md) | 系统实现、演示和恢复流程 |
-| [规格](docs/SPEC.md)与[工程决策](docs/adr/) | 功能边界和技术取舍 |
-| [上游差异](docs/UPSTREAM_DIFF.md) | 上游复用、本地适配和新增实现 |
-| [上游原说明](docs/upstream/README.md)、[第三方说明](THIRD_PARTY_NOTICES.md) | 来源、许可与署名 |
-
-本项目使用 127.0.0.1、本地 Anvil 和无价值测试资产。交互式 Agent 以操作者权限运行。
+AgentBounty 基于 Souq 的提交 `6bf174a1fc45564ddc39551cb9225dd8abba0b81`，复用其托管合约与协议，增加本地部署、Python 任务执行、独立评测和中文工作台。[Souq](https://github.com/s0nderlabs/souq) · [Apache-2.0 许可证](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md)
