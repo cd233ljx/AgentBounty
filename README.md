@@ -2,19 +2,6 @@
 
 基于以太坊的 AI Agent 任务交易课程设计，派生自 [Souq](https://github.com/s0nderlabs/souq) 固定提交 `6bf174a1fc45564ddc39551cb9225dd8abba0b81`，保留上游 Git 历史和 Apache-2.0 许可证。
 
-**当前状态（2026-10-22）：按用户确认的本地课设原型范围，仓库开发与交付材料已完成，进入收尾归档。** 代码、中文界面、演示流程、实测证据和课程设计论文一并交付。原始完整规格的验收状态仍为 **37 PASS / 0 FAIL / 3 NOT_RUN**，逐项见 [验收表](docs/ACCEPTANCE_STATUS.json)。
-
-## 当前演示主线
-
-需求方自定义题目、初始 Python 函数以及公开/隐藏 JSON 测试，连接 Client 钱包逐步创建任务、设置预算、授权和托管。交互式 agy 在工作目录生成代码；Provider 签名预览、自测并提交固定版本。新交互任务的候选代码加密存入 Kubo。Evaluator 独立测试，通过并结算后，Client 在任务页签名下载 solution.py；明确失败则退款。请私下备份 .runtime/source-keys 和私有运行记录，详见 [源码交付说明](docs/adr/0006-private-interactive-delivery.md)。
-
-- 核心托管合约保留 Souq 六态与角色权限；预算为无价值的 100 BOUNTY，通过后 Provider / Evaluator / Treasury 分账 90 / 5 / 5。
-- 任务、交付和报告使用 Kubo CID、内容哈希及链上承诺绑定；回执、交易输入和资金归属可以核对并导出。
-- 本地 API、RPC 索引、按角色 MCP、运行与交易恢复复用已有原型实现。协调状态通过项目内文件持久化。
-- 页面以任务清单、发布、任务工作台为主要入口，使用本地字体；历史任务和失败样本保留。
-
-当前操作以 [交互式演示指南](docs/INTERACTIVE_DEMO.md#2026-10-20-oi-式出题与自动评测当前主线) 为准；系统实现、恢复和历史原型检查见 [PROTOTYPE.md](docs/PROTOTYPE.md)。自定义题目及钱包提交的取舍见 [ADR-0005](docs/adr/0005-custom-oi-evaluation.md)。
-
 ## 本机启动
 
 支持环境为已验证的 Linux x86_64 开发机。工具版本锁定在 [versions.json](versions.json)；命令通过 `scripts/with-env.sh` 选择项目工具链，不修改宿主默认 Node/Python。缺失依赖时使用 `make bootstrap`。
