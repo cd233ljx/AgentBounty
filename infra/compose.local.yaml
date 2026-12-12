@@ -26,13 +26,18 @@ services:
   kubo:
     image: ipfs/kubo:v0.43.1@sha256:b293923d66e490e70ced64df42ea7a6cf7eac2740e3fb29101df18070fa7be48
     environment:
-      IPFS_PROFILE: server
+      IPFS_PROFILE: server,autoconf-off
     command: ["daemon", "--offline", "--migrate=true", "--agent-version-suffix=agentbounty-course-local"]
     ports:
       - "127.0.0.1:5001:5001"
       - "127.0.0.1:18081:8080"
     volumes:
       - kubo-data:/data/ipfs
+    healthcheck:
+      test: ["CMD", "ipfs", "--api=/ip4/127.0.0.1/tcp/5001", "diag", "healthy"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
     networks: [local]
 
 networks:

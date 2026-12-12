@@ -22,5 +22,12 @@ jobs:
           enable-cache: false
       - run: make bootstrap
       - run: make check
-      - name: Test isolated Python execution
-        run: RUN_EXECUTOR_DOCKER_TESTS=1 ./scripts/with-env.sh python -m unittest discover -s services/executor/tests -v
+      - run: make up
+      - run: make check-services
+      - run: make test-scripted
+      - name: Verify local wallets and MCP roles
+        run: |
+          RUN_PROTOTYPE_MCP_READONLY=1 ./scripts/with-env.sh node --test \
+            plugin/dist/local/wallet.test.js plugin/dist/local/prototype/mcp.stdio.test.js
+      - if: always()
+        run: make stop
