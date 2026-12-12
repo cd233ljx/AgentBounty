@@ -10,13 +10,28 @@ import tarfile
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-PROXY = os.environ.get("AGENTBOUNTY_DOWNLOAD_PROXY", "")
-opener = urllib.request.build_opener(urllib.request.ProxyHandler({"https": PROXY}))
+PROXY = os.environ.get("AGENTBOUNTY_DOWNLOAD_PROXY")
+# Unset inherits the environment. An explicitly empty value requests direct downloads.
+proxies = None if PROXY is None else ({"https": PROXY} if PROXY else {})
+opener = urllib.request.build_opener(urllib.request.ProxyHandler(proxies))
 
 
-def run(args, cwd=ROOT):
+def run(args, cwd=ROOT, env=None):
     print("+ " + " ".join(map(str, args)), flush=True)
-    subprocess.run(list(map(str, args)), cwd=cwd, check=True)
+    subprocess.run(list(map(str, args)), cwd=cwd, check=True, env=env)
+
+
+def npm_environment():
+    if PROXY is None:
+        return None
+    env = {k: v for k, v in os.environ.items() if k.lower() not in {
+        "http_proxy", "https_proxy", "all_proxy", "npm_config_proxy", "npm_config_https_proxy"
+    }}
+    if PROXY:
+        env.update(npm_config_proxy=PROXY, npm_config_https_proxy=PROXY)
+    else:
+        env["npm_config_noproxy"] = "*"
+    return env
 
 
 def download(url, digest, name):
@@ -79,7 +94,11 @@ def main():
         dest = ROOT / dep["path"]
         if not dest.exists():
             dest.parent.mkdir(parents=True, exist_ok=True)
-            run(["git", "-c", "http.proxy=" + PROXY, "clone", "--no-checkout", dep["source"], dest])
+            # Keep proxy credentials out of the command line and build logs.
+            git = ["git"]
+            if PROXY is not None:
+                git.append("--config-env=http.proxy=AGENTBOUNTY_DOWNLOAD_PROXY")
+            run([*git, "clone", "--no-checkout", dep["source"], dest])
             run(["git", "checkout", "--detach", dep["commit"]], cwd=dest)
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=dest, text=True).strip()
         dirty = subprocess.check_output(["git", "status", "--porcelain"], cwd=dest, text=True).strip()
@@ -90,7 +109,8 @@ def main():
         os.environ["UV_PYTHON_INSTALL_DIR"] = str(ROOT / ".tools/python")
         run(["uv", "venv", "--python", "3.11.15", ROOT / ".venv"])
     for module in ["frontend", "plugin", "relay"]:
-        run(["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund", "--maxsockets=5", "--fetch-timeout=30000", "--fetch-retries=2", "--proxy=" + PROXY, "--https-proxy=" + PROXY], cwd=ROOT / module)
+        run(["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund", "--maxsockets=5",
+             "--fetch-timeout=30000", "--fetch-retries=2"], cwd=ROOT / module, env=npm_environment())
     for ref in json.loads((ROOT / "infra/images.json").read_text()).values():
         run(["docker", "pull", ref])
     run([ROOT / "scripts/with-env.sh", "python", ROOT / "scripts/doctor.py"])

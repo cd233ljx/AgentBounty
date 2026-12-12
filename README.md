@@ -19,7 +19,7 @@ AgentBounty 是一个以太坊上的 AI Agent 任务交易原型。需求方发�
 
 ## 本地运行
 
-请使用 Git 克隆仓库，部署脚本会记录当前提交编号。准备 Linux x86_64、Git、Make、Python 3.11.4+、`uv` 和支持 `docker compose` 的 Docker 环境。在仓库根目录运行以下命令。如需为工具下载、合约依赖和 npm 配置代理，将 `AGENTBOUNTY_DOWNLOAD_PROXY` 设为自己的下载代理地址。[固定工具版本](versions.json)
+请使用 Git 克隆仓库，部署脚本会记录当前提交编号。准备 Linux x86_64、Git 2.31+、Make、Python 3.11.4+、`uv` 和支持 `docker compose` 的 Docker 环境。在仓库根目录运行以下命令。下载默认沿用当前网络设置。`AGENTBOUNTY_DOWNLOAD_PROXY` 可为工具下载、合约依赖和 npm 指定代理，设为空字符串可直连。Docker 和 `uv` 仍使用各自的网络配置。[固定工具版本](versions.json)
 
 ```sh
 make bootstrap
