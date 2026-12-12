@@ -11,10 +11,7 @@ export function AppShell({ children, localProfile }: {
   localProfile: boolean;
 }) {
   const pathname = usePathname();
-  if (pathname === "/local" || pathname.startsWith("/local/") ||
-      (localProfile && (pathname === "/" || pathname === "/jobs" || pathname.startsWith("/jobs/") ||
-        pathname === "/create" || pathname === "/agents" || pathname.startsWith("/agents/") ||
-        pathname === "/demo" || pathname.startsWith("/runs/") || pathname.startsWith("/evidence/")))) {
+  if (localProfile || pathname === "/local" || pathname.startsWith("/local/")) {
     return <main>{children}</main>;
   }
   return <UpstreamShell>{children}</UpstreamShell>;

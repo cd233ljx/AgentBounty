@@ -153,3 +153,13 @@ prototype-evaluator:
 
 prototype-oi-web:
 	AGENTBOUNTY_BUILD_DIR=.next-demo $(ENV) npm --prefix frontend run start -- --hostname 127.0.0.1 --port 3000
+
+.PHONY: check
+# No local deployment, wallet extension or model credentials required.
+check:
+	$(MAKE) typecheck
+	$(MAKE) lint
+	$(MAKE) test
+	$(ENV) npm --prefix plugin run build
+	$(ENV) node --test plugin/dist/local/*.test.js plugin/dist/local/prototype/*.test.js scripts/prototype-view-state-check.mjs
+	AGENTBOUNTY_BUILD_DIR=.next-demo $(ENV) npm --prefix frontend run build

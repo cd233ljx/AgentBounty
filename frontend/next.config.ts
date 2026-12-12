@@ -1,3 +1,4 @@
+// Modified by AgentBounty contributors from Souq (6bf174a).
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {

@@ -25,6 +25,56 @@ export const STEP_LABELS: Record<CreationStepName, string> = {
 export function browserWallet(): InjectedWallet | null {
   return (window as unknown as { ethereum?: InjectedWallet }).ethereum ?? null;
 }
+
+export function watchWallet(
+  wallet: InjectedWallet,
+  update: (identity: Partial<{ address: Address | null; chainId: number | null }>) => void,
+) {
+  let accountRevision = 0;
+  let chainRevision = 0;
+
+  const readAccounts = async (eventAccounts?: unknown) => {
+    const revision = ++accountRevision;
+    const accounts = Array.isArray(eventAccounts) ? eventAccounts
+      : await wallet.request({ method: "eth_accounts" }).catch(() => []);
+    if (revision === accountRevision) update({ address: accounts[0] ?? null });
+  };
+  const readChain = async (eventChain?: unknown) => {
+    const revision = ++chainRevision;
+    const chain = typeof eventChain === "string" ? eventChain
+      : await wallet.request({ method: "eth_chainId" }).catch(() => undefined);
+    const chainId = Number(chain);
+    if (revision === chainRevision) update({ chainId: Number.isSafeInteger(chainId) ? chainId : null });
+  };
+  const refresh = () => {
+    void readAccounts();
+    void readChain();
+  };
+  const invalidateReads = () => {
+    accountRevision++;
+    chainRevision++;
+  };
+  const disconnect = () => {
+    invalidateReads();
+    update({ address: null, chainId: null });
+  };
+
+  wallet.on?.("accountsChanged", readAccounts);
+  wallet.on?.("chainChanged", readChain);
+  wallet.on?.("connect", refresh);
+  wallet.on?.("disconnect", disconnect);
+  return {
+    refresh,
+    stop() {
+      invalidateReads();
+      wallet.removeListener?.("accountsChanged", readAccounts);
+      wallet.removeListener?.("chainChanged", readChain);
+      wallet.removeListener?.("connect", refresh);
+      wallet.removeListener?.("disconnect", disconnect);
+    },
+  };
+}
+
 export function walletError(error: unknown): string {
   const candidate = error as { code?: number; message?: string; shortMessage?: string; cause?: { code?: number } };
   if (candidate?.code === 4001 || candidate?.cause?.code === 4001 || /reject|denied|拒绝/i.test(candidate?.message ?? "")) {
@@ -32,8 +82,20 @@ export function walletError(error: unknown): string {
   }
   return (candidate?.shortMessage ?? candidate?.message ?? "操作未完成，请重试。").slice(0, 220);
 }
-export async function connectWallet(wallet: InjectedWallet): Promise<Address> {
-  const accounts = await wallet.request({ method: "eth_requestAccounts" });
+export async function connectWallet(wallet: InjectedWallet, reselect: boolean): Promise<Address> {
+  if (reselect) {
+    try {
+      await wallet.request({ method: "wallet_requestPermissions", params: [{ eth_accounts: {} }] });
+    } catch (caught) {
+      const code = (caught as { code?: number } | null)?.code;
+      if (code === 4200 || code === -32601 || code === -32004) {
+        throw new Error("请在钱包扩展的当前站点权限里选择要连接的账户。");
+      }
+      if (code === 4001) throw new Error("已取消钱包账户选择。");
+      throw caught;
+    }
+  }
+  const accounts = await wallet.request({ method: reselect ? "eth_accounts" : "eth_requestAccounts" });
   const address = accounts[0];
   if (!address) throw new Error("钱包没有可用账户。");
   return address;

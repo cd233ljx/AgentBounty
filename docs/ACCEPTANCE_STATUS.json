@@ -3,7 +3,7 @@
   "specVersion": "1.0.0",
   "generatedOn": "2026-10-11",
   "purpose": "保留M0—M3各阶段证据；按完整本地原型范围补Relay、RPC索引、角色MCP、浏览器交易、恢复与真实统计。原规格未运行项继续保留NOT_RUN，失败样本及修复原件保留。",
-  "projectCommit": "6989a2e6b61f12540eb4e8cd9feb82f3a36b9c75",
+  "projectCommit": null,
   "environment": {
     "scope": "course-local完整原型：本地Anvil31337、Kubo、文件持久Relay/RPC索引、角色MCP、浏览器创建资助、scripted/live生成、独立容器验收及原交易恢复。",
     "platform": "Linux x86_64 development host",
@@ -12,7 +12,7 @@
     "environmentId": "70f21e0b-5fec-42d0-bd3e-75cbf96a03b3",
     "deploymentManifest": "deployments/course-local.json",
     "versionsManifest": "versions.json",
-    "sourceProjectCommit": "6989a2e6b61f12540eb4e8cd9feb82f3a36b9c75",
+    "sourceProjectCommit": null,
     "sourceHashes": "evidence/m1-20261010-chain/SOURCE_SHA256SUMS",
     "implementationSourceHashes": "evidence/m4-20261011-prototype/SOURCE_SHA256SUMS"
   },
@@ -890,7 +890,7 @@
   "environmentPreparationEvidence": "evidence/m0-20261009-environment/",
   "m0ClosureEvidence": "evidence/m0-20261009-closure/",
   "m1DemoEvidence": "evidence/m1-20261010-chain/",
-  "projectCommitMeaning": "projectCommit保留M1部署来源；当前工作区新增实现另由M4 SOURCE_SHA256SUMS及论文PROTOTYPE_SOURCES_20261011.json绑定，未声称已经包含于旧提交。",
+  "projectCommitMeaning": "公开版省略 M1 本地部署提交编号。原始验收记录与源文件摘要保存在本地归档。",
   "m2DemoEvidence": "evidence/m2-20261010-demo/",
   "m3LiveEvidence": "evidence/m3-20261010-agy/",
   "generatedAtUtc": "2026-10-11T10:32:00.166708+00:00",

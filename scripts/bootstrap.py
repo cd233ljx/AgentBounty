@@ -10,7 +10,7 @@ import tarfile
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-PROXY = os.environ.get("AGENTBOUNTY_DOWNLOAD_PROXY", "http://127.0.0.1:7890")
+PROXY = os.environ.get("AGENTBOUNTY_DOWNLOAD_PROXY", "")
 opener = urllib.request.build_opener(urllib.request.ProxyHandler({"https": PROXY}))
 
 

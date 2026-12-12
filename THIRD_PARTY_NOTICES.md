@@ -1,14 +1,25 @@
-# 来源与许可证记录
+# 第三方来源与许可
 
-AgentBounty 基于 [s0nderlabs/souq](https://github.com/s0nderlabs/souq/tree/6bf174a1fc45564ddc39551cb9225dd8abba0b81) 提交 `6bf174a1fc45564ddc39551cb9225dd8abba0b81`。根目录保留原 Apache-2.0 LICENSE 和原 Git 历史；原 README / 开发说明保存在 `docs/upstream/`。本项目的环境、文档与构建兼容改动记录在 `docs/UPSTREAM_DIFF.md`。
+AgentBounty 基于 [s0nderlabs/souq](https://github.com/s0nderlabs/souq/tree/6bf174a1fc45564ddc39551cb9225dd8abba0b81) 的固定提交 `6bf174a1fc45564ddc39551cb9225dd8abba0b81`。保留原 [Apache-2.0 许可证](LICENSE)、原 Git 历史、[README](docs/upstream/README.md) 与开发说明。变更范围见[上游差异](docs/UPSTREAM_DIFF.md)。上游仓库内的名称、图标和展示素材沿用原出处，作者未参与本地适配的维护。
 
-| 合约依赖 | 固定来源 | 许可证 |
-|---|---|---|
-| forge-std 1.9.7 | foundry-rs/forge-std，`77041d2ce690e692d6e03cc812b57d1ddaa4d505` | MIT / Apache-2.0；保留仓库原许可证 |
-| OpenZeppelin Contracts 5.3.0 | OpenZeppelin/openzeppelin-contracts，`e4f70216d759d8e6a64144a9e1f7bbeed78e7079` | MIT；保留仓库原许可证 |
+## 合约与工具
 
-三个 npm package-lock.json 保留上游原字节；实际直接依赖版本与安装来源见 `evidence/m0-20261009-environment/node-dependencies.json`，对应包的许可证随 node_modules 安装保留。工具与镜像来源、版本及摘要见 `versions.json` 和 `infra/images.json`。本轮未开展完整传递依赖许可证审计，不将本来源记录视为审计报告。
+[合约依赖清单](contracts-dependencies.json)固定版本和提交，安装时保留各自的许可证。运行工具与容器版本见 [versions.json](versions.json) 和 [镜像清单](infra/images.json)。
 
-用户提供的规格交接包单独保存在 `docs/spec-bundle/`，原文件未修改并已核对 SHA256SUMS；开发入口采用整理后的 `docs/SPEC.md` 与 `docs/TASKS.md`。当前按用户确认的本地课设原型范围交付，原完整规格未运行的验收项仍在验收表中明列。
+| 依赖 | 版本 | 许可证 |
+| --- | --- | --- |
+| [forge-std](https://github.com/foundry-rs/forge-std/tree/77041d2ce690e692d6e03cc812b57d1ddaa4d505) | 1.9.7 | MIT 或 Apache-2.0 |
+| [OpenZeppelin Contracts](https://github.com/OpenZeppelin/openzeppelin-contracts/tree/e4f70216d759d8e6a64144a9e1f7bbeed78e7079) | 5.3.0 | MIT |
 
-界面本地提供 Google Sans、Noto Sans SC 和 Google Sans Code，保留官方字体文件与 SIL Open Font License 1.1 原文。来源、下载地址、Unicode 分片和文件摘要见 [字体说明](frontend/public/fonts/google/README.md) 与 `frontend/public/fonts/google/sources.json`；三份 OFL 文本随字体入库。未修改字体内容。
+## 应用依赖
+
+源码分发不包含 node_modules。依赖树由 [frontend](frontend/package-lock.json)、[plugin](plugin/package-lock.json) 和 [relay](relay/package-lock.json) 的锁文件记录。安装后查看具体版本随附的许可文本。
+
+前端锁定的 `@reown/appkit` 1.8.9 采用 Reown Community License Agreement，`@walletconnect/core` 2.22.4 采用 WalletConnect Community License Agreement。两者条款分别位于 `frontend/node_modules/@reown/appkit/LICENSE.md` 与 `frontend/node_modules/@walletconnect/core/LICENSE.md`。相关子依赖可能采用其他版本。商业使用或分发构建产物前，请逐项核对实际打包的依赖及适用条款。本清单未覆盖全部传递依赖。
+
+## 字体与样例
+
+- Google Sans、Noto Sans SC、Google Sans Code 按 SIL OFL 1.1 随附，见[字体来源与许可](frontend/public/fonts/google/README.md)。
+- 上游保留的 [Ioskeley Mono](https://github.com/ahatem/IoskeleyMono) 字体附有 [SIL OFL 1.1](frontend/src/fonts/IoskeleyMono-OFL.txt)。
+- Python 教学样例位于 [fixtures](fixtures/python-function-repair/)。README 截图由本地工作台使用示例数据生成。
+- [原始规格交接包](docs/spec-bundle/)保留原文和 SHA256SUMS。工程规格和当前任务索引见 [SPEC](docs/SPEC.md) 与 [TASKS](docs/TASKS.md)。

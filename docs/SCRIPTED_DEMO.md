@@ -13,7 +13,7 @@ make test-scripted
 make web
 ```
 
-打开 `http://127.0.0.1:3000/local`；本地 profile 下 `/` 自动跳转到该入口。`test-scripted` 编译并核对已有部署、补足测试资产，运行存储与执行器检查，再创建三个新任务并复核结果；不会重置已有链或 Kubo 数据。只查看现有记录可运行 `make up`、`make local-build`、`make web`，无需重复创建任务。
+打开 `http://127.0.0.1:3000/local`；当前首页 `/` 展示任务列表。`test-scripted` 编译并核对已有部署、补足测试资产，运行存储与执行器检查，再创建三个新任务并复核结果；不会重置已有链或 Kubo 数据。只查看现有记录可运行 `make up`、`make local-build`、`make web`，无需重复创建任务。
 
 ```bash
 make demo-success MODE=scripted TEMPLATE=dedupe-stable-v1

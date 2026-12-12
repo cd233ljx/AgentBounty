@@ -13,7 +13,7 @@ if ! tmux has-session -t "$session" 2>/dev/null; then
   # Stage commands only. Operator presses Enter after checking existing listeners.
   tmux send-keys -t "$session:services.0" -l 'make status'
   tmux send-keys -t "$session:services.1" -l 'make prototype-relay'
-  tmux send-keys -t "$session:services.2" -l 'make prototype-web'
+  tmux send-keys -t "$session:services.2" -l 'make prototype-oi-web'
   tmux select-window -t "$session:services"
 fi
 if [[ "${1:-}" != --no-attach ]]; then exec tmux attach-session -t "$session"; fi

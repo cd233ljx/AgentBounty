@@ -12,7 +12,7 @@
 
 这三个任务通过独立角色的 CLI 进程签名，没有使用 Web、Relay、WDK 或 bundler。任务、交付和报告为明确标注的合成内容；没有调用模型、执行候选代码或运行独立验收器。报告按保存的原始字节计算 CID，与成功交易 calldata 中的 reason 比较；没有上传 / pin 到 IPFS。
 
-正式实例为本项目 Anvil 31337 中的新部署，BOUNTY 6 位无价值测试币；业务前检查运行代码、token、独立 treasury、500/500 BP 和空任务数，随后对这个新实例放弃 owner，成功回执确认 owner 为零。Client / Provider / Evaluator / Treasury / Deployer 使用五个不同的公开 Anvil 开发地址。真实地址和部署交易见 [部署清单](../deployments/course-local.json)，私钥未进入清单或证据。
+正式实例为本项目 Anvil 31337 中的新部署，BOUNTY 6 位无价值测试币；业务前检查运行代码、token、独立 treasury、500/500 BP 和空任务数，随后对这个新实例放弃 owner，成功回执确认 owner 为零。Client / Provider / Evaluator / Treasury / Deployer 使用五个不同的公开 Anvil 开发地址。真实地址和部署交易见 运行时生成的 `deployments/course-local.json`，私钥未进入清单或证据。
 
 ## 已运行的验证
 
@@ -25,7 +25,7 @@
 | CLI 读取 job 0 / 超范围 ID，使用 wrapper | 两次 exit 1，不返回默认 Open | `invalid-job-reads.json` |
 | `make stop` → `make up` → CLI status / 证据复核 → 复用部署 → `make stop` | 链 ID、原部署、3 个 job、历史回执 / 余额均保留；最终停止成功 | `restart-*.json`、`verify-after-restart.json`、`deploy-reuse.json`、`final-stop.json` |
 
-以上短文件名均位于 `evidence/m1-20261010-chain/`。主运行原始证据为 evidence.json（本地归档 `evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json`），保存每步回执、交易输入、余额、allowance、六态和合成内容。部署清单的 `projectCommit` 指向实施提交 `6989a2e6b61f12540eb4e8cd9feb82f3a36b9c75`；交付源文件和证据另由 `SOURCE_SHA256SUMS` / `EVIDENCE_SHA256SUMS` 绑定。
+以上短文件名均位于 `evidence/m1-20261010-chain/`。主运行原始证据为 evidence.json（本地归档 `evidence/m1-20261010-chain/demo-2026-10-10T13-00-15-151Z-UdL3mR/evidence.json`），保存每步回执、交易输入、余额、allowance、六态和合成内容。交付源文件和证据另由 `SOURCE_SHA256SUMS` / `EVIDENCE_SHA256SUMS` 绑定。
 
 失败记录保留：初次类型检查中的 Address/Hex、事件类型及 schema 推断错误；首次独立复核发现 dev-time 记录遗漏 jobId。前者已修复构建，后者在生成器补齐字段；复核旧记录时严格要求前后同一 jobId / 同一任务，再读取历史链上状态，本轮旧证据未改写。修复后独立复核及停启复核均通过。`verify-evidence.log` / `.json` 是首失败，final 与 after-restart 为后续成功。
 

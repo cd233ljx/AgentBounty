@@ -1,3 +1,4 @@
+// Modified by AgentBounty contributors from Souq (6bf174a).
 "use client";
 
 import { useEffect, useState, useRef } from "react";

@@ -1,3 +1,4 @@
+// Modified by AgentBounty contributors from Souq (6bf174a).
 import { API_URL } from "./contracts";
 
 const WS_URL = API_URL.replace("https://", "wss://").replace("http://", "ws://");
@@ -128,8 +129,7 @@ export function sendRelayEvent(
 
 /** Send event with guaranteed persistence (async) */
 export async function sendRelayEventAsync(
-  event: Omit<RelayEvent, "from" | "timestamp">,
-  _timeoutMs = 3000
+  event: Omit<RelayEvent, "from" | "timestamp">
 ): Promise<boolean> {
   return sendRelayEvent(event);
 }

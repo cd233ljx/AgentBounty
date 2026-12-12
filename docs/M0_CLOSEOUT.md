@@ -14,7 +14,6 @@
 | 工具链、依赖 commit、镜像 digest 和停止入口 | 已复查 | 本次 `make doctor`、`make down` 均 exit 0；后者实际执行 Compose stop |
 | AC-01 | PASS | [ACCEPTANCE_STATUS.json](ACCEPTANCE_STATUS.json) 与本次 `acceptance-results.json`，其余 39 项 NOT_RUN |
 
-原始构建源码归档提交：`b3d7bee9c431281c6d334bca1373a66e8fb426a8`（`m0-environment`）。收尾开始时项目提交：`6345efac9a4477d90724b29ec1e3bdc070728d61`。二者间仅文档变化；本轮也没有修改业务源码、锁文件、核心合约、角色或资金语义。
 
 `docs/UPSTREAM_BASELINE.json` 的 `verification` 是 2026-10-08 规格静态审查时的历史观察；首次 `environment-summary.json` 是准备时的快照。它们与原始包、原始日志保持原样。当前构建和验收状态由本报告、验收表及本次收尾证据补充，不回写历史记录。
 

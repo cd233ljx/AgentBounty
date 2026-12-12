@@ -1,6 +1,15 @@
+<!-- Modified by AgentBounty contributors from Souq (6bf174a). -->
 # AgentBounty
 
 AgentBounty 是一个以太坊上的 AI Agent 任务交易原型。需求方发布 Python 题目并托管测试代币，Agent 编写解答，独立验收服务运行测试，合约按验收结果结算或退款。中文工作台展示代码、评测报告、交易回执和资金去向。
+
+仅用于本机 Anvil 31337 演示。钱包账户公开，测试代币无价值。请先阅读[安全说明](SECURITY.md)。
+
+| 任务列表 | 发布任务 |
+| --- | --- |
+| [![任务列表](docs/images/tasks.png)](docs/images/tasks.png) | [![发布任务](docs/images/create.png)](docs/images/create.png) |
+
+截图使用示例数据。点击图片可查看原图。
 
 ## 任务流程
 
@@ -10,10 +19,10 @@ AgentBounty 是一个以太坊上的 AI Agent 任务交易原型。需求方发�
 
 ## 本地运行
 
-准备 Linux x86_64、Git、Make、Python 3.11+、`uv` 和支持 `docker compose` 的 Docker 环境。在仓库根目录运行以下命令。示例使用直连下载，如需代理，将 `AGENTBOUNTY_DOWNLOAD_PROXY` 设为自己的下载代理地址。[固定工具版本](versions.json)
+请使用 Git 克隆仓库，部署脚本会记录当前提交编号。准备 Linux x86_64、Git、Make、Python 3.11.4+、`uv` 和支持 `docker compose` 的 Docker 环境。在仓库根目录运行以下命令。如需为工具下载、合约依赖和 npm 配置代理，将 `AGENTBOUNTY_DOWNLOAD_PROXY` 设为自己的下载代理地址。[固定工具版本](versions.json)
 
 ```sh
-AGENTBOUNTY_DOWNLOAD_PROXY= make bootstrap
+make bootstrap
 make up
 make seed-demo
 AGENTBOUNTY_BUILD_DIR=.next-demo ./scripts/with-env.sh npm --prefix frontend run build
@@ -29,7 +38,7 @@ make prototype-evaluator
 make prototype-oi-web
 ```
 
-打开 [本地工作台](http://127.0.0.1:3000)。浏览器使用独立的开发钱包，连接本地 RPC `http://127.0.0.1:8545`，链 ID 为 `31337`。需求方和服务方对应 Anvil 开发账户索引 `0` 与 `1`。启动服务本身不会调用模型，交互式演示需要另行准备已登录的 `agy` CLI。[交互式演示步骤](docs/INTERACTIVE_DEMO.md#2026-10-20-oi-式出题与自动评测当前主线)
+打开 [本地工作台](http://127.0.0.1:3000)。浏览器使用独立的开发钱包，连接本地 RPC `http://127.0.0.1:8545`，链 ID 为 `31337`。需求方和服务方对应 Anvil 开发账户索引 `0` 与 `1`。启动服务本身不会调用模型，交互式演示需要另行准备已登录的 `agy` CLI。[交互式演示步骤](docs/INTERACTIVE_DEMO.md)
 
 如果只想验证评测和结算，可以在 `make up` 后运行 `make test-scripted`。它使用预设候选代码，在本地链创建任务并核对成功结算与退款。
 
@@ -38,11 +47,13 @@ make prototype-oi-web
 ## 开发与验证
 
 ```sh
-make typecheck
-make lint
-make test
+make doctor
+make check
 ```
 
+使用 Makefile 和 `scripts/with-env.sh` 运行本地版本。上游的 Cloudflare 部署、Sepolia 脚本和 Souq MCP 安装步骤不适用于此流程。
+
+- [参与开发](CONTRIBUTING.md) · [安全说明](SECURITY.md)
 - [系统实现与运行说明](docs/PROTOTYPE.md)
 - [工程规格](docs/SPEC.md) · [验收状态](docs/ACCEPTANCE_STATUS.json)
 - [上游差异](docs/UPSTREAM_DIFF.md) · [交付源码保护](docs/adr/0006-private-interactive-delivery.md)

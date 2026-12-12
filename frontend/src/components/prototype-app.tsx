@@ -9,7 +9,7 @@ import { apiGet, apiSigned, assertPrototypeConfig, type AgentDetails, type Agent
   type JobDetails, type Preparation, type PrototypeConfig, type PrototypeRun,
   type RuntimeEvent } from "@/lib/prototype-api";
 import { browserWallet, clearCreation, confirmCreationStep, connectWallet, newCreation, readCreation,
-  sendCreationStep, STEP_LABELS, walletError, type CreationJournal, type InjectedWallet } from "@/lib/prototype-wallet";
+  sendCreationStep, STEP_LABELS, walletError, watchWallet, type CreationJournal, type InjectedWallet } from "@/lib/prototype-wallet";
 import { localPublicClient } from "@/lib/prototype-wallet";
 import { runControlState } from "@/lib/prototype-view-state";
 import { CustomTaskForm, DEMO_QUESTION } from "./custom-task-form";
@@ -99,40 +99,68 @@ export function PrototypeApp({ view, id }: { view: View; id?: string }) {
   const [wallet, setWallet] = useState<WalletState>({ provider: null, address: null, chainId: null, testWallet: false });
   const [error, setError] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
+  const refreshWallet = useRef<(() => void) | null>(null);
   useEffect(() => {
-    const provider = browserWallet();
-    if (!provider) return;
-    let active = true;
-    const read = async () => {
-      try {
-        const [accounts, chain] = await Promise.all([provider.request({ method: "eth_accounts" }), provider.request({ method: "eth_chainId" })]);
-        if (active) setWallet({ provider, address: accounts[0] ?? null, chainId: Number(chain), testWallet: !!provider.isAgentBountyTestWallet });
-      } catch { if (active) setWallet({ provider, address: null, chainId: null, testWallet: !!provider.isAgentBountyTestWallet }); }
+    let provider: InjectedWallet | null = null;
+    let subscription: ReturnType<typeof watchWallet> | null = null;
+    const refresh = () => {
+      const next = browserWallet();
+      if (next !== provider) {
+        subscription?.stop();
+        provider = next;
+        setWallet({ provider: next, address: null, chainId: null, testWallet: !!next?.isAgentBountyTestWallet });
+        subscription = next && watchWallet(next, (identity) => setWallet((current) => ({ ...current, ...identity })));
+      }
+      subscription?.refresh();
     };
-    const changed = () => { void read(); };
-    void read(); provider.on?.("accountsChanged", changed); provider.on?.("chainChanged", changed);
-    return () => { active = false; provider.removeListener?.("accountsChanged", changed); provider.removeListener?.("chainChanged", changed); };
+    const onVisible = () => {
+      if (document.visibilityState === "visible") refresh();
+    };
+
+    refreshWallet.current = refresh;
+    window.addEventListener("ethereum#initialized", refresh);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", onVisible);
+    refresh();
+
+    return () => {
+      refreshWallet.current = null;
+      subscription?.stop();
+      window.removeEventListener("ethereum#initialized", refresh);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, []);
   const config = resource.data;
   let configError: string | null = null;
   if (config) { try { assertPrototypeConfig(config); } catch (caught) { configError = walletError(caught); } }
   const role = config && wallet.address ? Object.entries(config.roles).find(([, address]) => address.toLowerCase() === wallet.address?.toLowerCase())?.[0] : undefined;
   const connect = async () => {
+    const previousAddress = wallet.address;
     setError(null); setConnecting(true);
     try {
       const provider = browserWallet();
       if (!provider) throw new Error("未检测到浏览器钱包。请启用 Chrome 钱包扩展。");
-      const address = await connectWallet(provider);
-      const chain = await provider.request({ method: "eth_chainId" });
-      setWallet({ provider, address, chainId: Number(chain), testWallet: !!provider.isAgentBountyTestWallet });
-    } catch (caught) { setError(walletError(caught)); } finally { setConnecting(false); }
+      const address = await connectWallet(provider, !!previousAddress);
+      if (previousAddress?.toLowerCase() === address.toLowerCase()) {
+        setError("站点仍连接原账户。请在钱包弹窗里只选择要切换到的账户。");
+      }
+    } catch (caught) {
+      setError(walletError(caught));
+    } finally {
+      refreshWallet.current?.();
+      setConnecting(false);
+    }
   };
+  const walletLabel = wallet.address ? `${ROLE_NAMES[role ?? ""] ?? "账户"} ${short(wallet.address, 6)}` : "连接钱包";
   const selected = view === "create" ? "create" : "home";
   return <div className={`prototype-app view-${view}`}>
     <a className="bounty-skip-link" href="#bounty-content">跳至主要内容</a>
     <header className="prototype-header"><Link href="/" className="prototype-brand" aria-label="AgentBounty 首页"><span className="bounty-wordmark">AgentBounty</span></Link>
       <nav aria-label="主导航">{([["home", "/", "任务"], ["create", "/create", "发布"]] as const).map(([key, href, label]) => <Link href={href} key={key} aria-current={selected === key ? "page" : undefined}>{label}</Link>)}</nav>
-      <div className="prototype-wallet"><button data-testid="connect-wallet" onClick={connect} disabled={connecting}>{connecting ? "连接中…" : wallet.address ? `${ROLE_NAMES[role ?? ""] ?? "账户"} ${short(wallet.address, 6)}` : "连接钱包"}</button></div>
+      <div className="prototype-wallet"><button data-testid="connect-wallet" onClick={connect} disabled={connecting}
+        title={wallet.address ? `切换钱包账户（当前 ${wallet.address}）` : undefined}
+        aria-label={wallet.address ? `${walletLabel}，切换账户` : undefined}>{connecting ? "连接中…" : walletLabel}</button></div>
     </header>
     {wallet.testWallet && <div className="prototype-test-wallet">自动化测试钱包</div>}
     {wallet.address && wallet.chainId !== 31337 && <Notice text="请将钱包切换至 Anvil 31337。" error />}

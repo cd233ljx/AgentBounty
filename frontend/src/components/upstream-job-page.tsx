@@ -1,6 +1,7 @@
+// Modified by AgentBounty contributors from Souq (6bf174a).
 "use client";
 
-import { use, useState, useCallback, useEffect, useMemo } from "react";
+import { use, useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useReadContract, usePublicClient, useWalletClient, useAccount } from "wagmi";
@@ -73,7 +74,7 @@ export default function JobDetailPage({ params }: { params: Promise<{ id: string
   const [counterBidder, setCounterBidder] = useState<string | null>(null);
   const [counterAmount, setCounterAmount] = useState("");
   const [counterMessage, setCounterMessage] = useState("");
-  const { derive, isReady: encryptionReady, privateKey: encPrivateKey } = useEncryption();
+  const { derive, privateKey: encPrivateKey } = useEncryption();
   const [deliverableText, setDeliverableText] = useState<string | null>(null);
   const [deliverableLoading, setDeliverableLoading] = useState(false);
   const [deliverableError, setDeliverableError] = useState<string | null>(null);
@@ -133,8 +134,6 @@ export default function JobDetailPage({ params }: { params: Promise<{ id: string
       i === arr.findIndex((e) => e.type === event.type && e.timestamp === event.timestamp)
   );
   const createdEvent = timeline.find((e) => e.type === "job:created");
-  const latestEvent = timeline[0];
-  const status = (latestEvent?.type?.replace("job:", "") || "open").toLowerCase();
 
   const client = (createdEvent?.data?.client as string) || null;
   const providerSetEvent = timeline.find((e) => e.type === "job:provider_set");

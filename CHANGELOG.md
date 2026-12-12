@@ -1,6 +1,13 @@
-# Changelog
+<!-- Modified by AgentBounty contributors from Souq (6bf174a). -->
+# AgentBounty 更新记录
 
-All notable changes to this project will be documented in this file.
+## 本地原型
+
+- 增加 Anvil 部署、Python 容器评测、交互式作答、签名提交和结算后源码领取。
+- 增加中文工作台、任务编号启动与钱包账户切换。
+- 整理本地验证入口、第三方许可、安全和贡献说明。
+
+## Souq 上游历史
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 

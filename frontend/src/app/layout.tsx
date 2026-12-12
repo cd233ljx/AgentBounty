@@ -1,3 +1,5 @@
+// Modified by AgentBounty contributors from Souq (6bf174a).
+import { isLocalProfile } from "@/lib/profile";
 import type { Metadata } from "next";
 import { AppShell } from "@/components/app-shell";
 import "../fonts/google-fonts.css";
@@ -17,7 +19,7 @@ export default function RootLayout({
   return (
     <html lang="zh-CN" data-scroll-behavior="smooth">
       <body>
-        <AppShell localProfile={process.env.APP_PROFILE?.startsWith("course-local-") ?? false}>
+        <AppShell localProfile={isLocalProfile()}>
           {children}
         </AppShell>
       </body>

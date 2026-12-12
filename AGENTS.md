@@ -1,3 +1,4 @@
+<!-- Modified by AgentBounty contributors from Souq (6bf174a). -->
 # AgentBounty 开发入口
 
 - 使用简体中文回复。先读 `docs/SPEC.md`、`docs/TASKS.md` 和 `docs/UPSTREAM_DIFF.md`。
